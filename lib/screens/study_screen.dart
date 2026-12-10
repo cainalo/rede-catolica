@@ -5,8 +5,18 @@ import '../data/study_content.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_entrance.dart';
+import '../widgets/floating_header.dart';
+import '../widgets/motion.dart';
+import 'documents_screen.dart';
 import 'lesson_reader_screen.dart';
 
+/// Tela de Estudo: os quatro módulos de formação, com progresso local.
+///
+/// Visual minimalista e simétrico: títulos centralizados em serifada,
+/// filete dourado, textos justificados e cartões claros com borda fina.
+/// Sem fotos de capa e sem cores por módulo — o destaque é o dourado.
+/// Os Documentos da Igreja ficam nesta seção, como material de
+/// aprofundamento das lições.
 class StudyScreen extends StatefulWidget {
   const StudyScreen({super.key, required this.store});
 
@@ -63,67 +73,57 @@ class _StudyScreenState extends State<StudyScreen> {
         totalLessons == 0 ? 0.0 : totalDone / totalLessons;
 
     return ListView(
-      padding: const EdgeInsets.only(top: 8, bottom: 120),
+      padding: const EdgeInsets.only(
+        top: FloatingHeader.topPadding,
+        bottom: 120,
+      ),
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-          child: Text(
-            'Estudo',
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-        ),
+        const _SectionTitle(title: 'Estudo'),
         const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
           child: Text(
-            'Um estudo completo sobre o Caminho Neocatecumenal e a fé católica: leia, reflita e marque o seu progresso.',
+            'Formação católica: o Credo, os Mandamentos, Maria e o Caminho Neocatecumenal. Leia, reflita e marque o seu progresso.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 15, height: 1.6),
           ),
         ),
         const SizedBox(height: 12),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Container(
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(20),
             decoration: const BoxDecoration(
-              gradient: AppTheme.heroGradient,
-              borderRadius: BorderRadius.all(Radius.circular(20)),
+              color: AppTheme.crimson,
+              borderRadius: BorderRadius.all(Radius.circular(16)),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    const Text(
-                      'SEU PROGRESSO',
-                      style: TextStyle(
-                        color: AppTheme.goldSoft,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 2,
-                        fontSize: 11,
-                      ),
-                    ),
-                    const Spacer(),
-                    Text(
-                      '$totalDone de $totalLessons lições',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: overall,
-                    backgroundColor: Colors.white24,
-                    color: AppTheme.gold,
-                    minHeight: 8,
+                const Text(
+                  'SEU PROGRESSO',
+                  style: TextStyle(
+                    color: AppTheme.goldSoft,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 2,
+                    fontSize: 11,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
+                Text(
+                  '$totalDone de $totalLessons lições',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: 'Georgia',
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                AnimatedProgressBar(value: overall),
+                const SizedBox(height: 10),
                 Text(
                   '${(overall * 100).round()}% concluído · cerca de $totalMinutes min de leitura · ${_favorites.length} favorita(s)',
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 13,
@@ -139,15 +139,86 @@ class _StudyScreenState extends State<StudyScreen> {
             index: mi,
             child: _ModuleCard(
               track: studyModules[mi],
-              accent: AppTheme.moduleAccents[
-                  mi % AppTheme.moduleAccents.length],
               done: _done,
               favorites: _favorites,
               onToggleLesson: _toggleLesson,
               onOpenLesson: _openLesson,
             ),
           ),
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Card(
+            margin: EdgeInsets.zero,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                children: [
+                  const Text(
+                    'Documentos da Igreja',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Georgia',
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Catecismo, documentos do Concílio Vaticano II e encíclicas — resumos fiéis e trechos com referência exata, para aprofundar o que as lições ensinam.',
+                    textAlign: TextAlign.justify,
+                    style: TextStyle(height: 1.6),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              DocumentsScreen(store: widget.store),
+                        ),
+                      );
+                    },
+                    child: const Text('Abrir os documentos'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ],
+    );
+  }
+}
+
+/// Título de seção centralizado, com filete dourado abaixo.
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+      child: Column(
+        children: [
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 8),
+          Container(
+            height: 2,
+            width: 48,
+            decoration: const BoxDecoration(
+              gradient: AppTheme.goldGradient,
+              borderRadius: BorderRadius.all(Radius.circular(1)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -155,7 +226,6 @@ class _StudyScreenState extends State<StudyScreen> {
 class _ModuleCard extends StatelessWidget {
   const _ModuleCard({
     required this.track,
-    required this.accent,
     required this.done,
     required this.favorites,
     required this.onToggleLesson,
@@ -163,7 +233,6 @@ class _ModuleCard extends StatelessWidget {
   });
 
   final StudyTrack track;
-  final Color accent;
   final Set<String> done;
   final Set<String> favorites;
   final ValueChanged<String> onToggleLesson;
@@ -173,108 +242,44 @@ class _ModuleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final progress = track.progress(done);
     return Card(
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (track.cover != null)
-            Stack(
-              children: [
-                SizedBox(
-                  height: 150,
-                  width: double.infinity,
-                  child: Image.asset(track.cover!, fit: BoxFit.cover),
-                ),
-                Container(
-                  height: 150,
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Colors.transparent, Color(0xB300293D)],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 16,
-                  right: 16,
-                  bottom: 12,
-                  child: Text(
-                    track.title,
-                    style: const TextStyle(
-                      fontFamily: 'Georgia',
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 12,
-                  right: 12,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: accent,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      '${track.lessons.length} lições',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            )
-          else
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-              child: Text(
-                track.title,
-                style: Theme.of(context).textTheme.titleLarge,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+        child: Column(
+          children: [
+            Text(
+              track.title,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${track.lessons.length} lições · ${track.totalMinutes} min',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              track.description,
+              textAlign: TextAlign.justify,
+            ),
+            const SizedBox(height: 14),
+            AnimatedProgressBar(value: progress),
+            const SizedBox(height: 6),
+            Text(
+              '${(progress * 100).round()}% concluído',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const Divider(height: 24),
+            for (final lesson in track.lessons)
+              _LessonRow(
+                lesson: lesson,
+                done: done.contains(lesson.id),
+                favorite: favorites.contains(lesson.id),
+                onToggle: () => onToggleLesson(lesson.id),
+                onOpen: () => onOpenLesson(track, lesson),
               ),
-            ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(track.description),
-                const SizedBox(height: 12),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: progress,
-                    backgroundColor: accent.withValues(alpha: 0.2),
-                    color: accent,
-                    minHeight: 6,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  '${(progress * 100).round()}% concluído · ${track.totalMinutes} min',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const Divider(height: 24),
-                for (final lesson in track.lessons)
-                  _LessonRow(
-                    lesson: lesson,
-                    done: done.contains(lesson.id),
-                    favorite: favorites.contains(lesson.id),
-                    onToggle: () => onToggleLesson(lesson.id),
-                    onOpen: () => onOpenLesson(track, lesson),
-                  ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -313,9 +318,9 @@ class _LessonRow extends StatelessWidget {
                 height: 26,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: done ? AppTheme.deepBlue : Colors.transparent,
+                  color: done ? AppTheme.crimson : Colors.transparent,
                   border: Border.all(
-                    color: done ? AppTheme.deepBlue : AppTheme.muted,
+                    color: done ? AppTheme.crimson : AppTheme.muted,
                     width: 2,
                   ),
                 ),

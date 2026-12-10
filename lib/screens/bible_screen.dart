@@ -1,0 +1,294 @@
+import 'package:flutter/material.dart';
+
+import '../data/bible_canon.dart';
+import '../data/bible_text.dart';
+import '../data/store.dart';
+import '../models/models.dart';
+import '../theme/app_theme.dart';
+import '../widgets/animated_entrance.dart';
+import '../widgets/floating_header.dart';
+import '../widgets/motion.dart';
+import 'bible_reader_screen.dart';
+
+/// Tela da Bíblia: o cânone católico completo (73 livros).
+///
+/// Os livros aparecem agrupados por Testamento e por grupo
+/// (Pentateuco, Históricos, Sapienciais, Proféticos, Evangelhos,
+/// Cartas...). Os capítulos com texto integral incluído — 21, na
+/// tradução Bíblia Portuguesa Mundial, de domínio público — levam o
+/// selo "Texto incluído"; os demais estão listados com seus capítulos,
+/// aguardando fonte pública verificável (os deuterocanônicos também).
+/// A busca procura nos textos incluídos.
+class BibleScreen extends StatefulWidget {
+  const BibleScreen({super.key, required this.store});
+
+  final LocalStore store;
+
+  @override
+  State<BibleScreen> createState() => _BibleScreenState();
+}
+
+class _BibleScreenState extends State<BibleScreen> {
+  String _query = '';
+
+  List<BibleChapter> _searchResults() {
+    final q = _query.trim().toLowerCase();
+    if (q.isEmpty) return const [];
+    return bibleChapters
+        .where((c) => c.verses.any((v) => v.text.toLowerCase().contains(q)))
+        .toList();
+  }
+
+  BibleBook _bookOf(BibleChapter chapter) =>
+      bibleBookById(chapter.bookId);
+
+  void _openChapter(BibleBook book, int chapter) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => BibleReaderScreen(
+          store: widget.store,
+          book: book,
+          chapter: chapter,
+        ),
+      ),
+    );
+  }
+
+  void _openChapterPicker(BibleBook book) {
+    final included = <int>[];
+    for (var i = 1; i <= book.chapters; i++) {
+      if (bibleTextCoverage.contains('${book.id}:$i')) included.add(i);
+    }
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppTheme.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  book.name,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${book.chapters} capítulos · ${book.testament == 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}${book.deuterocanonical ? ' · deuterocanônico' : ''}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: AppTheme.muted),
+                ),
+                const SizedBox(height: 16),
+                if (included.isEmpty)
+                  const Text(
+                    'Este livro ainda não tem texto integral incluído. O texto completo depende de fonte pública verificável — estamos ampliando a cobertura a cada fase.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(height: 1.6),
+                  )
+                else ...[
+                  const Text(
+                    'Capítulos com texto incluído:',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      for (final chapter in included)
+                        ActionChip(
+                          label: Text('$chapter'),
+                          backgroundColor: AppTheme.crimson,
+                          labelStyle: const TextStyle(color: Colors.white),
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                            _openChapter(book, chapter);
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 8),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final results = _searchResults();
+    final atBooks =
+        bibleCanon.where((b) => b.testament == 'AT').toList();
+    final ntBooks =
+        bibleCanon.where((b) => b.testament == 'NT').toList();
+
+    return ListView(
+      padding: const EdgeInsets.only(
+        top: FloatingHeader.topPadding,
+        bottom: 120,
+      ),
+      children: [
+        const SectionTitle(title: 'Bíblia'),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
+          child: Text(
+            'O cânone católico: 73 livros. Tradução dos textos incluídos: Bíblia Portuguesa Mundial (domínio público). Os deuterocanônicos aguardam fonte de texto.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14, height: 1.6, color: AppTheme.muted),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: TextField(
+            decoration: InputDecoration(
+              hintText: 'Buscar nos textos incluídos…',
+              prefixIcon: const Icon(Icons.search, color: AppTheme.crimson),
+              filled: true,
+              fillColor: AppTheme.card,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: Color(0xFFE7DCC3)),
+              ),
+            ),
+            onChanged: (value) => setState(() => _query = value),
+          ),
+        ),
+        if (_query.trim().isNotEmpty) ...[
+          const SizedBox(height: 8),
+          if (results.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(24),
+              child: Text(
+                'Nenhum trecho encontrado nos textos incluídos. A busca cobre os 21 capítulos com texto integral.',
+                textAlign: TextAlign.center,
+                style: TextStyle(height: 1.6),
+              ),
+            )
+          else
+            for (final chapter in results)
+              _BookTile(
+                book: _bookOf(chapter),
+                chapter: chapter.chapter,
+                onTap: () => _openChapter(_bookOf(chapter), chapter.chapter),
+              ),
+        ] else ...[
+          const SizedBox(height: 8),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
+            child: SectionLabel('ANTIGO TESTAMENTO · 46 LIVROS'),
+          ),
+          for (var i = 0; i < atBooks.length; i++)
+            AnimatedEntrance(
+              index: i,
+              child: _BookTile(
+                book: atBooks[i],
+                onTap: () => _openChapterPicker(atBooks[i]),
+              ),
+            ),
+          const SizedBox(height: 12),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
+            child: SectionLabel('NOVO TESTAMENTO · 27 LIVROS'),
+          ),
+          for (var i = 0; i < ntBooks.length; i++)
+            AnimatedEntrance(
+              index: i,
+              child: _BookTile(
+                book: ntBooks[i],
+                onTap: () => _openChapterPicker(ntBooks[i]),
+              ),
+            ),
+          const SizedBox(height: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: Column(
+              children: [
+                for (final quote in saintsOnScripture)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(
+                      '“${quote.text}”\n— ${quote.reference}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontFamily: 'Georgia',
+                        fontStyle: FontStyle.italic,
+                        height: 1.6,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _BookTile extends StatelessWidget {
+  const _BookTile({required this.book, this.chapter, required this.onTap});
+
+  final BibleBook book;
+  final int? chapter;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final includedCount = List.generate(book.chapters, (i) => i + 1)
+        .where((c) => bibleTextCoverage.contains('${book.id}:$c'))
+        .length;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: Card(
+        margin: EdgeInsets.zero,
+        child: ListTile(
+          title: Text(
+            chapter == null
+                ? book.name
+                : '${book.name} ${chapter!}',
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          subtitle: Text(
+            chapter == null
+                ? '${book.group} · ${book.chapters} capítulos${book.deuterocanonical ? ' · deuterocanônico' : ''}'
+                : 'Texto incluído · Bíblia Portuguesa Mundial',
+          ),
+          trailing: chapter == null
+              ? (includedCount > 0
+                  ? Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppTheme.gold.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        '$includedCount texto${includedCount > 1 ? 's' : ''}',
+                        style: const TextStyle(
+                          color: AppTheme.goldDeep,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    )
+                  : const Icon(
+                      Icons.chevron_right,
+                      color: AppTheme.muted,
+                    ))
+              : const Icon(Icons.chevron_right, color: AppTheme.muted),
+          onTap: onTap,
+        ),
+      ),
+    );
+  }
+}
