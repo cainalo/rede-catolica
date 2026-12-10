@@ -21,11 +21,13 @@ conhecer os santos — sem o ruído das redes sociais comuns.
   litúrgica, leituras da missa quando conhecidas), jejum e abstinência,
   hora da Liturgia das Horas e lembrete do Angelus, "continuar de onde
   parei" e calendário litúrgico navegável de 2026.
-- **Bíblia** — cânone católico completo (73 livros, com capítulos) e
-  ferramentas de leitura: 21 capítulos com texto integral (Bíblia
-  Portuguesa Mundial, domínio público; 632 versículos), marcadores,
-  destaques, anotações, tamanho de fonte, modo noturno e busca nos
-  textos incluídos. Os deuterocanônicos aguardam fonte de texto.
+- **Bíblia** — texto integral offline dos 73 livros do cânone católico,
+  incluindo os sete deuterocanônicos. Ester e Daniel usam as formas
+  gregas que contêm os acréscimos recebidos no cânone católico. Leitor
+  com marcadores, destaques, anotações, tamanho de fonte, modo noturno,
+  compartilhamento e busca em todo o corpus. Tradução: Bíblia Portuguesa
+  Mundial (BPM), declarada em domínio público pela eBible.org; a própria
+  fonte identifica a edição usada como rascunho ainda em revisão.
 - **Estudo** — 4 módulos, 20 lições (O Caminho Neocatecumenal, O Credo
   e os Sacramentos, Os Mandamentos e a vida moral, Maria, Mãe da
   Igreja), com citações com referência e progresso salvo no aparelho.
@@ -62,11 +64,35 @@ ações centralizadas e navegação inferior de cinco áreas com largura
 igual. A paleta principal é bordô (`#6E1423`), ouro (`#C9A227`),
 marfim (`#FAF6EC`) e tinta quente (`#1E1410`).
 
+## Texto bíblico e proveniência
+
+O corpus é gerado a partir do pacote USFM da Bíblia Portuguesa Mundial
+(BPM), publicado pela eBible.org e identificado como domínio público.
+A edição-fonte de 19/08/2026 está marcada pela própria fonte como
+rascunho em revisão; por isso o aplicativo informa essa condição ao
+leitor, sem apresentar a tradução como edição oficial aprovada pela
+Igreja.
+
+- Fonte: https://ebible.org/details.php?id=porbrbsl
+- Pacote: https://ebible.org/Scriptures/porbrbsl_usfm.zip
+- Revisão fixada: 19/08/2026
+- SHA-256 do pacote: `52eae6cc562494ac9d68e618e271ff764628dec34017cc2a4f37fd446f3e66bd`
+- Arquivo arquivado no repositório: `assets/source/porbrbsl_usfm_2026-08-19.zip`
+- Gerador reproduzível: `scripts/generate_bible_text.py`
+- Saída gerada: `lib/data/bible_text_generated.dart` (não editar manualmente)
+
+O gerador confere a assinatura SHA-256 e o tamanho do pacote, valida os
+81 arquivos USFM da fonte, seleciona exatamente os 73 livros do cânone
+do aplicativo, preserva intervalos de versículos e não promove notas
+editoriais a texto bíblico. O texto é embarcado no app, sem depender de
+internet durante a leitura.
+
 ## Como rodar
 
-Pré-requisitos: Flutter SDK (stable) instalado.
+Pré-requisitos: Python 3 e Flutter SDK (stable) instalados.
 
 ```bash
+python3 scripts/generate_bible_text.py
 flutter pub get
 dart run flutter_launcher_icons
 flutter analyze

@@ -1,4 +1,5 @@
 import '../models/models.dart';
+import 'bible_text.dart';
 
 /// Cânone católico completo: 73 livros.
 ///
@@ -97,30 +98,12 @@ BibleBook bibleBookById(String id) {
   );
 }
 
-/// Capítulos com texto integral incluído (ver bible_text.dart).
-const List<String> bibleTextCoverage = [
-  'gen:1',
-  'exo:20',
-  'psa:23',
-  'psa:91',
-  'psa:139',
-  'isa:53',
-  'mat:5',
-  'mat:6',
-  'mat:7',
-  'luk:2',
-  'jhn:1',
-  'jhn:3',
-  'jhn:14',
-  'act:2',
-  'rom:8',
-  '1co:13',
-  'gal:5',
-  'php:4',
-  'heb:11',
-  '1jn:4',
-  'rev:21',
-];
+/// Capítulos com texto integral disponível.
+/// A lista é derivada diretamente do corpus gerado para evitar divergência
+/// entre os livros/capítulos do cânone e o conteúdo efetivamente embarcado.
+final List<String> bibleTextCoverage = List.unmodifiable(
+  bibleChapters.map((chapter) => '${chapter.bookId}:${chapter.chapter}'),
+);
 
 /// Palavras dos santos sobre a Escritura (citações certas e atribuídas).
 const List<Quote> saintsOnScripture = [

@@ -173,7 +173,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   Navigator.of(context).pop();
                   shareText(
                     context,
-                    '“${verse.text}”\n— ${widget.book.name} ${widget.chapter},${verse.number} (Bíblia Portuguesa Mundial)',
+                    '“${verse.text}”\n— ${widget.book.name} ${widget.chapter},${verse.label} (Bíblia Portuguesa Mundial)',
                   );
                 },
               ),
@@ -251,7 +251,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Bíblia Portuguesa Mundial · domínio público',
+                'Bíblia Portuguesa Mundial · domínio público · tradução em revisão',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: mutedColor),
               ),
@@ -390,7 +390,7 @@ class _VerseTile extends StatelessWidget {
                 ),
                 children: [
                   TextSpan(
-                    text: '${verse.number} ',
+                    text: '${verse.label} ',
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       color: AppTheme.crimson,
