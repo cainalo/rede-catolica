@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'data/store.dart';
 import 'immersive_mode.dart';
@@ -16,11 +17,9 @@ import 'widgets/floating_nav.dart';
 /// Aplicativo Rede Católica (fase 3: app católico geral).
 ///
 /// Cinco abas — Hoje, Bíblia, Estudo, Oração e Santos — sem barra
-/// superior tradicional: a logo e a wordmark flutuam sobre o conteúdo,
-/// com fundo translúcido, e as barras do sistema Android ficam
-/// recolhidas (modo imersivo), reaparecendo com o gesto de arrastar.
-/// O cabeçalho flutuante carrega a busca global (à esquerda) e o
-/// Perfil (à direita). O Perfil não é aba: abre como tela própria.
+/// superior tradicional. A marca e as ações ficam em superfícies
+/// flutuantes separadas. Nas páginas principais, os controles recolhem
+/// ao rolar para baixo e reaparecem ao rolar para cima.
 class RedeCatolicaApp extends StatefulWidget {
   const RedeCatolicaApp({super.key, required this.store});
 
@@ -73,6 +72,7 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
+  bool _chromeVisible = true;
 
   late final List<Widget> _screens = [
     TodayScreen(store: widget.store),
@@ -101,46 +101,98 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
+  void _selectTab(int index) {
+    if (index == _index) return;
+    setState(() {
+      _index = index;
+      _chromeVisible = true;
+    });
+  }
+
+  /// Recolhe os elementos flutuantes durante a rolagem descendente.
+  ///
+  /// O limite de 56 px mantém a navegação disponível perto do início da
+  /// página. Apenas notificações verticais de primeiro nível são aceitas,
+  /// evitando que listas internas ou rolagens horizontais controlem o shell.
+  bool _handleUserScroll(UserScrollNotification notification) {
+    if (notification.depth != 0 ||
+        notification.metrics.axis != Axis.vertical) {
+      return false;
+    }
+
+    final offset = notification.metrics.pixels;
+    final bool shouldShow = offset <= 56 ||
+        notification.direction == ScrollDirection.forward;
+    final bool shouldHide = offset > 56 &&
+        notification.direction == ScrollDirection.reverse;
+    final nextVisible = shouldHide
+        ? false
+        : shouldShow
+            ? true
+            : _chromeVisible;
+
+    if (nextVisible != _chromeVisible) {
+      setState(() => _chromeVisible = nextVisible);
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      body: Stack(
-        children: [
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 280),
-            transitionBuilder: (child, animation) => FadeTransition(
-              opacity: animation,
-              child: SlideTransition(
-                position: Tween<Offset>(
-                  begin: const Offset(0, 0.04),
-                  end: Offset.zero,
-                ).animate(animation),
-                child: child,
+      body: NotificationListener<UserScrollNotification>(
+        onNotification: _handleUserScroll,
+        child: Stack(
+          children: [
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 280),
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, 0.04),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                ),
+              ),
+              child: KeyedSubtree(
+                key: ValueKey(_index),
+                child: _screens[_index],
               ),
             ),
-            child: KeyedSubtree(
-              key: ValueKey(_index),
-              child: _screens[_index],
+            FloatingHeader(
+              visible: _chromeVisible,
+              leading: FloatingHeaderButton(
+                icon: Icons.search,
+                tooltip: 'Buscar',
+                onPressed: _openSearch,
+              ),
+              trailing: FloatingHeaderButton(
+                icon: Icons.person,
+                tooltip: 'Perfil',
+                onPressed: _openProfile,
+              ),
             ),
-          ),
-          FloatingHeader(
-            leading: FloatingHeaderButton(
-              icon: Icons.search,
-              tooltip: 'Buscar',
-              onPressed: _openSearch,
-            ),
-            trailing: FloatingHeaderButton(
-              icon: Icons.person,
-              tooltip: 'Perfil',
-              onPressed: _openProfile,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
-      bottomNavigationBar: FloatingNavBar(
-        currentIndex: _index,
-        onTap: (i) => setState(() => _index = i),
+      bottomNavigationBar: AnimatedSlide(
+        offset: _chromeVisible ? Offset.zero : const Offset(0, 1.2),
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOutCubic,
+        child: AnimatedOpacity(
+          opacity: _chromeVisible ? 1 : 0,
+          duration: const Duration(milliseconds: 180),
+          child: IgnorePointer(
+            ignoring: !_chromeVisible,
+            child: FloatingNavBar(
+              currentIndex: _index,
+              onTap: _selectTab,
+            ),
+          ),
+        ),
       ),
     );
   }
