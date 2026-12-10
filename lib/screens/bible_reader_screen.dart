@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../data/bible_canon.dart';
 import '../data/bible_text.dart';
+import '../data/gospel_commentary.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
@@ -189,28 +189,6 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     );
   }
 
-  Future<void> _openPatristicCommentary() async {
-    final uri = Uri.parse('https://santadoutrina.com/catena/');
-    final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!opened && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Não foi possível abrir a Catena Aurea.')),
-      );
-    }
-  }
-
-  Future<void> _openChurchTeaching(String url) async {
-    final opened = await launchUrl(
-      Uri.parse(url),
-      mode: LaunchMode.externalApplication,
-    );
-    if (!opened && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Não foi possível abrir o documento.')),
-      );
-    }
-  }
-
   void _goToChapter(int chapter) {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
@@ -240,6 +218,14 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
       return (widget.startVerse == null || verseEnd >= widget.startVerse!) &&
           (widget.endVerse == null || verse.number <= widget.endVerse!);
     }).toList() ?? const <BibleVerse>[];
+    final commentaries = isGospel
+        ? gospelCommentariesFor(
+            widget.book.id,
+            widget.chapter,
+            startVerse: widget.startVerse,
+            endVerse: widget.endVerse,
+          )
+        : const <GospelCommentary>[];
 
     return Scaffold(
       backgroundColor: bg,
@@ -284,60 +270,11 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Bíblia Portuguesa Mundial · domínio público · tradução em revisão',
+                'Bíblia Portuguesa Mundial · texto armazenado no aplicativo',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: mutedColor),
               ),
               const SizedBox(height: 16),
-              if (isGospel)
-                Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: _nightMode ? AppTheme.nightSurface : AppTheme.card,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: AppTheme.gold.withValues(alpha: 0.35),
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      const Text(
-                        'COMENTÁRIOS E TRADIÇÃO DA IGREJA',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppTheme.goldDeep,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.1,
-                          fontSize: 10,
-                        ),
-                      ),
-                      const SizedBox(height: 7),
-                      const Text(
-                        'A Catena Aurea, de São Tomás de Aquino, reúne comentários de Padres da Igreja versículo por versículo. A edição portuguesa disponível ainda está em tradução e revisão e não cobre todos os capítulos.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12.5, height: 1.5),
-                      ),
-                      const SizedBox(height: 8),
-                      OutlinedButton.icon(
-                        onPressed: _openPatristicCommentary,
-                        icon: const Icon(Icons.auto_stories, size: 17),
-                        label: const Text('Consultar Catena Aurea'),
-                      ),
-                      TextButton(
-                        onPressed: () => _openChurchTeaching(
-                          'https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_po.html',
-                        ),
-                        child: const Text('Dei Verbum — interpretação da Escritura'),
-                      ),
-                      TextButton(
-                        onPressed: () => _openChurchTeaching(
-                          'https://www.vatican.va/content/benedict-xvi/pt/apost_exhortations/documents/hf_ben-xvi_exh_20100930_verbum-domini.html',
-                        ),
-                        child: const Text('Verbum Domini — Bento XVI'),
-                      ),
-                    ],
-                  ),
-                ),
               const SizedBox(height: 24),
               if (chapter == null)
                 const Text(
@@ -368,6 +305,80 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                       ),
                     ),
                   ),
+              if (commentaries.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                const SectionTitle(title: 'À luz da tradição'),
+                for (final commentary in commentaries)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Container(
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: _nightMode
+                            ? AppTheme.nightSurface
+                            : AppTheme.card,
+                        borderRadius: BorderRadius.circular(22),
+                        border: Border.all(
+                          color: AppTheme.gold.withValues(alpha: 0.34),
+                        ),
+                        boxShadow: _nightMode
+                            ? const []
+                            : [
+                                BoxShadow(
+                                  color: AppTheme.wine.withValues(alpha: 0.05),
+                                  blurRadius: 14,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'VERSÍCULOS ${commentary.reference}',
+                            style: const TextStyle(
+                              color: AppTheme.goldDeep,
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.2,
+                            ),
+                          ),
+                          const SizedBox(height: 7),
+                          Text(
+                            commentary.title,
+                            style: TextStyle(
+                              fontFamily: 'Georgia',
+                              fontSize: 19,
+                              height: 1.2,
+                              fontWeight: FontWeight.w600,
+                              color: textColor,
+                            ),
+                          ),
+                          const SizedBox(height: 9),
+                          Text(
+                            commentary.body,
+                            textAlign: TextAlign.justify,
+                            style: TextStyle(
+                              fontSize: 14.5,
+                              height: 1.65,
+                              color: textColor,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            'REFERÊNCIAS: ${commentary.sources}',
+                            style: TextStyle(
+                              color: mutedColor,
+                              fontSize: 11.5,
+                              height: 1.4,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
               const SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
