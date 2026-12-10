@@ -96,7 +96,7 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
-flutter_icons:
+flutter_launcher_icons:
   image_path: "assets/brand/rede-catolica-app-icon.png"
   android: true
   ios: true
