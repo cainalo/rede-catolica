@@ -1,10 +1,12 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import 'app_icons.dart';
 
-/// Navegação inferior com cinco áreas de largura igual e rótulos
-/// protegidos contra quebra de linha em telas estreitas.
+/// Barra inferior em formato de cápsula, com fundo translúcido,
+/// borda integralmente arredondada e seleção discreta.
 class FloatingNavBar extends StatelessWidget {
   const FloatingNavBar({
     super.key,
@@ -28,36 +30,44 @@ class FloatingNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       top: false,
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 7),
-        decoration: BoxDecoration(
-          color: AppTheme.wine,
-          borderRadius: BorderRadius.circular(25),
-          border: Border.all(
-            color: AppTheme.gold.withValues(alpha: 0.26),
-            width: 0.8,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: AppTheme.wine.withValues(alpha: 0.24),
-              blurRadius: 18,
-              offset: const Offset(0, 7),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            for (var i = 0; i < _labels.length; i++)
-              Expanded(
-                child: _NavItem(
-                  label: _labels[i],
-                  icon: _icons[i],
-                  selected: i == currentIndex,
-                  onTap: () => onTap(i),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(42),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 7),
+              decoration: BoxDecoration(
+                color: AppTheme.wine.withValues(alpha: 0.94),
+                borderRadius: BorderRadius.circular(42),
+                border: Border.all(
+                  color: AppTheme.gold.withValues(alpha: 0.36),
+                  width: 0.85,
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.wine.withValues(alpha: 0.22),
+                    blurRadius: 20,
+                    offset: const Offset(0, 7),
+                  ),
+                ],
               ),
-          ],
+              child: Row(
+                children: [
+                  for (var i = 0; i < _labels.length; i++)
+                    Expanded(
+                      child: _NavItem(
+                        label: _labels[i],
+                        icon: _icons[i],
+                        selected: i == currentIndex,
+                        onTap: () => onTap(i),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -79,62 +89,67 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppTheme.goldSoft : Colors.white.withValues(alpha: 0.78);
+    final color = selected
+        ? AppTheme.goldSoft
+        : Colors.white.withValues(alpha: 0.82);
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOutCubic,
-        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 7),
-        decoration: BoxDecoration(
-          color: selected
-              ? Colors.white.withValues(alpha: 0.10)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedScale(
-              scale: selected ? 1.08 : 1,
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOutCubic,
-              child: AppTabIconWidget(
-                icon: icon,
-                color: color,
-                size: 22,
-                selected: selected,
-              ),
-            ),
-            const SizedBox(height: 4),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                label,
-                maxLines: 1,
-                softWrap: false,
-                style: TextStyle(
-                  fontSize: 10.5,
-                  height: 1,
-                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-                  letterSpacing: 0.05,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(32),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 210),
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 8),
+          decoration: BoxDecoration(
+            color: selected
+                ? Colors.white.withValues(alpha: 0.12)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(32),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AnimatedScale(
+                scale: selected ? 1.08 : 1,
+                duration: const Duration(milliseconds: 210),
+                curve: Curves.easeOutCubic,
+                child: AppTabIconWidget(
+                  icon: icon,
                   color: color,
+                  size: 22,
+                  selected: selected,
                 ),
               ),
-            ),
-            const SizedBox(height: 3),
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 220),
-              width: selected ? 16 : 0,
-              height: 2,
-              decoration: BoxDecoration(
-                color: AppTheme.gold,
-                borderRadius: BorderRadius.circular(2),
+              const SizedBox(height: 4),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    height: 1,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                    letterSpacing: 0.05,
+                    color: color,
+                  ),
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: 3),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 210),
+                width: selected ? 16 : 0,
+                height: 2,
+                decoration: BoxDecoration(
+                  color: AppTheme.gold,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
