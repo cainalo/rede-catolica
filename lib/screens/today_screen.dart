@@ -97,7 +97,7 @@ class _TodayScreenState extends State<TodayScreen> {
   }
 
   void _openLiturgicalReading(String reference) {
-    final match = RegExp(r'^(Mt|Mc|Lc|Jo)\s+(\d+)').firstMatch(reference);
+    final match = RegExp(r'(Mt|Mc|Lc|Jo)\s+(\d+)').firstMatch(reference);
     if (match == null) return;
     final id = switch (match.group(1)) {
       'Mt' => 'mat',
@@ -268,7 +268,8 @@ class _TodayScreenState extends State<TodayScreen> {
 
   Widget _dailyLiturgyCard(LiturgicalDay day) {
     final reference = day.readings;
-    if (reference == null || reference.trim().isEmpty) {
+    if (reference == null ||
+        !RegExp(r'(Mt|Mc|Lc|Jo)\s+(\d+)').hasMatch(reference)) {
       return const SizedBox.shrink();
     }
     return Padding(
