@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../data/bible_canon.dart';
 import '../data/bible_text.dart';
@@ -10,7 +9,6 @@ import '../data/store.dart';
 import '../data/saints_content.dart';
 import '../data/study_content.dart';
 import '../models/models.dart';
-import '../services/daily_liturgy_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_entrance.dart';
 import '../widgets/floating_header.dart';
@@ -39,32 +37,6 @@ class TodayScreen extends StatefulWidget {
 }
 
 class _TodayScreenState extends State<TodayScreen> {
-  final DailyLiturgyService _liturgyService = DailyLiturgyService();
-  late Future<DailyLiturgy> _dailyLiturgy;
-
-  @override
-  void initState() {
-    super.initState();
-    _dailyLiturgy = _liturgyService.fetchFor(DateTime.now());
-  }
-
-  @override
-  void dispose() {
-    _liturgyService.close();
-    super.dispose();
-  }
-
-  Future<void> _openExternal(String url) async {
-    final opened = await launchUrl(
-      Uri.parse(url),
-      mode: LaunchMode.externalApplication,
-    );
-    if (!opened && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Não foi possível abrir o endereço.')),
-      );
-    }
-  }
 
   Saint? _saintFor(DateTime date) {
     for (final saint in saints) {
@@ -77,10 +49,7 @@ class _TodayScreenState extends State<TodayScreen> {
 
   void _openSaintOfDay(DateTime date) {
     final saint = _saintFor(date);
-    if (saint == null) {
-      _openExternal('https://santo.cancaonova.com/');
-      return;
-    }
+    if (saint == null) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => SaintDetailScreen(store: widget.store, saint: saint),
@@ -127,130 +96,317 @@ class _TodayScreenState extends State<TodayScreen> {
     );
   }
 
+  void _openLiturgicalReading(String reference) {
+    final match = RegExp(r'^(Mt|Mc|Lc|Jo)\\s+(\\d+)').firstMatch(reference);
+    if (match == null) return;
+    final id = switch (match.group(1)) {
+      'Mt' => 'mat',
+      'Mc' => 'mrk',
+      'Lc' => 'luk',
+      'Jo' => 'jhn',
+      _ => '',
+    };
+    final book = _bookById(id);
+    final chapter = int.tryParse(match.group(2) ?? '');
+    if (book == null || chapter == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => BibleReaderScreen(
+          store: widget.store,
+          book: book,
+          chapter: chapter,
+        ),
+      ),
+    );
+  }
+
+  Widget _liturgicalHero(LiturgicalDay day) {
+    final sameTitle = day.title.trim().toLowerCase() ==
+        day.season.trim().toLowerCase();
+    final image = switch (day.season) {
+      'Advento' || 'Quaresma' => 'assets/images/capa-velas.webp',
+      'Tempo Pascal' => 'assets/images/capa-amanhecer.webp',
+      'Tempo do Natal' => 'assets/images/capa-oracao.webp',
+      _ => 'assets/images/capa-igreja.webp',
+    };
+    final accent = _liturgicalColor(day.color);
+    final invitation = switch (day.season) {
+      'Advento' => 'A esperança prepara o coração para a vinda do Senhor.',
+      'Quaresma' => 'Um caminho de conversão, oração e caridade.',
+      'Tempo Pascal' => 'Cristo vive: a alegria da Ressurreição renova tudo.',
+      'Tempo do Natal' => 'O Verbo se fez carne e habitou entre nós.',
+      _ => 'Caminhamos com Cristo na vida ordinária e na missão.',
+    };
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(28),
+        child: SizedBox(
+          height: 224,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(image, fit: BoxFit.cover),
+              const ColoredBox(color: Color(0xB84B1727)),
+              Positioned(
+                right: -10,
+                top: 10,
+                child: Icon(
+                  Icons.auto_awesome,
+                  size: 118,
+                  color: AppTheme.goldSoft.withValues(alpha: 0.16),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 7,
+                          height: 7,
+                          decoration: BoxDecoration(
+                            color: accent,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Text(
+                          'TEMPO LITÚRGICO',
+                          style: TextStyle(
+                            color: AppTheme.goldSoft,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 10.5,
+                            letterSpacing: 1.8,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          day.season,
+                          style: const TextStyle(
+                            fontFamily: 'Georgia',
+                            fontSize: 31,
+                            height: 1.05,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                        if (!sameTitle) ...[
+                          const SizedBox(height: 5),
+                          Text(
+                            day.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: 'Georgia',
+                              fontSize: 17,
+                              height: 1.2,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 8),
+                        Text(
+                          invitation,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.88),
+                            fontSize: 12.5,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.calendar_today_outlined,
+                          size: 14,
+                          color: Colors.white.withValues(alpha: 0.82),
+                        ),
+                        const SizedBox(width: 7),
+                        Expanded(
+                          child: Text(
+                            _longDate(day.date),
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.9),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        if (day.rank.isNotEmpty)
+                          Text(
+                            day.rank.toUpperCase(),
+                            style: const TextStyle(
+                              color: AppTheme.goldSoft,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.1,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _dailyLiturgyCard(LiturgicalDay day) {
-    return FutureBuilder<DailyLiturgy>(
-      future: _dailyLiturgy,
-      builder: (context, snapshot) {
-        final liturgy = snapshot.data;
-        final readings = liturgy?.readings ?? const <DailyReading>[];
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(17),
+    final reference = day.readings;
+    if (reference == null || reference.trim().isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Container(
+        padding: const EdgeInsets.all(17),
+        decoration: BoxDecoration(
+          color: const Color(0xFFE8EFE8),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: const Color(0xFFD2E0D3)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 46,
+              height: 46,
+              decoration: BoxDecoration(
+                color: const Color(0xFFD4E1D4),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: const Icon(
+                Icons.menu_book_rounded,
+                color: Color(0xFF355D4B),
+                size: 23,
+              ),
+            ),
+            const SizedBox(width: 13),
+            Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionLabel('LITURGIA DIÁRIA'),
-                  const SizedBox(height: 7),
+                  const Text(
+                    'PALAVRA DA CELEBRAÇÃO',
+                    style: TextStyle(
+                      color: Color(0xFF355D4B),
+                      fontWeight: FontWeight.w800,
+                      fontSize: 9.5,
+                      letterSpacing: 1.1,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
                   Text(
-                    liturgy?.celebration ?? day.title,
-                    textAlign: TextAlign.center,
+                    reference,
                     style: const TextStyle(
+                      color: AppTheme.ink,
                       fontFamily: 'Georgia',
-                      fontSize: 19,
+                      fontSize: 18,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  if (liturgy?.color.isNotEmpty == true)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text(
-                        'Cor litúrgica: ${liturgy!.color}',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: AppTheme.muted),
-                      ),
-                    ),
-                  const SizedBox(height: 12),
-                  if (snapshot.connectionState == ConnectionState.waiting)
-                    const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(8),
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    )
-                  else if (snapshot.hasError)
-                    Text(
-                      day.readings == null
-                          ? 'Não foi possível consultar as referências agora.'
-                          : 'Referências locais: ${day.readings}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(height: 1.5),
-                    )
-                  else if (readings.isEmpty)
-                    const Text(
-                      'As referências desta celebração não foram retornadas pelo serviço.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(height: 1.5),
-                    )
-                  else
-                    for (final reading in readings)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 6),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: 92,
-                              child: Text(
-                                reading.label,
-                                style: const TextStyle(
-                                  color: AppTheme.goldDeep,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: Text(
-                                reading.reference,
-                                style: const TextStyle(height: 1.4),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                  const SizedBox(height: 8),
-                  OutlinedButton.icon(
-                    onPressed: () => _openExternal(
-                      'https://liturgiadiaria.edicoescnbb.com.br/app/user/user/UserView.php',
-                    ),
-                    icon: const Icon(Icons.open_in_new, size: 17),
-                    label: const Text('Abrir lecionário oficial da CNBB'),
-                  ),
+                  const SizedBox(height: 2),
                   const Text(
-                    'As referências são consultadas em um serviço comunitário; o texto litúrgico integral e a confirmação ficam no lecionário das Edições CNBB.',
-                    textAlign: TextAlign.center,
+                    'Referência disponível nesta edição local',
                     style: TextStyle(
                       color: AppTheme.muted,
                       fontSize: 11.5,
-                      height: 1.45,
                     ),
                   ),
                 ],
               ),
             ),
-          ),
-        );
-      },
+            IconButton(
+              tooltip: 'Abrir leitura',
+              onPressed: () => _openLiturgicalReading(reference),
+              icon: const Icon(
+                Icons.arrow_forward_rounded,
+                color: Color(0xFF355D4B),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _saintOfDayCard(DateTime date) {
     final saint = _saintFor(date);
+    if (saint == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-      child: Card(
-        child: ListTile(
-          leading: const Icon(Icons.wb_sunny_outlined, color: AppTheme.goldDeep),
-          title: const Text(
-            'Santo do dia',
-            style: TextStyle(fontWeight: FontWeight.w700),
-          ),
-          subtitle: Text(
-            saint?.name ?? 'Consultar o calendário dos santos de hoje',
-          ),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => _openSaintOfDay(date),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF3E8D7),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: const Color(0xFFE5D4B8)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              height: 48,
+              width: 48,
+              decoration: BoxDecoration(
+                color: const Color(0xFFE6D2B0),
+                borderRadius: BorderRadius.circular(17),
+              ),
+              child: const Icon(
+                Icons.workspace_premium_rounded,
+                color: Color(0xFF855C2D),
+                size: 25,
+              ),
+            ),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'SANTO DO DIA',
+                    style: TextStyle(
+                      color: Color(0xFF855C2D),
+                      fontWeight: FontWeight.w800,
+                      fontSize: 9.5,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    saint.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: 'Georgia',
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.ink,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              tooltip: 'Conhecer o santo',
+              onPressed: () => _openSaintOfDay(date),
+              icon: const Icon(Icons.arrow_forward_rounded),
+              color: const Color(0xFF855C2D),
+            ),
+          ],
         ),
       ),
     );
@@ -472,116 +628,10 @@ class _TodayScreenState extends State<TodayScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        // Cartão do dia litúrgico.
+        // Destaque visual do tempo litúrgico.
         AnimatedEntrance(
           index: 0,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: AppTheme.wine,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(
-                  color: AppTheme.gold.withValues(alpha: 0.35),
-                  width: 0.9,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.wine.withValues(alpha: 0.16),
-                    blurRadius: 18,
-                    offset: const Offset(0, 7),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  const SectionLabel('TEMPO LITÚRGICO'),
-                  const SizedBox(height: 8),
-                  Text(
-                    today.season,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: 'Georgia',
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    today.title,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: 'Georgia',
-                      fontSize: 24,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                      height: 1.22,
-                    ),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (today.rank.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      today.rank,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: AppTheme.goldSoft,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.5,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 14),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 14,
-                        height: 14,
-                        decoration: BoxDecoration(
-                          color: _liturgicalColor(today.color),
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white54),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          'Cor litúrgica: ${today.color}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          softWrap: false,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (today.readings != null) ...[
-                    const SizedBox(height: 14),
-                    Text(
-                      'Leituras: ${today.readings!}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        height: 1.6,
-                      ),
-                    ),
-                  ] else ...[
-                    const SizedBox(height: 14),
-                    const Text(
-                      'Leituras do dia: consulte o Lecionário da sua paróquia.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white70, height: 1.6),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
+          child: _liturgicalHero(today),
         ),
         // Leituras do dia, santo do dia e rotina de oração.
         _dailyLiturgyCard(today),
@@ -738,9 +788,9 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ),
           ),
-        // Calendário de 2026.
+        // Calendário do ano litúrgico apresentado no aplicativo.
         const SizedBox(height: 24),
-        const SectionTitle(title: 'Calendário litúrgico 2026'),
+        const SectionTitle(title: 'Calendário litúrgico'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Card(
