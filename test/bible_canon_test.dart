@@ -35,37 +35,71 @@ void main() {
     });
   });
 
-  group('cobertura real do texto incluído', () {
-    test('21 capítulos integrais, 632 versículos', () {
-      expect(bibleChapters.length, 21);
-      expect(bibleTextCoverage.length, 21);
-      var verses = 0;
+  group('corpus bíblico integral', () {
+    test('todos os capítulos dos 73 livros estão disponíveis', () {
+      final expected = <String>{
+        for (final book in bibleCanon)
+          for (var chapter = 1; chapter <= book.chapters; chapter++)
+            '${book.id}:$chapter',
+      };
+      expect(bibleChapters.length, expected.length);
+      expect(bibleTextCoverage.toSet(), expected);
+      expect(bibleTextCoverage.length, expected.length);
+    });
+
+    test('os textos têm conteúdo e numeração consistente, inclusive intervalos', () {
+      var textUnits = 0;
       for (final chapter in bibleChapters) {
         expect(
           bibleTextCoverage,
           contains('${chapter.bookId}:${chapter.chapter}'),
         );
         expect(chapter.verses, isNotEmpty);
-        verses += chapter.verses.length;
-        // Versículos numerados em sequência, a partir do 1.
-        for (var i = 0; i < chapter.verses.length; i++) {
-          expect(chapter.verses[i].number, i + 1);
-          expect(chapter.verses[i].text.trim(), isNotEmpty);
+        var previousEnd = 0;
+        for (final verse in chapter.verses) {
+          final end = verse.endNumber ?? verse.number;
+          expect(verse.number, greaterThan(previousEnd),
+              reason: '${chapter.bookId} ${chapter.chapter}:${verse.label}');
+          expect(end, greaterThanOrEqualTo(verse.number),
+              reason: '${chapter.bookId} ${chapter.chapter}:${verse.label}');
+          expect(verse.text.trim(), isNotEmpty);
+          previousEnd = end;
+          textUnits++;
         }
       }
-      expect(verses, 632);
+      // Corpus católico completo: não apenas os 66 livros protocanônicos.
+      expect(textUnits, greaterThan(30000));
     });
 
-    test('inclui os capítulos mais lidos', () {
-      for (final key in ['gen:1', 'psa:23', 'psa:91', 'jhn:3', 'rom:8']) {
-        expect(bibleTextCoverage, contains(key));
+    test('os sete livros deuterocanônicos têm todos os capítulos', () {
+      const ids = {'tob', 'jdt', 'wis', 'sir', 'bar', '1ma', '2ma'};
+      for (final id in ids) {
+        final book = bibleBookById(id);
+        expect(book.deuterocanonical, isTrue, reason: id);
+        for (var chapter = 1; chapter <= book.chapters; chapter++) {
+          expect(bibleTextCoverage, contains('$id:$chapter'));
+        }
       }
     });
 
-    test('nenhum deuterocanônico tem texto incluído ainda', () {
-      for (final chapter in bibleChapters) {
-        expect(bibleBookById(chapter.bookId).deuterocanonical, isFalse,
-            reason: chapter.bookId);
+    test('Ester e Daniel usam as formas gregas completas', () {
+      expect(bibleBookById('est').chapters, 10);
+      expect(bibleBookById('dan').chapters, 14);
+      for (final id in ['est', 'dan']) {
+        final book = bibleBookById(id);
+        for (var chapter = 1; chapter <= book.chapters; chapter++) {
+          expect(bibleTextCoverage, contains('$id:$chapter'));
+        }
+      }
+    });
+
+    test('preserva referências representativas dos dois testamentos', () {
+      for (final key in [
+        'gen:1', 'psa:23', 'psa:91', 'mat:5', 'jhn:3', 'rom:8',
+        'tob:1', 'jdt:1', 'wis:1', 'sir:1', 'bar:1', '1ma:1',
+        '2ma:1', 'est:1', 'dan:1',
+      ]) {
+        expect(bibleTextCoverage, contains(key));
       }
     });
   });

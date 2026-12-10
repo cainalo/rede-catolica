@@ -140,7 +140,7 @@ class _BibleScreenState extends State<BibleScreen> {
         const Padding(
           padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
           child: Text(
-            'O cânone católico: 73 livros. Tradução dos textos incluídos: Bíblia Portuguesa Mundial (domínio público). Os deuterocanônicos aguardam fonte de texto.',
+            '73 livros do cânone católico, com texto integral offline. Tradução: Bíblia Portuguesa Mundial (BPM), declarada em domínio público pela eBible.org. A fonte identifica a edição como rascunho ainda em revisão.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 14, height: 1.6, color: AppTheme.muted),
           ),
@@ -149,7 +149,7 @@ class _BibleScreenState extends State<BibleScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: TextField(
             decoration: InputDecoration(
-              hintText: 'Buscar nos textos incluídos…',
+              hintText: 'Buscar na Bíblia inteira…',
               prefixIcon: const Icon(Icons.search, color: AppTheme.crimson),
               filled: true,
               fillColor: AppTheme.card,
@@ -167,7 +167,7 @@ class _BibleScreenState extends State<BibleScreen> {
             const Padding(
               padding: EdgeInsets.all(24),
               child: Text(
-                'Nenhum trecho encontrado nos textos incluídos. A busca cobre os 21 capítulos com texto integral.',
+                'Nenhum trecho encontrado na Bíblia.',
                 textAlign: TextAlign.center,
                 style: TextStyle(height: 1.6),
               ),
@@ -259,7 +259,7 @@ class _BookTile extends StatelessWidget {
           subtitle: Text(
             chapter == null
                 ? '${book.group} · ${book.chapters} capítulos${book.deuterocanonical ? ' · deuterocanônico' : ''}'
-                : 'Texto incluído · Bíblia Portuguesa Mundial',
+                : 'Bíblia Portuguesa Mundial · texto integral',
           ),
           trailing: chapter == null
               ? (includedCount > 0
@@ -273,7 +273,7 @@ class _BookTile extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        '$includedCount texto${includedCount > 1 ? 's' : ''}',
+                        includedCount == book.chapters ? 'Completo' : '$includedCount/${book.chapters}',
                         style: const TextStyle(
                           color: AppTheme.goldDeep,
                           fontWeight: FontWeight.w700,

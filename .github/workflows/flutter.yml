@@ -27,6 +27,8 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Generate complete offline Catholic Bible
+        run: python3 scripts/generate_bible_text.py
       - name: Install dependencies
         run: flutter pub get
       - name: Generate Android, iOS and web launcher icons
@@ -53,6 +55,8 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Generate complete offline Catholic Bible
+        run: python3 scripts/generate_bible_text.py
       - name: Restore persistent Android signing key
         uses: actions/cache@v4
         with:

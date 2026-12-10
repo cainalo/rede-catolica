@@ -250,10 +250,19 @@ class BibleBook {
 
 /// Um versículo com texto integral.
 class BibleVerse {
-  const BibleVerse(this.number, this.text);
+  const BibleVerse(this.number, this.text, {this.endNumber});
 
+  /// Primeiro número do versículo ou intervalo.
   final int number;
+
+  /// Último número quando a fonte reúne mais de um versículo.
+  final int? endNumber;
+
   final String text;
+
+  String get label => endNumber != null && endNumber != number
+      ? '$number–$endNumber'
+      : '$number';
 }
 
 /// Um capítulo com texto integral incluído no aplicativo.
