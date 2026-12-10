@@ -1,0 +1,226 @@
+import 'package:flutter/material.dart';
+
+import '../data/saints_content.dart';
+import '../data/store.dart';
+import '../models/models.dart';
+import '../theme/app_theme.dart';
+import '../widgets/animated_entrance.dart';
+import '../widgets/floating_header.dart';
+import '../widgets/motion.dart';
+import 'saint_detail_screen.dart';
+
+/// Tela dos Santos: 32 santos, com busca por nome e filtro por mês
+/// da festa litúrgica.
+///
+/// Cada santo tem retrato, festa litúrgica e biografia. A lista é
+/// extensível — novos santos entram em `saints_content.dart`. Não se
+/// afirma aqui que são "todos os santos": é um conjunto inicial dos
+/// mais conhecidos, de várias épocas.
+class SaintsScreen extends StatefulWidget {
+  const SaintsScreen({super.key, required this.store});
+
+  final LocalStore store;
+
+  @override
+  State<SaintsScreen> createState() => _SaintsScreenState();
+}
+
+class _SaintsScreenState extends State<SaintsScreen> {
+  String _query = '';
+  int? _monthFilter;
+  late Set<String> _favorites;
+
+  static const _months = [
+    'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
+    'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _favorites = widget.store.favoriteSaints;
+  }
+
+  List<Saint> get _filtered {
+    final q = _query.trim().toLowerCase();
+    return saints.where((s) {
+      if (_monthFilter != null && s.feastMonth != _monthFilter) {
+        return false;
+      }
+      if (q.isEmpty) return true;
+      return s.name.toLowerCase().contains(q) ||
+          s.category.toLowerCase().contains(q);
+    }).toList()
+      ..sort((a, b) {
+        final byMonth = a.feastMonth.compareTo(b.feastMonth);
+        if (byMonth != 0) return byMonth;
+        return a.feastDay.compareTo(b.feastDay);
+      });
+  }
+
+  void _openSaint(Saint saint) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => SaintDetailScreen(store: widget.store, saint: saint),
+      ),
+    ).then((_) => setState(() => _favorites = widget.store.favoriteSaints));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final filtered = _filtered;
+    return ListView(
+      padding: const EdgeInsets.only(
+        top: FloatingHeader.topPadding,
+        bottom: 120,
+      ),
+      children: [
+        const SectionTitle(title: 'Santos'),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
+          child: Text(
+            'A vida dos santos, amigos de Deus e nossos intercessores. 32 santos de várias épocas — Apóstolos, mártires, Doutores, fundadores e santos do Brasil.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14, height: 1.6, color: AppTheme.muted),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: TextField(
+            decoration: InputDecoration(
+              hintText: 'Buscar santo por nome…',
+              prefixIcon: const Icon(Icons.search, color: AppTheme.crimson),
+              filled: true,
+              fillColor: AppTheme.card,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: Color(0xFFE7DCC3)),
+              ),
+            ),
+            onChanged: (value) => setState(() => _query = value),
+          ),
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 40,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            children: [
+              _MonthChip(
+                label: 'Todos',
+                selected: _monthFilter == null,
+                onTap: () => setState(() => _monthFilter = null),
+              ),
+              for (var m = 1; m <= 12; m++)
+                _MonthChip(
+                  label: _months[m - 1][0].toUpperCase() +
+                      _months[m - 1].substring(0, 3).substring(1),
+                  selected: _monthFilter == m,
+                  onTap: () => setState(
+                    () => _monthFilter = _monthFilter == m ? null : m,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (filtered.isEmpty)
+          const Padding(
+            padding: EdgeInsets.all(32),
+            child: Text(
+              'Nenhum santo encontrado com esse filtro.',
+              textAlign: TextAlign.center,
+              style: TextStyle(height: 1.6),
+            ),
+          )
+        else
+          for (var i = 0; i < filtered.length; i++)
+            AnimatedEntrance(
+              index: i,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
+                child: Card(
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    leading: Hero(
+                      tag: 'saint-${filtered[i].id}',
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(24),
+                        child: Image.asset(
+                          filtered[i].image,
+                          width: 48,
+                          height: 48,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, _, _) => Container(
+                            width: 48,
+                            height: 48,
+                            color: AppTheme.gold.withValues(alpha: 0.2),
+                            child: const Icon(
+                              Icons.person,
+                              color: AppTheme.goldDeep,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    title: Text(
+                      filtered[i].name,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      '${filtered[i].category} · ${filtered[i].feastDay} de ${_months[filtered[i].feastMonth - 1]}',
+                    ),
+                    trailing: _favorites.contains(filtered[i].id)
+                        ? const Icon(
+                            Icons.bookmark,
+                            color: AppTheme.goldDeep,
+                            size: 20,
+                          )
+                        : const Icon(
+                            Icons.chevron_right,
+                            color: AppTheme.muted,
+                          ),
+                    onTap: () => _openSaint(filtered[i]),
+                  ),
+                ),
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+class _MonthChip extends StatelessWidget {
+  const _MonthChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: selected,
+        onSelected: (_) => onTap(),
+        selectedColor: AppTheme.crimson,
+        labelStyle: TextStyle(
+          color: selected ? Colors.white : AppTheme.ink,
+          fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+        ),
+        backgroundColor: AppTheme.card,
+        side: const BorderSide(color: Color(0xFFE7DCC3)),
+      ),
+    );
+  }
+}
