@@ -97,7 +97,7 @@ class _TodayScreenState extends State<TodayScreen> {
   }
 
   void _openLiturgicalReading(String reference) {
-    final match = RegExp(r'^(Mt|Mc|Lc|Jo)\\s+(\\d+)').firstMatch(reference);
+    final match = RegExp(r'^(Mt|Mc|Lc|Jo)\s+(\d+)').firstMatch(reference);
     if (match == null) return;
     final id = switch (match.group(1)) {
       'Mt' => 'mat',
