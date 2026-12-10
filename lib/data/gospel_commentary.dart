@@ -53,8 +53,11 @@ const List<GospelCommentary> gospelCommentaries = [
 
 /// Retorna apenas notas que tocam o intervalo efetivamente aberto.
 List<GospelCommentary> gospelCommentariesFor(
-  String bookId, int chapter, {int? startVerse, int? endVerse},
-) {
+  String bookId,
+  int chapter, {
+  int? startVerse,
+  int? endVerse,
+}) {
   return List.unmodifiable(gospelCommentaries.where((note) {
     if (note.bookId != bookId || note.chapter != chapter) return false;
     if (startVerse != null && note.endVerse < startVerse) return false;
