@@ -48,6 +48,46 @@ void main() {
     expect(find.byType(RedeCatolicaWordmark), findsOneWidget);
   });
 
+  testWidgets('recolhe e reapresenta as barras conforme a direção da rolagem', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final store = await _testStore();
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
+    await tester.pumpAndSettle();
+
+    final list = find.byType(ListView).first;
+    await tester.drag(list, const Offset(0, -480));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final header = tester.widget<FloatingHeader>(find.byType(FloatingHeader));
+    expect(header.visible, isFalse);
+
+    final navSlide = tester.widget<AnimatedSlide>(
+      find.ancestor(
+        of: find.byType(FloatingNavBar),
+        matching: find.byType(AnimatedSlide),
+      ).first,
+    );
+    expect(navSlide.offset.dy, greaterThan(0));
+
+    await tester.drag(list, const Offset(0, 320));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(
+      tester.widget<FloatingHeader>(find.byType(FloatingHeader)).visible,
+      isTrue,
+    );
+    final restoredNav = tester.widget<AnimatedSlide>(
+      find.ancestor(
+        of: find.byType(FloatingNavBar),
+        matching: find.byType(AnimatedSlide),
+      ).first,
+    );
+    expect(restoredNav.offset, Offset.zero);
+  });
+
   testWidgets('navega para a aba de Oração', (tester) async {
     tester.view.physicalSize = const Size(800, 3000);
     tester.view.devicePixelRatio = 1.0;
