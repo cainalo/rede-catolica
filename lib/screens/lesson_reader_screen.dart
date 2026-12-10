@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
-import '../widgets/animated_entrance.dart';
+import '../widgets/floating_header.dart';
 
 /// Leitura de uma lição do estudo completo.
 ///
-/// Capa com imagem, texto em parágrafos, cartões de citação com
-/// referência, perguntas para reflexão e ações: marcar como
-/// concluída, favoritar e avançar para a próxima lição.
+/// Texto em parágrafos justificados, título centralizado em serifada,
+/// cartões de citação com referência e perguntas para reflexão.
+/// Ações: marcar como concluída, favoritar e avançar para a próxima
+/// lição. O cabeçalho é flutuante e translúcido, com voltar e favoritar.
 class LessonReaderScreen extends StatefulWidget {
   const LessonReaderScreen({
     super.key,
@@ -38,6 +39,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     _done = widget.store.doneLessons.contains(widget.lesson.id);
     _favorite =
         widget.store.favoriteLessons.contains(widget.lesson.id);
+    widget.store.setLastLesson(widget.lesson.id);
   }
 
   Lesson? get _nextLesson {
@@ -76,153 +78,171 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     final lesson = widget.lesson;
     final next = _nextLesson;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.track.title),
-        actions: [
-          IconButton(
-            icon: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
-              transitionBuilder: (child, animation) => ScaleTransition(
-                scale: animation,
-                child: child,
-              ),
-              child: Icon(
-                _favorite ? Icons.bookmark : Icons.bookmark_border,
-                key: ValueKey(_favorite),
-                color: _favorite ? AppTheme.goldSoft : Colors.white,
-              ),
-            ),
-            tooltip: _favorite ? 'Remover dos favoritos' : 'Favoritar',
-            onPressed: _toggleFavorite,
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+      body: Stack(
         children: [
-          if (lesson.cover != null)
-            AnimatedEntrance(
-              index: 0,
-              child: CoverHeader(
-                cover: lesson.cover!,
-                title: lesson.title,
-                subtitle: '${widget.track.title} · ${lesson.minutes} min',
-                height: 190,
-              ),
-            )
-          else
-            Text(
-              lesson.title,
-              style: Theme.of(context).textTheme.headlineSmall,
+          ListView(
+            padding: const EdgeInsets.fromLTRB(
+              24,
+              FloatingHeader.topPadding,
+              24,
+              32,
             ),
-          const SizedBox(height: 20),
-          for (var i = 0; i < lesson.body.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: Text(
-                lesson.body[i],
-                style: const TextStyle(fontSize: 16, height: 1.65),
-              ),
-            ),
-          if (lesson.quotes.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Text(
-              'Palavra para guardar',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 10),
-            for (final quote in lesson.quotes)
-              Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [AppTheme.deepBlue, AppTheme.deepBlueLight],
-                  ),
-                  borderRadius: BorderRadius.circular(16),
+            children: [
+              Text(
+                widget.track.title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: AppTheme.goldDeep,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 2,
+                  fontSize: 11,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.format_quote,
-                      color: AppTheme.goldSoft,
-                      size: 28,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                lesson.title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 8),
+              Center(
+                child: Container(
+                  height: 2,
+                  width: 48,
+                  decoration: const BoxDecoration(
+                    gradient: AppTheme.goldGradient,
+                    borderRadius: BorderRadius.all(Radius.circular(1)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '${lesson.minutes} min de leitura',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 24),
+              for (var i = 0; i < lesson.body.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: Text(
+                    lesson.body[i],
+                    textAlign: TextAlign.justify,
+                    style: const TextStyle(fontSize: 16, height: 1.65),
+                  ),
+                ),
+              if (lesson.quotes.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  'Palavra para guardar',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 10),
+                for (final quote in lesson.quotes)
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: AppTheme.crimson,
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                    Text(
-                      quote.text,
-                      style: const TextStyle(
-                        fontFamily: 'Georgia',
-                        fontSize: 17,
-                        fontStyle: FontStyle.italic,
-                        color: Colors.white,
-                        height: 1.5,
+                    child: Column(
+                      children: [
+                        Text(
+                          quote.text,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontFamily: 'Georgia',
+                            fontSize: 17,
+                            fontStyle: FontStyle.italic,
+                            color: Colors.white,
+                            height: 1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          quote.reference,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.6,
+                            color: AppTheme.goldSoft,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+              if (lesson.questions.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  'Para refletir',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 10),
+                for (final question in lesson.questions)
+                  Card(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(
+                        question,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(height: 1.5),
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      quote.reference,
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.6,
-                        color: AppTheme.goldSoft,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-          if (lesson.questions.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Text(
-              'Para refletir',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 10),
-            for (final question in lesson.questions)
-              Card(
-                margin: const EdgeInsets.only(bottom: 10),
-                child: ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: AppTheme.gold,
-                    foregroundColor: Colors.white,
-                    child: Icon(Icons.psychology_outlined, size: 20),
                   ),
-                  title: Text(question),
+              ],
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: _toggleDone,
+                  icon: Icon(
+                    _done ? Icons.check_circle : Icons.check_circle_outline,
+                  ),
+                  label: Text(
+                    _done
+                        ? 'Concluída — tocar para desfazer'
+                        : 'Marcar como concluída',
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
                 ),
               ),
-          ],
-          const SizedBox(height: 20),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: _toggleDone,
-              icon: Icon(_done ? Icons.check_circle : Icons.check_circle_outline),
-              label: Text(
-                _done ? 'Concluída — tocar para desfazer' : 'Marcar como concluída',
-              ),
-              style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-              ),
+              if (next != null) ...[
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _openLesson(next),
+                    icon: const Icon(Icons.arrow_forward),
+                    label: Text('Próxima lição: ${next.title}'),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          FloatingHeader(
+            leading: FloatingHeaderButton(
+              icon: Icons.arrow_back,
+              tooltip: 'Voltar',
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            trailing: FloatingHeaderButton(
+              icon: _favorite ? Icons.bookmark : Icons.bookmark_border,
+              tooltip: _favorite ? 'Remover dos favoritos' : 'Favoritar',
+              color: _favorite ? AppTheme.goldDeep : AppTheme.crimson,
+              onPressed: _toggleFavorite,
             ),
           ),
-          if (next != null) ...[
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: () => _openLesson(next),
-                icon: const Icon(Icons.arrow_forward),
-                label: Text('Próxima lição: ${next.title}'),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-              ),
-            ),
-          ],
         ],
       ),
     );
