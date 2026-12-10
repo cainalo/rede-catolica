@@ -1,14 +1,29 @@
 import 'package:flutter/material.dart';
 
+import '../data/prayer_content.dart';
+import '../data/saints_content.dart';
 import '../data/store.dart';
 import '../data/study_content.dart';
+import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/floating_header.dart';
 import '../widgets/logo.dart';
+import '../widgets/motion.dart';
+import 'lesson_reader_screen.dart';
+import 'prayer_reader_screen.dart';
+import 'saint_detail_screen.dart';
 
+/// Tela de Perfil: nome, progresso de estudo, estatísticas e favoritos.
+///
+/// Visual minimalista e simétrico: logo e wordmark centralizadas,
+/// estatísticas em linha e listas de favoritos (lições, orações e
+/// santos) que abrem a leitura ao tocar. Quando aberta pelo botão do
+/// cabeçalho ([showBackButton]), mostra o botão de voltar.
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key, required this.store});
+  const ProfileScreen({super.key, required this.store, this.showBackButton = false});
 
   final LocalStore store;
+  final bool showBackButton;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -29,6 +44,55 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.dispose();
   }
 
+  Lesson? _findLesson(String id) {
+    for (final track in studyModules) {
+      for (final lesson in track.lessons) {
+        if (lesson.id == id) return lesson;
+      }
+    }
+    return null;
+  }
+
+  StudyTrack? _findTrack(String lessonId) {
+    for (final track in studyModules) {
+      if (track.lessons.any((l) => l.id == lessonId)) return track;
+    }
+    return null;
+  }
+
+  void _openLesson(String lessonId) {
+    final lesson = _findLesson(lessonId);
+    final track = _findTrack(lessonId);
+    if (lesson == null || track == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LessonReaderScreen(
+          store: widget.store,
+          track: track,
+          lesson: lesson,
+          onProgressChanged: () => setState(() {}),
+        ),
+      ),
+    );
+  }
+
+  void _openPrayer(String prayerId) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) =>
+            PrayerReaderScreen(store: widget.store, prayerId: prayerId),
+      ),
+    );
+  }
+
+  void _openSaint(Saint saint) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => SaintDetailScreen(store: widget.store, saint: saint),
+      ),
+    ).then((_) => setState(() {}));
+  }
+
   @override
   Widget build(BuildContext context) {
     final doneCount = widget.store.doneLessons.length;
@@ -37,16 +101,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final favoritesCount = widget.store.favoriteLessons.length;
     final progress =
         totalLessons == 0 ? 0.0 : doneCount / totalLessons;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
+    final favoriteLessons = widget.store.favoriteLessons
+        .map(_findLesson)
+        .whereType<Lesson>()
+        .toList();
+    final favoritePrayers = widget.store.favoritePrayers
+        .map(classicPrayerById)
+        .toList();
+    final favoriteSaints = widget.store.favoriteSaints
+        .map((id) {
+          for (final saint in saints) {
+            if (saint.id == id) return saint;
+          }
+          return null;
+        })
+        .whereType<Saint>()
+        .toList();
+
+    final content = ListView(
+      padding: const EdgeInsets.fromLTRB(
+        16,
+        FloatingHeader.topPadding,
+        16,
+        120,
+      ),
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-          child: Text(
-            'Perfil',
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-        ),
+        const _SectionTitle(title: 'Perfil'),
         Card(
           margin: EdgeInsets.zero,
           clipBehavior: Clip.antiAlias,
@@ -56,16 +136,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
                 decoration: const BoxDecoration(
-                  gradient: AppTheme.heroGradient,
+                  color: AppTheme.crimson,
                 ),
-                child: Column(
+                child: const Column(
                   children: [
-                    const RedeCatolicaLogo(size: 72),
-                    const SizedBox(height: 12),
-                    const RedeCatolicaWordmark(fontSize: 24),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Estudo, interação e oração',
+                    RedeCatolicaLogo(size: 72),
+                    SizedBox(height: 12),
+                    RedeCatolicaWordmark(fontSize: 24),
+                    SizedBox(height: 4),
+                    Text(
+                      'Estudo e oração',
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 13,
@@ -79,33 +159,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    const CircleAvatar(
-                      radius: 36,
-                      backgroundColor: AppTheme.deepBlue,
-                      foregroundColor: Colors.white,
-                      child: Icon(Icons.person, size: 40),
-                    ),
-                    const SizedBox(height: 12),
                     Text(
                       widget.store.userName,
+                      textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      'Membro da rede · ${widget.store.joinedCommunities.length} comunidade(s)',
-                      style: Theme.of(context).textTheme.bodySmall,
+                    const Text(
+                      'Caminhada de fé, passo a passo',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppTheme.muted, fontSize: 13),
                     ),
                     const SizedBox(height: 16),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: progress,
-                        backgroundColor:
-                            AppTheme.gold.withValues(alpha: 0.25),
-                        color: AppTheme.gold,
-                        minHeight: 8,
-                      ),
-                    ),
+                    AnimatedProgressBar(value: progress),
                     const SizedBox(height: 6),
                     Text(
                       'Estudo: ${(progress * 100).round()}% concluído',
@@ -115,7 +181,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _Stat(value: '$doneCount/$totalLessons', label: 'Lições'),
+                        _Stat(
+                          value: '$doneCount/$totalLessons',
+                          label: 'Lições',
+                        ),
                         _Stat(
                           value: '$favoritesCount',
                           label: 'Favoritas',
@@ -136,8 +205,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 20),
-        Text('Seu nome', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 24),
+        const _SectionLabel('SEU NOME'),
         const SizedBox(height: 8),
         Card(
           margin: EdgeInsets.zero,
@@ -171,24 +240,146 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 20),
-        Text('Sobre o projeto', style: Theme.of(context).textTheme.titleLarge),
+        if (favoriteLessons.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          const _SectionLabel('LIÇÕES FAVORITAS'),
+          const SizedBox(height: 8),
+          Card(
+            margin: EdgeInsets.zero,
+            child: Column(
+              children: [
+                for (final lesson in favoriteLessons)
+                  _FavoriteRow(
+                    title: lesson.title,
+                    onTap: () => _openLesson(lesson.id),
+                  ),
+              ],
+            ),
+          ),
+        ],
+        if (favoritePrayers.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          const _SectionLabel('ORAÇÕES FAVORITAS'),
+          const SizedBox(height: 8),
+          Card(
+            margin: EdgeInsets.zero,
+            child: Column(
+              children: [
+                for (final prayer in favoritePrayers)
+                  _FavoriteRow(
+                    title: prayer.title,
+                    onTap: () => _openPrayer(prayer.id),
+                  ),
+              ],
+            ),
+          ),
+        ],
+        if (favoriteSaints.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          const _SectionLabel('SANTOS FAVORITOS'),
+          const SizedBox(height: 8),
+          Card(
+            margin: EdgeInsets.zero,
+            child: Column(
+              children: [
+                for (final saint in favoriteSaints)
+                  _FavoriteRow(
+                    title: saint.name,
+                    onTap: () => _openSaint(saint),
+                  ),
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 24),
+        const _SectionLabel('SOBRE O APLICATIVO'),
         const SizedBox(height: 8),
         const Card(
           margin: EdgeInsets.zero,
           child: Padding(
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(20),
             child: Text(
-              'A Rede Católica é uma rede social para católicos, com foco no '
-              'Caminho Neocatecumenal: estudo, interação e oração em um só lugar.\n\n'
-              'Versão 1.1.0 — tudo funciona localmente, sem conta e sem servidor. '
-              'O próximo passo é o backend com autenticação, feed real e moderação. '
-              'Veja o ROADMAP.md no repositório.',
-              style: TextStyle(height: 1.5),
+              'A Rede Católica é um aplicativo católico: calendário '
+              'litúrgico, Bíblia, estudo, oração e santos.\n\n'
+              'Versão 1.2.0 — tudo funciona localmente, sem conta e sem '
+              'servidor. O seu progresso, os favoritos, as intenções, o '
+              'contador do terço e as anotações da Bíblia ficam guardados '
+              'no aparelho.',
+              textAlign: TextAlign.justify,
+              style: TextStyle(height: 1.6),
             ),
           ),
         ),
       ],
+    );
+
+    if (!widget.showBackButton) return content;
+    return Scaffold(
+      body: Stack(
+        children: [
+          content,
+          FloatingHeader(
+            leading: FloatingHeaderButton(
+              icon: Icons.arrow_back,
+              tooltip: 'Voltar',
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Título de seção centralizado, com filete dourado abaixo.
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+      child: Column(
+        children: [
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 8),
+          Container(
+            height: 2,
+            width: 48,
+            decoration: const BoxDecoration(
+              gradient: AppTheme.goldGradient,
+              borderRadius: BorderRadius.all(Radius.circular(1)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Rótulo pequeno em caixa alta, centralizado, para as subseções.
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      textAlign: TextAlign.center,
+      style: const TextStyle(
+        color: AppTheme.goldDeep,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 2,
+        fontSize: 11,
+      ),
     );
   }
 }
@@ -208,11 +399,43 @@ class _Stat extends StatelessWidget {
           style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
-            color: AppTheme.deepBlue,
+            color: AppTheme.crimson,
           ),
         ),
         Text(label, style: Theme.of(context).textTheme.bodySmall),
       ],
+    );
+  }
+}
+
+class _FavoriteRow extends StatelessWidget {
+  const _FavoriteRow({required this.title, required this.onTap});
+
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            const Icon(Icons.bookmark, size: 18, color: AppTheme.gold),
+            const Icon(Icons.chevron_right, color: AppTheme.muted),
+          ],
+        ),
+      ),
     );
   }
 }
