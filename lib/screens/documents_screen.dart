@@ -122,7 +122,9 @@ class DocumentsScreen extends StatelessWidget {
                                           ),
                                           const SizedBox(height: 5),
                                           Text(
-                                            '${churchDocuments[i].year} · ${churchDocuments[i].excerpts.length} trechos selecionados',
+                                            churchDocuments[i].excerpts.isEmpty
+                                                ? '${churchDocuments[i].year} · síntese local'
+                                                : '${churchDocuments[i].year} · ${churchDocuments[i].excerpts.length} trechos selecionados',
                                             style: const TextStyle(
                                               color: AppTheme.muted,
                                               fontSize: 11.5,
