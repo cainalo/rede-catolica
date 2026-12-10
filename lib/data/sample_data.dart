@@ -12,6 +12,7 @@ const List<Post> samplePosts = [
     community: 'Comunidade São José',
     timeAgo: 'há 2 h',
     tag: 'Palavra',
+    cover: 'assets/images/capa-palavra.webp',
     text:
         'Na celebração da Palavra desta semana, meditamos o chamado de Abraão. '
         'Sair da própria terra é difícil, mas é assim que a fé amadurece. '
@@ -25,6 +26,7 @@ const List<Post> samplePosts = [
     community: 'Comunidade Nossa Senhora Aparecida',
     timeAgo: 'há 5 h',
     tag: 'Liturgia',
+    cover: 'assets/images/capa-igreja.webp',
     text:
         'A Vigília Pascal se aproxima e a comunidade já está preparando os cantos. '
         'Quem quiser ajudar com a liturgia, fala com os catequistas depois da celebração de sábado.',
@@ -37,6 +39,7 @@ const List<Post> samplePosts = [
     community: 'Comunidade Santa Teresa',
     timeAgo: 'ontem',
     tag: 'Vida diária',
+    cover: 'assets/images/capa-oracao.webp',
     text:
         'Comecei a rezar o terço no caminho para o trabalho. São vinte minutos '
         'que mudaram completamente o meu dia. Recomendo a quem ainda não tentou.',
@@ -49,6 +52,7 @@ const List<Post> samplePosts = [
     community: 'Comunidade São José',
     timeAgo: 'ontem',
     tag: 'Estudo',
+    cover: 'assets/images/capa-amanhecer.webp',
     text:
         'Terminei a trilha sobre a história da Igreja e fiquei impressionado com '
         'a história dos primeiros cristãos. A próxima aula é sobre os Padres da Igreja.',
@@ -66,6 +70,7 @@ const List<Community> sampleCommunities = [
         'Comunidade do Caminho Neocatecumenal. Celebrações aos sábados e encontros semanais de Palavra.',
     members: 42,
     meeting: 'Sábados, 20h',
+    cover: 'assets/images/capa-comunidade.webp',
   ),
   Community(
     id: 'c2',
@@ -75,6 +80,7 @@ const List<Community> sampleCommunities = [
         'Comunidade do Caminho Neocatecumenal em formação, com catequeses abertas a novos irmãos.',
     members: 28,
     meeting: 'Sábados, 19h30',
+    cover: 'assets/images/capa-igreja.webp',
   ),
   Community(
     id: 'c3',
@@ -84,6 +90,7 @@ const List<Community> sampleCommunities = [
         'Comunidade do Caminho Neocatecumenal. Celebração da Eucaristia e convivências mensais.',
     members: 35,
     meeting: 'Sábados, 20h',
+    cover: 'assets/images/capa-comunidade.webp',
   ),
   Community(
     id: 'c4',
@@ -93,57 +100,7 @@ const List<Community> sampleCommunities = [
         'Grupo aberto para estudar a liturgia da Igreja: missa, sacramentos e o ano litúrgico.',
     members: 120,
     meeting: 'Quartas, 20h (online)',
-  ),
-];
-
-const List<StudyTrack> sampleTracks = [
-  StudyTrack(
-    id: 't-palavra',
-    title: 'A Palavra',
-    description:
-        'Como ouvir, meditar e viver a Escritura no dia a dia da comunidade.',
-    lessons: [
-      Lesson(id: 't-palavra-1', title: 'O que é a celebração da Palavra', minutes: 12),
-      Lesson(id: 't-palavra-2', title: 'A leitura orante da Bíblia', minutes: 15),
-      Lesson(id: 't-palavra-3', title: 'Abraão: o pai da fé', minutes: 18),
-      Lesson(id: 't-palavra-4', title: 'Os Salmos na oração', minutes: 14),
-    ],
-  ),
-  StudyTrack(
-    id: 't-liturgia',
-    title: 'Liturgia',
-    description:
-        'A Eucaristia, os sacramentos e o ano litúrgico explicados passo a passo.',
-    lessons: [
-      Lesson(id: 't-liturgia-1', title: 'A missa, parte por parte', minutes: 16),
-      Lesson(id: 't-liturgia-2', title: 'Os sacramentos da iniciação', minutes: 20),
-      Lesson(id: 't-liturgia-3', title: 'O ano litúrgico', minutes: 14),
-      Lesson(id: 't-liturgia-4', title: 'A Vigília Pascal', minutes: 18),
-    ],
-  ),
-  StudyTrack(
-    id: 't-historia',
-    title: 'História da Igreja',
-    description:
-        'Dois mil anos de fé: os primeiros cristãos, os santos e os concílios.',
-    lessons: [
-      Lesson(id: 't-historia-1', title: 'Os primeiros cristãos', minutes: 15),
-      Lesson(id: 't-historia-2', title: 'Os Padres da Igreja', minutes: 17),
-      Lesson(id: 't-historia-3', title: 'São Francisco e a renovação', minutes: 13),
-      Lesson(id: 't-historia-4', title: 'O Concílio Vaticano II', minutes: 19),
-    ],
-  ),
-  StudyTrack(
-    id: 't-caminho',
-    title: 'O Caminho Neocatecumenal',
-    description:
-        'Origem, etapas e o sentido do itinerário de iniciação cristã para adultos.',
-    lessons: [
-      Lesson(id: 't-caminho-1', title: '1964: o início em Madri', minutes: 12),
-      Lesson(id: 't-caminho-2', title: 'Palavra, Liturgia e Comunidade', minutes: 15),
-      Lesson(id: 't-caminho-3', title: 'As etapas do itinerário', minutes: 18),
-      Lesson(id: 't-caminho-4', title: 'O Caminho no Brasil', minutes: 14),
-    ],
+    cover: 'assets/images/capa-palavra.webp',
   ),
 ];
 

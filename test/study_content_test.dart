@@ -1,0 +1,108 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rede_catolica/data/store.dart';
+import 'package:rede_catolica/data/study_content.dart';
+import 'package:rede_catolica/models/models.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  group('estudo completo', () {
+    test('tem 8 módulos com 3 ou 4 lições cada', () {
+      expect(studyModules.length, 8);
+      for (final module in studyModules) {
+        expect(module.lessons.length, inInclusiveRange(3, 4),
+            reason: 'módulo ${module.id}');
+        expect(module.title, isNotEmpty);
+        expect(module.description, isNotEmpty);
+        expect(module.cover, isNotNull);
+        expect(module.cover, startsWith('assets/images/'));
+      }
+    });
+
+    test('ids de lições são únicos', () {
+      final ids = <String>{};
+      for (final module in studyModules) {
+        for (final lesson in module.lessons) {
+          expect(ids.add(lesson.id), isTrue, reason: lesson.id);
+        }
+      }
+      expect(ids.length, 26);
+    });
+
+    test('toda lição tem texto, citações com referência e perguntas', () {
+      for (final module in studyModules) {
+        for (final lesson in module.lessons) {
+          expect(lesson.body.length, greaterThanOrEqualTo(3),
+              reason: lesson.id);
+          expect(lesson.body.every((p) => p.trim().length > 40), isTrue,
+              reason: lesson.id);
+          expect(lesson.quotes, isNotEmpty, reason: lesson.id);
+          for (final quote in lesson.quotes) {
+            expect(quote.text.trim(), isNotEmpty);
+            expect(quote.reference.trim(), isNotEmpty);
+          }
+          expect(lesson.questions.length, greaterThanOrEqualTo(3),
+              reason: lesson.id);
+          expect(lesson.minutes, inInclusiveRange(8, 25),
+              reason: lesson.id);
+        }
+      }
+    });
+
+    test('citações usam referências conhecidas (Bíblia, CIC, documentos)', () {
+      final refs = studyModules
+          .expand((m) => m.lessons)
+          .expand((l) => l.quotes)
+          .map((q) => q.reference)
+          .toList();
+      expect(refs.length, greaterThan(20));
+      // Ao menos uma citação bíblica, uma do Catecismo e uma de documento.
+      expect(refs.any((r) => RegExp(r'^[A-Za-zÀ-ú]+ \d+').hasMatch(r)),
+          isTrue);
+      expect(refs.any((r) => r.startsWith('CIC')), isTrue);
+      expect(
+        refs.any((r) =>
+            r.contains('Estatutos') ||
+            r.contains('Sacrosanctum') ||
+            r.contains('Lumen Gentium') ||
+            r.contains('João Paulo II')),
+        isTrue,
+      );
+    });
+
+    test('progresso do módulo usa as lições do estudo completo', () {
+      const track = StudyTrack(
+        id: 't',
+        title: 'Teste',
+        description: 'd',
+        lessons: [
+          Lesson(id: 'a', title: 'A', minutes: 10),
+          Lesson(id: 'b', title: 'B', minutes: 10),
+        ],
+      );
+      expect(track.progress({}), 0);
+      expect(track.progress({'a'}), 0.5);
+      expect(track.totalMinutes, 20);
+    });
+  });
+
+  group('favoritos de lições (store)', () {
+    test('favoritar e desfavoritar persiste', () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = await LocalStore.load();
+
+      expect(store.favoriteLessons, isEmpty);
+      await store.toggleFavoriteLesson('m-caminho-l1');
+      expect(store.favoriteLessons, contains('m-caminho-l1'));
+      await store.toggleFavoriteLesson('m-caminho-l1');
+      expect(store.favoriteLessons, isEmpty);
+    });
+
+    test('concluir lição do estudo completo persiste', () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = await LocalStore.load();
+
+      await store.toggleLesson('m-palavra-l2');
+      expect(store.doneLessons, contains('m-palavra-l2'));
+    });
+  });
+}

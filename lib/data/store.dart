@@ -10,6 +10,7 @@ class LocalStore {
   static const _likedPostsKey = 'liked_posts_v1';
   static const _joinedCommunitiesKey = 'joined_communities_v1';
   static const _doneLessonsKey = 'done_lessons_v1';
+  static const _favoriteLessonsKey = 'favorite_lessons_v1';
   static const _intentionsKey = 'intentions_v1';
   static const _rosaryCountKey = 'rosary_count_v1';
   static const _userNameKey = 'user_name_v1';
@@ -63,6 +64,18 @@ class LocalStore {
       done.add(lessonId);
     }
     await _saveSet(_doneLessonsKey, done);
+  }
+
+  Set<String> get favoriteLessons => _stringSet(_favoriteLessonsKey);
+
+  Future<void> toggleFavoriteLesson(String lessonId) async {
+    final favs = favoriteLessons;
+    if (favs.contains(lessonId)) {
+      favs.remove(lessonId);
+    } else {
+      favs.add(lessonId);
+    }
+    await _saveSet(_favoriteLessonsKey, favs);
   }
 
   List<PrayerIntention> get intentions {

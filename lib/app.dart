@@ -7,6 +7,8 @@ import 'screens/prayer_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/study_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/floating_nav.dart';
+import 'widgets/logo.dart';
 
 class RedeCatolicaApp extends StatelessWidget {
   const RedeCatolicaApp({super.key, required this.store});
@@ -44,19 +46,19 @@ class _HomeShellState extends State<HomeShell> {
     ProfileScreen(store: widget.store),
   ];
 
-  static const _titles = [
-    'Rede Católica',
-    'Rede Católica',
-    'Rede Católica',
-    'Rede Católica',
-    'Rede Católica',
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       appBar: AppBar(
-        title: Text(_titles[_index]),
+        toolbarHeight: 64,
+        title: const Row(
+          children: [
+            RedeCatolicaLogo(size: 38),
+            SizedBox(width: 12),
+            RedeCatolicaWordmark(fontSize: 21),
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.notifications_outlined),
@@ -71,37 +73,26 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-      body: IndexedStack(index: _index, children: _screens),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Feed',
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 280),
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 0.04),
+              end: Offset.zero,
+            ).animate(animation),
+            child: child,
           ),
-          NavigationDestination(
-            icon: Icon(Icons.groups_outlined),
-            selectedIcon: Icon(Icons.groups),
-            label: 'Comunidades',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
-            label: 'Estudo',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_outline),
-            selectedIcon: Icon(Icons.favorite),
-            label: 'Oração',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Perfil',
-          ),
-        ],
+        ),
+        child: KeyedSubtree(
+          key: ValueKey(_index),
+          child: _screens[_index],
+        ),
+      ),
+      bottomNavigationBar: FloatingNavBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
       ),
     );
   }
