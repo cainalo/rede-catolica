@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../data/sample_data.dart';
 import '../data/store.dart';
+import '../data/study_content.dart';
 import '../theme/app_theme.dart';
+import '../widgets/logo.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, required this.store});
@@ -32,9 +33,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     final doneCount = widget.store.doneLessons.length;
     final totalLessons =
-        sampleTracks.fold<int>(0, (sum, t) => sum + t.lessons.length);
+        studyModules.fold<int>(0, (sum, t) => sum + t.lessons.length);
+    final favoritesCount = widget.store.favoriteLessons.length;
+    final progress =
+        totalLessons == 0 ? 0.0 : doneCount / totalLessons;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
@@ -45,43 +49,91 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         Card(
           margin: EdgeInsets.zero,
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
-                const CircleAvatar(
-                  radius: 36,
-                  backgroundColor: AppTheme.deepBlue,
-                  foregroundColor: Colors.white,
-                  child: Icon(Icons.person, size: 40),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+                decoration: const BoxDecoration(
+                  gradient: AppTheme.heroGradient,
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  widget.store.userName,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Membro da rede · ${widget.store.joinedCommunities.length} comunidade(s)',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                child: Column(
                   children: [
-                    _Stat(value: '$doneCount/$totalLessons', label: 'Aulas'),
-                    _Stat(
-                      value: '${widget.store.rosaryCount}',
-                      label: 'Terços hoje',
-                    ),
-                    _Stat(
-                      value: '${widget.store.intentions.length}',
-                      label: 'Intenções',
+                    const RedeCatolicaLogo(size: 72),
+                    const SizedBox(height: 12),
+                    const RedeCatolicaWordmark(fontSize: 24),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Estudo, interação e oração',
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 13,
+                        letterSpacing: 0.4,
+                      ),
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    const CircleAvatar(
+                      radius: 36,
+                      backgroundColor: AppTheme.deepBlue,
+                      foregroundColor: Colors.white,
+                      child: Icon(Icons.person, size: 40),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      widget.store.userName,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Membro da rede · ${widget.store.joinedCommunities.length} comunidade(s)',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 16),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        backgroundColor:
+                            AppTheme.gold.withValues(alpha: 0.25),
+                        color: AppTheme.gold,
+                        minHeight: 8,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Estudo: ${(progress * 100).round()}% concluído',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        _Stat(value: '$doneCount/$totalLessons', label: 'Lições'),
+                        _Stat(
+                          value: '$favoritesCount',
+                          label: 'Favoritas',
+                        ),
+                        _Stat(
+                          value: '${widget.store.rosaryCount}',
+                          label: 'Terços hoje',
+                        ),
+                        _Stat(
+                          value: '${widget.store.intentions.length}',
+                          label: 'Intenções',
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 20),
@@ -129,7 +181,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Text(
               'A Rede Católica é uma rede social para católicos, com foco no '
               'Caminho Neocatecumenal: estudo, interação e oração em um só lugar.\n\n'
-              'Versão 0.1.0 — tudo funciona localmente, sem conta e sem servidor. '
+              'Versão 1.1.0 — tudo funciona localmente, sem conta e sem servidor. '
               'O próximo passo é o backend com autenticação, feed real e moderação. '
               'Veja o ROADMAP.md no repositório.',
               style: TextStyle(height: 1.5),
