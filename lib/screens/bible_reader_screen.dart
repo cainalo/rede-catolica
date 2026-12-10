@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/bible_canon.dart';
 import '../data/bible_text.dart';
@@ -20,11 +21,15 @@ class BibleReaderScreen extends StatefulWidget {
     required this.store,
     required this.book,
     required this.chapter,
+    this.startVerse,
+    this.endVerse,
   });
 
   final LocalStore store;
   final BibleBook book;
   final int chapter;
+  final int? startVerse;
+  final int? endVerse;
 
   @override
   State<BibleReaderScreen> createState() => _BibleReaderScreenState();
@@ -184,6 +189,28 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     );
   }
 
+  Future<void> _openPatristicCommentary() async {
+    final uri = Uri.parse('https://santadoutrina.com/catena/');
+    final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Não foi possível abrir a Catena Aurea.')),
+      );
+    }
+  }
+
+  Future<void> _openChurchTeaching(String url) async {
+    final opened = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Não foi possível abrir o documento.')),
+      );
+    }
+  }
+
   void _goToChapter(int chapter) {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
@@ -207,6 +234,12 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     final bg = _nightMode ? AppTheme.nightBackground : AppTheme.paper;
     final textColor = _nightMode ? AppTheme.nightText : AppTheme.ink;
     final mutedColor = _nightMode ? AppTheme.nightMuted : AppTheme.muted;
+    final isGospel = const ['mat', 'mrk', 'luk', 'jhn'].contains(widget.book.id);
+    final displayedVerses = chapter?.verses.where((verse) {
+      final verseEnd = verse.endNumber ?? verse.number;
+      return (widget.startVerse == null || verseEnd >= widget.startVerse!) &&
+          (widget.endVerse == null || verse.number <= widget.endVerse!);
+    }).toList() ?? const <BibleVerse>[];
 
     return Scaffold(
       backgroundColor: bg,
@@ -232,7 +265,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                '${widget.book.name} ${widget.chapter}',
+                '${widget.book.name} ${widget.chapter}${widget.startVerse != null ? ', versículos ${widget.startVerse}–${widget.endVerse}' : ''}',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: textColor,
@@ -255,6 +288,56 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: mutedColor),
               ),
+              const SizedBox(height: 16),
+              if (isGospel)
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: _nightMode ? AppTheme.nightSurface : AppTheme.card,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: AppTheme.gold.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      const Text(
+                        'COMENTÁRIOS E TRADIÇÃO DA IGREJA',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppTheme.goldDeep,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.1,
+                          fontSize: 10,
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      const Text(
+                        'A Catena Aurea, de São Tomás de Aquino, reúne comentários de Padres da Igreja versículo por versículo. A edição portuguesa disponível ainda está em tradução e revisão e não cobre todos os capítulos.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 12.5, height: 1.5),
+                      ),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: _openPatristicCommentary,
+                        icon: const Icon(Icons.auto_stories, size: 17),
+                        label: const Text('Consultar Catena Aurea'),
+                      ),
+                      TextButton(
+                        onPressed: () => _openChurchTeaching(
+                          'https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_po.html',
+                        ),
+                        child: const Text('Dei Verbum — interpretação da Escritura'),
+                      ),
+                      TextButton(
+                        onPressed: () => _openChurchTeaching(
+                          'https://www.vatican.va/content/benedict-xvi/pt/apost_exhortations/documents/hf_ben-xvi_exh_20100930_verbum-domini.html',
+                        ),
+                        child: const Text('Verbum Domini — Bento XVI'),
+                      ),
+                    ],
+                  ),
+                ),
               const SizedBox(height: 24),
               if (chapter == null)
                 const Text(
@@ -262,8 +345,13 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(height: 1.6),
                 )
+              else if (displayedVerses.isEmpty)
+                const Text(
+                  'Não há versículos dentro do intervalo selecionado.',
+                  textAlign: TextAlign.center,
+                )
               else
-                for (final verse in chapter.verses)
+                for (final verse in displayedVerses)
                   Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 760),
