@@ -32,7 +32,7 @@ class DocumentsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final kinds = ['Catecismo', 'Concílio Vaticano II', 'Encíclica'];
+    final kinds = ['Catecismo', 'Concílio Vaticano II', 'Encíclica', 'Exortação apostólica'];
     return Scaffold(
       body: Stack(
         children: [
@@ -46,7 +46,7 @@ class DocumentsScreen extends StatelessWidget {
               const Padding(
                 padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
                 child: Text(
-                  'Os textos que guardam a fé da Igreja: o Catecismo, os documentos do Concílio Vaticano II e as encíclicas. Resumos fiéis e trechos com referência exata.',
+                  'Catecismo, Concílio Vaticano II e ensinamentos dos Papas, organizados para leitura e estudo dentro do aplicativo.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
@@ -69,41 +69,106 @@ class DocumentsScreen extends StatelessWidget {
                           horizontal: 16,
                           vertical: 4,
                         ),
-                        child: Card(
-                          margin: EdgeInsets.zero,
-                          child: ListTile(
-                            title: Text(
-                              churchDocuments[i].title,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            subtitle: Text(
-                              '${churchDocuments[i].year} · ${churchDocuments[i].excerpts.length} trechos citados',
-                            ),
-                            trailing: const Icon(
-                              Icons.chevron_right,
-                              color: AppTheme.muted,
-                            ),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(22),
                             onTap: () => _openDocument(
                               context,
                               churchDocuments[i],
+                            ),
+                            child: Ink(
+                              decoration: BoxDecoration(
+                                color: AppTheme.card,
+                                borderRadius: BorderRadius.circular(22),
+                                border: Border.all(color: AppTheme.border),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppTheme.wine.withValues(alpha: 0.045),
+                                    blurRadius: 13,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(15),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 46,
+                                      height: 50,
+                                      decoration: BoxDecoration(
+                                        color: AppTheme.cream,
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      child: const Icon(
+                                        Icons.auto_stories_rounded,
+                                        color: AppTheme.wine,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 13),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            churchDocuments[i].title,
+                                            style: const TextStyle(
+                                              color: AppTheme.ink,
+                                              fontFamily: 'Georgia',
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 5),
+                                          Text(
+                                            '${churchDocuments[i].year} · ${churchDocuments[i].excerpts.length} trechos selecionados',
+                                            style: const TextStyle(
+                                              color: AppTheme.muted,
+                                              fontSize: 11.5,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const Icon(
+                                      Icons.arrow_forward_rounded,
+                                      color: AppTheme.goldDeep,
+                                      size: 19,
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
               ],
-              const SizedBox(height: 16),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 32),
-                child: Text(
-                  'Os textos completos estão disponíveis nas fontes oficiais da Santa Sé (vatican.va) e nas edições do Catecismo. Novas inclusões chegam nas próximas fases.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.6,
-                    color: AppTheme.muted,
+              const SizedBox(height: 22),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Container(
+                  padding: const EdgeInsets.all(15),
+                  decoration: BoxDecoration(
+                    color: AppTheme.lilacPale,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.menu_book_rounded, color: AppTheme.indigo),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Sínteses e trechos selecionados estão disponíveis para leitura offline.',
+                          style: TextStyle(
+                            color: AppTheme.ink,
+                            fontSize: 12.5,
+                            height: 1.45,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
