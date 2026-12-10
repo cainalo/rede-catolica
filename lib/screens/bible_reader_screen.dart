@@ -8,6 +8,7 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/motion.dart';
 
 /// Leitura de um capítulo bíblico com texto integral incluído.
 ///
