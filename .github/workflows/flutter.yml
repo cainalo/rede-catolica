@@ -1,0 +1,80 @@
+---
+name: Rede Católica - CI and Android release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rede-catolica-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Analyze Dart code
+        run: dart analyze
+      - name: Run tests
+        run: flutter test
+      - name: Build web release
+        run: flutter build web --release
+
+  android-release:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: quality-and-web
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Build Android APK
+        run: flutter build apk --debug
+      - name: Prepare APK
+        run: |
+          mkdir -p release
+          cp build/app/outputs/flutter-apk/app-debug.apk release/Rede-Catolica.apk
+          sha256sum release/Rede-Catolica.apk > release/Rede-Catolica.apk.sha256
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rede-Catolica-Android
+          path: |
+            release/Rede-Catolica.apk
+            release/Rede-Catolica.apk.sha256
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish Android release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rede-catolica-${{ github.run_number }}
+          name: Rede Católica — build ${{ github.run_number }}
+          body: |
+            Build da Rede Católica (APK debug, para testes).
+            - applicationId: br.com.redecatolica.rede_catolica
