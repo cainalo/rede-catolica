@@ -252,9 +252,14 @@ class _TodayScreenState extends State<TodayScreen> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        'Cor litúrgica: ${today.color}',
-                        style: const TextStyle(color: Colors.white),
+                      Flexible(
+                        child: Text(
+                          'Cor litúrgica: ${today.color}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          softWrap: false,
+                          style: const TextStyle(color: Colors.white),
+                        ),
                       ),
                     ],
                   ),
@@ -443,9 +448,13 @@ class _TodayScreenState extends State<TodayScreen> {
               child: Column(
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       IconButton(
+                        constraints: const BoxConstraints.tightFor(
+                          width: 40,
+                          height: 40,
+                        ),
+                        padding: EdgeInsets.zero,
                         icon: const Icon(Icons.chevron_left),
                         onPressed: _visibleMonth.month > 1
                             ? () => setState(() {
@@ -458,15 +467,26 @@ class _TodayScreenState extends State<TodayScreen> {
                             : null,
                         tooltip: 'Mês anterior',
                       ),
-                      Text(
-                        '${_months[_visibleMonth.month - 1][0].toUpperCase()}${_months[_visibleMonth.month - 1].substring(1)} de 2026',
-                        style: const TextStyle(
-                          fontFamily: 'Georgia',
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
+                      Expanded(
+                        child: Text(
+                          '${_months[_visibleMonth.month - 1][0].toUpperCase()}${_months[_visibleMonth.month - 1].substring(1)} de 2026',
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontFamily: 'Georgia',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                       IconButton(
+                        constraints: const BoxConstraints.tightFor(
+                          width: 40,
+                          height: 40,
+                        ),
+                        padding: EdgeInsets.zero,
                         icon: const Icon(Icons.chevron_right),
                         onPressed: _visibleMonth.month < 12
                             ? () => setState(() {

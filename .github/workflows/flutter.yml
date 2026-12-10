@@ -84,9 +84,11 @@ jobs:
           BUILD_TOOLS="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
           KEY_FP="$(keytool -list -keystore "$KEY" -storepass android -alias androiddebugkey -v | awk '/SHA256:/{print $2; exit}' | tr -d ':' | tr '[:upper:]' '[:lower:]')"
           APK_FP="$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK" 2>&1 | grep -i 'certificate SHA-256 digest' | grep -Eo '[[:xdigit:]]{64}' | head -n 1 | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          EXPECTED_KEY_FP="11c2d94729ee5bb69d696a10f210a4c5e52a1e2623432459cdeefa86e99736b1"
           echo "Keystore fingerprint: $KEY_FP"
           echo "APK fingerprint: $APK_FP"
           test -n "$KEY_FP" && test "$KEY_FP" = "$APK_FP" || { echo "::error::O APK não foi assinado com a chave persistente."; exit 1; }
+          test "$KEY_FP" = "$EXPECTED_KEY_FP" || { echo "::error::A impressão digital da chave difere da assinatura oficial verificada nos builds 41 e 44; publicação bloqueada para preservar a atualização sobre versões instaladas."; exit 1; }
       - name: Prepare APK
         run: |
           mkdir -p release
