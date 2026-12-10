@@ -1,11 +1,13 @@
 import '../models/models.dart';
 
-/// Estudo completo da Rede Católica.
+/// Estudo da Rede Católica.
 ///
-/// Oito módulos sobre o Caminho Neocatecumenal e a fé católica, com texto
-/// completo, citações com referência real e perguntas de reflexão.
-/// O progresso (lições concluídas e favoritas) é salvo localmente.
+/// Quatro módulos com texto completo, citações com referência real e
+/// perguntas de reflexão. O progresso (lições concluídas e favoritas)
+/// é salvo localmente.
 ///
+/// O Caminho Neocatecumenal, que era o foco do aplicativo, agora é um
+/// dos módulos do Estudo, ao lado do Credo, dos Mandamentos e de Maria.
 /// As informações históricas seguem o que é publicamente documentado
 /// sobre o Caminho: origem em 1964 em Madri, reconhecimento por
 /// João Paulo II em 1990, Estatutos definitivos em 2008 e chegada
@@ -16,8 +18,7 @@ const List<StudyTrack> studyModules = [
     id: 'm-caminho',
     title: 'O Caminho Neocatecumenal',
     description:
-        'O que é, para quem é e por que nasceu este itinerário de fé dentro da Igreja Católica.',
-    cover: 'assets/images/capa-amanhecer.webp',
+        'Um dos itinerários de fé da Igreja: o que é, sua história, seus pilares e suas etapas. O Caminho é um módulo do Estudo — o aplicativo agora é católico geral.',
     lessons: [
       Lesson(
         id: 'm-caminho-l1',
@@ -49,67 +50,6 @@ const List<StudyTrack> studyModules = [
         ],
       ),
       Lesson(
-        id: 'm-caminho-l2',
-        title: 'Para quem é este caminho',
-        minutes: 10,
-        cover: 'assets/images/capa-comunidade.webp',
-        body: [
-          'O Caminho é para adultos batizados que desejam aprofundar a fé. Muitos chegam depois de anos afastados da Igreja; outros nunca se afastaram, mas sentem que a fé ficou na infância e querem amadurecê-la. Há também quem chegue sem nunca ter vivido a fé de perto e descubra, no anúncio, um sentido novo para a vida.',
-          'Não é preciso "estar pronto" para começar. O ponto de partida é uma série de catequeses abertas a todos — as chamadas catequeses querigmáticas — em que se anuncia o essencial da fé: Deus te ama, Cristo morreu e ressuscitou por ti, e há uma vida nova possível.',
-          'O caminho não promete uma vida sem dificuldades. O que ele oferece é uma forma concreta de viver a fé no meio das dificuldades: com a Palavra, com a Eucaristia e com irmãos que caminham junto.',
-          'Quem entra numa comunidade assume um compromisso sério, mas gradual: ninguém é obrigado a nada de um dia para o outro. A caminhada respeita o ritmo de cada um, e cada etapa é discernida em comunidade e com a Igreja.',
-        ],
-        quotes: [
-          Quote(
-            text: 'Eis que estou à porta e bato.',
-            reference: 'Ap 3,20',
-          ),
-          Quote(
-            text:
-                'Deus, infinitamente perfeito e bem-aventurado em si mesmo, num desígnio de pura bondade, criou livremente o homem para torná-lo participante de sua vida bem-aventurada.',
-            reference: 'CIC 1',
-          ),
-        ],
-        questions: [
-          'O que me trouxe até aqui? O que estou buscando?',
-          'Existe alguma área da minha vida em que a fé ainda não entrou?',
-          'O que me impede, hoje, de dar um passo a mais na fé?',
-        ],
-      ),
-      Lesson(
-        id: 'm-caminho-l3',
-        title: 'Um itinerário, não um curso',
-        minutes: 10,
-        cover: 'assets/images/capa-amanhecer.webp',
-        body: [
-          'Um curso tem começo, meio e fim, e se mede por conteúdos aprendidos. Um itinerário é diferente: mede-se por uma vida que vai mudando. No Caminho, o que se aprende é vivido — na família, no trabalho, nas relações — e o que se vive é levado de volta para a comunidade.',
-          'Por isso as etapas do caminho duram anos. Não há pressa: a fé amadurece como uma planta, com estações. Há tempos de entusiasmo e tempos de deserto, e os dois fazem parte do caminho.',
-          'A referência é o catecumenato da Igreja antiga, quando os adultos eram preparados para o Batismo durante um longo tempo de escuta, oração e mudança de vida. O Caminho retoma essa sabedoria antiga para os batizados de hoje.',
-          'No fim do itinerário, na Vigília Pascal, a comunidade renova solenemente as promessas do Batismo. Mas o caminho não termina ali: a comunidade continua vivendo, celebrando e evangelizando — porque a fé, quando é viva, sempre se torna missão.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'O desejo de Deus está inscrito no coração do homem, porque o homem foi criado por Deus e para Deus.',
-            reference: 'CIC 27',
-          ),
-        ],
-        questions: [
-          'Que diferença faz pensar a fé como caminho e não como curso?',
-          'Em que "estação" da fé eu me encontro hoje?',
-          'O que mudou em mim desde que comecei a caminhar?',
-        ],
-      ),
-    ],
-  ),
-  StudyTrack(
-    id: 'm-historia',
-    title: 'História e origem',
-    description:
-        'De 1964 em Madri até o mundo inteiro: como nasceu o Caminho e como a Igreja o reconheceu.',
-    cover: 'assets/images/capa-igreja.webp',
-    lessons: [
-      Lesson(
         id: 'm-historia-l1',
         title: '1964: o início em Madri',
         minutes: 12,
@@ -133,63 +73,6 @@ const List<StudyTrack> studyModules = [
           'Onde, na minha cidade, estão os "últimos" de hoje?',
         ],
       ),
-      Lesson(
-        id: 'm-historia-l2',
-        title: 'De Madri a Roma e ao mundo',
-        minutes: 12,
-        cover: 'assets/images/capa-igreja.webp',
-        body: [
-          'A experiência de Madri começou a se espalhar. Em 1968, Kiko e Carmen foram para Roma, onde nasceu a primeira comunidade fora da Espanha, na paróquia dos Mártires Canadenses. A partir dali, o Caminho chegou a outros países da Europa e, depois, aos cinco continentes.',
-          'O crescimento não foi organizado por uma campanha: foram as próprias comunidades que, vivendo o caminho, começaram a evangelizar outras paróquias. Famílias inteiras se colocavam à disposição para ir aonde a Igreja pedisse.',
-          'Ao Brasil, o Caminho chegou em 1974. Desde então, comunidades nasceram em muitas dioceses do país, em paróquias urbanas e do interior, com o mesmo formato: pequenas comunidades, celebração da Palavra, Eucaristia e vida fraterna.',
-          'Hoje o Caminho está presente em mais de uma centena de países, com dezenas de milhares de comunidades. Também nasceram dele os seminários missionários Redemptoris Mater, para a formação de padres para a missão, e muitas famílias em missão pelo mundo.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'Ide, pois, e ensinai a todas as nações, batizando-as em nome do Pai, e do Filho, e do Espírito Santo.',
-            reference: 'Mt 28,19',
-          ),
-        ],
-        questions: [
-          'O que faz uma experiência nascida num bairro pobre se espalhar pelo mundo?',
-          'Como a minha comunidade pode evangelizar sem "fazer propaganda"?',
-          'O que significa, hoje, ser missionário onde eu vivo?',
-        ],
-      ),
-      Lesson(
-        id: 'm-historia-l3',
-        title: 'O reconhecimento da Igreja',
-        minutes: 14,
-        cover: 'assets/images/capa-velas.webp',
-        body: [
-          'Em 1990, o Papa João Paulo II reconheceu oficialmente o Caminho Neocatecumenal como um itinerário de formação católica, válido para a sociedade e para os tempos de hoje, por meio da carta "Ogniqualvolta". Foi um marco: a Igreja confirmava que aquele caminho nascido em Madri era um bem para ela.',
-          'Depois vieram os Estatutos: aprovados ad experimentum em 2002 e, em definitivo, em 2008, na Solenidade de Pentecostes, pelo Pontifício Conselho para os Leigos. Os Estatutos descrevem a natureza do Caminho, suas etapas e sua relação com a paróquia e o bispo.',
-          'Os Papas que se seguiram confirmaram esse reconhecimento. Bento XVI e Francisco encontraram-se diversas vezes com as comunidades e enviaram famílias em missão, sublinhando que o Caminho é um instrumento de nova evangelização.',
-          'Esse reconhecimento importa porque guarda o essencial: o Caminho não é um grupo paralelo à Igreja. Ele vive dentro da paróquia, sob a autoridade do bispo e do pároco, e seu critério é sempre a comunhão com a Igreja.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'Reconheço o Caminho Neocatecumenal como um itinerário de formação católica, válido para a sociedade e para os tempos de hoje.',
-            reference: 'João Paulo II, carta "Ogniqualvolta" (1990)',
-          ),
-        ],
-        questions: [
-          'Por que o reconhecimento da Igreja é importante para um caminho de fé?',
-          'O que significa viver a fé "dentro" da paróquia, e não à parte dela?',
-          'Como a minha comunidade expressa a comunhão com o bispo e o pároco?',
-        ],
-      ),
-    ],
-  ),
-  StudyTrack(
-    id: 'm-tripe',
-    title: 'O tripé: Palavra, Liturgia e Comunidade',
-    description:
-        'Os três pilares que sustentam a vida do Caminho — e como eles se equilibram.',
-    cover: 'assets/images/capa-comunidade.webp',
-    lessons: [
       Lesson(
         id: 'm-tripe-l1',
         title: 'Os três pilares',
@@ -220,71 +103,6 @@ const List<StudyTrack> studyModules = [
         ],
       ),
       Lesson(
-        id: 'm-tripe-l2',
-        title: 'A Palavra que se faz vida',
-        minutes: 11,
-        cover: 'assets/images/capa-palavra.webp',
-        body: [
-          'No Caminho, a Palavra não é estudada apenas como texto: ela é celebrada. Na celebração da Palavra, depois da proclamação das leituras, os irmãos partilham livremente o que Deus lhes disse por meio daquela Palavra — um fato da semana, uma luta, uma graça.',
-          'Essa partilha tem uma regra de ouro: fala-se da própria vida à luz da Palavra, e não da vida dos outros. Ninguém corrige nem julga a partilha do irmão; escuta-se em silêncio, como quem escuta o próprio Deus falando.',
-          'Com o tempo, essa escuta muda o olhar. A pessoa começa a ler os acontecimentos da semana — uma doença, um conflito no trabalho, uma alegria inesperada — como lugares onde Deus está agindo.',
-          'É por isso que se diz que, no Caminho, a Bíblia deixa de ser um livro na estante e vira um espelho: nela, cada um se reconhece, e nela encontra a palavra certa para o momento que vive.',
-        ],
-        quotes: [
-          Quote(
-            text: 'A palavra de Deus é viva e eficaz.',
-            reference: 'Hb 4,12',
-          ),
-          Quote(
-            text:
-                'Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.',
-            reference: 'Sl 119,105',
-          ),
-        ],
-        questions: [
-          'Qual palavra da Escritura me acompanha nestes dias?',
-          'Consigo reconhecer Deus agindo nos fatos da minha semana?',
-          'O que me impede de partilhar com sinceridade na comunidade?',
-        ],
-      ),
-      Lesson(
-        id: 'm-tripe-l3',
-        title: 'Comunidade: família de famílias',
-        minutes: 11,
-        cover: 'assets/images/capa-comunidade.webp',
-        body: [
-          'A comunidade do Caminho é formada por famílias e pessoas de idades e histórias diferentes, reunidas numa mesma paróquia. Com o tempo, ela se torna uma "família de famílias": conhece-se as alegrias e as cruzes de cada um.',
-          'A vida em comunidade tem momentos fortes: a celebração semanal, a convivência mensal — um dia inteiro de partilha, oração e vida fraterna — e os escrutínios, celebrações em que a comunidade discerne, com a Igreja, a passagem para a etapa seguinte.',
-          'Viver em comunidade não é fácil: há diferenças de temperamento, opiniões e ritmos. Mas é justamente aí que a fé amadurece: aprender a amar o irmão concreto, com seus defeitos, é aprender a amar como Cristo amou.',
-          'A comunidade também é missionária: ela existe para evangelizar. Seja acolhendo quem chega às catequeses, seja enviando famílias em missão, a comunidade não vive para si mesma.',
-        ],
-        quotes: [
-          Quote(
-            text: 'Dou-vos um mandamento novo: amai-vos uns aos outros.',
-            reference: 'Jo 13,34',
-          ),
-          Quote(
-            text:
-                'Nisto reconhecerão todos que sois meus discípulos: se vos amardes uns aos outros.',
-            reference: 'Jo 13,35',
-          ),
-        ],
-        questions: [
-          'Quem, na minha comunidade, Deus me chama a amar mais concretamente?',
-          'Como reajo quando um irmão me corrige ou pensa diferente de mim?',
-          'A minha comunidade é um lugar acolhedor para quem chega de fora?',
-        ],
-      ),
-    ],
-  ),
-  StudyTrack(
-    id: 'm-etapas',
-    title: 'As etapas do itinerário',
-    description:
-        'Pré-catecumenato, catecumenato, escrutínios, eleição e Vigília Pascal: o mapa da caminhada.',
-    cover: 'assets/images/capa-velas.webp',
-    lessons: [
-      Lesson(
         id: 'm-etapas-l1',
         title: 'O pré-catecumenato: o anúncio',
         minutes: 13,
@@ -308,67 +126,6 @@ const List<StudyTrack> studyModules = [
           'Estou disposto a dar o próximo passo, ou ainda preciso escutar mais?',
         ],
       ),
-      Lesson(
-        id: 'm-etapas-l2',
-        title: 'O catecumenato e os escrutínios',
-        minutes: 14,
-        cover: 'assets/images/capa-velas.webp',
-        body: [
-          'O catecumenato é a fase longa do itinerário, dividida em três etapas. Cada etapa é um tempo de formação — na Palavra, na liturgia e na vida em comunidade — e termina com uma celebração chamada escrutínio.',
-          'O escrutínio não é um exame nem um julgamento. É uma celebração com a Igreja, em que a comunidade apresenta diante de Deus o caminho feito, reconhece as resistências e pede a graça de continuar. É um momento de verdade e de misericórdia.',
-          'As três etapas são lidas à luz do Êxodo, a grande história da libertação de Israel: a saída do Egito, a travessia do deserto e a chegada à Terra Prometida. Como Israel, a comunidade aprende que Deus liberta, sustenta e conduz — e que o deserto também faz parte do caminho.',
-          'Entre uma etapa e outra, a vida continua: trabalho, família, lutas. O itinerário não tira a pessoa da vida; ele a ensina a viver a vida com Deus, no meio de tudo.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'Conhecereis a verdade, e a verdade vos libertará.',
-            reference: 'Jo 8,32',
-          ),
-          Quote(
-            text: 'O Senhor é o meu pastor, nada me faltará.',
-            reference: 'Sl 23,1',
-          ),
-        ],
-        questions: [
-          'Em que "deserto" Deus está me conduzindo agora?',
-          'O que preciso deixar para trás para continuar caminhando?',
-          'Consigo ver os escrutínios como graça, e não como cobrança?',
-        ],
-      ),
-      Lesson(
-        id: 'm-etapas-l3',
-        title: 'Eleição e Vigília Pascal',
-        minutes: 13,
-        cover: 'assets/images/capa-amanhecer.webp',
-        body: [
-          'Depois das três etapas, a comunidade vive a eleição: a Igreja reconhece publicamente que aqueles irmãos estão prontos para renovar as promessas do Batismo. É um momento solene, celebrado com o bispo ou o pároco.',
-          'A preparação final acontece na Quaresma, tempo de oração e penitência, até chegar à Vigília Pascal — a noite mais importante do ano para os cristãos, em que se celebra a Ressurreição de Cristo.',
-          'Na Vigília, vestidos de branco, os irmãos renovam as promessas batismais: renunciam ao mal e professam a fé. É a noite em que o caminho se completa como itinerário de iniciação: o batizado redescobre, como adulto, o que recebeu um dia.',
-          'Depois da Vigília, a comunidade não se dissolve: entra numa fase de formação permanente e de missão. O caminho continua — agora como testemunho: quem foi evangelizado, evangeliza.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'Assim será a palavra que sair da minha boca: não voltará a mim sem efeito.',
-            reference: 'Is 55,11',
-          ),
-        ],
-        questions: [
-          'O que significa renovar as promessas do Batismo como adulto?',
-          'Como quero viver a próxima Vigília Pascal?',
-          'De que forma a minha vida já é um testemunho para os outros?',
-        ],
-      ),
-    ],
-  ),
-  StudyTrack(
-    id: 'm-palavra',
-    title: 'A Palavra',
-    description:
-        'Como ouvir, meditar e viver a Escritura no dia a dia da comunidade.',
-    cover: 'assets/images/capa-palavra.webp',
-    lessons: [
       Lesson(
         id: 'm-palavra-l1',
         title: 'O que é a celebração da Palavra',
@@ -396,87 +153,6 @@ const List<StudyTrack> studyModules = [
           'O que me impede de partilhar com mais liberdade?',
         ],
       ),
-      Lesson(
-        id: 'm-palavra-l2',
-        title: 'A leitura orante da Bíblia',
-        minutes: 15,
-        cover: 'assets/images/capa-palavra.webp',
-        body: [
-          'Ler a Bíblia como oração tem um nome antigo: lectio divina, a leitura divina. Não é um estudo acadêmico, embora o estudo ajude; é um encontro: ler devagar, escutar, responder e descansar em Deus.',
-          'A tradição resume a lectio em quatro passos: ler (lectio) — o que diz o texto?; meditar (meditatio) — o que Deus me diz por meio dele?; rezar (oratio) — o que respondo a Deus?; contemplar (contemplatio) — descansar na presença de Deus.',
-          'Não é preciso muito tempo: dez ou quinze minutos por dia bastam para começar. O importante é a constância e um lugar tranquilo. Uma boa prática é ler o Evangelho do dia ou um salmo, sempre com um caderno por perto para anotar o que tocar o coração.',
-          'Com o tempo, a leitura orante cria uma familiaridade com a Palavra: os textos começam a vir à mente nos momentos certos — numa dificuldade, numa decisão, numa alegria — como uma voz amiga que acompanha o dia.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'As palavras que vos disse são espírito e vida.',
-            reference: 'Jo 6,63',
-          ),
-        ],
-        questions: [
-          'Tenho um momento diário para a Palavra? Quando e onde?',
-          'Qual passo da lectio é mais difícil para mim: ler, meditar, rezar ou contemplar?',
-          'Que texto da Bíblia eu gostaria de rezar nesta semana?',
-        ],
-      ),
-      Lesson(
-        id: 'm-palavra-l3',
-        title: 'Abraão: o pai da fé',
-        minutes: 18,
-        cover: 'assets/images/capa-amanhecer.webp',
-        body: [
-          'Abraão é uma das figuras mais meditadas no Caminho, porque sua história é a história de todo aquele que crê: Deus o chama a sair da sua terra, ele parte sem saber para onde vai, e, na caminhada, aprende a confiar.',
-          'A fé de Abraão não é uma certeza tranquila: é uma confiança em meio à incerteza. Ele espera um filho quando já não há esperança humana; ele oferece o que mais ama e descobre que Deus provê. Por isso a Carta aos Hebreus o chama de pai de todos os que creem.',
-          'No Caminho, a história de Abraão é lida como espelho: cada irmão é chamado a "sair" — das seguranças, dos ídolos, da vida velha — e a caminhar na confiança de que Deus cumpre suas promessas.',
-          'A lição de Abraão é que a fé não se mede pelo que se sente, mas pelo que se faz: crer é pôr-se a caminho, mesmo sem ver o fim da estrada.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'Pela fé, Abraão, chamado por Deus, obedeceu, partindo para o lugar que devia receber em herança, sem saber para onde ia.',
-            reference: 'Hb 11,8',
-          ),
-        ],
-        questions: [
-          'De que "terra" Deus está me chamando a sair agora?',
-          'Consigo confiar quando não vejo o fim do caminho?',
-          'Qual promessa de Deus sustenta a minha caminhada hoje?',
-        ],
-      ),
-      Lesson(
-        id: 'm-palavra-l4',
-        title: 'Os Salmos na oração',
-        minutes: 14,
-        cover: 'assets/images/capa-oracao.webp',
-        body: [
-          'Os Salmos são o livro de oração da Bíblia e da Igreja: cento e cinquenta poemas que ensinam a rezar em todas as situações — na alegria, na dor, no medo, na gratidão, no arrependimento.',
-          'Rezar com os salmos é emprestar as palavras de quem já rezou antes de nós. Quando não sabemos o que dizer a Deus, o salmo diz por nós. É por isso que a Liturgia das Horas — a oração oficial da Igreja — é feita quase toda de salmos.',
-          'No Caminho, os salmos acompanham a celebração da Palavra e a oração pessoal. Aprender a rezá-los é aprender a linguagem da oração: louvar, suplicar, agradecer e confiar, sem esconder de Deus nem a raiva nem a tristeza.',
-          'Um bom começo é escolher um salmo por semana e rezá-lo todos os dias, devagar, deixando que uma frase dele acompanhe o dia inteiro.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'O Senhor é o meu pastor, nada me faltará.',
-            reference: 'Sl 23,1',
-          ),
-        ],
-        questions: [
-          'Qual salmo expressa melhor o que estou vivendo agora?',
-          'Consigo ser sincero com Deus também na tristeza e na raiva?',
-          'Que frase da Escritura eu poderia levar comigo nesta semana?',
-        ],
-      ),
-    ],
-  ),
-  StudyTrack(
-    id: 'm-liturgia',
-    title: 'Liturgia',
-    description:
-        'A Eucaristia, os sacramentos e o ano litúrgico explicados passo a passo.',
-    cover: 'assets/images/capa-igreja.webp',
-    lessons: [
       Lesson(
         id: 'm-liturgia-l1',
         title: 'A missa, parte por parte',
@@ -507,87 +183,6 @@ const List<StudyTrack> studyModules = [
         ],
       ),
       Lesson(
-        id: 'm-liturgia-l2',
-        title: 'Os sacramentos da iniciação',
-        minutes: 20,
-        cover: 'assets/images/capa-velas.webp',
-        body: [
-          'Batismo, Crisma e Eucaristia são os três sacramentos da iniciação cristã: eles introduzem a pessoa na vida de Cristo e da Igreja. O Batismo nos faz filhos de Deus; a Crisma nos dá a força do Espírito Santo; a Eucaristia nos alimenta com o próprio Cristo.',
-          'No Batismo, a pessoa é mergulhada na morte e na ressurreição de Cristo: morre o homem velho e nasce o homem novo. É o fundamento de toda a vida cristã — e é justamente esse fundamento que o Caminho ajuda a redescobrir.',
-          'Na Crisma, o Espírito Santo é dado em plenitude, como no Pentecostes, para que o cristão seja testemunha. É o sacramento da maturidade cristã: quem é crismado assume a fé como sua e a anuncia.',
-          'A Eucaristia é o sacramento que se repete: semana após semana, o cristão se alimenta do Corpo de Cristo para viver como Cristo. Por isso ela está no centro da vida da comunidade.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'Os três sacramentos da iniciação cristã — Batismo, Confirmação e Eucaristia — constituem uma unidade.',
-            reference: 'CIC 1212',
-          ),
-        ],
-        questions: [
-          'O que o meu Batismo significa para a minha vida de hoje?',
-          'Como vivo a força do Espírito recebida na Crisma?',
-          'A Eucaristia dominical é o centro da minha semana?',
-        ],
-      ),
-      Lesson(
-        id: 'm-liturgia-l3',
-        title: 'O ano litúrgico',
-        minutes: 14,
-        cover: 'assets/images/capa-igreja.webp',
-        body: [
-          'A Igreja vive o tempo de um jeito próprio: o ano litúrgico. Ele começa no Advento, tempo de espera e esperança; passa pelo Natal, pela Quaresma, pela Páscoa — o centro de tudo — e pelo Tempo Comum, até a festa de Cristo Rei.',
-          'Cada tempo tem uma cor, um clima e uma pedagogia. O Advento ensina a esperar; a Quaresma, a converter-se; a Páscoa, a viver como ressuscitado; o Tempo Comum, a crescer no dia a dia. Viver o ano litúrgico é deixar que o tempo, com seus ritmos, forme a fé.',
-          'As festas dos santos pontuam o ano como exemplos vivos: cada santo mostra um jeito concreto de viver o Evangelho. Celebrar um santo é lembrar que a santidade é possível — e é para nós.',
-          'A comunidade do Caminho vive intensamente esse calendário: a Vigília Pascal é o seu coração, e as festas do ano são celebradas em comunidade, com a Palavra e a Eucaristia.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'A santa mãe Igreja considera seu dever celebrar, em determinados dias do ano, a obra salvífica de seu divino Esposo.',
-            reference: 'Sacrosanctum Concilium, 102',
-          ),
-        ],
-        questions: [
-          'Em que tempo litúrgico estamos? O que ele me pede?',
-          'Qual santo me inspira mais neste momento da vida?',
-          'Como posso viver melhor o próximo tempo forte da Igreja?',
-        ],
-      ),
-      Lesson(
-        id: 'm-liturgia-l4',
-        title: 'A Vigília Pascal',
-        minutes: 18,
-        cover: 'assets/images/capa-velas.webp',
-        body: [
-          'A Vigília Pascal, na noite do Sábado Santo, é a celebração mais importante do ano: nela a Igreja celebra a Ressurreição de Cristo, a vitória da vida sobre a morte. É a "mãe de todas as vigílias".',
-          'A celebração tem quatro partes: a bênção do fogo novo e do círio pascal, a Liturgia da Palavra com as grandes leituras da história da salvação, a Liturgia Batismal — com a bênção da água e a renovação das promessas — e a Liturgia Eucarística.',
-          'Para as comunidades do Caminho, a Vigília tem um sentido especial: é nela que se renova solenemente o Batismo no fim do itinerário. Depois de anos de caminho, os irmãos professam de novo a fé, de velas acesas, diante da Igreja.',
-          'Viver bem a Vigília é viver bem a Páscoa: entrar na noite com Cristo, atravessar a morte com ele e sair, com ele, para a vida nova. É a noite que ilumina todas as outras noites do ano.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'Esta é a noite em que Cristo, rompendo os laços da morte, ressuscitou vitorioso.',
-            reference: 'Exsultet (Precônio Pascal)',
-          ),
-        ],
-        questions: [
-          'O que a Ressurreição muda na minha vida concreta?',
-          'Como me preparo para viver bem a próxima Vigília Pascal?',
-          'Que "morte" Deus me chama a atravessar com Cristo?',
-        ],
-      ),
-    ],
-  ),
-  StudyTrack(
-    id: 'm-comunidade',
-    title: 'Vida em comunidade',
-    description:
-        'A fraternidade vivida na prática: convivência, correção fraterna e missão.',
-    cover: 'assets/images/capa-comunidade.webp',
-    lessons: [
-      Lesson(
         id: 'm-comunidade-l1',
         title: 'A comunidade dos primeiros cristãos',
         minutes: 15,
@@ -617,63 +212,6 @@ const List<StudyTrack> studyModules = [
         ],
       ),
       Lesson(
-        id: 'm-comunidade-l2',
-        title: 'A correção fraterna',
-        minutes: 13,
-        cover: 'assets/images/capa-comunidade.webp',
-        body: [
-          'Viver junto revela os defeitos de cada um — inclusive os nossos. Por isso a vida em comunidade inclui a correção fraterna: dizer ao irmão, com caridade e em particular, aquilo que ele precisa ouvir para crescer.',
-          'O Evangelho dá a regra: "Se teu irmão pecar contra ti, vai e corrige-o, a sós, entre ti e ele". A correção não é julgamento nem fofoca: é um ato de amor, feito a sós, com mansidão, e só depois, se necessário, com a comunidade.',
-          'Receber correção também é um caminho: exige humildade para escutar sem se defender e discernir se há verdade naquilo que o irmão diz. Quem nunca aceita ser corrigido não cresce.',
-          'Na prática da comunidade, a correção acontece nas convivências e nos escrutínios, sempre com a ajuda dos catequistas e do presbítero. O objetivo nunca é humilhar: é ajudar o irmão a voltar ao caminho.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'Se teu irmão pecar contra ti, vai e corrige-o, a sós, entre ti e ele.',
-            reference: 'Mt 18,15',
-          ),
-        ],
-        questions: [
-          'Consigo receber uma correção sem me fechar?',
-          'Há alguém a quem devo uma palavra de correção fraterna?',
-          'Como distinguir correção de julgamento?',
-        ],
-      ),
-      Lesson(
-        id: 'm-comunidade-l3',
-        title: 'A família na comunidade',
-        minutes: 12,
-        cover: 'assets/images/capa-comunidade.webp',
-        body: [
-          'No Caminho, a família é o primeiro lugar da fé: é em casa que os filhos aprendem a rezar, a perdoar e a amar. A Igreja chama a família de "Igreja doméstica", uma pequena igreja onde Cristo está presente.',
-          'A comunidade apoia as famílias: nas dificuldades do casamento, na educação dos filhos, nas crises financeiras e nas doenças. Ninguém carrega a cruz sozinho quando há irmãos por perto.',
-          'Os filhos crescem vendo os pais celebrarem, partilharem e servirem. Essa transmissão da fé no dia a dia vale mais do que mil discursos: as crianças aprendem a fé vendo-a vivida.',
-          'Também os que vivem sozinhos — solteiros, viúvos, separados — encontram na comunidade uma família. A comunidade é o lugar onde ninguém é estranho por muito tempo.',
-        ],
-        quotes: [
-          Quote(
-            text:
-                'A família cristã é como uma Igreja doméstica.',
-            reference: 'Lumen Gentium, 11',
-          ),
-        ],
-        questions: [
-          'Como a fé é vivida na minha casa, no dia a dia?',
-          'O que meus filhos (ou as pessoas ao meu redor) aprendem vendo a minha fé?',
-          'Quem, na minha comunidade, precisa de apoio neste momento?',
-        ],
-      ),
-    ],
-  ),
-  StudyTrack(
-    id: 'm-oracao',
-    title: 'Oração e missão',
-    description:
-        'A oração pessoal, o terço, a Liturgia das Horas e o envio missionário.',
-    cover: 'assets/images/capa-oracao.webp',
-    lessons: [
-      Lesson(
         id: 'm-oracao-l1',
         title: 'O que é rezar',
         minutes: 12,
@@ -701,57 +239,360 @@ const List<StudyTrack> studyModules = [
           'Rezo mais pedindo ou mais agradecendo e escutando?',
         ],
       ),
+    ],
+  ),
+  StudyTrack(
+    id: 'm-credo',
+    title: 'O Credo e os Sacramentos',
+    description:
+        'A fé professada no Credo e celebrada nos sete sacramentos da Igreja.',
+    cover: 'assets/images/capa-igreja.webp',
+    lessons: [
       Lesson(
-        id: 'm-oracao-l2',
-        title: 'O terço e a Liturgia das Horas',
-        minutes: 14,
-        cover: 'assets/images/capa-oracao.webp',
+        id: 'm-credo-l1',
+        title: 'O Credo: a fé da Igreja em poucas palavras',
+        minutes: 13,
+        cover: 'assets/images/capa-igreja.webp',
         body: [
-          'O terço é uma das orações mais queridas do povo católico: com as contas, meditam-se os mistérios da vida de Cristo — gozosos, luminosos, dolorosos e gloriosos — com Maria, que guardava todas as coisas no coração.',
-          'Rezar o terço não é repetir palavras vazias: é deixar que a repetição acalme o coração e abra espaço para contemplar Cristo. Muitos irmãos rezam o terço no caminho do trabalho, em família ou antes de dormir.',
-          'A Liturgia das Horas é a oração oficial da Igreja, rezada ao longo do dia: Laudes (de manhã), as horas menores, Vésperas (à tarde) e Completas (à noite). Ela é feita sobretudo de salmos e leituras da Escritura.',
-          'As Laudes, a oração da manhã, são especialmente queridas nas comunidades: começar o dia louvando a Deus muda o tom de tudo o que vem depois.',
+          'O Credo é o resumo da fé cristã: em poucas frases, ele diz quem é Deus, quem é Jesus Cristo e o que a Igreja crê sobre a salvação. Rezá-lo é professar a fé junto com toda a Igreja, de todos os tempos e lugares.',
+          'O Símbolo dos Apóstolos, o Credo mais antigo, nasceu da preparação dos catecúmenos para o Batismo na Igreja antiga: antes de serem batizados, eles professavam a fé pergunta por pergunta. Até hoje, na Vigília Pascal, a Igreja renova o Batismo com as mesmas perguntas.',
+          'O Credo não é uma lista de ideias para concordar com a cabeça: é uma confissão de confiança. Quando dizemos "creio", estamos dizendo "eu me apoio, eu confio, eu entrego a minha vida a este Deus". A fé é, antes de tudo, uma relação.',
+          'Há também o Símbolo Niceno-Constantinopolitano, mais longo, professado na missa aos domingos e solenidades. Os dois dizem a mesma fé: um Deus em três Pessoas, Jesus Cristo verdadeiro Deus e verdadeiro homem, morto e ressuscitado, e a Igreja, a comunhão dos santos e a vida eterna.',
         ],
         quotes: [
           Quote(
             text:
-                'Maria guardava todas essas coisas, meditando-as no coração.',
-            reference: 'Lc 2,19',
+                'Se confessares com a tua boca que Jesus é o Senhor e creres no teu coração que Deus o ressuscitou dos mortos, serás salvo.',
+            reference: 'Rm 10,9',
+          ),
+          Quote(
+            text:
+                'A fé é a certeza daquilo que se espera e a prova das realidades que não se veem.',
+            reference: 'Hb 11,1',
           ),
         ],
         questions: [
-          'Qual mistério do terço mais fala ao meu coração hoje?',
-          'Já experimentei rezar as Laudes ou as Vésperas?',
-          'Como seria o meu dia se começasse com dez minutos de oração?',
+          'O que significa, para mim, dizer "creio" — e não apenas "acho"?',
+          'Qual artigo do Credo é mais difícil para mim? Por quê?',
+          'Como a minha vida mostra aquilo que professo no Credo?',
         ],
       ),
       Lesson(
-        id: 'm-oracao-l3',
-        title: 'Enviados em missão',
-        minutes: 14,
-        cover: 'assets/images/capa-amanhecer.webp',
+        id: 'm-credo-l2',
+        title: 'Os sete sacramentos',
+        minutes: 15,
+        cover: 'assets/images/capa-velas.webp',
         body: [
-          'Quem encontra Cristo não consegue guardá-lo só para si: a fé se torna missão. A missão começa em casa — no testemunho da vida — e se estende à paróquia, ao bairro e, para alguns, aos confins da terra.',
-          'No Caminho, a missão tem rostos concretos: as catequeses abertas aos afastados, as visitas às famílias, o anúncio nas praças e, para as famílias que se dispõem, a missão ad gentes em outros países.',
-          'Também há os seminários missionários Redemptoris Mater, nascidos do Caminho, que formam padres para servir onde a Igreja mais precisa — muitos deles em terras de missão.',
-          'Mas a missão mais importante é a de todos os dias: ser cristão no trabalho, na escola, na vizinhança. Como dizia São Francisco, "pregai o Evangelho sempre; se necessário, usas palavras". O testemunho vem primeiro.',
+          'A Igreja celebra sete sacramentos: Batismo, Crisma e Eucaristia, que iniciam na vida cristã; Penitência e Unção dos Enfermos, que curam; Ordem e Matrimônio, que colocam a vida a serviço da comunhão e da missão.',
+          'Os sacramentos não são símbolos vazios: são sinais eficazes da graça, instituídos por Cristo e confiados à Igreja. Isto é, neles Deus age de verdade — perdoa, cura, fortalece, une — por meio de gestos simples: água, óleo, pão, vinho, palavras.',
+          'Os sacramentos da iniciação cristã já foram vistos no módulo de Liturgia: o Batismo nos faz filhos de Deus, a Crisma nos dá a força do Espírito e a Eucaristia nos alimenta com o próprio Cristo. Eles formam uma unidade: quem é batizado é chamado à Crisma e à Eucaristia.',
+          'Viver dos sacramentos é viver da graça de Deus, e não das próprias forças. A vida cristã não é um esforço solitário de ser bom: é uma vida sustentada pelos sacramentos, pela Palavra e pela oração.',
         ],
         quotes: [
           Quote(
             text:
-                'Ide por todo o mundo e pregai o Evangelho a toda criatura.',
-            reference: 'Mc 16,15',
+                'Os sacramentos são sinais eficazes da graça, instituídos por Cristo e confiados à Igreja.',
+            reference: 'CIC 1131',
           ),
           Quote(
             text:
-                'Deus é amor.',
-            reference: '1Jo 4,8',
+                'Os três sacramentos da iniciação cristã — Batismo, Confirmação e Eucaristia — constituem uma unidade.',
+            reference: 'CIC 1212',
           ),
         ],
         questions: [
-          'Quem, ao meu redor, precisa ouvir falar de Cristo por meio da minha vida?',
-          'O que me impede de anunciar a fé com mais ousadia?',
-          'Como posso servir concretamente a minha paróquia nesta semana?',
+          'Quais sacramentos já recebi? O que cada um deles significa na minha vida?',
+          'Vivo os sacramentos como encontros com Deus ou como costumes?',
+          'Como posso me preparar melhor para a próxima Eucaristia?',
+        ],
+      ),
+      Lesson(
+        id: 'm-credo-l3',
+        title: 'Penitência e Unção dos Enfermos',
+        minutes: 14,
+        cover: 'assets/images/capa-velas.webp',
+        body: [
+          'A Penitência — a confissão — é o sacramento da cura e do recomeço. Nela, o cristão confessa os seus pecados ao sacerdote, recebe o perdão de Deus e recomeça. Jesus deu esse poder à Igreja na noite da Ressurreição, dizendo aos apóstolos: "A quem perdoardes os pecados, eles lhes serão perdoados".',
+          'Confessar-se exige humildade e coragem: dizer os pecados pelo nome, sem desculpas. Mas quem se confessa com sinceridade experimenta uma paz que nenhum esforço próprio dá: a certeza de ser perdoado por Deus.',
+          'A Unção dos Enfermos é o sacramento para quem está doente ou em idade avançada: o sacerdote unge o enfermo com óleo, rezando pela sua cura e pelo seu conforto. Não é um sacramento só para a hora da morte — é para todo doente que precisa da força de Deus.',
+          'Os dois sacramentos lembram uma verdade central da fé: Deus não abandona quem cai nem quem sofre. Ele se aproxima, perdoa e cura — e a Igreja é o lugar onde esse encontro acontece.',
+        ],
+        quotes: [
+          Quote(
+            text:
+                'A quem perdoardes os pecados, eles lhes serão perdoados.',
+            reference: 'Jo 20,23',
+          ),
+          Quote(
+            text:
+                'Se confessarmos os nossos pecados, ele é fiel e justo para nos perdoar os pecados.',
+            reference: '1Jo 1,9',
+          ),
+        ],
+        questions: [
+          'Quando foi a minha última confissão? O que me impede de me confessar com mais frequência?',
+          'Consigo pedir perdão com sinceridade, sem me justificar?',
+          'Como acompanho os doentes e idosos da minha comunidade?',
+        ],
+      ),
+      Lesson(
+        id: 'm-credo-l4',
+        title: 'Ordem e Matrimônio',
+        minutes: 13,
+        cover: 'assets/images/capa-igreja.webp',
+        body: [
+          'A Ordem e o Matrimônio são os sacramentos do serviço: neles, Deus consagra pessoas para uma missão na Igreja e no mundo. O padre é ordenado para servir a comunidade como pastor; os esposos se casam para formar uma família e santificar-se no amor conjugal.',
+          'Na Ordem, o sacerdote recebe o poder de celebrar a Eucaristia, perdoar os pecados e guiar o povo de Deus. O sacerdócio não é um privilégio: é um serviço, vivido no celibato e na entrega à Igreja.',
+          'No Matrimônio, os esposos se tornam sinal do amor de Cristo pela Igreja: um amor fiel, fecundo e para sempre. O casamento cristão não é só um contrato entre duas pessoas, mas uma aliança diante de Deus, aberta à vida.',
+          'Os dois sacramentos mostram que a vocação cristã sempre tem um rosto concreto: uns são chamados ao sacerdócio ou à vida consagrada, outros ao casamento e à família. Em todos os casos, a pergunta é a mesma: como Deus quer que eu o sirva?',
+        ],
+        quotes: [
+          Quote(
+            text:
+                'O homem deixará seu pai e sua mãe e se unirá à sua mulher, e os dois serão uma só carne.',
+            reference: 'Gn 2,24',
+          ),
+          Quote(
+            text:
+                'A família cristã é como uma Igreja doméstica.',
+            reference: 'Lumen Gentium, 11',
+          ),
+        ],
+        questions: [
+          'Qual é a minha vocação — e como estou respondendo a ela?',
+          'Como rezo pelas vocações sacerdotais e pelas famílias?',
+          'O que a minha vocação pede de mim nesta fase da vida?',
+        ],
+      ),
+    ],
+  ),
+  StudyTrack(
+    id: 'm-mandamentos',
+    title: 'Os Mandamentos e a vida moral',
+    description:
+        'Os Dez Mandamentos, o mandamento do amor e a vida moral do cristão.',
+    cover: 'assets/images/capa-palavra.webp',
+    lessons: [
+      Lesson(
+        id: 'm-mandamentos-l1',
+        title: 'Os Dez Mandamentos',
+        minutes: 14,
+        cover: 'assets/images/capa-palavra.webp',
+        body: [
+          'Os Dez Mandamentos foram dados por Deus a Moisés no monte Sinai, como o caminho da aliança: "Eu sou o Senhor, teu Deus, que te tirei da terra do Egito". Eles não são imposições arbitrárias, mas as condições da liberdade — o mapa para viver como filho de Deus.',
+          'Os três primeiros mandamentos dizem respeito a Deus: não ter outros deuses, não tomar o seu nome em vão e santificar o dia do Senhor. Os outros sete dizem respeito ao próximo: honrar pai e mãe, não matar, não cometer adultério, não roubar, não levantar falso testemunho, não cobiçar.',
+          'Jesus não aboliu os mandamentos: ele os levou à plenitude. No Sermão da Montanha, ele mostra que a lei não se cumpre só por fora — não basta não matar; é preciso não odiar. Não basta não adulterar; é preciso guardar o coração puro.',
+          'Os mandamentos não são um peso: são um caminho de liberdade. Quem os vive descobre que a obediência a Deus não diminui a vida — ela a protege do que destrói: da idolatria, da mentira, da violência e da cobiça.',
+        ],
+        quotes: [
+          Quote(
+            text:
+                'Eu sou o Senhor, teu Deus, que te tirei da terra do Egito, da casa da servidão.',
+            reference: 'Ex 20,2',
+          ),
+          Quote(
+            text:
+                'Não vim abolir a Lei, mas levá-la à plenitude.',
+            reference: 'Mt 5,17',
+          ),
+        ],
+        questions: [
+          'Qual mandamento é mais difícil para mim hoje? Por quê?',
+          'Vejo os mandamentos como caminho de liberdade ou como peso?',
+          'O que a minha vida diria sobre o primeiro mandamento — "não terás outros deuses"?',
+        ],
+      ),
+      Lesson(
+        id: 'm-mandamentos-l2',
+        title: 'O mandamento novo: amar como Cristo amou',
+        minutes: 13,
+        cover: 'assets/images/capa-palavra.webp',
+        body: [
+          'Quando perguntaram a Jesus qual é o maior mandamento, ele respondeu com dois: amar a Deus de todo o coração, de toda a alma e de todo o entendimento, e amar o próximo como a si mesmo. "Destes dois mandamentos dependem toda a Lei e os Profetas."',
+          'Na Última Ceia, Jesus deu um mandamento novo: "Amai-vos uns aos outros, como eu vos amei". A medida do amor já não é o que fazemos por nós mesmos, mas o que Cristo fez por nós — até dar a vida na cruz.',
+          'O amor é o cumprimento da lei: quem ama de verdade não mata, não rouba, não mente, não cobiça. Por isso São Paulo diz que o amor é paciente, benigno, não se irrita, tudo crê, tudo espera, tudo suporta.',
+          'Amar como Cristo amou não é um sentimento: é uma decisão, renovada todos os dias, de servir, perdoar e dar-se. É o que a comunidade do Caminho tenta viver: irmãos que se amam não por simpatia, mas porque Cristo os amou primeiro.',
+        ],
+        quotes: [
+          Quote(
+            text:
+                'Amarás o Senhor, teu Deus, de todo o teu coração, de toda a tua alma e de todo o teu entendimento.',
+            reference: 'Mt 22,37',
+          ),
+          Quote(
+            text: 'Dou-vos um mandamento novo: amai-vos uns aos outros, como eu vos amei.',
+            reference: 'Jo 13,34',
+          ),
+          Quote(
+            text:
+                'O amor é o cumprimento da lei.',
+            reference: 'Rm 13,10',
+          ),
+        ],
+        questions: [
+          'Quem é o "próximo" que Deus me pede para amar hoje?',
+          'Amo mais por sentimento ou por decisão?',
+          'O que mudaria na minha vida se eu amasse como Cristo amou?',
+        ],
+      ),
+      Lesson(
+        id: 'm-mandamentos-l3',
+        title: 'A consciência e o exame de consciência',
+        minutes: 12,
+        cover: 'assets/images/capa-oracao.webp',
+        body: [
+          'A consciência é a voz interior que diz o que é bom e o que é mau: é, como diz a tradição, o "santuário" onde Deus fala ao coração. Formar bem a consciência — pela Palavra, pelo Catecismo e pelo acompanhamento espiritual — é uma das tarefas mais importantes da vida cristã.',
+          'O exame de consciência é a prática de parar, no fim do dia, e perguntar: onde Deus esteve hoje? O que fiz de bom? Onde falhei? É um olhar sereno, sem condenação e sem desculpas, feito diante de Deus.',
+          'Um bom exame tem três passos: agradecer o dia, reconhecer as faltas com sinceridade e pedir a graça de recomeçar. Cinco minutos por noite bastam — e mudam a forma de viver o dia seguinte.',
+          'A consciência pode se deformar: pelo costume do pecado, pela opinião dos outros ou pela falta de formação. Por isso ela precisa ser formada sempre — e a confissão regular é um dos melhores meios para isso.',
+        ],
+        quotes: [
+          Quote(
+            text:
+                'Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos.',
+            reference: 'Sl 139,23',
+          ),
+          Quote(
+            text:
+                'A consciência é o núcleo mais secreto e o santuário do homem, onde ele se encontra a sós com Deus.',
+            reference: 'Gaudium et Spes, 16',
+          ),
+        ],
+        questions: [
+          'Tenho o hábito do exame de consciência? Quando e como o faço?',
+          'Consigo reconhecer as minhas faltas sem me condenar nem me desculpar?',
+          'O que a minha consciência tem me dito nestes dias?',
+        ],
+      ),
+      Lesson(
+        id: 'm-mandamentos-l4',
+        title: 'Pecado, perdão e recomeço',
+        minutes: 13,
+        cover: 'assets/images/capa-amanhecer.webp',
+        body: [
+          'O pecado é, antes de tudo, uma ruptura: com Deus, com os outros e consigo mesmo. Ele começa no coração — no desejo desordenado, na mentira, no orgulho — e se torna ato. Ninguém está livre dele: "quem diz que não tem pecado, engana-se a si mesmo".',
+          'Mas a história não termina no pecado: ela continua no perdão. A parábola do filho pródigo mostra o Pai que espera, corre ao encontro do filho que volta e faz festa pelo seu retorno. Deus não se cansa de perdoar — somos nós que nos cansamos de pedir perdão.',
+          'O perdão de Deus chega a nós sobretudo no sacramento da Penitência, mas também se vive no dia a dia: pedindo perdão a quem ofendemos, perdoando quem nos ofendeu e recomeçando, sem ficar preso ao passado.',
+          'A vida moral não é uma sucessão de quedas e castigos: é uma caminhada de recomeços. Cada manhã é uma chance nova. Como diz o profeta, as misericórdias do Senhor se renovam a cada manhã — e o cristão vive dessa novidade.',
+        ],
+        quotes: [
+          Quote(
+            text:
+                'Pai, pequei contra o céu e contra ti; já não sou digno de ser chamado teu filho.',
+            reference: 'Lc 15,21',
+          ),
+          Quote(
+            text:
+                'Se confessarmos os nossos pecados, ele é fiel e justo para nos perdoar os pecados.',
+            reference: '1Jo 1,9',
+          ),
+        ],
+        questions: [
+          'Consigo crer que Deus me perdoa de verdade — ou fico preso à culpa?',
+          'A quem devo pedir perdão? A quem preciso perdoar?',
+          'O que significa, para mim, recomeçar a cada manhã?',
+        ],
+      ),
+    ],
+  ),
+  StudyTrack(
+    id: 'm-maria',
+    title: 'Maria, Mãe da Igreja',
+    description:
+        'Maria na Escritura, os dogmas marianos, o Rosário e as devoções, e Nossa Senhora Aparecida, padroeira do Brasil.',
+    lessons: [
+      Lesson(
+        id: 'm-maria-l1',
+        title: 'Maria na Escritura',
+        minutes: 12,
+        body: [
+          'Maria aparece no Evangelho como a serva que diz sim: na Anunciação, o anjo Gabriel lhe anuncia que será a Mãe do Salvador, e ela responde: "Eis aqui a escrava do Senhor; faça-se em mim segundo a vossa palavra" (Lc 1,38).',
+          'Em Caná, é Maria quem percebe a falta de vinho e diz aos serventes: "Fazei tudo o que ele vos disser" (Jo 2,5) — palavras que resumem toda a devoção mariana: Maria sempre aponta para Jesus. Ao pé da cruz, Jesus a entrega a João como mãe: "Eis a tua mãe" (Jo 19,27), e João representa todos os discípulos.',
+          'O Catecismo ensina que Maria, "a Mãe de Jesus, é também a Mãe da Igreja, porque ela é a Mãe daquele que é a Cabeça de todo o Corpo" (cf. CIC 963). A devoção a Maria nunca tira nada de Cristo: ela é o caminho mais curto para chegar a Ele.',
+          'O Rosário, a oração mariana mais querida do povo, é uma meditação da vida de Cristo com Maria: em cada dezena, contemplamos um mistério da vida do Senhor, acompanhados pela Ave Maria.',
+        ],
+        quotes: [
+          Quote(
+            text: 'Fazei tudo o que ele vos disser.',
+            reference: 'Jo 2,5',
+          ),
+          Quote(
+            text: 'Bendita és tu entre as mulheres e bendito é o fruto do teu ventre.',
+            reference: 'Lc 1,42',
+          ),
+        ],
+        questions: [
+          'O que a resposta de Maria na Anunciação me ensina sobre a fé?',
+          'Em que momentos da minha vida eu preciso ouvir "fazei tudo o que ele vos disser"?',
+          'Como é a minha relação com Maria: distante, de costume ou de confiança?',
+        ],
+      ),
+      Lesson(
+        id: 'm-maria-l2',
+        title: 'Os dogmas marianos',
+        minutes: 12,
+        body: [
+          'A Igreja proclamou quatro dogmas sobre Maria, ao longo dos séculos, para proteger a fé em Jesus. O primeiro, no Concílio de Éfeso (431), declarou Maria como Theotokos, Mãe de Deus: porque o filho que ela gerou é verdadeiramente Deus, Maria é verdadeiramente Mãe de Deus.',
+          'A virgindade perpétua de Maria — antes, durante e depois do parto — foi professada desde os primeiros séculos e confirmada pelo Concílio de Latrão (649). Ela é sinal de que Jesus nasceu por obra do Espírito Santo, não por vontade humana.',
+          'A Imaculada Conceição, proclamada por Pio IX em 1854, ensina que Maria foi preservada do pecado original desde o primeiro instante de sua existência, em vista dos méritos de Cristo. Ela é a primeira redimida, a "cheia de graça" (Lc 1,28).',
+          'A Assunção, proclamada por Pio XII em 1950, ensina que Maria, ao fim de sua vida terrena, foi elevada em corpo e alma à glória do céu. Ela é a imagem da Igreja que há de vir: o que Deus fez nela, fará em todos os que são de Cristo.',
+        ],
+        quotes: [
+          Quote(
+            text:
+                'A Virgem Maria é reconhecida e honrada como verdadeira Mãe de Deus e do Redentor.',
+            reference: 'CIC 509',
+          ),
+        ],
+        questions: [
+          'Por que defender quem é Maria é defender quem é Jesus?',
+          'O que a Imaculada Conceição diz sobre a graça de Deus?',
+          'A Assunção me dá esperança para a minha própria vida?',
+        ],
+      ),
+      Lesson(
+        id: 'm-maria-l3',
+        title: 'O Rosário e as devoções marianas',
+        minutes: 10,
+        body: [
+          'O Rosário é a oração mariana mais difundida no mundo. São João Paulo II o chamou de "oração contemplativa por excelência": enquanto os lábios repetem a Ave Maria, o coração contempla os mistérios da vida de Cristo — gozosos, luminosos, dolorosos e gloriosos.',
+          'A tradição liga o Rosário a São Domingos de Gusmão, no século XIII, e a sua difusão à vitória de Lepanto, em 1571, atribuída à intercessão de Nossa Senhora do Rosário. Em 2002, João Paulo II acrescentou os mistérios luminosos, completando o ciclo da vida de Jesus.',
+          'Outras devoções marianas marcam a vida da Igreja: a novena, o escapulário do Carmo, as festas de Nossa Senhora ao longo do ano litúrgico, e as peregrinações aos santuários marianos — Fátima, Lourdes, Guadalupe e, no Brasil, Aparecida.',
+          'A devoção a Maria não é superstição: é a imitação de sua fé. O Catecismo resume: Maria é "o modelo da fé e da caridade" (CIC 967), e a verdadeira devoção a ela conduz sempre a Cristo.',
+        ],
+        quotes: [
+          Quote(
+            text: 'O Rosário é a oração que acompanha sempre a minha vida.',
+            reference: 'São João Paulo II',
+          ),
+        ],
+        questions: [
+          'Já rezei o Rosário com atenção, meditando os mistérios, ou só repeti as palavras?',
+          'Qual devoção mariana faz mais sentido para mim e por quê?',
+          'O que posso imitar de Maria nesta semana?',
+        ],
+      ),
+      Lesson(
+        id: 'm-maria-l4',
+        title: 'Nossa Senhora Aparecida',
+        minutes: 10,
+        body: [
+          'Em 1717, três pescadores — Domingos Garcia, João Alves e Filipe Pedroso — lançaram as redes no rio Paraíba do Sul e, em vez de peixes, pescaram uma imagem de Nossa Senhora da Conceição, primeiro o corpo, depois a cabeça. Depois disso, a pesca foi abundante.',
+          'A imagem, escura pela água do rio, ficou conhecida como Nossa Senhora Aparecida — "aparecida" nas águas. A devoção cresceu de boca em boca, e o santuário de Aparecida tornou-se o maior do Brasil e um dos maiores do mundo.',
+          'Em 1930, o Papa Pio XI proclamou Nossa Senhora Aparecida padroeira do Brasil, e sua festa, em 12 de outubro, é feriado nacional. Em 1980, São João Paulo II consagrou a basílica; em 2017, o Papa Francisco celebrou os 300 anos do aparecimento da imagem.',
+          'Aparecida é a Mãe do povo brasileiro: a ela recorrem os pobres, os doentes, os viajantes e as famílias. Sua imagem nos lembra que Maria apareceu entre pescadores simples — e continua aparecendo na vida de quem a procura com fé.',
+        ],
+        quotes: [
+          Quote(
+            text:
+                'A devoção a Nossa Senhora Aparecida é a maior expressão da fé do povo brasileiro.',
+            reference: 'CNBB',
+          ),
+        ],
+        questions: [
+          'O que Nossa Senhora Aparecida representa para o Brasil?',
+          'Já visitei ou gostaria de visitar o santuário de Aparecida?',
+          'Que graça eu pediria hoje a Nossa Senhora Aparecida?',
         ],
       ),
     ],
