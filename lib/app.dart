@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import 'data/store.dart';
 import 'immersive_mode.dart';
@@ -114,22 +113,22 @@ class _HomeShellState extends State<HomeShell> {
   /// O limite de 56 px mantém a navegação disponível perto do início da
   /// página. Apenas notificações verticais de primeiro nível são aceitas,
   /// evitando que listas internas ou rolagens horizontais controlem o shell.
-  bool _handleUserScroll(UserScrollNotification notification) {
+  bool _handleScroll(ScrollNotification notification) {
     if (notification.depth != 0 ||
-        notification.metrics.axis != Axis.vertical) {
+        notification.metrics.axis != Axis.vertical ||
+        notification is! ScrollUpdateNotification) {
       return false;
     }
 
     final offset = notification.metrics.pixels;
-    final bool shouldShow = offset <= 56 ||
-        notification.direction == ScrollDirection.forward;
-    final bool shouldHide = offset > 56 &&
-        notification.direction == ScrollDirection.reverse;
-    final nextVisible = shouldHide
-        ? false
-        : shouldShow
-            ? true
-            : _chromeVisible;
+    final delta = notification.scrollDelta ?? 0;
+    final nextVisible = offset <= 56
+        ? true
+        : delta > 0
+            ? false
+            : delta < 0
+                ? true
+                : _chromeVisible;
 
     if (nextVisible != _chromeVisible) {
       setState(() => _chromeVisible = nextVisible);
@@ -141,8 +140,8 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      body: NotificationListener<UserScrollNotification>(
-        onNotification: _handleUserScroll,
+      body: NotificationListener<ScrollNotification>(
+        onNotification: _handleScroll,
         child: Stack(
           children: [
             AnimatedSwitcher(
