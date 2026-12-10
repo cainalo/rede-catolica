@@ -268,11 +268,6 @@ const List<ChurchDocument> churchDocuments = [
       'O documento não opõe fé e pesquisa: pede que os estudiosos trabalhem com rigor, oração e comunhão eclesial. Compreender o que o autor humano quis comunicar, segundo o contexto e a forma literária, é caminho para reconhecer o que Deus quis revelar por meio dele.',
       'A encíclica é um marco na história da exegese católica e prepara o terreno para a reflexão do Concílio Vaticano II, especialmente a Dei Verbum.',
     ],
-    excerpts: [
-      Quote(
-        text: 'O intérprete deve procurar com todo o cuidado o sentido literal das palavras.',
-        reference: 'Divino Afflante Spiritu (síntese do ensinamento)',
-      ),
-    ],
+
   ),
 ];
