@@ -58,8 +58,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final list = find.byType(ListView).first;
-    await tester.drag(list, const Offset(0, -480));
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.fling(list, const Offset(0, -520), 1400);
+    await tester.pumpAndSettle();
 
     final header = tester.widget<FloatingHeader>(find.byType(FloatingHeader));
     expect(header.visible, isFalse);
@@ -72,8 +72,8 @@ void main() {
     );
     expect(navSlide.offset.dy, greaterThan(0));
 
-    await tester.drag(list, const Offset(0, 320));
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.drag(list, const Offset(0, 280));
+    await tester.pumpAndSettle();
 
     expect(
       tester.widget<FloatingHeader>(find.byType(FloatingHeader)).visible,
