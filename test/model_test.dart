@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/models/models.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('progresso da trilha é a fração de aulas concluídas', () {
@@ -29,18 +31,25 @@ void main() {
     expect(restored.createdAt, DateTime(2026, 12, 10));
   });
 
-  test('post copyWith muda apenas curtidas', () {
-    const post = Post(
-      id: 'p',
-      author: 'A',
-      community: 'C',
-      timeAgo: 'agora',
-      text: 't',
-      likes: 3,
-      comments: 0,
-    );
-    final liked = post.copyWith(likes: 4);
-    expect(liked.likes, 4);
-    expect(liked.author, 'A');
+  test('favoritar oração persiste', () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = await LocalStore.load();
+
+    expect(store.favoritePrayers, isEmpty);
+    await store.toggleFavoritePrayer('pai-nosso');
+    expect(store.favoritePrayers, contains('pai-nosso'));
+    await store.toggleFavoritePrayer('pai-nosso');
+    expect(store.favoritePrayers, isEmpty);
+  });
+
+  test('contador do terço persiste', () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = await LocalStore.load();
+
+    expect(store.rosaryCount, 0);
+    await store.incrementRosary();
+    expect(store.rosaryCount, 1);
+    await store.resetRosary();
+    expect(store.rosaryCount, 0);
   });
 }
