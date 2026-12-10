@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/app.dart';
 import 'package:rede_catolica/data/store.dart';
+import 'package:rede_catolica/widgets/floating_header.dart';
 import 'package:rede_catolica/widgets/floating_nav.dart';
+import 'package:rede_catolica/widgets/logo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<LocalStore> _testStore() async {
@@ -17,20 +19,33 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(FloatingNavBar), findsOneWidget);
-    expect(find.text('Feed'), findsOneWidget);
-    expect(find.text('Comunidades'), findsOneWidget);
-    expect(find.text('Estudo'), findsOneWidget);
-    expect(find.text('Oração'), findsOneWidget);
-    expect(find.text('Perfil'), findsOneWidget);
+    final nav = find.byType(FloatingNavBar);
+    expect(find.descendant(of: nav, matching: find.text('Hoje')),
+        findsOneWidget);
+    expect(find.descendant(of: nav, matching: find.text('Bíblia')),
+        findsOneWidget);
+    expect(find.descendant(of: nav, matching: find.text('Estudo')),
+        findsOneWidget);
+    expect(find.descendant(of: nav, matching: find.text('Oração')),
+        findsOneWidget);
+    expect(find.descendant(of: nav, matching: find.text('Santos')),
+        findsOneWidget);
+    // Sem rede social: não há Feed nem Comunidades. O Perfil não é
+    // aba: abre pelo botão do cabeçalho flutuante.
+    expect(find.descendant(of: nav, matching: find.text('Perfil')),
+        findsNothing);
+    expect(find.text('Feed'), findsNothing);
+    expect(find.text('Comunidades'), findsNothing);
   });
 
-  testWidgets('feed mostra publicações de exemplo', (tester) async {
+  testWidgets('cabeçalho flutuante mostra logo e wordmark', (tester) async {
     final store = await _testStore();
     await tester.pumpWidget(RedeCatolicaApp(store: store));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ana Clara'), findsOneWidget);
-    expect(find.text('Palavra'), findsOneWidget);
+    expect(find.byType(FloatingHeader), findsOneWidget);
+    expect(find.byType(RedeCatolicaLogo), findsOneWidget);
+    expect(find.byType(RedeCatolicaWordmark), findsOneWidget);
   });
 
   testWidgets('navega para a aba de Oração', (tester) async {
@@ -53,9 +68,39 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
 
-    expect(find.text('Oração da manhã'), findsOneWidget);
-    expect(find.text('Terço'), findsOneWidget);
-    expect(find.text('Intenções de oração'), findsOneWidget);
+    expect(find.text('ORAÇÃO DO DIA'), findsOneWidget);
+    expect(find.text('TERÇO'), findsOneWidget);
+    expect(find.text('ORAÇÕES CLÁSSICAS'), findsOneWidget);
+    expect(find.text('INTENÇÕES DE ORAÇÃO'), findsOneWidget);
+  });
+
+  testWidgets('abre o terço a partir da aba de Oração', (tester) async {
+    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final store = await _testStore();
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
+    await tester.pumpAndSettle();
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(FloatingNavBar),
+        matching: find.text('Oração'),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+
+    await tester.tap(find.text('Rezar o terço'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('COMO SE REZA'), findsOneWidget);
+    expect(find.text('MISTÉRIOS'), findsOneWidget);
+    expect(find.text('Mistérios Gozosos'), findsOneWidget);
+    expect(find.text('Mistérios Luminosos'), findsOneWidget);
+    expect(find.text('Mistérios Dolorosos'), findsOneWidget);
+    expect(find.text('Mistérios Gloriosos'), findsOneWidget);
   });
 
   testWidgets('navega para a aba de Estudo', (tester) async {
@@ -75,17 +120,33 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('A Palavra'), findsOneWidget);
-    expect(find.text('Liturgia'), findsOneWidget);
-    expect(find.text('História e origem'), findsOneWidget);
     expect(find.text('O Caminho Neocatecumenal'), findsOneWidget);
-    // O último módulo só é construído ao rolar a lista.
+    // Os últimos módulos só são construídos ao rolar a lista.
     await tester.scrollUntilVisible(
-      find.text('Oração e missão'),
+      find.text('O Credo e os Sacramentos'),
       300,
     );
     await tester.pumpAndSettle();
-    expect(find.text('Oração e missão'), findsOneWidget);
+    expect(find.text('O Credo e os Sacramentos'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Os Mandamentos e a vida moral'),
+      300,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Os Mandamentos e a vida moral'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Maria, Mãe da Igreja'),
+      300,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Maria, Mãe da Igreja'), findsOneWidget);
+    // O módulo de Documentos da Igreja fica no fim da tela.
+    await tester.scrollUntilVisible(
+      find.text('Documentos da Igreja'),
+      300,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Documentos da Igreja'), findsOneWidget);
     // Deixa os timers de entrada escalonada dos últimos itens
     // dispararem antes do fim do teste.
     await tester.pump(const Duration(milliseconds: 600));

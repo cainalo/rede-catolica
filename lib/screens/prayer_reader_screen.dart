@@ -1,0 +1,180 @@
+import 'package:flutter/material.dart';
+
+import '../data/prayer_content.dart';
+import '../data/store.dart';
+import '../theme/app_theme.dart';
+import '../utils/share.dart';
+import '../widgets/floating_header.dart';
+
+/// Leitura de uma oração clássica: texto integral, centralizado e
+/// justificado, com a possibilidade de favoritar.
+///
+/// Quando a oração tem versão em latim, um seletor acima do texto
+/// alterna entre português e latim. O cabeçalho é flutuante e
+/// translúcido, com o botão de voltar, o de compartilhar e o de
+/// favoritar, mantendo a logo e a wordmark centralizadas.
+class PrayerReaderScreen extends StatefulWidget {
+  const PrayerReaderScreen({
+    super.key,
+    required this.store,
+    required this.prayerId,
+  });
+
+  final LocalStore store;
+  final String prayerId;
+
+  @override
+  State<PrayerReaderScreen> createState() => _PrayerReaderScreenState();
+}
+
+class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
+  late bool _favorite;
+  bool _showLatin = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _favorite = widget.store.favoritePrayers.contains(widget.prayerId);
+  }
+
+  Future<void> _toggleFavorite() async {
+    await widget.store.toggleFavoritePrayer(widget.prayerId);
+    setState(() => _favorite = !_favorite);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final prayer = classicPrayerById(widget.prayerId);
+    final text = _showLatin ? (prayer.latin ?? prayer.body) : prayer.body;
+    final paragraphs = text.split('\n\n');
+    return Scaffold(
+      body: Stack(
+        children: [
+          ListView(
+            padding: const EdgeInsets.fromLTRB(
+              24,
+              FloatingHeader.topPadding,
+              24,
+              32,
+            ),
+            children: [
+              Text(
+                prayer.title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 8),
+              Center(
+                child: Container(
+                  height: 2,
+                  width: 48,
+                  decoration: const BoxDecoration(
+                    gradient: AppTheme.goldGradient,
+                    borderRadius: BorderRadius.all(Radius.circular(1)),
+                  ),
+                ),
+              ),
+              if (prayer.reference != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  prayer.reference!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.crimson,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 24),
+              if (prayer.latin != null) ...[
+                Center(
+                  child: SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(
+                        value: false,
+                        label: Text('Português'),
+                      ),
+                      ButtonSegment(
+                        value: true,
+                        label: Text('Latim'),
+                      ),
+                    ],
+                    selected: {_showLatin},
+                    onSelectionChanged: (selected) =>
+                        setState(() => _showLatin = selected.first),
+                    style: ButtonStyle(
+                      backgroundColor: WidgetStateProperty.resolveWith(
+                        (states) => states.contains(WidgetState.selected)
+                            ? AppTheme.crimson
+                            : AppTheme.card,
+                      ),
+                      foregroundColor: WidgetStateProperty.resolveWith(
+                        (states) => states.contains(WidgetState.selected)
+                            ? Colors.white
+                            : AppTheme.crimson,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  _showLatin
+                      ? 'Versão oficial em latim (texto de domínio público)'
+                      : 'Versão em português',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: AppTheme.muted,
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
+              for (final paragraph in paragraphs)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: Text(
+                    paragraph,
+                    textAlign: TextAlign.justify,
+                    style: const TextStyle(
+                      fontFamily: 'Georgia',
+                      fontSize: 17,
+                      height: 1.7,
+                      color: AppTheme.ink,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          FloatingHeader(
+            leading: FloatingHeaderButton(
+              icon: Icons.arrow_back,
+              tooltip: 'Voltar',
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FloatingHeaderButton(
+                  icon: Icons.share,
+                  tooltip: 'Compartilhar oração',
+                  onPressed: () => shareText(
+                    context,
+                    '${prayer.title}\n\n${prayer.body}',
+                  ),
+                ),
+                const SizedBox(width: 6),
+                FloatingHeaderButton(
+                  icon: _favorite ? Icons.bookmark : Icons.bookmark_border,
+                  tooltip: _favorite ? 'Remover dos favoritos' : 'Favoritar',
+                  color: _favorite ? AppTheme.goldDeep : AppTheme.crimson,
+                  onPressed: _toggleFavorite,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
