@@ -1,62 +1,40 @@
 # Roadmap — Rede Católica
 
-## v1.2 — App católico geral (concluído)
+## v1.4.0 — Conteúdo local e renovação visual (entregue)
 
-- [x] Feed e Comunidades removidos: sem rede social
-- [x] Identidade visual sóbria, cabeçalho flutuante e modo imersivo
-- [x] Hoje: calendário litúrgico local, jejum, horas de oração e Angelus
-- [x] Bíblia: cânone católico de 73 livros, texto offline BPM, favoritos,
-      marcadores, destaques, anotações e pesquisa
-- [x] Estudo, documentos da Igreja, orações e catálogo inicial de santos
-- [x] APK Android com assinatura fixa e pipeline de validação
+- [x] Remover consultas HTTP e abertura de páginas externas durante o uso.
+- [x] Remover a permissão Android de Internet e dependências de acesso remoto.
+- [x] Retirar o serviço remoto de liturgia diária; a interface só mostra conteúdo local conhecido.
+- [x] Corrigir a duplicação do nome do tempo litúrgico no destaque da tela inicial.
+- [x] Dar ao destaque litúrgico imagem local, composição editorial e tipografia mais elegante.
+- [x] Substituir o símbolo do cabeçalho pela wordmark tipográfica.
+- [x] Manter a wordmark em uma cápsula translúcida quando os controles superiores recolhem.
+- [x] Redesenhar a navegação inferior como superfície semitransparente e totalmente arredondada.
+- [x] Refinar a paleta, sombras, cartões e tipografia global.
+- [x] Acrescentar comentários originais integrados para perícopes selecionadas de Mateus, Marcos, Lucas e João.
+- [x] Incluir Verbum Domini e material local de estudo da Escritura na biblioteca de documentos.
+- [x] Remover os avisos e atalhos que levavam a fontes externas.
+- [x] Testar a biblioteca interna de comentários.
 
-## v1.3 — Bíblia, liturgia e rotina espiritual (em andamento)
+## Próximas etapas de conteúdo
 
-### Entregue nesta etapa
+1. **Comentários dos Evangelhos** — ampliar sistematicamente a cobertura, aproximando-a de uma organização versículo por versículo. Cada nota deve indicar claramente os versículos comentados e referências seguras ao Catecismo, Padres, Doutores, Concílios e Papas. Não atribuir paráfrases como citações literais.
+2. **Lecionário local** — incorporar referências e textos litúrgicos diários somente quando houver fonte e licença adequadas para armazenamento e redistribuição. Até lá, não simular uma liturgia completa nem abrir serviço externo.
+3. **Documentos da Igreja** — ampliar as sínteses e os excertos internos. Textos integrais protegidos por direitos autorais só entram com autorização.
+4. **Santos do dia** — ampliar o catálogo local e validar as celebrações próprias do calendário brasileiro.
+5. **Calendário de 2027** — implementar cálculo anual e validar as particularidades do Brasil.
 
-- [x] Leitor bíblico com seleção de livro, capítulo e intervalo de versículos
-- [x] Sorteio de um Evangelho ou de um capítulo de qualquer livro bíblico
-- [x] Painel Hoje com referências da liturgia diária consultadas por data
-- [x] Link direto para o lecionário *Igreja em Oração*, das Edições CNBB
-- [x] Santo do dia quando o santo consta no catálogo local; consulta externa
-      como alternativa quando ainda não há biografia no aplicativo
-- [x] Rotina sugerida de oração: Pai-Nosso, Angelus e Credo
-- [x] Recursos de estudo dos Evangelhos: acesso à *Catena Aurea*, a
-      *Dei Verbum* e à exortação *Verbum Domini*
-- [x] Documentação de proveniência, licenças e limitações das fontes
-- [x] Testes automatizados para o parser das referências diárias
+## v1.5 — Rotina espiritual
 
-### Em aberto nesta etapa
-
-1. **Comentários integrais dos quatro Evangelhos** — a Catena Aurea é a
-   primeira fonte patrística escolhida. A tradução portuguesa pública
-   consultada está em revisão e só cobre parte de Marcos, Lucas e João.
-   Ampliar o material dentro do app exige texto em domínio público ou
-   autorização de reprodução; até lá, os links externos permanecem.
-2. **Mais comentários magisteriais e papais** — acrescentar comentários
-   por passagem com referência precisa a Catecismo, Concílios, Padres,
-   Doutores e Papas. Não atribuir paráfrases aos autores como se fossem
-   citações literais.
-3. **Santo de cada dia** — ampliar o catálogo local para além dos 32 santos
-   atuais e identificar corretamente memórias, festas e solenidades do
-   calendário do Brasil.
-4. **Calendário de 2027** — substituir o calendário fixo de 2026 por cálculo
-   litúrgico anual e validar as particularidades próprias do Brasil.
-5. **Tradução oficial da CNBB** — buscar autorização formal para incluir o
-   texto integral. Até lá, manter a BPM offline, identificada como rascunho
-   em revisão, e oferecer acesso à edição oficial da CNBB.
-
-## v1.4 — Mais funções
-
-- [ ] Terço com áudio (narração das orações e dos mistérios)
-- [ ] Notificações configuráveis do Angelus e das horas de oração
-- [ ] Lembretes de novenas e festas de santos favoritos
-- [ ] Histórico, sequência de leitura e plano bíblico personalizável
-- [ ] Mais novenas e roteiros de Lectio Divina
+- [ ] Terço com áudio local (narração das orações e mistérios).
+- [ ] Lembretes configuráveis do Angelus e das horas de oração.
+- [ ] Lembretes de novenas e festas de santos favoritos.
+- [ ] Histórico, sequência de leitura e plano bíblico personalizável.
+- [ ] Mais novenas e roteiros de Lectio Divina.
 
 ## Mais tarde
 
-- [ ] Revisão do conteúdo por catequistas, biblistas e assessores eclesiásticos
-- [ ] Testes de integração e revisão de acessibilidade
-- [ ] Publicação na Google Play e na App Store
-- [ ] Sincronização do progresso entre aparelhos, mediante backend seguro
+- [ ] Revisão do conteúdo por catequistas, biblistas e assessores eclesiásticos.
+- [ ] Testes de integração, acessibilidade e usabilidade em diferentes telas.
+- [ ] Publicação na Google Play e na App Store.
+- [ ] Sincronização opcional do progresso entre aparelhos, mediante backend seguro.
