@@ -15,13 +15,10 @@ import 'bible_reader_screen.dart';
 
 /// Tela da Bíblia: o cânone católico completo (73 livros).
 ///
-/// Os livros aparecem agrupados por Testamento e por grupo
-/// (Pentateuco, Históricos, Sapienciais, Proféticos, Evangelhos,
-/// Cartas...). Os capítulos com texto integral incluído — 21, na
-/// tradução Bíblia Portuguesa Mundial, de domínio público — levam o
-/// selo "Texto incluído"; os demais estão listados com seus capítulos,
-/// aguardando fonte pública verificável (os deuterocanônicos também).
-/// A busca procura nos textos incluídos.
+/// Os 73 livros aparecem agrupados por Testamento e por grupo.
+/// O texto integral offline é gerado a partir da Bíblia Portuguesa Mundial,
+/// de domínio público, cuja edição-fonte é identificada como rascunho em
+/// revisão pela eBible.org. A busca percorre o corpus completo.
 class BibleScreen extends StatefulWidget {
   const BibleScreen({super.key, required this.store});
 
@@ -347,7 +344,7 @@ class _BibleScreenState extends State<BibleScreen> {
         const Padding(
           padding: EdgeInsets.fromLTRB(24, 0, 24, 8),
           child: Text(
-            '73 livros do cânone católico, com texto integral offline. A tradução atual é a Bíblia Portuguesa Mundial (BPM), de domínio público; a própria fonte a identifica como rascunho em revisão.',
+            '73 livros do cânone católico com texto integral offline. A tradução atual é a Bíblia Portuguesa Mundial (BPM), de domínio público, mas a própria fonte a identifica como rascunho em revisão. A tradução oficial da CNBB é indicada para consulta; o texto integral não foi incorporado por não haver licença de redistribuição confirmada.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, height: 1.55, color: AppTheme.muted),
           ),
