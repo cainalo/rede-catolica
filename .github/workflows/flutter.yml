@@ -75,6 +75,9 @@ jobs:
         with:
           tag_name: rede-catolica-${{ github.run_number }}
           name: Rede Católica — build ${{ github.run_number }}
-          body: |
+          files: |
+            release/Rede-Catolica.apk
+              release/Rede-Catolica.apk.sha256
+              body: |
             Build da Rede Católica (APK debug, para testes).
             - applicationId: br.com.redecatolica.rede_catolica
