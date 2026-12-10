@@ -8,6 +8,8 @@ import 'app_icons.dart';
 /// Flutua sobre o conteúdo, com cantos bem arredondados, sombra suave
 /// e indicador dourado animado sob o item selecionado. Usa os ícones
 /// próprios da rede (CustomPaint) em vez dos ícones genéricos.
+/// Cinco abas: Hoje, Bíblia, Estudo, Oração e Santos. O Perfil abre
+/// pelo botão no cabeçalho flutuante.
 class FloatingNavBar extends StatelessWidget {
   const FloatingNavBar({
     super.key,
@@ -18,13 +20,13 @@ class FloatingNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  static const _labels = ['Feed', 'Comunidades', 'Estudo', 'Oração', 'Perfil'];
+  static const _labels = ['Hoje', 'Bíblia', 'Estudo', 'Oração', 'Santos'];
   static const _icons = [
-    AppTabIcon.feed,
-    AppTabIcon.communities,
+    AppTabIcon.today,
+    AppTabIcon.bible,
     AppTabIcon.study,
     AppTabIcon.prayer,
-    AppTabIcon.profile,
+    AppTabIcon.saints,
   ];
 
   @override
@@ -33,11 +35,11 @@ class FloatingNavBar extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 18),
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
       decoration: BoxDecoration(
-        gradient: AppTheme.heroGradient,
+        color: AppTheme.crimson,
         borderRadius: BorderRadius.circular(32),
         boxShadow: [
           BoxShadow(
-            color: AppTheme.deepBlueDark.withValues(alpha: 0.35),
+            color: AppTheme.wine.withValues(alpha: 0.35),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),

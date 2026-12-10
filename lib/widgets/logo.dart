@@ -8,7 +8,7 @@ import '../theme/app_theme.dart';
 /// no centro e o caminho sinuoso que sobe até ela — a mesma marca da
 /// imagem gerada em `assets/images/logo.webp`, que é usada como
 /// ícone do app. Aqui, a versão em código serve para os tamanhos
-/// pequenos (AppBar, Perfil) sem depender do asset.
+/// pequenos (cabeçalho flutuante, Perfil) sem depender do asset.
 class RedeCatolicaLogo extends StatelessWidget {
   const RedeCatolicaLogo({super.key, this.size = 40, this.background});
 
@@ -21,7 +21,7 @@ class RedeCatolicaLogo extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: background ?? AppTheme.deepBlue,
+        color: background ?? AppTheme.crimson,
         borderRadius: BorderRadius.circular(size * 0.28),
       ),
       child: CustomPaint(
@@ -81,28 +81,37 @@ class _LogoPainter extends CustomPainter {
 
 /// Wordmark estilizada e minimalista da Rede Católica.
 ///
-/// "Rede" em serifada branca e "Católica" em dourado, com um filete
-/// em gradiente dourado por baixo — usada no AppBar e no Perfil.
+/// "Rede" na cor base e "Católica" em dourado, com um filete em
+/// gradiente dourado por baixo. Na versão clara (fundo escuro) a base
+/// é branca e o destaque é o dourado claro; na versão escura (fundo
+/// claro, como no cabeçalho flutuante) a base é azul-petróleo e o
+/// destaque é o dourado escuro.
 class RedeCatolicaWordmark extends StatelessWidget {
   const RedeCatolicaWordmark({
     super.key,
     this.fontSize = 22,
     this.color,
+    this.accent,
     this.showRule = true,
   });
 
   final double fontSize;
   final Color? color;
+
+  /// Cor de "Católica" (padrão: dourado claro).
+  final Color? accent;
   final bool showRule;
 
   @override
   Widget build(BuildContext context) {
     final base = color ?? Colors.white;
+    final accentColor = accent ?? AppTheme.goldSoft;
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         RichText(
+          textAlign: TextAlign.center,
           text: TextSpan(
             style: TextStyle(
               fontFamily: 'Georgia',
@@ -111,11 +120,11 @@ class RedeCatolicaWordmark extends StatelessWidget {
               color: base,
               letterSpacing: 0.2,
             ),
-            children: const [
-              TextSpan(text: 'Rede '),
+            children: [
+              const TextSpan(text: 'Rede '),
               TextSpan(
                 text: 'Católica',
-                style: TextStyle(color: AppTheme.goldSoft),
+                style: TextStyle(color: accentColor),
               ),
             ],
           ),

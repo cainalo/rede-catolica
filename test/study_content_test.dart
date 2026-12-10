@@ -6,16 +6,35 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('estudo completo', () {
-    test('tem 8 módulos com 3 ou 4 lições cada', () {
-      expect(studyModules.length, 8);
+    test('tem 4 módulos com 4 ou 8 lições cada', () {
+      expect(studyModules.length, 4);
+      expect(
+        studyModules.map((m) => m.id).toSet(),
+        {'m-caminho', 'm-credo', 'm-mandamentos', 'm-maria'},
+      );
       for (final module in studyModules) {
-        expect(module.lessons.length, inInclusiveRange(3, 4),
+        expect(module.lessons.length, inInclusiveRange(4, 8),
             reason: 'módulo ${module.id}');
         expect(module.title, isNotEmpty);
         expect(module.description, isNotEmpty);
-        expect(module.cover, isNotNull);
-        expect(module.cover, startsWith('assets/images/'));
+        if (module.cover != null) {
+          expect(module.cover, startsWith('assets/images/'));
+        }
       }
+    });
+
+    test('o Caminho é um módulo entre outros (app católico geral)', () {
+      final caminho = studyModules.firstWhere((m) => m.id == 'm-caminho');
+      expect(caminho.lessons.length, 8);
+      expect(caminho.title, 'O Caminho Neocatecumenal');
+      final maria = studyModules.firstWhere((m) => m.id == 'm-maria');
+      expect(maria.lessons.length, 4);
+      expect(maria.lessons.map((l) => l.id).toSet(), {
+        'm-maria-l1',
+        'm-maria-l2',
+        'm-maria-l3',
+        'm-maria-l4',
+      });
     });
 
     test('ids de lições são únicos', () {
@@ -25,7 +44,7 @@ void main() {
           expect(ids.add(lesson.id), isTrue, reason: lesson.id);
         }
       }
-      expect(ids.length, 26);
+      expect(ids.length, 20);
     });
 
     test('toda lição tem texto, citações com referência e perguntas', () {
@@ -101,8 +120,8 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       final store = await LocalStore.load();
 
-      await store.toggleLesson('m-palavra-l2');
-      expect(store.doneLessons, contains('m-palavra-l2'));
+      await store.toggleLesson('m-credo-l2');
+      expect(store.doneLessons, contains('m-credo-l2'));
     });
   });
 }
