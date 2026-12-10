@@ -38,13 +38,13 @@ void main() {
     expect(find.text('Comunidades'), findsNothing);
   });
 
-  testWidgets('cabeçalho flutuante mostra logo e wordmark', (tester) async {
+  testWidgets('cabeçalho flutuante mostra somente a wordmark', (tester) async {
     final store = await _testStore();
     await tester.pumpWidget(RedeCatolicaApp(store: store));
     await tester.pumpAndSettle();
 
     expect(find.byType(FloatingHeader), findsOneWidget);
-    expect(find.byType(RedeCatolicaLogo), findsOneWidget);
+    expect(find.byType(RedeCatolicaLogo), findsNothing);
     expect(find.byType(RedeCatolicaWordmark), findsOneWidget);
   });
 
