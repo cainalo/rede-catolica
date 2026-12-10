@@ -129,7 +129,7 @@ const List<ChurchDocument> churchDocuments = [
   ChurchDocument(
     id: 'evangelii-gaudium',
     title: 'Evangelii Gaudium — A Alegria do Evangelho',
-    kind: 'Encíclica',
+    kind: 'Exortação apostólica',
     year: 2013,
     summary: [
       'Exortação apostólica do Papa Francisco, de 2013, sobre o anúncio do Evangelho no mundo atual. É o documento programático de seu pontificado: uma Igreja "em saída", missionária, que vai ao encontro das periferias.',
@@ -233,6 +233,45 @@ const List<ChurchDocument> churchDocuments = [
         text:
             'O trabalho não é uma vergonha, mas uma honra, para o homem, porque lhe fornece um meio honesto de sustentar a vida.',
         reference: 'RN 27 (paráfrase fiel do §27)',
+      ),
+    ],
+  ),
+
+  ChurchDocument(
+    id: 'verbum-domini',
+    title: 'Verbum Domini — A Palavra do Senhor',
+    kind: 'Exortação apostólica',
+    year: 2010,
+    summary: [
+      'Exortação apostólica pós-sinodal de Bento XVI sobre a Palavra de Deus na vida e na missão da Igreja. O texto parte da convicção de que Deus fala e entra em diálogo com a humanidade; essa Palavra chega à sua plenitude em Jesus Cristo, Verbo feito carne.',
+      'O documento percorre a relação entre Escritura, Tradição e Magistério, a inspiração e a interpretação bíblicas, a liturgia como lugar privilegiado da Palavra e a importância da lectio divina. A Bíblia não é separada da comunidade que a recebeu, conservou e proclama.',
+      'Na missão, a Palavra deve ser anunciada, celebrada e testemunhada. A leitura orante conduz da escuta à conversão e à caridade, e a evangelização nasce do encontro com Cristo, centro de toda a Escritura.',
+    ],
+    excerpts: [
+      Quote(
+        text: 'O cristianismo não é uma «religião do Livro»: o cristianismo é a «religião da Palavra de Deus».',
+        reference: 'VD 7',
+      ),
+      Quote(
+        text: 'A interpretação da Sagrada Escritura exige a participação de toda a Igreja.',
+        reference: 'VD 29 (síntese)',
+      ),
+    ],
+  ),
+  ChurchDocument(
+    id: 'divino-afflante-spiritu',
+    title: 'Divino Afflante Spiritu — Sobre os estudos bíblicos',
+    kind: 'Encíclica',
+    year: 1943,
+    summary: [
+      'Encíclica de Pio XII que incentivou o estudo científico e teológico da Sagrada Escritura. O Papa recorda que a investigação dos textos originais, das línguas bíblicas e dos gêneros literários serve à compreensão mais profunda da Palavra inspirada.',
+      'O documento não opõe fé e pesquisa: pede que os estudiosos trabalhem com rigor, oração e comunhão eclesial. Compreender o que o autor humano quis comunicar, segundo o contexto e a forma literária, é caminho para reconhecer o que Deus quis revelar por meio dele.',
+      'A encíclica é um marco na história da exegese católica e prepara o terreno para a reflexão do Concílio Vaticano II, especialmente a Dei Verbum.',
+    ],
+    excerpts: [
+      Quote(
+        text: 'O intérprete deve procurar com todo o cuidado o sentido literal das palavras.',
+        reference: 'Divino Afflante Spiritu (síntese do ensinamento)',
       ),
     ],
   ),
