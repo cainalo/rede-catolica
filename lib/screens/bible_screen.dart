@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../data/bible_canon.dart';
 import '../data/bible_text.dart';
@@ -30,18 +29,6 @@ class BibleScreen extends StatefulWidget {
 
 class _BibleScreenState extends State<BibleScreen> {
   String _query = '';
-
-  Future<void> _openExternal(String url) async {
-    final opened = await launchUrl(
-      Uri.parse(url),
-      mode: LaunchMode.externalApplication,
-    );
-    if (!opened && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Não foi possível abrir o endereço.')),
-      );
-    }
-  }
 
   void _openRandomReading({required bool gospelOnly}) {
     final gospelIds = const {'mat', 'mrk', 'luk', 'jhn'};
@@ -344,19 +331,60 @@ class _BibleScreenState extends State<BibleScreen> {
         const Padding(
           padding: EdgeInsets.fromLTRB(24, 0, 24, 8),
           child: Text(
-            '73 livros do cânone católico com texto integral offline. A tradução atual é a Bíblia Portuguesa Mundial (BPM), de domínio público, mas a própria fonte a identifica como rascunho em revisão. A tradução oficial da CNBB é indicada para consulta; o texto integral não foi incorporado por não haver licença de redistribuição confirmada.',
+            '73 livros do cânone católico, com texto bíblico armazenado no aplicativo para leitura offline. Edição incluída: Bíblia Portuguesa Mundial (BPM), tradução de domínio público em revisão.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, height: 1.55, color: AppTheme.muted),
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-          child: OutlinedButton.icon(
-            onPressed: () => _openExternal(
-              'https://www.edicoescnbb.com.br/biblia-sagrada-traducao-oficial-6-edicao',
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppTheme.wine,
+              borderRadius: BorderRadius.circular(22),
             ),
-            icon: const Icon(Icons.open_in_new, size: 17),
-            label: const Text('Conhecer a Bíblia — Tradução Oficial da CNBB'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'OS QUATRO EVANGELHOS',
+                  style: TextStyle(
+                    color: AppTheme.goldSoft,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                const Text(
+                  'Quatro testemunhos, um só Cristo.',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontFamily: 'Georgia',
+                    fontSize: 19,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 7,
+                  runSpacing: 7,
+                  children: [
+                    for (final id in ['mat', 'mrk', 'luk', 'jhn'])
+                      ActionChip(
+                        label: Text(bibleBookById(id).name),
+                        backgroundColor: AppTheme.card,
+                        labelStyle: const TextStyle(
+                          color: AppTheme.wine,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        onPressed: () => _openChapterPicker(bibleBookById(id)),
+                      ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
         Padding(
