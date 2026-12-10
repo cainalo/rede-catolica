@@ -565,7 +565,7 @@ class _TodayScreenState extends State<TodayScreen> {
           ),
           const SizedBox(height: 9),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               for (var i = 0; i < routines.length; i++) ...[
                 if (i > 0) const SizedBox(width: 8),
