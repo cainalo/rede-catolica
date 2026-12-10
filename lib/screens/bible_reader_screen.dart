@@ -220,6 +220,17 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
               32,
             ),
             children: [
+              const Text(
+                'LEITURA BÍBLICA',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppTheme.goldDeep,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.8,
+                ),
+              ),
+              const SizedBox(height: 8),
               Text(
                 '${widget.book.name} ${widget.chapter}',
                 textAlign: TextAlign.center,
@@ -232,9 +243,9 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 child: Container(
                   height: 2,
                   width: 48,
-                  decoration: const BoxDecoration(
-                    gradient: AppTheme.goldGradient,
-                    borderRadius: BorderRadius.all(Radius.circular(1)),
+                  decoration: BoxDecoration(
+                    color: AppTheme.gold,
+                    borderRadius: BorderRadius.circular(1),
                   ),
                 ),
               ),
@@ -253,15 +264,21 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 )
               else
                 for (final verse in chapter.verses)
-                  _VerseTile(
-                    verse: verse,
-                    fontScale: _fontScale,
-                    nightMode: _nightMode,
-                    bookmarked: _bookmarks.contains(_verseKey(verse.number)),
-                    highlighted:
-                        _highlights.contains(_verseKey(verse.number)),
-                    note: _notes[_verseKey(verse.number)],
-                    onTap: () => _verseActions(verse),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 760),
+                      child: _VerseTile(
+                        verse: verse,
+                        fontScale: _fontScale,
+                        nightMode: _nightMode,
+                        bookmarked:
+                            _bookmarks.contains(_verseKey(verse.number)),
+                        highlighted:
+                            _highlights.contains(_verseKey(verse.number)),
+                        note: _notes[_verseKey(verse.number)],
+                        onTap: () => _verseActions(verse),
+                      ),
+                    ),
                   ),
               const SizedBox(height: 24),
               Row(
@@ -351,13 +368,13 @@ class _VerseTile extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 4),
-        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
         decoration: BoxDecoration(
           color: highlighted
               ? AppTheme.gold.withValues(alpha: nightMode ? 0.3 : 0.25)
               : null,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(11),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -368,7 +385,7 @@ class _VerseTile extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'Georgia',
                   fontSize: 17 * fontScale,
-                  height: 1.7,
+                  height: 1.82,
                   color: textColor,
                 ),
                 children: [

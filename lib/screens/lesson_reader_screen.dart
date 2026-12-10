@@ -89,13 +89,13 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
             ),
             children: [
               Text(
-                widget.track.title,
+                widget.track.title.toUpperCase(),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: AppTheme.goldDeep,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 2,
-                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.6,
+                  fontSize: 10.5,
                 ),
               ),
               const SizedBox(height: 8),
@@ -109,9 +109,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                 child: Container(
                   height: 2,
                   width: 48,
-                  decoration: const BoxDecoration(
-                    gradient: AppTheme.goldGradient,
-                    borderRadius: BorderRadius.all(Radius.circular(1)),
+                  decoration: BoxDecoration(
+                    color: AppTheme.gold,
+                    borderRadius: BorderRadius.circular(1),
                   ),
                 ),
               ),
@@ -123,12 +123,21 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
               ),
               const SizedBox(height: 24),
               for (var i = 0; i < lesson.body.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: Text(
-                    lesson.body[i],
-                    textAlign: TextAlign.justify,
-                    style: const TextStyle(fontSize: 16, height: 1.65),
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 720),
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Text(
+                        lesson.body[i],
+                        textAlign: TextAlign.justify,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          height: 1.72,
+                          color: AppTheme.ink,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               if (lesson.quotes.isNotEmpty) ...[
@@ -144,8 +153,19 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                     margin: const EdgeInsets.only(bottom: 12),
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: AppTheme.crimson,
-                      borderRadius: BorderRadius.circular(16),
+                      color: AppTheme.wine,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: AppTheme.gold.withValues(alpha: 0.38),
+                        width: 0.9,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.wine.withValues(alpha: 0.12),
+                          blurRadius: 16,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
                     ),
                     child: Column(
                       children: [
@@ -154,7 +174,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontFamily: 'Georgia',
-                            fontSize: 17,
+                            fontSize: 18,
                             fontStyle: FontStyle.italic,
                             color: Colors.white,
                             height: 1.5,

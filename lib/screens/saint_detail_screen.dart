@@ -68,29 +68,15 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                   tag: 'saint-${saint.id}',
                   child: Material(
                     color: Colors.transparent,
-                    child: Stack(
-                      children: [
-                        ParallaxImage(
-                          controller: _scrollController,
-                          image: saint.image,
-                          height: 320,
-                        ),
-                        Container(
-                          height: 320,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Colors.transparent,
-                                AppTheme.paper.withValues(alpha: 0.0),
-                                AppTheme.paper,
-                              ],
-                              stops: const [0.55, 0.85, 1.0],
-                            ),
-                          ),
-                        ),
-                      ],
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.vertical(
+                        bottom: Radius.circular(26),
+                      ),
+                      child: ParallaxImage(
+                        controller: _scrollController,
+                        image: saint.image,
+                        height: 320,
+                      ),
                     ),
                   ),
                 ),
@@ -117,14 +103,27 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                         ),
                       ),
                       const SizedBox(height: 10),
-                      Text(
-                        saint.category,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: AppTheme.goldDeep,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.5,
-                          fontSize: 12,
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 13,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppTheme.cream,
+                          borderRadius: BorderRadius.circular(30),
+                          border: Border.all(
+                            color: AppTheme.gold.withValues(alpha: 0.45),
+                          ),
+                        ),
+                        child: Text(
+                          saint.category.toUpperCase(),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: AppTheme.goldDeep,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.3,
+                            fontSize: 10.5,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -145,14 +144,19 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                       for (final paragraph in paragraphs)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 14),
-                          child: Text(
-                            paragraph,
-                            textAlign: TextAlign.justify,
-                            style: const TextStyle(
-                              fontFamily: 'Georgia',
-                              fontSize: 17,
-                              height: 1.7,
-                              color: AppTheme.ink,
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 720),
+                              child: Text(
+                                paragraph,
+                                textAlign: TextAlign.justify,
+                                style: const TextStyle(
+                                  fontFamily: 'Georgia',
+                                  fontSize: 16.5,
+                                  height: 1.78,
+                                  color: AppTheme.ink,
+                                ),
+                              ),
                             ),
                           ),
                         ),

@@ -145,7 +145,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     RedeCatolicaWordmark(fontSize: 24),
                     SizedBox(height: 4),
                     Text(
-                      'Estudo e oração',
+                      'Liturgia · Palavra · Oração',
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 13,

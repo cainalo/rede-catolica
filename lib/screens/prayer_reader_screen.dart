@@ -58,6 +58,17 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
               32,
             ),
             children: [
+              const Text(
+                'ORAÇÃO DA IGREJA',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppTheme.goldDeep,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.8,
+                ),
+              ),
+              const SizedBox(height: 8),
               Text(
                 prayer.title,
                 textAlign: TextAlign.center,
@@ -68,9 +79,9 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                 child: Container(
                   height: 2,
                   width: 48,
-                  decoration: const BoxDecoration(
-                    gradient: AppTheme.goldGradient,
-                    borderRadius: BorderRadius.all(Radius.circular(1)),
+                  decoration: BoxDecoration(
+                    color: AppTheme.gold,
+                    borderRadius: BorderRadius.circular(1),
                   ),
                 ),
               ),
@@ -130,20 +141,47 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                 ),
                 const SizedBox(height: 16),
               ],
-              for (final paragraph in paragraphs)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: Text(
-                    paragraph,
-                    textAlign: TextAlign.justify,
-                    style: const TextStyle(
-                      fontFamily: 'Georgia',
-                      fontSize: 17,
-                      height: 1.7,
-                      color: AppTheme.ink,
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 700),
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(22, 24, 22, 10),
+                    decoration: BoxDecoration(
+                      color: AppTheme.card,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: AppTheme.border,
+                        width: 0.9,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.wine.withValues(alpha: 0.05),
+                          blurRadius: 16,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        for (final paragraph in paragraphs)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 14),
+                            child: Text(
+                              paragraph,
+                              textAlign: TextAlign.justify,
+                              style: const TextStyle(
+                                fontFamily: 'Georgia',
+                                fontSize: 17,
+                                height: 1.78,
+                                color: AppTheme.ink,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),
+              ),
             ],
           ),
           FloatingHeader(

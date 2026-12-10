@@ -103,6 +103,6 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   web:
     generate: true
-    image_path: "assets/images/logo.png"
+    image_path: "assets/brand/rede-catolica-app-icon.png"
     background_color: "#6E1423"
     theme_color: "#6E1423"
