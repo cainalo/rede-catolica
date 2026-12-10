@@ -104,3 +104,15 @@ BibleBook bibleBookById(String id) {
 final List<String> bibleTextCoverage = List.unmodifiable(
   bibleChapters.map((chapter) => '${chapter.bookId}:${chapter.chapter}'),
 );
+
+/// Palavras dos santos sobre a Escritura (citações certas e atribuídas).
+const List<Quote> saintsOnScripture = [
+  Quote(
+    text: 'Ignorar as Escrituras é ignorar a Cristo.',
+    reference: 'São Jerônimo, Prólogo ao Comentário sobre Isaías',
+  ),
+  Quote(
+    text: 'Tarde te amei, ó Beleza tão antiga e tão nova, tarde te amei!',
+    reference: 'Santo Agostinho, Confissões, X, 27',
+  ),
+];
