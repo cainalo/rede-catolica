@@ -1,4 +1,7 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/bible_canon.dart';
 import '../data/bible_text.dart';
@@ -31,6 +34,203 @@ class BibleScreen extends StatefulWidget {
 class _BibleScreenState extends State<BibleScreen> {
   String _query = '';
 
+  Future<void> _openExternal(String url) async {
+    final opened = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Não foi possível abrir o endereço.')),
+      );
+    }
+  }
+
+  void _openRandomReading({required bool gospelOnly}) {
+    final gospelIds = const {'mat', 'mrk', 'luk', 'jhn'};
+    final pool = bibleChapters
+        .where((chapter) => !gospelOnly || gospelIds.contains(chapter.bookId))
+        .toList();
+    if (pool.isEmpty) return;
+    final chapter = pool[Random().nextInt(pool.length)];
+    final book = bibleBookById(chapter.bookId);
+    _openChapter(book, chapter.chapter);
+  }
+
+  BibleChapter? _chapterData(String bookId, int chapterNumber) {
+    for (final chapter in bibleChapters) {
+      if (chapter.bookId == bookId && chapter.chapter == chapterNumber) {
+        return chapter;
+      }
+    }
+    return null;
+  }
+
+  int _verseCount(String bookId, int chapterNumber) {
+    final chapter = _chapterData(bookId, chapterNumber);
+    if (chapter == null || chapter.verses.isEmpty) return 1;
+    return chapter.verses.fold<int>(
+      1,
+      (maxVerse, verse) =>
+          maxVerse > (verse.endNumber ?? verse.number)
+              ? maxVerse
+              : (verse.endNumber ?? verse.number),
+    );
+  }
+
+  void _openPassagePicker() {
+    BibleBook selectedBook = bibleBookById('mat');
+    var selectedChapter = 1;
+    var startVerse = 1;
+    var endVerse = _verseCount(selectedBook.id, selectedChapter);
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppTheme.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, setModalState) {
+          final chapterCount = selectedBook.chapters;
+          final verseCount = _verseCount(selectedBook.id, selectedChapter);
+          final verseChoices = List<int>.generate(verseCount, (index) => index + 1);
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                20,
+                22,
+                20,
+                20 + MediaQuery.of(context).viewInsets.bottom,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'Escolher trecho bíblico',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Georgia',
+                      fontSize: 22,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Selecione o livro, o capítulo e o intervalo de versículos.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppTheme.muted, height: 1.5),
+                  ),
+                  const SizedBox(height: 18),
+                  DropdownButtonFormField<String>(
+                    value: selectedBook.id,
+                    isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'Livro'),
+                    items: [
+                      for (final book in bibleCanon)
+                        DropdownMenuItem(
+                          value: book.id,
+                          child: Text(book.name),
+                        ),
+                    ],
+                    onChanged: (id) {
+                      if (id == null) return;
+                      setModalState(() {
+                        selectedBook = bibleBookById(id);
+                        selectedChapter = 1;
+                        startVerse = 1;
+                        endVerse = _verseCount(selectedBook.id, selectedChapter);
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<int>(
+                    value: selectedChapter,
+                    isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'Capítulo'),
+                    items: [
+                      for (var chapter = 1; chapter <= chapterCount; chapter++)
+                        DropdownMenuItem(
+                          value: chapter,
+                          child: Text('Capítulo $chapter'),
+                        ),
+                    ],
+                    onChanged: (value) {
+                      if (value == null) return;
+                      setModalState(() {
+                        selectedChapter = value;
+                        startVerse = 1;
+                        endVerse = _verseCount(selectedBook.id, selectedChapter);
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DropdownButtonFormField<int>(
+                          value: startVerse,
+                          isExpanded: true,
+                          decoration: const InputDecoration(labelText: 'Do versículo'),
+                          items: [
+                            for (final verse in verseChoices)
+                              DropdownMenuItem(value: verse, child: Text('$verse')),
+                          ],
+                          onChanged: (value) {
+                            if (value == null) return;
+                            setModalState(() {
+                              startVerse = value;
+                              if (endVerse < startVerse) endVerse = startVerse;
+                            });
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: DropdownButtonFormField<int>(
+                          value: endVerse,
+                          isExpanded: true,
+                          decoration: const InputDecoration(labelText: 'Até o versículo'),
+                          items: [
+                            for (final verse in verseChoices.where((v) => v >= startVerse))
+                              DropdownMenuItem(value: verse, child: Text('$verse')),
+                          ],
+                          onChanged: (value) {
+                            if (value != null) setModalState(() => endVerse = value);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                  FilledButton.icon(
+                    onPressed: () {
+                      final book = selectedBook;
+                      final chapter = selectedChapter;
+                      final first = startVerse;
+                      final last = endVerse;
+                      Navigator.of(sheetContext).pop();
+                      _openChapter(
+                        book,
+                        chapter,
+                        startVerse: first,
+                        endVerse: last,
+                      );
+                    },
+                    icon: const Icon(Icons.menu_book),
+                    label: const Text('Abrir este trecho'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   List<BibleChapter> _searchResults() {
     final q = _query.trim().toLowerCase();
     if (q.isEmpty) return const [];
@@ -42,13 +242,20 @@ class _BibleScreenState extends State<BibleScreen> {
   BibleBook _bookOf(BibleChapter chapter) =>
       bibleBookById(chapter.bookId);
 
-  void _openChapter(BibleBook book, int chapter) {
+  void _openChapter(
+    BibleBook book,
+    int chapter, {
+    int? startVerse,
+    int? endVerse,
+  }) {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => BibleReaderScreen(
           store: widget.store,
           book: book,
           chapter: chapter,
+          startVerse: startVerse,
+          endVerse: endVerse,
         ),
       ),
     );
@@ -138,11 +345,52 @@ class _BibleScreenState extends State<BibleScreen> {
       children: [
         const SectionTitle(title: 'Bíblia'),
         const Padding(
-          padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
+          padding: EdgeInsets.fromLTRB(24, 0, 24, 8),
           child: Text(
-            '73 livros do cânone católico, com texto integral offline. Tradução: Bíblia Portuguesa Mundial (BPM), declarada em domínio público pela eBible.org. A fonte identifica a edição como rascunho ainda em revisão.',
+            '73 livros do cânone católico, com texto integral offline. A tradução atual é a Bíblia Portuguesa Mundial (BPM), de domínio público; a própria fonte a identifica como rascunho em revisão.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 14, height: 1.6, color: AppTheme.muted),
+            style: TextStyle(fontSize: 13, height: 1.55, color: AppTheme.muted),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: OutlinedButton.icon(
+            onPressed: () => _openExternal(
+              'https://www.edicoescnbb.com.br/biblia-sagrada-traducao-oficial-6-edicao',
+            ),
+            icon: const Icon(Icons.open_in_new, size: 17),
+            label: const Text('Conhecer a Bíblia — Tradução Oficial da CNBB'),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Card(
+            margin: EdgeInsets.zero,
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  ActionChip(
+                    avatar: const Icon(Icons.tune, size: 17),
+                    label: const Text('Escolher trecho'),
+                    onPressed: _openPassagePicker,
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.auto_awesome, size: 17),
+                    label: const Text('Evangelho ao acaso'),
+                    onPressed: () => _openRandomReading(gospelOnly: true),
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.shuffle, size: 17),
+                    label: const Text('Leitura ao acaso'),
+                    onPressed: () => _openRandomReading(gospelOnly: false),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
         Padding(
