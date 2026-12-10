@@ -3,12 +3,19 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'logo.dart';
 
-/// Cabeçalho translúcido com a marca centralizada e ações equilibradas.
+/// Cabeçalho composto por três superfícies independentes:
+/// a assinatura visual no centro e as ações nas extremidades.
 class FloatingHeader extends StatelessWidget {
-  const FloatingHeader({super.key, this.leading, this.trailing});
+  const FloatingHeader({
+    super.key,
+    this.leading,
+    this.trailing,
+    this.visible = true,
+  });
 
   final Widget? leading;
   final Widget? trailing;
+  final bool visible;
 
   static const double height = 58;
   static const double topPadding = 112;
@@ -21,45 +28,64 @@ class FloatingHeader extends StatelessWidget {
       right: 16,
       child: SafeArea(
         bottom: false,
-        child: Container(
+        child: SizedBox(
           height: height,
-          padding: const EdgeInsets.symmetric(horizontal: 7),
-          decoration: BoxDecoration(
-            color: AppTheme.card.withValues(alpha: 0.93),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: AppTheme.gold.withValues(alpha: 0.32),
-              width: 0.9,
+          child: AnimatedSlide(
+            offset: visible ? Offset.zero : const Offset(0, -1.25),
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+            child: AnimatedOpacity(
+              opacity: visible ? 1 : 0,
+              duration: const Duration(milliseconds: 180),
+              child: IgnorePointer(
+                ignoring: !visible,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: AppTheme.card.withValues(alpha: 0.96),
+                        borderRadius: BorderRadius.circular(17),
+                        border: Border.all(
+                          color: AppTheme.gold.withValues(alpha: 0.34),
+                          width: 0.9,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppTheme.wine.withValues(alpha: 0.10),
+                            blurRadius: 16,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 7,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            RedeCatolicaLogo(size: 32),
+                            SizedBox(width: 8),
+                            RedeCatolicaWordmark(
+                              fontSize: 17,
+                              color: AppTheme.wine,
+                              accent: AppTheme.goldDeep,
+                              showRule: false,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (leading != null)
+                      Positioned(left: 0, top: 9, child: leading!),
+                    if (trailing != null)
+                      Positioned(right: 0, top: 9, child: trailing!),
+                  ],
+                ),
+              ),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppTheme.wine.withValues(alpha: 0.09),
-                blurRadius: 18,
-                offset: const Offset(0, 5),
-              ),
-            ],
-          ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const RedeCatolicaLogo(size: 34),
-                  const SizedBox(width: 9),
-                  const RedeCatolicaWordmark(
-                    fontSize: 18,
-                    color: AppTheme.wine,
-                    accent: AppTheme.goldDeep,
-                    showRule: false,
-                  ),
-                ],
-              ),
-              if (leading != null)
-                Positioned(left: 0, child: leading!),
-              if (trailing != null)
-                Positioned(right: 0, child: trailing!),
-            ],
           ),
         ),
       ),
@@ -67,7 +93,7 @@ class FloatingHeader extends StatelessWidget {
   }
 }
 
-/// Ação circular consistente com o cabeçalho flutuante.
+/// Ação circular consistente com as superfícies flutuantes do cabeçalho.
 class FloatingHeaderButton extends StatelessWidget {
   const FloatingHeaderButton({
     super.key,
@@ -92,11 +118,16 @@ class FloatingHeaderButton extends StatelessWidget {
         minimumSize: const Size(40, 40),
         maximumSize: const Size(40, 40),
         padding: EdgeInsets.zero,
-        backgroundColor: AppTheme.cream,
-        side: const BorderSide(color: AppTheme.border, width: 0.8),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(13),
+        backgroundColor: AppTheme.card.withValues(alpha: 0.96),
+        side: BorderSide(
+          color: AppTheme.gold.withValues(alpha: 0.34),
+          width: 0.9,
         ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+        elevation: 3,
+        shadowColor: AppTheme.wine.withValues(alpha: 0.10),
       ),
     );
   }
