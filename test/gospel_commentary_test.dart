@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../lib/data/gospel_commentary.dart';
+import 'package:rede_catolica/data/gospel_commentary.dart';
 
 void main() {
   test('há comentários internos para os quatro Evangelhos', () {
