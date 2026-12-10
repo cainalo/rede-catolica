@@ -1,145 +1,58 @@
 # Rede Católica
 
-Aplicativo católico geral: **calendário litúrgico, Bíblia, estudo,
-oração e santos** — em um só lugar, com visual sóbrio e minimalista,
-em vermelho e dourado, cores da tradição da Igreja.
+Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, estudar a fé, rezar e conhecer os santos. O aplicativo é desenvolvido em Flutter para Android e Web, com conteúdo e imagens armazenados localmente.
 
-> **Versão 1.3.0** — Bíblia católica offline, leitura por trechos, recursos
-> patrísticos, referências da liturgia diária e uma rotina simples de oração.
-> O conteúdo bíblico local funciona offline; a consulta diária da liturgia e
-> os documentos externos dependem de conexão.
+> **Versão 1.4.0** — nova identidade visual, navegação flutuante refinada, comentários bíblicos internos e remoção das consultas externas durante o uso.
 
-## Visão
+## Funcionalidades
 
-Criar um espaço digital sóbrio e acolhedor para a vida de fé: saber o
-que a Igreja celebra hoje, ler a Palavra, estudar a fé, rezar e
-conhecer os santos — sem o ruído das redes sociais comuns.
-
-## Funcionalidades (v1.2)
-
-- **Hoje** — tempo e cor litúrgicos, leituras e referências da Missa
-  carregadas diariamente, acesso ao lecionário oficial das Edições CNBB,
-  santo do dia quando consta no catálogo local (com consulta externa como
-  alternativa), jejum e abstinência, hora de oração, rotina com Pai-Nosso,
-  Angelus e Credo, leituras aleatórias e "continuar de onde parei".
-  O calendário local continua limitado ao ano de 2026 nesta versão.
-- **Bíblia** — texto integral offline dos 73 livros do cânone católico,
-  incluindo os sete deuterocanônicos. Ester e Daniel usam as formas
-  gregas que contêm os acréscimos recebidos no cânone católico. Leitor
-  com marcadores, destaques, anotações, tamanho de fonte, modo noturno,
-  compartilhamento e busca em todo o corpus. Tradução: Bíblia Portuguesa
-  Mundial (BPM), declarada em domínio público pela eBible.org; a própria
-  fonte identifica a edição usada como rascunho ainda em revisão.
-- **Estudo** — 4 módulos, 20 lições (O Caminho Neocatecumenal, O Credo
-  e os Sacramentos, Os Mandamentos e a vida moral, Maria, Mãe da
-  Igreja), com citações com referência e progresso salvo no aparelho.
-  Inclui a seção **Documentos da Igreja** (Catecismo, Vaticano II e
-  encíclicas, com resumos fiéis e trechos com referência exata).
-- **Oração** — oração do dia (gira com o dia da semana), terço completo
-  (4 conjuntos, 20 mistérios), 16 orações clássicas — 14 com a versão
-  oficial em latim ao lado do português —, novena ao Espírito Santo,
-  guia da Liturgia das Horas, exame de consciência e guia de confissão,
-  contador do terço e intenções de oração.
-- **Evangelhos e tradição** — o leitor dos quatro Evangelhos oferece acesso
-  à *Catena Aurea*, de São Tomás de Aquino, com comentários dos Padres da
-  Igreja por passagem, além dos documentos *Dei Verbum* e *Verbum Domini*.
-  A tradução portuguesa da Catena disponível online ainda está em revisão e
-  cobre apenas parte de Marcos, Lucas e João; o aplicativo informa essa
-  limitação e não reproduz textos de terceiros sem licença.
-- **Santos** — 32 santos com retrato, festa litúrgica e biografia
-  completa, busca por nome e filtro por mês da festa.
-- **Busca global** — orações (português e latim), santos, lições e
-  documentos, a partir do cabeçalho flutuante.
-- **Perfil** — nome, progresso de estudo, estatísticas e favoritos
-  (lições, orações e santos). Abre pelo botão do cabeçalho.
+- **Hoje** — destaque visual do tempo litúrgico, calendário local, jejum e abstinência quando previstos, santo do dia somente quando existe biografia no catálogo local, referências bíblicas conhecidas e rotina de oração.
+- **Bíblia** — os 73 livros do cânone católico, incluindo os sete deuterocanônicos, com texto local da Bíblia Portuguesa Mundial (BPM), leitura por livro/capítulo/intervalo, busca, favoritos, destaques, anotações, ajuste de fonte, modo noturno e sorteio de leituras.
+- **Evangelhos** — acesso direto a Mateus, Marcos, Lucas e João; comentários originais integrados para perícopes selecionadas dos quatro Evangelhos, com referências ao Catecismo e ao Magistério. As notas aparecem somente quando correspondem ao capítulo e ao intervalo aberto.
+- **Estudo e documentos** — módulos catequéticos, sínteses e trechos selecionados do Catecismo, do Concílio Vaticano II e de documentos pontifícios, todos guardados no aplicativo.
+- **Oração** — orações clássicas, terço, novenas, Liturgia das Horas, exame de consciência, guia de confissão e intenções pessoais.
+- **Santos** — catálogo local com biografias e datas litúrgicas.
+- **Busca global e perfil** — pesquisa no conteúdo local, progresso, estatísticas e favoritos.
 
 ## Identidade visual
 
-A identidade combina **bordô, ouro antigo e marfim**, com títulos
-serifados e componentes de leitura discretos. A nova marca usa um arco
-arquitetônico que envolve a cruz e um livro aberto — uma referência
-visual à Igreja, à Palavra e à formação cristã, sem ornamentos
-excessivos.
+A identidade combina bordô, ouro antigo, marfim e acentos verdes, azuis e terracota. Títulos serifados, cartões editoriais, imagens locais, cores chapadas e superfícies arredondadas organizam a leitura.
+
+O cabeçalho mostra somente a wordmark **Rede Católica**; os botões laterais recolhem durante a rolagem, enquanto a assinatura tipográfica permanece em uma pequena superfície translúcida. A navegação inferior usa uma cápsula de cantos integralmente arredondados e fundo semitransparente. O símbolo gráfico é reservado ao ícone de instalação.
 
 - Símbolo vetorial: `assets/brand/rede-catolica-symbol.svg`
 - Wordmark vetorial: `assets/brand/rede-catolica-wordmark.svg`
 - Assinatura completa: `assets/brand/rede-catolica-lockup.svg`
 - Ícone de instalação: `assets/brand/rede-catolica-app-icon.png`
 
-A interface segue uma composição editorial: hierarquia tipográfica
-clara, cartões com cantos consistentes, superfícies em cores chapadas,
-ações centralizadas e navegação inferior de cinco áreas com largura
-igual. A paleta principal é bordô (`#6E1423`), ouro (`#C9A227`),
-marfim (`#FAF6EC`) e tinta quente (`#1E1410`).
+## Conteúdo e funcionamento offline
 
-## Texto bíblico e proveniência
+O texto bíblico é gerado a partir de um pacote USFM arquivado no repositório. A edição é a Bíblia Portuguesa Mundial (BPM), de domínio público, mas a própria fonte a identifica como tradução em revisão. Ela não é apresentada como tradução oficial aprovada pela Igreja.
 
-O corpus é gerado a partir do pacote USFM da Bíblia Portuguesa Mundial
-(BPM), publicado pela eBible.org e identificado como domínio público.
-A edição-fonte de 19/08/2026 está marcada pela própria fonte como
-rascunho em revisão; por isso o aplicativo informa essa condição ao
-leitor, sem apresentar a tradução como edição oficial aprovada pela
-Igreja.
+Os comentários bíblicos são textos de síntese próprios, relacionados a passagens específicas e acompanhados de referências doutrinais. Não são apresentados como citações literais dos Padres ou dos Papas, nem como reprodução integral da *Catena Aurea*. A biblioteca atual cobre perícopes selecionadas dos quatro Evangelhos; a cobertura versículo por versículo ainda precisa ser ampliada.
 
-- Fonte: https://ebible.org/details.php?id=porbrbsl
-- Pacote: https://ebible.org/Scriptures/porbrbsl_usfm.zip
-- Revisão fixada: 19/08/2026
-- SHA-256 do pacote: `52eae6cc562494ac9d68e618e271ff764628dec34017cc2a4f37fd446f3e66bd`
-- Arquivo arquivado no repositório: `assets/source/porbrbsl_usfm_2026-08-19.zip`
-- Gerador reproduzível: `scripts/generate_bible_text.py`
-- Saída gerada: `lib/data/bible_text_generated.dart` (não editar manualmente)
+A área de documentos contém sínteses e excertos selecionados. Não se apresenta como texto integral dos documentos quando o conteúdo completo não está incorporado.
 
-O gerador confere a assinatura SHA-256 e o tamanho do pacote, valida os
-81 arquivos USFM da fonte, seleciona exatamente os 73 livros do cânone
-do aplicativo, preserva intervalos de versículos e não promove notas
-editoriais a texto bíblico. O texto é embarcado no app, sem depender de
-internet durante a leitura.
+**O aplicativo não consulta serviços externos durante o uso.** Não há chamadas HTTP, abertura de páginas externas ou links externos na interface. A permissão Android de Internet foi removida. O conteúdo disponível, o calendário, as orações e as imagens são locais. Quando uma referência ou biografia não existe no acervo interno, ela não é substituída por uma consulta externa.
 
-## Tradução bíblica e fontes de comentário
+## Limitações atuais
 
-A CNBB publicou uma tradução oficial da Bíblia para referência da Igreja
-no Brasil, traduzida dos textos hebraicos, aramaicos e gregos em diálogo
-com a Nova Vulgata. Ela é apresentada no aplicativo como edição de
-referência para consulta. Como não foi identificada uma licença pública
-que permita redistribuir o texto integral da edição, o corpus offline
-permanece na BPM, sempre marcada como tradução em revisão.
-
-- Bíblia oficial da CNBB: https://www.edicoescnbb.com.br/biblia-sagrada-traducao-oficial-6-edicao
-- Apresentação da tradução oficial pela CNBB:
-  https://www.cnbb.org.br/cnbb-lanca-nova-edicao-da-biblia-sagrada/
-- Bíblia Portuguesa Mundial / eBible: https://ebible.org/details.php?id=porbrbsl
-
-A seção de comentário dos Evangelhos encaminha à *Catena Aurea*, compilada
-por São Tomás de Aquino a partir de mais de oitenta autores patrísticos.
-A tradução portuguesa disponível em Santadoutrina está em andamento e em
-revisão; sua cobertura é parcial, especialmente nos Evangelhos de Marcos,
-Lucas e João. Também são oferecidos links para a Constituição *Dei Verbum*,
-do Concílio Vaticano II, e para a exortação *Verbum Domini*, de Bento XVI.
-
-- Catena Aurea: https://santadoutrina.com/catena/
-- *Dei Verbum*: https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_po.html
-- *Verbum Domini*: https://www.vatican.va/content/benedict-xvi/pt/apost_exhortations/documents/hf_ben-xvi_exh_20100930_verbum-domini.html
-
-## Liturgia diária
-
-O painel Hoje consulta referências de leitura por data através da API
-comunitária Dancrf (v2). Essa integração serve como índice de referências,
-não como substituto do lecionário oficial. O usuário pode abrir diretamente
-o serviço *Igreja em Oração*, das Edições CNBB, que disponibiliza leituras,
-cores litúrgicas e antífonas conforme os textos litúrgicos oficiais.
-
-- Documentação da API comunitária: https://github.com/Dancrf/liturgia-diaria
-- Lecionário oficial CNBB: https://liturgiadiaria.edicoescnbb.com.br/app/user/user/UserView.php
+- O calendário litúrgico local ainda contém regras e dados fixados para 2026; a edição anual de 2027 precisa ser preparada e validada.
+- As referências da Missa são apresentadas apenas nos dias em que a base local possui informação conhecida. O Lecionário completo e os textos integrais da liturgia diária ainda não foram incorporados.
+- A tradução oficial da CNBB não foi embutida porque não há licença de redistribuição confirmada para o texto integral.
+- Os comentários dos Evangelhos cobrem perícopes selecionadas, não todos os versículos.
 
 ## Como rodar
 
-Pré-requisitos: Python 3 e Flutter SDK (stable) instalados.
+Pré-requisitos: Python 3 e Flutter SDK (stable).
 
 ```bash
 python3 scripts/generate_bible_text.py
 flutter pub get
 dart run flutter_launcher_icons
-flutter analyze
+dart analyze
 flutter test
 flutter run
 ```
+
+O pipeline Android compila e valida o APK, incluindo identidade do pacote e assinatura fixa para permitir atualizações sobre instalações anteriores.
