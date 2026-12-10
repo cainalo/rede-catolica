@@ -413,77 +413,228 @@ class _TodayScreenState extends State<TodayScreen> {
   }
 
   Widget _readingAndPrayerCard() {
+    const routines = <({
+      String period,
+      String title,
+      String prayerId,
+      IconData icon,
+      Color background,
+      Color foreground,
+    })>[
+      (
+        period: 'MANHÃ',
+        title: 'Pai-Nosso',
+        prayerId: 'pai-nosso',
+        icon: Icons.wb_twilight_rounded,
+        background: Color(0xFFF2E8D8),
+        foreground: Color(0xFF8A6038),
+      ),
+      (
+        period: 'MEIO-DIA',
+        title: 'Angelus',
+        prayerId: 'angelus',
+        icon: Icons.wb_sunny_rounded,
+        background: Color(0xFFE6EEE5),
+        foreground: Color(0xFF41664D),
+      ),
+      (
+        period: 'NOITE',
+        title: 'Credo',
+        prayerId: 'credo',
+        icon: Icons.nights_stay_rounded,
+        background: Color(0xFFECEAF3),
+        foreground: Color(0xFF555C83),
+      ),
+    ];
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              const SectionLabel('PALAVRA E ORAÇÃO'),
-              const SizedBox(height: 7),
-              const Text(
-                'Separe alguns minutos para escutar a Palavra e responder a Deus em oração.',
-                textAlign: TextAlign.center,
-                style: TextStyle(height: 1.5),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: () => _openRandomReading(gospelOnly: true),
-                    icon: const Icon(Icons.auto_stories, size: 17),
-                    label: const Text('Evangelho ao acaso'),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => _openRandomReading(gospelOnly: false),
-                    icon: const Icon(Icons.shuffle, size: 17),
-                    label: const Text('Leitura ao acaso'),
-                  ),
-                ],
-              ),
-              const Divider(height: 24),
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Uma pequena rotina diária',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SectionLabel('PALAVRA E ORAÇÃO'),
+          const SizedBox(height: 9),
+          Container(
+            padding: const EdgeInsets.all(17),
+            decoration: BoxDecoration(
+              color: AppTheme.forest,
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: AppTheme.forest.withValues(alpha: 0.14),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
                 ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: const Icon(
+                        Icons.menu_book_rounded,
+                        color: AppTheme.goldSoft,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Encontre um trecho para meditar',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontFamily: 'Georgia',
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'Abra uma passagem da Bíblia sem sair do aplicativo.',
+                            style: TextStyle(
+                              color: Color(0xFFE0E9E0),
+                              fontSize: 12,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.48),
+                        ),
+                        minimumSize: const Size(0, 40),
+                        padding: const EdgeInsets.symmetric(horizontal: 11),
+                      ),
+                      onPressed: () => _openRandomReading(gospelOnly: true),
+                      icon: const Icon(Icons.auto_stories_rounded, size: 16),
+                      label: const Text('Evangelho ao acaso'),
+                    ),
+                    OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.48),
+                        ),
+                        minimumSize: const Size(0, 40),
+                        padding: const EdgeInsets.symmetric(horizontal: 11),
+                      ),
+                      onPressed: () => _openRandomReading(gospelOnly: false),
+                      icon: const Icon(Icons.shuffle_rounded, size: 16),
+                      label: const Text('Toda a Bíblia'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 3),
+            child: Text(
+              'Uma pausa para rezar',
+              style: TextStyle(
+                fontFamily: 'Georgia',
+                fontSize: 19,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.ink,
               ),
-              const SizedBox(height: 8),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  TextButton(
-                    onPressed: () => _openPrayer('pai-nosso'),
-                    child: const Text('Manhã · Pai-Nosso'),
+            ),
+          ),
+          const SizedBox(height: 9),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < routines.length; i++) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(
+                  child: Material(
+                    color: routines[i].background,
+                    borderRadius: BorderRadius.circular(20),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () => _openPrayer(routines[i].prayerId),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 13,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              routines[i].icon,
+                              color: routines[i].foreground,
+                              size: 22,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              routines[i].period,
+                              maxLines: 1,
+                              softWrap: false,
+                              style: TextStyle(
+                                color: routines[i].foreground,
+                                fontSize: 8.5,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              routines[i].title,
+                              maxLines: 1,
+                              softWrap: false,
+                              style: const TextStyle(
+                                color: AppTheme.ink,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                  TextButton(
-                    onPressed: () => _openPrayer('angelus'),
-                    child: const Text('Meio-dia · Angelus'),
-                  ),
-                  TextButton(
-                    onPressed: () => _openPrayer('credo'),
-                    child: const Text('Noite · Credo'),
-                  ),
-                ],
-              ),
-              TextButton.icon(
-                onPressed: _openPrayerArea,
-                icon: const Icon(Icons.self_improvement, size: 17),
-                label: const Text('Ver todas as orações'),
-              ),
+                ),
+              ],
             ],
           ),
-        ),
+          const SizedBox(height: 4),
+          Align(
+            alignment: Alignment.center,
+            child: TextButton.icon(
+              onPressed: _openPrayerArea,
+              icon: const Icon(Icons.self_improvement_rounded, size: 17),
+              label: const Text('Explorar todas as orações'),
+            ),
+          ),
+        ],
       ),
     );
   }
+
   DateTime _selected = DateTime(2026, DateTime.now().month, DateTime.now().day);
   DateTime _visibleMonth = DateTime(2026, DateTime.now().month, 1);
 
