@@ -1,10 +1,16 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/bible_canon.dart';
+import '../data/bible_text.dart';
 import '../data/liturgical_calendar.dart';
 import '../data/store.dart';
+import '../data/saints_content.dart';
 import '../data/study_content.dart';
 import '../models/models.dart';
+import '../services/daily_liturgy_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_entrance.dart';
 import '../widgets/floating_header.dart';
@@ -12,6 +18,8 @@ import '../widgets/motion.dart';
 import 'bible_reader_screen.dart';
 import 'lesson_reader_screen.dart';
 import 'prayer_reader_screen.dart';
+import 'prayer_screen.dart';
+import 'saint_detail_screen.dart';
 
 /// Tela inicial "Hoje": o dia litúrgico e o calendário de 2026.
 ///
@@ -31,6 +39,295 @@ class TodayScreen extends StatefulWidget {
 }
 
 class _TodayScreenState extends State<TodayScreen> {
+  final DailyLiturgyService _liturgyService = DailyLiturgyService();
+  late Future<DailyLiturgy> _dailyLiturgy;
+
+  @override
+  void initState() {
+    super.initState();
+    _dailyLiturgy = _liturgyService.fetchFor(DateTime.now());
+  }
+
+  @override
+  void dispose() {
+    _liturgyService.close();
+    super.dispose();
+  }
+
+  Future<void> _openExternal(String url) async {
+    final opened = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Não foi possível abrir o endereço.')),
+      );
+    }
+  }
+
+  Saint? _saintFor(DateTime date) {
+    for (final saint in saints) {
+      if (saint.feastMonth == date.month && saint.feastDay == date.day) {
+        return saint;
+      }
+    }
+    return null;
+  }
+
+  void _openSaintOfDay(DateTime date) {
+    final saint = _saintFor(date);
+    if (saint == null) {
+      _openExternal('https://santo.cancaonova.com/');
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => SaintDetailScreen(store: widget.store, saint: saint),
+      ),
+    );
+  }
+
+  void _openPrayer(String prayerId) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PrayerReaderScreen(
+          store: widget.store,
+          prayerId: prayerId,
+        ),
+      ),
+    );
+  }
+
+  void _openPrayerArea() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PrayerScreen(store: widget.store),
+      ),
+    );
+  }
+
+  void _openRandomReading({required bool gospelOnly}) {
+    const gospelIds = {'mat', 'mrk', 'luk', 'jhn'};
+    final choices = bibleChapters
+        .where((chapter) => !gospelOnly || gospelIds.contains(chapter.bookId))
+        .toList();
+    if (choices.isEmpty) return;
+    final chosen = choices[Random().nextInt(choices.length)];
+    final book = _bookById(chosen.bookId);
+    if (book == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => BibleReaderScreen(
+          store: widget.store,
+          book: book,
+          chapter: chosen.chapter,
+        ),
+      ),
+    );
+  }
+
+  Widget _dailyLiturgyCard(LiturgicalDay day) {
+    return FutureBuilder<DailyLiturgy>(
+      future: _dailyLiturgy,
+      builder: (context, snapshot) {
+        final liturgy = snapshot.data;
+        final readings = liturgy?.readings ?? const <DailyReading>[];
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(17),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SectionLabel('LITURGIA DIÁRIA'),
+                  const SizedBox(height: 7),
+                  Text(
+                    liturgy?.celebration ?? day.title,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'Georgia',
+                      fontSize: 19,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (liturgy?.color.isNotEmpty == true)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        'Cor litúrgica: ${liturgy!.color}',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: AppTheme.muted),
+                      ),
+                    ),
+                  const SizedBox(height: 12),
+                  if (snapshot.connectionState == ConnectionState.waiting)
+                    const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(8),
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    )
+                  else if (snapshot.hasError)
+                    Text(
+                      day.readings == null
+                          ? 'Não foi possível consultar as referências agora.'
+                          : 'Referências locais: ${day.readings}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(height: 1.5),
+                    )
+                  else if (readings.isEmpty)
+                    const Text(
+                      'As referências desta celebração não foram retornadas pelo serviço.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(height: 1.5),
+                    )
+                  else
+                    for (final reading in readings)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 92,
+                              child: Text(
+                                reading.label,
+                                style: const TextStyle(
+                                  color: AppTheme.goldDeep,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Text(
+                                reading.reference,
+                                style: const TextStyle(height: 1.4),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () => _openExternal(
+                      'https://liturgiadiaria.edicoescnbb.com.br/app/user/user/UserView.php',
+                    ),
+                    icon: const Icon(Icons.open_in_new, size: 17),
+                    label: const Text('Abrir lecionário oficial da CNBB'),
+                  ),
+                  const Text(
+                    'As referências são consultadas em um serviço comunitário; o texto litúrgico integral e a confirmação ficam no lecionário das Edições CNBB.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppTheme.muted,
+                      fontSize: 11.5,
+                      height: 1.45,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _saintOfDayCard(DateTime date) {
+    final saint = _saintFor(date);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: Card(
+        child: ListTile(
+          leading: const Icon(Icons.wb_sunny_outlined, color: AppTheme.goldDeep),
+          title: const Text(
+            'Santo do dia',
+            style: TextStyle(fontWeight: FontWeight.w700),
+          ),
+          subtitle: Text(
+            saint?.name ?? 'Consultar o calendário dos santos de hoje',
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _openSaintOfDay(date),
+        ),
+      ),
+    );
+  }
+
+  Widget _readingAndPrayerCard() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              const SectionLabel('PALAVRA E ORAÇÃO'),
+              const SizedBox(height: 7),
+              const Text(
+                'Separe alguns minutos para escutar a Palavra e responder a Deus em oração.',
+                textAlign: TextAlign.center,
+                style: TextStyle(height: 1.5),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () => _openRandomReading(gospelOnly: true),
+                    icon: const Icon(Icons.auto_stories, size: 17),
+                    label: const Text('Evangelho ao acaso'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _openRandomReading(gospelOnly: false),
+                    icon: const Icon(Icons.shuffle, size: 17),
+                    label: const Text('Leitura ao acaso'),
+                  ),
+                ],
+              ),
+              const Divider(height: 24),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Uma pequena rotina diária',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  TextButton(
+                    onPressed: () => _openPrayer('pai-nosso'),
+                    child: const Text('Manhã · Pai-Nosso'),
+                  ),
+                  TextButton(
+                    onPressed: () => _openPrayer('angelus'),
+                    child: const Text('Meio-dia · Angelus'),
+                  ),
+                  TextButton(
+                    onPressed: () => _openPrayer('credo'),
+                    child: const Text('Noite · Credo'),
+                  ),
+                ],
+              ),
+              TextButton.icon(
+                onPressed: _openPrayerArea,
+                icon: const Icon(Icons.self_improvement, size: 17),
+                label: const Text('Ver todas as orações'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
   DateTime _selected = DateTime(2026, DateTime.now().month, DateTime.now().day);
   DateTime _visibleMonth = DateTime(2026, DateTime.now().month, 1);
 
@@ -286,6 +583,10 @@ class _TodayScreenState extends State<TodayScreen> {
             ),
           ),
         ),
+        // Leituras do dia, santo do dia e rotina de oração.
+        _dailyLiturgyCard(today),
+        _saintOfDayCard(DateTime.now()),
+        _readingAndPrayerCard(),
         // Jejum e abstinência.
         if (today.fasting != null)
           AnimatedEntrance(
