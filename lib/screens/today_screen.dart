@@ -166,7 +166,12 @@ class _TodayScreenState extends State<TodayScreen> {
           child: Text(
             _longDate(DateTime.now()),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 15, height: 1.6),
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: AppTheme.muted,
+              height: 1.45,
+            ),
           ),
         ),
         const SizedBox(height: 16),
@@ -177,9 +182,20 @@ class _TodayScreenState extends State<TodayScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Container(
               padding: const EdgeInsets.all(24),
-              decoration: const BoxDecoration(
-                color: AppTheme.crimson,
-                borderRadius: BorderRadius.all(Radius.circular(16)),
+              decoration: BoxDecoration(
+                color: AppTheme.wine,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(
+                  color: AppTheme.gold.withValues(alpha: 0.35),
+                  width: 0.9,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.wine.withValues(alpha: 0.16),
+                    blurRadius: 18,
+                    offset: const Offset(0, 7),
+                  ),
+                ],
               ),
               child: Column(
                 children: [
@@ -204,8 +220,10 @@ class _TodayScreenState extends State<TodayScreen> {
                       fontSize: 24,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
-                      height: 1.3,
+                      height: 1.22,
                     ),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   if (today.rank.isNotEmpty) ...[
                     const SizedBox(height: 6),

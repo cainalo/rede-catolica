@@ -2,13 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Logo da Rede Católica desenhada em código.
-///
-/// O símbolo combina três elementos: a cruz dourada, a chama de luz
-/// no centro e o caminho sinuoso que sobe até ela — a mesma marca da
-/// imagem gerada em `assets/images/logo.webp`, que é usada como
-/// ícone do app. Aqui, a versão em código serve para os tamanhos
-/// pequenos (cabeçalho flutuante, Perfil) sem depender do asset.
+/// Símbolo vetorial da Rede Católica: arco da Igreja, cruz e livro aberto.
+/// O desenho é feito em Canvas para permanecer nítido em qualquer escala.
 class RedeCatolicaLogo extends StatelessWidget {
   const RedeCatolicaLogo({super.key, this.size = 40, this.background});
 
@@ -17,15 +12,14 @@ class RedeCatolicaLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: background ?? AppTheme.crimson,
-        borderRadius: BorderRadius.circular(size * 0.28),
-      ),
-      child: CustomPaint(
-        painter: _LogoPainter(),
+    return SizedBox.square(
+      dimension: size,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: background ?? AppTheme.wine,
+          borderRadius: BorderRadius.circular(size * 0.22),
+        ),
+        child: CustomPaint(painter: _LogoPainter()),
       ),
     );
   }
@@ -34,58 +28,82 @@ class RedeCatolicaLogo extends StatelessWidget {
 class _LogoPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final gold = Paint()
-      ..color = AppTheme.goldSoft
+    canvas.save();
+    canvas.scale(size.width / 256, size.height / 256);
+
+    final inset = Paint()
+      ..color = AppTheme.gold.withValues(alpha: 0.28)
       ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    final w = size.width;
-    final h = size.height;
-    final cx = w / 2;
-
-    // Caminho sinuoso (da base até a chama).
-    gold.strokeWidth = w * 0.055;
-    final path = Path()
-      ..moveTo(w * 0.18, h * 0.92)
-      ..cubicTo(w * 0.75, h * 0.88, w * 0.15, h * 0.78, w * 0.55, h * 0.70)
-      ..cubicTo(w * 0.85, h * 0.64, w * 0.30, h * 0.58, cx, h * 0.52);
-    canvas.drawPath(path, gold);
-
-    // Chama (pequena gota de luz).
-    final flame = Paint()
-      ..color = AppTheme.gold
-      ..style = PaintingStyle.fill;
-    final flamePath = Path()
-      ..moveTo(cx, h * 0.36)
-      ..quadraticBezierTo(cx + w * 0.055, h * 0.44, cx, h * 0.50)
-      ..quadraticBezierTo(cx - w * 0.055, h * 0.44, cx, h * 0.36);
-    canvas.drawPath(flamePath, flame);
-
-    // Cruz.
-    final cross = Paint()
-      ..color = AppTheme.goldSoft
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = w * 0.075;
-    canvas.drawLine(Offset(cx, h * 0.08), Offset(cx, h * 0.34), cross);
-    canvas.drawLine(
-      Offset(cx - w * 0.13, h * 0.17),
-      Offset(cx + w * 0.13, h * 0.17),
-      cross,
+      ..strokeWidth = 1.5;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(10, 10, 236, 236),
+        const Radius.circular(48),
+      ),
+      inset,
     );
+
+    final arch = Paint()
+      ..color = AppTheme.goldSoft
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5.5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final archPath = Path()
+      ..moveTo(67, 198)
+      ..lineTo(67, 119)
+      ..cubicTo(67, 80, 92, 51, 128, 36)
+      ..cubicTo(164, 51, 189, 80, 189, 119)
+      ..lineTo(189, 198);
+    canvas.drawPath(archPath, arch);
+
+    final cross = Paint()
+      ..color = const Color(0xFFF5E8C7)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 7
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(const Offset(128, 72), const Offset(128, 160), cross);
+    canvas.drawLine(const Offset(103, 101), const Offset(153, 101), cross);
+
+    final book = Paint()
+      ..color = AppTheme.gold
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4.5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final bookPath = Path()
+      ..moveTo(80, 175)
+      ..cubicTo(98, 167, 114, 169, 128, 180)
+      ..cubicTo(142, 169, 158, 167, 176, 175)
+      ..lineTo(176, 199)
+      ..cubicTo(158, 191, 142, 193, 128, 204)
+      ..cubicTo(114, 193, 98, 191, 80, 199)
+      ..close();
+    canvas.drawPath(bookPath, book);
+    canvas.drawLine(const Offset(128, 180), const Offset(128, 204), book);
+
+    final page = Paint()
+      ..color = AppTheme.goldSoft
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+    final leftPage = Path()
+      ..moveTo(91, 184)
+      ..cubicTo(103, 181, 113, 183, 120, 188);
+    final rightPage = Path()
+      ..moveTo(165, 184)
+      ..cubicTo(153, 181, 143, 183, 136, 188);
+    canvas.drawPath(leftPage, page);
+    canvas.drawPath(rightPage, page);
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _LogoPainter oldDelegate) => false;
 }
 
-/// Wordmark estilizada e minimalista da Rede Católica.
-///
-/// "Rede" na cor base e "Católica" em dourado, com um filete em
-/// gradiente dourado por baixo. Na versão clara (fundo escuro) a base
-/// é branca e o destaque é o dourado claro; na versão escura (fundo
-/// claro, como no cabeçalho flutuante) a base é azul-petróleo e o
-/// destaque é o dourado escuro.
+/// Wordmark tipográfica com contraste entre bordô e ouro antigo.
+/// O SVG correspondente, em assets/brand, é a versão vetorial exportável.
 class RedeCatolicaWordmark extends StatelessWidget {
   const RedeCatolicaWordmark({
     super.key,
@@ -97,46 +115,47 @@ class RedeCatolicaWordmark extends StatelessWidget {
 
   final double fontSize;
   final Color? color;
-
-  /// Cor de "Católica" (padrão: dourado claro).
   final Color? accent;
   final bool showRule;
 
   @override
   Widget build(BuildContext context) {
     final base = color ?? Colors.white;
-    final accentColor = accent ?? AppTheme.goldSoft;
+    final highlight = accent ?? AppTheme.goldSoft;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         RichText(
+          maxLines: 1,
+          softWrap: false,
           textAlign: TextAlign.center,
           text: TextSpan(
             style: TextStyle(
               fontFamily: 'Georgia',
               fontSize: fontSize,
               fontWeight: FontWeight.w600,
+              letterSpacing: -0.35,
+              height: 1.05,
               color: base,
-              letterSpacing: 0.2,
             ),
             children: [
               const TextSpan(text: 'Rede '),
               TextSpan(
                 text: 'Católica',
-                style: TextStyle(color: accentColor),
+                style: TextStyle(color: highlight),
               ),
             ],
           ),
         ),
         if (showRule)
           Container(
-            margin: const EdgeInsets.only(top: 2),
-            height: 2,
-            width: fontSize * 4.6,
-            decoration: const BoxDecoration(
-              gradient: AppTheme.goldGradient,
-              borderRadius: BorderRadius.all(Radius.circular(1)),
+            margin: const EdgeInsets.only(top: 5),
+            height: 1.5,
+            width: fontSize * 3.2,
+            decoration: BoxDecoration(
+              color: highlight,
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
       ],

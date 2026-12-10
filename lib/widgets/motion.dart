@@ -195,10 +195,10 @@ class SectionTitle extends StatelessWidget {
           const SizedBox(height: 8),
           Container(
             height: 2,
-            width: 48,
-            decoration: const BoxDecoration(
-              gradient: AppTheme.goldGradient,
-              borderRadius: BorderRadius.all(Radius.circular(1)),
+            width: 42,
+            decoration: BoxDecoration(
+              color: AppTheme.gold,
+              borderRadius: BorderRadius.circular(1),
             ),
           ),
         ],
@@ -221,8 +221,8 @@ class SectionLabel extends StatelessWidget {
       style: const TextStyle(
         color: AppTheme.goldDeep,
         fontWeight: FontWeight.w700,
-        letterSpacing: 2,
-        fontSize: 11,
+        letterSpacing: 1.6,
+        fontSize: 10.5,
       ),
     );
   }

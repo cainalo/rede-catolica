@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 250" role="img" aria-labelledby="title desc">
+  <title id="title">Rede Católica</title>
+  <desc id="desc">Wordmark serifada da Rede Católica em bordô e ouro antigo, com assinatura liturgia, palavra e oração.</desc>
+  <text x="18" y="112" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="600" letter-spacing="-2">
+    <tspan fill="#6E1423">Rede </tspan><tspan fill="#B8860B">Católica</tspan>
+  </text>
+  <path d="M22 143H714" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="22" cy="143" r="3.5" fill="#C9A227"/>
+  <circle cx="714" cy="143" r="3.5" fill="#C9A227"/>
+  <text x="22" y="190" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" letter-spacing="5" fill="#6B5D4F">
+    LITURGIA · PALAVRA · ORAÇÃO
+  </text>
+</svg>

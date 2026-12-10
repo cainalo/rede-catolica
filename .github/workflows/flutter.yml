@@ -29,6 +29,8 @@ jobs:
           cache: true
       - name: Install dependencies
         run: flutter pub get
+      - name: Generate Android, iOS and web launcher icons
+        run: dart run flutter_launcher_icons
       - name: Analyze Dart code
         run: dart analyze
       - name: Run tests
@@ -58,6 +60,8 @@ jobs:
           key: rede-catolica-android-signing-v1
       - name: Install dependencies
         run: flutter pub get
+      - name: Generate Android and iOS launcher icons
+        run: dart run flutter_launcher_icons
       - name: Build Android APK
         run: |
           BUILD_NUMBER=$((1 + GITHUB_RUN_NUMBER))

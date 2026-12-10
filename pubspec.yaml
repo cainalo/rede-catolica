@@ -61,8 +61,7 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/logo.webp
-    - assets/images/logo.png
+    - assets/brand/
     - assets/images/capa-igreja.webp
     - assets/images/capa-velas.webp
     - assets/images/capa-palavra.webp
@@ -98,7 +97,7 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 flutter_icons:
-  image_path: "assets/images/logo.png"
+  image_path: "assets/brand/rede-catolica-app-icon.png"
   android: true
   ios: true
   remove_alpha_ios: true

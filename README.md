@@ -45,13 +45,22 @@ conhecer os santos — sem o ruído das redes sociais comuns.
 
 ## Identidade visual
 
-Paleta da tradição da Igreja: vermelho profundo e bordô (`#7A1F1F`,
-`#8B1A1A`, `#6E1423`), dourado (`#C9A227`, `#D4AF37`, `#B8860B`),
-marfim (`#FAF6EC`, `#F5EFE0`) e tom escuro quente (`#1E1410`) para o
-modo noturno. Azul-petróleo sobrevive só como acento mínimo. Tipografia
-serifada nos títulos, ícones próprios em CustomPaint, movimento sereno:
-Hero entre lista e detalhe, entradas escalonadas, parallax sutil,
-micro-interações e progresso animado.
+A identidade combina **bordô, ouro antigo e marfim**, com títulos
+serifados e componentes de leitura discretos. A nova marca usa um arco
+arquitetônico que envolve a cruz e um livro aberto — uma referência
+visual à Igreja, à Palavra e à formação cristã, sem ornamentos
+excessivos.
+
+- Símbolo vetorial: `assets/brand/rede-catolica-symbol.svg`
+- Wordmark vetorial: `assets/brand/rede-catolica-wordmark.svg`
+- Assinatura completa: `assets/brand/rede-catolica-lockup.svg`
+- Ícone de instalação: `assets/brand/rede-catolica-app-icon.png`
+
+A interface segue uma composição editorial: hierarquia tipográfica
+clara, cartões com cantos consistentes, superfícies em cores chapadas,
+ações centralizadas e navegação inferior de cinco áreas com largura
+igual. A paleta principal é bordô (`#6E1423`), ouro (`#C9A227`),
+marfim (`#FAF6EC`) e tinta quente (`#1E1410`).
 
 ## Como rodar
 
@@ -59,6 +68,7 @@ Pré-requisitos: Flutter SDK (stable) instalado.
 
 ```bash
 flutter pub get
+dart run flutter_launcher_icons
 flutter analyze
 flutter test
 flutter run

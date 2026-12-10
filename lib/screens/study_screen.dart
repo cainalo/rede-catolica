@@ -82,9 +82,15 @@ class _StudyScreenState extends State<StudyScreen> {
         const Padding(
           padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
           child: Text(
-            'Formação católica: o Credo, os Mandamentos, Maria e o Caminho Neocatecumenal. Leia, reflita e marque o seu progresso.',
+            'CREDO  ·  MANDAMENTOS  ·  MARIA  ·  CAMINHO',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 15, height: 1.6),
+            style: TextStyle(
+              fontSize: 10.5,
+              height: 1.2,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.8,
+              color: AppTheme.goldDeep,
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -92,9 +98,20 @@ class _StudyScreenState extends State<StudyScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Container(
             padding: const EdgeInsets.all(20),
-            decoration: const BoxDecoration(
-              color: AppTheme.crimson,
-              borderRadius: BorderRadius.all(Radius.circular(16)),
+            decoration: BoxDecoration(
+              color: AppTheme.wine,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: AppTheme.gold.withValues(alpha: 0.34),
+                width: 0.9,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppTheme.wine.withValues(alpha: 0.14),
+                  blurRadius: 18,
+                  offset: const Offset(0, 7),
+                ),
+              ],
             ),
             child: Column(
               children: [

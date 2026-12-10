@@ -3,30 +3,14 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'logo.dart';
 
-/// Cabeçalho flutuante com a logo e a wordmark da Rede Católica.
-///
-/// Substitui a barra superior tradicional do aplicativo: flutua sobre
-/// o conteúdo, com fundo translúcido de papel, borda fina dourada e
-/// sombra suave. A logo e a wordmark ficam centralizadas, com a versão
-/// escura da wordmark (azul-petróleo e dourado escuro) para legibilidade
-/// sobre o fundo claro.
-///
-/// Nas telas internas, [leading] recebe o botão de voltar e [trailing]
-/// uma ação (por exemplo, favoritar), mantendo a marca centralizada.
-///
-/// O conteúdo das telas usa um preenchimento superior (veja
-/// [floatingHeaderTopPadding]) para não ficar escondido atrás dele.
+/// Cabeçalho translúcido com a marca centralizada e ações equilibradas.
 class FloatingHeader extends StatelessWidget {
   const FloatingHeader({super.key, this.leading, this.trailing});
 
   final Widget? leading;
   final Widget? trailing;
 
-  /// Altura aproximada do cabeçalho (sem a área segura).
   static const double height = 58;
-
-  /// Preenchimento superior que as telas devem usar para o conteúdo
-  /// não ficar escondido atrás do cabeçalho flutuante.
   static const double topPadding = 112;
 
   @override
@@ -39,18 +23,19 @@ class FloatingHeader extends StatelessWidget {
         bottom: false,
         child: Container(
           height: height,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 7),
           decoration: BoxDecoration(
-            color: AppTheme.paper.withValues(alpha: 0.88),
-            borderRadius: BorderRadius.circular(20),
+            color: AppTheme.card.withValues(alpha: 0.93),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: AppTheme.gold.withValues(alpha: 0.45),
+              color: AppTheme.gold.withValues(alpha: 0.32),
+              width: 0.9,
             ),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.wine.withValues(alpha: 0.12),
-                blurRadius: 14,
-                offset: const Offset(0, 4),
+                color: AppTheme.wine.withValues(alpha: 0.09),
+                blurRadius: 18,
+                offset: const Offset(0, 5),
               ),
             ],
           ),
@@ -61,11 +46,12 @@ class FloatingHeader extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const RedeCatolicaLogo(size: 34),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 9),
                   const RedeCatolicaWordmark(
-                    fontSize: 19,
-                    color: AppTheme.crimson,
+                    fontSize: 18,
+                    color: AppTheme.wine,
                     accent: AppTheme.goldDeep,
+                    showRule: false,
                   ),
                 ],
               ),
@@ -81,14 +67,14 @@ class FloatingHeader extends StatelessWidget {
   }
 }
 
-/// Botão circular discreto para o cabeçalho flutuante (voltar, favoritar).
+/// Ação circular consistente com o cabeçalho flutuante.
 class FloatingHeaderButton extends StatelessWidget {
   const FloatingHeaderButton({
     super.key,
     required this.icon,
     required this.onPressed,
     this.tooltip,
-    this.color = AppTheme.crimson,
+    this.color = AppTheme.wine,
   });
 
   final IconData icon;
@@ -99,12 +85,18 @@ class FloatingHeaderButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      icon: Icon(icon, color: color, size: 22),
+      icon: Icon(icon, color: color, size: 21),
       tooltip: tooltip,
       onPressed: onPressed,
       style: IconButton.styleFrom(
-        backgroundColor: AppTheme.paper,
-        side: const BorderSide(color: Color(0xFFE4DCC8)),
+        minimumSize: const Size(40, 40),
+        maximumSize: const Size(40, 40),
+        padding: EdgeInsets.zero,
+        backgroundColor: AppTheme.cream,
+        side: const BorderSide(color: AppTheme.border, width: 0.8),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(13),
+        ),
       ),
     );
   }

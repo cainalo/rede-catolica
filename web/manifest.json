@@ -1,11 +1,11 @@
 {
-    "name": "rede_catolica",
-    "short_name": "rede_catolica",
+    "name": "Rede Católica",
+    "short_name": "Rede Católica",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#004666",
-    "theme_color": "#004666",
-    "description": "Rede social católica com foco no Caminho Neocatecumenal: estudo, interação e oração.",
+    "background_color": "#6E1423",
+    "theme_color": "#6E1423",
+    "description": "Calendário litúrgico, Bíblia, formação católica, oração e vida dos santos.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -79,9 +79,15 @@ class _SaintsScreenState extends State<SaintsScreen> {
         const Padding(
           padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
           child: Text(
-            'A vida dos santos, amigos de Deus e nossos intercessores. 32 santos de várias épocas — Apóstolos, mártires, Doutores, fundadores e santos do Brasil.',
+            '32 SANTOS  ·  FESTAS LITÚRGICAS  ·  BIOGRAFIAS',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 14, height: 1.6, color: AppTheme.muted),
+            style: TextStyle(
+              fontSize: 10.5,
+              height: 1.2,
+              color: AppTheme.goldDeep,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.65,
+            ),
           ),
         ),
         Padding(
@@ -149,7 +155,7 @@ class _SaintsScreenState extends State<SaintsScreen> {
                     leading: Hero(
                       tag: 'saint-${filtered[i].id}',
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(13),
                         child: Image.asset(
                           filtered[i].image,
                           width: 48,
