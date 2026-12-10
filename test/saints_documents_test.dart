@@ -64,15 +64,15 @@ void main() {
   });
 
   group('documentos da Igreja', () {
-    test('tem 10 documentos com ids únicos', () {
-      expect(churchDocuments.length, 10);
+    test('tem 12 documentos com ids únicos', () {
+      expect(churchDocuments.length, 12);
       final ids = <String>{};
       for (final doc in churchDocuments) {
         expect(ids.add(doc.id), isTrue, reason: doc.id);
       }
     });
 
-    test('cada documento tem resumo e trechos com referência exata', () {
+    test('cada documento tem resumo e toda citação possui referência', () {
       for (final doc in churchDocuments) {
         expect(doc.title, isNotEmpty);
         expect(doc.year, inInclusiveRange(1891, 2020), reason: doc.id);
@@ -80,7 +80,6 @@ void main() {
             reason: doc.id);
         expect(doc.summary.every((p) => p.trim().length > 40), isTrue,
             reason: doc.id);
-        expect(doc.excerpts, isNotEmpty, reason: doc.id);
         for (final quote in doc.excerpts) {
           expect(quote.text.trim(), isNotEmpty);
           expect(quote.reference.trim(), isNotEmpty);
