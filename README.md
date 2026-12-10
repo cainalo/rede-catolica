@@ -4,10 +4,10 @@ Aplicativo católico geral: **calendário litúrgico, Bíblia, estudo,
 oração e santos** — em um só lugar, com visual sóbrio e minimalista,
 em vermelho e dourado, cores da tradição da Igreja.
 
-> **Versão 1.2.0** — tudo funciona localmente, sem conta e sem servidor.
-> A parte de rede social (Feed e Comunidades) foi removida na fase 3, e
-> o Caminho Neocatecumenal virou um módulo do Estudo: o aplicativo é
-> agora católico geral, girando em torno do calendário litúrgico.
+> **Versão 1.3.0** — Bíblia católica offline, leitura por trechos, recursos
+> patrísticos, referências da liturgia diária e uma rotina simples de oração.
+> O conteúdo bíblico local funciona offline; a consulta diária da liturgia e
+> os documentos externos dependem de conexão.
 
 ## Visão
 
@@ -17,10 +17,12 @@ conhecer os santos — sem o ruído das redes sociais comuns.
 
 ## Funcionalidades (v1.2)
 
-- **Hoje** — data litúrgica do dia (tempo, festa ou memória, cor
-  litúrgica, leituras da missa quando conhecidas), jejum e abstinência,
-  hora da Liturgia das Horas e lembrete do Angelus, "continuar de onde
-  parei" e calendário litúrgico navegável de 2026.
+- **Hoje** — tempo e cor litúrgicos, leituras e referências da Missa
+  carregadas diariamente, acesso ao lecionário oficial das Edições CNBB,
+  santo do dia quando consta no catálogo local (com consulta externa como
+  alternativa), jejum e abstinência, hora de oração, rotina com Pai-Nosso,
+  Angelus e Credo, leituras aleatórias e "continuar de onde parei".
+  O calendário local continua limitado ao ano de 2026 nesta versão.
 - **Bíblia** — texto integral offline dos 73 livros do cânone católico,
   incluindo os sete deuterocanônicos. Ester e Daniel usam as formas
   gregas que contêm os acréscimos recebidos no cânone católico. Leitor
@@ -38,6 +40,12 @@ conhecer os santos — sem o ruído das redes sociais comuns.
   oficial em latim ao lado do português —, novena ao Espírito Santo,
   guia da Liturgia das Horas, exame de consciência e guia de confissão,
   contador do terço e intenções de oração.
+- **Evangelhos e tradição** — o leitor dos quatro Evangelhos oferece acesso
+  à *Catena Aurea*, de São Tomás de Aquino, com comentários dos Padres da
+  Igreja por passagem, além dos documentos *Dei Verbum* e *Verbum Domini*.
+  A tradução portuguesa da Catena disponível online ainda está em revisão e
+  cobre apenas parte de Marcos, Lucas e João; o aplicativo informa essa
+  limitação e não reproduz textos de terceiros sem licença.
 - **Santos** — 32 santos com retrato, festa litúrgica e biografia
   completa, busca por nome e filtro por mês da festa.
 - **Busca global** — orações (português e latim), santos, lições e
@@ -86,6 +94,42 @@ O gerador confere a assinatura SHA-256 e o tamanho do pacote, valida os
 do aplicativo, preserva intervalos de versículos e não promove notas
 editoriais a texto bíblico. O texto é embarcado no app, sem depender de
 internet durante a leitura.
+
+## Tradução bíblica e fontes de comentário
+
+A CNBB publicou uma tradução oficial da Bíblia para referência da Igreja
+no Brasil, traduzida dos textos hebraicos, aramaicos e gregos em diálogo
+com a Nova Vulgata. Ela é apresentada no aplicativo como edição de
+referência para consulta. Como não foi identificada uma licença pública
+que permita redistribuir o texto integral da edição, o corpus offline
+permanece na BPM, sempre marcada como tradução em revisão.
+
+- Bíblia oficial da CNBB: https://www.edicoescnbb.com.br/biblia-sagrada-traducao-oficial-6-edicao
+- Apresentação da tradução oficial pela CNBB:
+  https://www.cnbb.org.br/cnbb-lanca-nova-edicao-da-biblia-sagrada/
+- Bíblia Portuguesa Mundial / eBible: https://ebible.org/details.php?id=porbrbsl
+
+A seção de comentário dos Evangelhos encaminha à *Catena Aurea*, compilada
+por São Tomás de Aquino a partir de mais de oitenta autores patrísticos.
+A tradução portuguesa disponível em Santadoutrina está em andamento e em
+revisão; sua cobertura é parcial, especialmente nos Evangelhos de Marcos,
+Lucas e João. Também são oferecidos links para a Constituição *Dei Verbum*,
+do Concílio Vaticano II, e para a exortação *Verbum Domini*, de Bento XVI.
+
+- Catena Aurea: https://santadoutrina.com/catena/
+- *Dei Verbum*: https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_po.html
+- *Verbum Domini*: https://www.vatican.va/content/benedict-xvi/pt/apost_exhortations/documents/hf_ben-xvi_exh_20100930_verbum-domini.html
+
+## Liturgia diária
+
+O painel Hoje consulta referências de leitura por data através da API
+comunitária Dancrf (v2). Essa integração serve como índice de referências,
+não como substituto do lecionário oficial. O usuário pode abrir diretamente
+o serviço *Igreja em Oração*, das Edições CNBB, que disponibiliza leituras,
+cores litúrgicas e antífonas conforme os textos litúrgicos oficiais.
+
+- Documentação da API comunitária: https://github.com/Dancrf/liturgia-diaria
+- Lecionário oficial CNBB: https://liturgiadiaria.edicoescnbb.com.br/app/user/user/UserView.php
 
 ## Como rodar
 
