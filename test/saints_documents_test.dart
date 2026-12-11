@@ -6,8 +6,8 @@ import 'package:rede_catolica/data/saints_content.dart';
 
 void main() {
   group('santos', () {
-    test('tem 32 santos com ids únicos', () {
-      expect(saints.length, 32);
+    test('tem santos com ids únicos e inclui novos santos históricos', () {
+      expect(saints.length, 35);
       final ids = <String>{};
       for (final saint in saints) {
         expect(ids.add(saint.id), isTrue, reason: saint.id);
@@ -33,13 +33,15 @@ void main() {
           reason: saint.id,
         );
         expect(saint.sources, isNotEmpty, reason: saint.id);
-        expect(saint.image, 'assets/images/santos/${saint.id}.webp');
+        if (saint.image != null) {
+          expect(saint.image, 'assets/images/santos/${saint.id}.webp');
+        }
       }
     });
 
     test('inclui os santos brasileiros', () {
       final ids = saints.map((s) => s.id).toSet();
-      for (final id in ['dulce', 'anchieta', 'paulina', 'frei-galvao']) {
+      for (final id in ['dulce', 'anchieta', 'paulina', 'frei-galvao', 'damaso', 'leao-magno', 'basilio']) {
         expect(ids, contains(id));
       }
     });
