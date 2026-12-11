@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('estudo completo', () {
-    test('tem 4 módulos com 4 ou 8 lições cada', () {
+    test('tem cinco módulos de formação católica com 4 a 8 lições', () {
       expect(studyModules.length, 5);
       expect(
         studyModules.map((m) => m.id).toSet(),
@@ -112,7 +112,7 @@ void main() {
       final store = await LocalStore.load();
 
       expect(store.favoriteLessons, isEmpty);
-      await store.toggleFavoriteLesson('m-caminho-l1');
+      await store.toggleFavoriteLesson('m-credo-l1');
       expect(store.favoriteLessons, contains('m-caminho-l1'));
       await store.toggleFavoriteLesson('m-caminho-l1');
       expect(store.favoriteLessons, isEmpty);
