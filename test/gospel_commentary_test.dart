@@ -43,6 +43,18 @@ void main() {
     expect(biblicalCommentariesFor('gen', 1), isNotEmpty);
     expect(biblicalCommentariesFor('jdt', 8), isNotEmpty);
     expect(biblicalCommentariesFor('rev', 21), isNotEmpty);
+    for (final bookId in [
+      '1ma', 'bar', 'lam', 'pro', 'ecc', 'sng', 'amo', 'hab', 'zep',
+      'hag', 'php', 'col', '2th', '1ti', '2pe', '1jn', '2jn', '3jn',
+      'jud', 'ezr', '2ch', '2ki',
+    ]) {
+      expect(
+        biblicalCommentaries.any((note) => note.bookId == bookId),
+        isTrue,
+        reason: 'Falta uma nota inicial para $bookId',
+      );
+    }
+    expect(biblicalCommentaries.length, greaterThan(70));
   });
   test('notas patrísticas identificam autor e obra de origem', () {
     final patristic = biblicalCommentaries.where((note) => note.author != null);
