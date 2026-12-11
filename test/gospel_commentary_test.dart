@@ -6,7 +6,7 @@ void main() {
   test('há comentários internos para os quatro Evangelhos', () {
     for (final bookId in ['mat', 'mrk', 'luk', 'jhn']) {
       expect(
-        gospelCommentaries.any((note) => note.bookId == bookId),
+        biblicalCommentaries.any((note) => note.bookId == bookId),
         isTrue,
         reason: 'O Evangelho $bookId precisa ter notas locais.',
       );
@@ -14,7 +14,7 @@ void main() {
   });
 
   test('o filtro respeita o intervalo de versículos selecionado', () {
-    final notes = gospelCommentariesFor(
+    final notes = biblicalCommentariesFor(
       'mat',
       1,
       startVerse: 20,
