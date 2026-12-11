@@ -29,7 +29,7 @@ void main() {
     );
     expect(
       bibleBookOverviewFor('2ma').catholicReading,
-      contains('oração pelos mortos'),
+      contains('expiação pelos falecidos'),
     );
   });
 }
