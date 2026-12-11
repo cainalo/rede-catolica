@@ -4,6 +4,7 @@ import 'package:rede_catolica/app.dart';
 import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/data/prayer_content.dart';
 import 'package:rede_catolica/screens/prayer_screen.dart';
+import 'package:rede_catolica/screens/lectio_divina_screen.dart';
 import 'package:rede_catolica/theme/app_theme.dart';
 import 'package:rede_catolica/widgets/floating_header.dart';
 import 'package:rede_catolica/widgets/floating_nav.dart';
@@ -125,24 +126,32 @@ void main() {
     await tester.pumpWidget(RedeCatolicaApp(store: store));
     await tester.pumpAndSettle();
 
-    final link = find.text('Explorar todas as orações');
-    await tester.ensureVisible(link);
-    await tester.tap(link);
-    await tester.pump(const Duration(milliseconds: 500));
+    final button = find.text('Explorar todas as orações');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
 
-    expect(find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'), findsOneWidget);
     final prayer = find.byType(PrayerScreen);
     expect(prayer, findsOneWidget);
     expect(tester.widget<PrayerScreen>(prayer).standalone, isTrue);
-    final routeScaffold = find.descendant(
+
+    final scaffold = find.descendant(
       of: prayer,
       matching: find.byType(Scaffold),
     );
-    expect(routeScaffold, findsOneWidget);
-    expect(
-      tester.widget<Scaffold>(routeScaffold).backgroundColor,
-      AppTheme.paper,
+    expect(scaffold, findsOneWidget);
+    expect(tester.widget<Scaffold>(scaffold).backgroundColor, AppTheme.paper);
+
+    await tester.scrollUntilVisible(
+      find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'),
+      300,
+      scrollable: find.descendant(
+        of: prayer,
+        matching: find.byType(Scrollable),
+      ).first,
     );
+    expect(find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'), findsOneWidget);
   });
 
   testWidgets('Evangelho ao acaso abre a Lectio Divina guiada', (tester) async {
@@ -157,8 +166,9 @@ void main() {
     final button = find.text('Evangelho ao acaso');
     await tester.ensureVisible(button);
     await tester.tap(button);
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
 
+    expect(find.byType(LectioDivinaScreen), findsOneWidget);
     expect(find.text('LEITURA ORANTE DA PALAVRA'), findsOneWidget);
     expect(find.text('ETAPA 1 DE 4'), findsOneWidget);
     expect(find.text('O que o texto diz?'), findsOneWidget);
