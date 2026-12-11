@@ -1,9 +1,8 @@
-/// Comentários bíblicos originais, guardados integralmente no aplicativo.
-/// As notas são organizadas por perícope e apoiadas em referências do
-/// Catecismo e do Magistério; não substituem o texto inspirado nem
-/// pretendem reproduzir integralmente a Catena Aurea.
-class GospelCommentary {
-  const GospelCommentary({
+/// Notas bíblicas originais organizadas por livro, capítulo e perícope.
+/// São sínteses catequéticas e patrísticas com referências de consulta;
+/// não reproduzem comentários protegidos nem substituem a exegese acadêmica.
+class BiblicalCommentary {
+  const BiblicalCommentary({
     required this.bookId, required this.chapter, required this.startVerse,
     required this.endVerse, required this.title, required this.body,
     required this.sources,
@@ -22,9 +21,9 @@ class GospelCommentary {
   String get reference => '$chapter,$startVerse–$endVerse';
 }
 
-const List<GospelCommentary> gospelCommentaries = [
+const List<BiblicalCommentary> biblicalCommentaries = [
 
-  GospelCommentary(
+  BiblicalCommentary(
     bookId: 'mat',
     chapter: 1,
     startVerse: 18,
@@ -101,16 +100,38 @@ const List<GospelCommentary> gospelCommentaries = [
   GospelCommentary(bookId: "jhn", chapter: 11, startVerse: 17, endVerse: 27, title: "Jesus, ressurreição e vida", body: "Diante da morte de Lázaro, Jesus não oferece uma explicação abstrata: aproxima-se do sofrimento e revela sua identidade como Ressurreição e Vida. Marta faz uma profissão de fé que ultrapassa a esperança de um consolo futuro: ela reconhece o Senhor presente. A promessa cristã não nega o luto, mas afirma que a morte não terá a última palavra.", sources: "CIC 994; 1002–1004; 1681"),
   GospelCommentary(bookId: "jhn", chapter: 13, startVerse: 1, endVerse: 15, title: "O lava-pés e o serviço", body: "Sabendo que sua hora chegou, Jesus realiza o gesto reservado ao servo e revela o sentido de sua autoridade. Pedro precisa deixar-se lavar antes de compreender que a comunhão com Cristo é recebida como dom. O mandamento novo não é uma ideia abstrata: seguir Jesus significa reproduzir, nas relações concretas, seu amor humilde e serviçal.", sources: "CIC 1823; 520; 609; 2407"),
   GospelCommentary(bookId: "jhn", chapter: 20, startVerse: 19, endVerse: 29, title: "Tomé e a fé no Ressuscitado", body: "Jesus encontra os discípulos no medo, oferece a paz e comunica o Espírito para a missão e o perdão. Tomé não é descartado por sua dificuldade: Cristo vem ao seu encontro e o conduz à profissão de fé. A bem-aventurança final dirige-se também a nós, que cremos pelo testemunho apostólico recebido na Igreja.", sources: "CIC 645; 659; 730; 976; Dei Verbum 7"),
+
+  // Pentateuco e livros históricos/deuterocanônicos.
+  BiblicalCommentary(bookId: "gen", chapter: 1, startVerse: 1, endVerse: 31, title: "A criação e a bondade do mundo", body: "O primeiro relato de Gênesis proclama que o universo não é fruto de rivalidade entre divindades nem realidade divina em si: tudo recebe o ser do único Criador. A repetição de que a criação é boa fundamenta a dignidade do mundo material e a responsabilidade humana. A imagem de Deus não autoriza exploração ilimitada; confia ao homem e à mulher uma missão de cuidado e governo responsável.", sources: "CIC 279–301; 355–373; Dei Verbum 12"),
+  BiblicalCommentary(bookId: "gen", chapter: 3, startVerse: 1, endVerse: 24, title: "A queda e a promessa de redenção", body: "A narrativa mostra o pecado como desconfiança da bondade de Deus e tentativa de decidir autonomamente o bem e o mal. A ruptura atinge a relação com Deus, consigo mesmo, com o próximo e com a criação. Mesmo no juízo, Deus procura o ser humano e não abandona sua obra; a tradição cristã lê a promessa de vitória sobre o mal à luz de Cristo, sem reduzir o texto a uma previsão isolada.", sources: "CIC 396–421; 410–412"),
+  BiblicalCommentary(bookId: "gen", chapter: 12, startVerse: 1, endVerse: 9, title: "A vocação de Abraão", body: "A história da aliança começa com um chamado e uma promessa. Abraão é convidado a deixar suas seguranças e confiar numa palavra que abre futuro. A eleição não é privilégio fechado: em Abraão serão abençoadas todas as famílias da terra. A fé bíblica aparece como resposta livre à iniciativa de Deus e como caminho vivido na história.", sources: "CIC 59–61; 145–147; Dei Verbum 3"),
+  BiblicalCommentary(bookId: "exo", chapter: 3, startVerse: 1, endVerse: 15, title: "O nome de Deus e a libertação", body: "Na sarça ardente, Deus revela que vê a opressão e escuta o clamor do povo. A revelação do nome não é uma fórmula para controlar o divino; expressa a presença fiel daquele que envia Moisés e acompanha a libertação. A missão nasce da compaixão de Deus e exige que o mensageiro aceite ser instrumento de uma ação que o ultrapassa.", sources: "CIC 203–213; 2575–2577"),
+  BiblicalCommentary(bookId: "exo", chapter: 12, startVerse: 1, endVerse: 14, title: "A Páscoa e a memória da libertação", body: "A Páscoa de Israel faz memória da libertação do Egito e reúne a família em torno de uma história recebida e transmitida. O sangue, a refeição e a noite da saída pertencem ao contexto concreto da antiga aliança. A Igreja reconhece nessa memória a raiz da Páscoa de Cristo, sem apagar o sentido original da celebração judaica.", sources: "CIC 1363–1367; 1093–1095"),
+  BiblicalCommentary(bookId: "tob", chapter: 4, startVerse: 5, endVerse: 11, title: "A esmola e a justiça", body: "Os conselhos de Tobit unem oração, fidelidade e cuidado concreto do próximo. A esmola não é compra de favores divinos: é partilha que reconhece a dignidade de quem sofre e combate a indiferença. A narrativa ensina que a piedade verdadeira não separa culto, justiça e misericórdia.", sources: "CIC 1434; 2447; 2462"),
+  BiblicalCommentary(bookId: "jdt", chapter: 8, startVerse: 1, endVerse: 8, title: "A coragem prudente de Judite", body: "Judite é apresentada como mulher que combina luto, disciplina, oração e prudência. Sua força não nasce de autossuficiência, mas da confiança no Senhor. O livro tem forma narrativa e teológica, não de crônica militar moderna; sua mensagem destaca a fidelidade de Deus e a responsabilidade do povo diante da ameaça.", sources: "CIC 2582–2584; 1806"),
+  BiblicalCommentary(bookId: "psa", chapter: 22, startVerse: 1, endVerse: 19, title: "O salmo do justo sofredor", body: "O salmo começa com um grito de abandono e percorre a experiência de alguém cercado por sofrimento e zombaria. A oração não censura a pessoa por lamentar: leva a dor para diante de Deus. Os Evangelhos colocam palavras do salmo nos lábios de Jesus na cruz; a leitura cristã reconhece a Paixão de Cristo sem retirar do salmo sua voz original de súplica de Israel.", sources: "CIC 2587–2589; 2605; 2662"),
+  BiblicalCommentary(bookId: "psa", chapter: 51, startVerse: 1, endVerse: 19, title: "Misericórdia e coração contrito", body: "O salmista não tenta justificar o pecado nem se refugia em desculpas. Pede que Deus crie nele um coração puro, porque a conversão profunda é dom da graça. O sacrifício agradável ao Senhor é o coração quebrantado, que se abre ao perdão e à mudança concreta. A tradição cristã reza este salmo especialmente na penitência e na Liturgia das Horas.", sources: "CIC 1430–1433; 1451–1454; 2585"),
+  BiblicalCommentary(bookId: "isa", chapter: 52, startVerse: 13, endVerse: 53, title: "O Servo do Senhor", body: "O quarto cântico do Servo descreve uma figura humilhada que carrega sofrimentos alheios e é finalmente exaltada por Deus. No contexto de Isaías, o poema fala à esperança de Israel e à missão do Servo. A Igreja lê sua plenitude à luz da Paixão de Jesus, mas não transforma o texto em prova isolada: considera o conjunto das Escrituras e o testemunho apostólico.", sources: "CIC 601; 608; 713; Dei Verbum 16"),
+  BiblicalCommentary(bookId: "dan", chapter: 7, startVerse: 9, endVerse: 14, title: "O Filho do Homem e o Reino", body: "A visão contrasta os impérios representados por animais com a figura humana que recebe de Deus domínio e reino. A linguagem apocalíptica denuncia poderes bestiais e anuncia que a história pertence ao Altíssimo. Jesus utiliza o título Filho do Homem para revelar sua identidade e sua missão; a Igreja lê a passagem à luz de sua paixão, ressurreição e glorificação.", sources: "CIC 440; 664; 668–671"),
+  BiblicalCommentary(bookId: "2ma", chapter: 12, startVerse: 38, endVerse: 46, title: "A oração pelos falecidos", body: "O relato de Judas Macabeu apresenta uma oferta em favor dos mortos, motivada pela esperança na ressurreição. O texto pertence ao contexto judaico do século II a.C. e testemunha uma prática de oração que a tradição católica reconhece como fundamento bíblico para sufrágios pelos falecidos. A oração não substitui a obra de Cristo; confia na misericórdia que purifica e salva.", sources: "CIC 958; 1030–1032; 1689"),
+  // Cartas apostólicas e Apocalipse.
+  BiblicalCommentary(bookId: "rom", chapter: 5, startVerse: 1, endVerse: 11, title: "Justificados pela fé, reconciliados em Cristo", body: "Paulo apresenta a justificação como entrada na paz com Deus por Jesus Cristo. A esperança cristã não depende de ausência de sofrimento: a tribulação pode formar perseverança quando a pessoa permanece na graça. O amor de Deus foi derramado pelo Espírito e demonstrado na morte de Cristo por nós, quando ainda éramos pecadores.", sources: "CIC 1987–1995; 1996–2005"),
+  BiblicalCommentary(bookId: "rom", chapter: 8, startVerse: 18, endVerse: 30, title: "A criação geme e espera a redenção", body: "A esperança cristã abrange a pessoa inteira e também a criação, que aguarda ser libertada da corrupção. O sofrimento presente é real, mas não tem o peso definitivo da glória prometida. O Espírito vem em auxílio da fraqueza humana e ensina a rezar mesmo quando faltam palavras.", sources: "CIC 1042–1050; 2736–2737; Laudato Si' 2"),
+  BiblicalCommentary(bookId: "1co", chapter: 11, startVerse: 23, endVerse: 29, title: "A Ceia do Senhor e o discernimento do Corpo", body: "Paulo transmite uma tradição recebida sobre a instituição da Eucaristia e corrige uma comunidade em que diferenças sociais feriam a comunhão. Discernir o Corpo implica reconhecer a presença de Cristo no sacramento e respeitar os irmãos que formam seu Corpo eclesial. A celebração exige conversão, unidade e caridade.", sources: "CIC 1322–1419; 1Cor 10,16–17; Ecclesia de Eucharistia 20"),
+  BiblicalCommentary(bookId: "1co", chapter: 13, startVerse: 1, endVerse: 13, title: "A caridade, caminho superior", body: "Paulo não despreza os carismas, mas afirma que todos perdem o sentido quando não são animados pela caridade. O amor descrito no hino é paciente, verdadeiro e perseverante; não se alegra com a injustiça. A caridade é maior que fé e esperança porque permanece como comunhão plena com Deus.", sources: "CIC 1822–1829; 1844"),
+  BiblicalCommentary(bookId: "jas", chapter: 2, startVerse: 14, endVerse: 26, title: "A fé que se torna obra", body: "Tiago combate uma fé reduzida a palavras sem transformação da vida. Suas obras não são moeda para comprar a graça; são o fruto visível de uma confiança que se entrega a Deus e serve ao próximo. A leitura católica mantém juntas a primazia da graça e a cooperação livre que a graça torna possível.", sources: "CIC 1814–1816; 1996–2005; 2008"),
+  BiblicalCommentary(bookId: "1pe", chapter: 2, startVerse: 4, endVerse: 10, title: "Pedras vivas e povo sacerdotal", body: "Cristo é a pedra viva rejeitada pelos homens e escolhida por Deus; os batizados são reunidos como pedras vivas numa casa espiritual. A dignidade sacerdotal do povo não elimina o ministério ordenado, mas exprime a vocação comum de oferecer a vida como culto espiritual e anunciar as obras do Senhor.", sources: "CIC 781–786; 1268; Lumen Gentium 10–11"),
+  BiblicalCommentary(bookId: "rev", chapter: 21, startVerse: 1, endVerse: 7, title: "A nova criação e a Jerusalém celeste", body: "A visão final não descreve fuga da criação, mas sua renovação: Deus habita com seu povo e enxuga toda lágrima. A morte, o luto e a dor não têm lugar na consumação do Reino. A esperança cristã é comunhão com Deus e redenção da pessoa inteira, não dissolução da humanidade numa realidade sem corpo.", sources: "CIC 1042–1050; 1023–1029"),
 ];
 
-/// Retorna apenas notas que tocam o intervalo efetivamente aberto.
-List<GospelCommentary> gospelCommentariesFor(
+/// Retorna notas que intersectam o intervalo efetivamente aberto.
+List<BiblicalCommentary> biblicalCommentariesFor(
   String bookId,
   int chapter, {
   int? startVerse,
   int? endVerse,
 }) {
-  return List.unmodifiable(gospelCommentaries.where((note) {
+  return List.unmodifiable(biblicalCommentaries.where((note) {
     if (note.bookId != bookId || note.chapter != chapter) return false;
     if (startVerse != null && note.endVerse < startVerse) return false;
     if (endVerse != null && note.startVerse > endVerse) return false;
