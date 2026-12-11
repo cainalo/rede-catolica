@@ -44,6 +44,12 @@ class BibleBookOverviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final overview = bibleBookOverviewFor(book.id);
+    final testamentLabel = book.testament == 'AT'
+        ? 'ANTIGO TESTAMENTO'
+        : 'NOVO TESTAMENTO';
+    final deuterocanonicalLabel = book.deuterocanonical
+        ? ' · DEUTEROCANÔNICO'
+        : '';
     final details = <(String, String)>[
       ('CONTEXTO HISTÓRICO E COMPOSIÇÃO', overview.periodAndSetting),
       ('GÊNERO LITERÁRIO', overview.genre),
@@ -72,7 +78,7 @@ class BibleBookOverviewScreen extends StatelessWidget {
               ),
               const SizedBox(height: 7),
               Text(
-                '${book.testament == 'AT' ? 'ANTIGO TESTAMENTO' : 'NOVO TESTAMENTO'} · ${book.chapters} CAPÍTULOS${book.deuterocanonical ? ' · DEUTEROCANÔNICO' : ''}',
+                '$testamentLabel · ${book.chapters} CAPÍTULOS$deuterocanonicalLabel',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: AppTheme.goldDeep,
