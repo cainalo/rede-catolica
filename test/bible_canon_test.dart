@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/data/bible_canon.dart';
+import 'package:rede_catolica/models/models.dart';
 import 'package:rede_catolica/data/bible_text.dart';
 
 void main() {
