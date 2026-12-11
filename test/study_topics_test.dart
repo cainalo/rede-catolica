@@ -34,5 +34,16 @@ void main() {
       studyTopics.any((topic) => topic.keywords.contains('eucaristia')),
       isTrue,
     );
+    for (final term in [
+      'Justificação', 'Liturgia', 'Mandamentos', 'Maria', 'Purgatório',
+      'Reino de Deus', 'Sacramentos', 'Santidade', 'Vida eterna',
+    ]) {
+      expect(
+        studyTopics.any((topic) => topic.term == term),
+        isTrue,
+        reason: term,
+      );
+    }
+    expect(studyTopics.length, greaterThanOrEqualTo(26));
   });
 }
