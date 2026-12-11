@@ -247,6 +247,12 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Maria, Mãe da Igreja'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Os sete sacramentos'), 300);
+    await tester.pumpAndSettle();
+    expect(find.text('Os sete sacramentos'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('História da Igreja'), 300);
+    await tester.pumpAndSettle();
+    expect(find.text('História da Igreja'), findsOneWidget);
     // O módulo de Documentos da Igreja fica no fim da tela.
     await tester.scrollUntilVisible(
       find.text('Documentos da Igreja'),
@@ -254,12 +260,6 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Documentos da Igreja'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Os sete sacramentos'), 300);
-    await tester.pumpAndSettle();
-    expect(find.text('Os sete sacramentos'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('História da Igreja'), 300);
-    await tester.pumpAndSettle();
-    expect(find.text('História da Igreja'), findsOneWidget);
   });
 
   testWidgets('abre a leitura de uma lição', (tester) async {
