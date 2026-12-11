@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/store.dart';
 import '../data/bible_canon.dart';
+import '../data/saint_profiles.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/share.dart';
@@ -99,11 +100,30 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
     setState(() => _favorite = !_favorite);
   }
 
+  void _scrollToSection(GlobalKey key) {
+    final target = key.currentContext;
+    if (target == null) return;
+    Scrollable.ensureVisible(
+      target,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeInOutCubic,
+      alignment: 0.04,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final saint = widget.saint;
     final paragraphs = saint.bio;
+    final profile = saintProfiles[saint.id];
     final scriptureReferences = _scriptureReferences(paragraphs.join(' '));
+    final sectionKeys = <String, GlobalKey>{
+      if (profile != null) ...{
+        for (final section in profile.sections) section.id: GlobalKey(),
+        if (profile.works.isNotEmpty) 'obras': GlobalKey(),
+        if (profile.legacy.isNotEmpty) 'legado': GlobalKey(),
+      },
+    };
     return Scaffold(
       body: Stack(
         children: [
@@ -204,43 +224,210 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                         style: const TextStyle(color: AppTheme.muted),
                       ),
                       const SizedBox(height: 24),
-                      for (var i = 0; i < paragraphs.length; i++) ...[
-                        if (i == 0 || i == 2 || i == 4) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            i == 0
-                                ? 'ORIGENS E VOCAÇÃO'
-                                : i == 2
-                                    ? 'MISSÃO E TESTEMUNHO'
-                                    : 'ÚLTIMOS ANOS E LEGADO',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: AppTheme.goldDeep,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.2,
-                              fontSize: 10.5,
+                      if (profile != null) ...[
+                        const SizedBox(height: 18),
+                        const Text(
+                          'NAVEGAR PELA VIDA',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppTheme.goldDeep,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.2,
+                            fontSize: 10.5,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 7,
+                          runSpacing: 7,
+                          children: [
+                            for (final section in profile.sections)
+                              ActionChip(
+                                avatar: const Icon(Icons.bookmark_outline, size: 15),
+                                label: Text(section.title),
+                                onPressed: () => _scrollToSection(sectionKeys[section.id]!),
+                              ),
+                            if (profile.works.isNotEmpty)
+                              ActionChip(
+                                avatar: const Icon(Icons.auto_stories_outlined, size: 15),
+                                label: const Text('Obras'),
+                                onPressed: () => _scrollToSection(sectionKeys['obras']!),
+                              ),
+                            if (profile.legacy.isNotEmpty)
+                              ActionChip(
+                                avatar: const Icon(Icons.lightbulb_outline, size: 15),
+                                label: const Text('Pensamento e legado'),
+                                onPressed: () => _scrollToSection(sectionKeys['legado']!),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 22),
+                        for (final section in profile.sections) ...[
+                          Padding(
+                            key: sectionKeys[section.id],
+                            padding: const EdgeInsets.only(bottom: 18),
+                            child: Column(
+                              children: [
+                                Text(
+                                  section.title.toUpperCase(),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: AppTheme.goldDeep,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1.1,
+                                    fontSize: 10.5,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                for (final paragraph in section.paragraphs)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 14),
+                                    child: Center(
+                                      child: ConstrainedBox(
+                                        constraints: const BoxConstraints(maxWidth: 720),
+                                        child: Text(
+                                          paragraph,
+                                          textAlign: TextAlign.justify,
+                                          style: const TextStyle(
+                                            fontFamily: 'Georgia',
+                                            fontSize: 16.5,
+                                            height: 1.78,
+                                            color: AppTheme.ink,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
-                          const SizedBox(height: 12),
                         ],
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 14),
-                          child: Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 720),
-                              child: Text(
-                                paragraphs[i],
-                                textAlign: TextAlign.justify,
-                                style: const TextStyle(
-                                  fontFamily: 'Georgia',
-                                  fontSize: 16.5,
-                                  height: 1.78,
-                                  color: AppTheme.ink,
+                        if (profile.works.isNotEmpty) ...[
+                          Padding(
+                            key: sectionKeys['obras'],
+                            padding: const EdgeInsets.only(top: 6, bottom: 20),
+                            child: Column(
+                              children: [
+                                const Text(
+                                  'OBRAS E ESCRITOS',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: AppTheme.goldDeep,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1.1,
+                                    fontSize: 10.5,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                for (final work in profile.works)
+                                  Card(
+                                    margin: const EdgeInsets.only(bottom: 8),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(14),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            work.kind.toUpperCase(),
+                                            style: const TextStyle(
+                                              color: AppTheme.goldDeep,
+                                              fontSize: 9.5,
+                                              fontWeight: FontWeight.w800,
+                                              letterSpacing: 0.8,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            work.title,
+                                            style: const TextStyle(
+                                              fontFamily: 'Georgia',
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w600,
+                                              color: AppTheme.ink,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 5),
+                                          Text(
+                                            work.description,
+                                            style: const TextStyle(height: 1.5),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                        if (profile.legacy.isNotEmpty) ...[
+                          Padding(
+                            key: sectionKeys['legado'],
+                            padding: const EdgeInsets.only(top: 4, bottom: 20),
+                            child: Column(
+                              children: [
+                                const Text(
+                                  'PENSAMENTO E LEGADO',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: AppTheme.goldDeep,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1.1,
+                                    fontSize: 10.5,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                for (final item in profile.legacy)
+                                  Card(
+                                    margin: const EdgeInsets.only(bottom: 7),
+                                    child: ListTile(
+                                      dense: true,
+                                      leading: const Icon(
+                                        Icons.auto_awesome,
+                                        color: AppTheme.goldDeep,
+                                      ),
+                                      title: Text(
+                                        item,
+                                        style: const TextStyle(height: 1.4),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ] else ...[
+                        const SizedBox(height: 22),
+                        const Text(
+                          'BIOGRAFIA',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppTheme.goldDeep,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.1,
+                            fontSize: 10.5,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        for (final paragraph in paragraphs)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 14),
+                            child: Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 720),
+                                child: Text(
+                                  paragraph,
+                                  textAlign: TextAlign.justify,
+                                  style: const TextStyle(
+                                    fontFamily: 'Georgia',
+                                    fontSize: 16.5,
+                                    height: 1.78,
+                                    color: AppTheme.ink,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
                       ],
                       if (scriptureReferences.isNotEmpty) ...[
                         const SizedBox(height: 12),
