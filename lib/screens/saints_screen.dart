@@ -4,6 +4,7 @@ import '../data/saints_content.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/saint_portrait_placeholder.dart';
 import '../widgets/animated_entrance.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
@@ -163,22 +164,22 @@ class _SaintsScreenState extends State<SaintsScreen> {
                             child: SizedBox(
                               width: 86,
                               height: 94,
-                              child: Image.asset(
-                                filtered[i].image,
-                                width: 86,
-                                height: 94,
-                                fit: BoxFit.cover,
-                                alignment: const Alignment(0, -0.22),
-                                errorBuilder: (_, _, _) => ColoredBox(
-                                  color: AppTheme.gold.withValues(alpha: 0.2),
-                                  child: const Center(
-                                    child: Icon(
-                                      Icons.person,
-                                      color: AppTheme.goldDeep,
+                              child: filtered[i].image == null
+                                  ? SaintPortraitPlaceholder(
+                                      name: filtered[i].name,
+                                      compact: true,
+                                    )
+                                  : Image.asset(
+                                      filtered[i].image!,
+                                      width: 86,
+                                      height: 94,
+                                      fit: BoxFit.cover,
+                                      alignment: const Alignment(0, -0.22),
+                                      errorBuilder: (_, _, _) => SaintPortraitPlaceholder(
+                                        name: filtered[i].name,
+                                        compact: true,
+                                      ),
                                     ),
-                                  ),
-                                ),
-                              ),
                             ),
                           ),
                           Expanded(
