@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:rede_catolica/data/gospel_commentary.dart';
+import 'package:rede_catolica/data/bible_canon.dart';
 
 void main() {
   test('há comentários internos para os quatro Evangelhos', () {
@@ -67,6 +68,60 @@ void main() {
       patristic.map((note) => note.author).toSet(),
       containsAll(['São João Crisóstomo', 'Santo Agostinho']),
     );
+  });
+
+  test('todos os 73 livros do cânone têm ao menos uma nota local', () {
+    expect(bibleCanon, hasLength(73));
+    for (final book in bibleCanon) {
+      expect(
+        biblicalCommentaries.any((note) => note.bookId == book.id),
+        isTrue,
+        reason: 'Falta uma nota inicial para um dos livros do cânone.',
+      );
+    }
+    expect(biblicalCommentaries, hasLength(144));
+  });
+
+  test('novas notas do Antigo Testamento respeitam os intervalos selecionados', () {
+    final abraham = biblicalCommentariesFor(
+      'gen', 15, startVerse: 2, endVerse: 6,
+    );
+    expect(abraham, hasLength(1));
+    expect(abraham.single.title, 'Abraão crê na promessa');
+
+    final exodus = biblicalCommentariesFor(
+      'exo', 14, startVerse: 21, endVerse: 31,
+    );
+    expect(exodus, hasLength(1));
+
+    final prophets = [
+      ('isa', 7, 14),
+      ('jer', 18, 11),
+      ('eze', 37, 10),
+      ('joe', 2, 18),
+      ('mic', 5, 4),
+    ];
+    for (final (book, chapter, verse) in prophets) {
+      expect(
+        biblicalCommentariesFor(
+          book, chapter, startVerse: verse, endVerse: verse,
+        ),
+        isNotEmpty,
+      );
+    }
+  });
+
+  test('os livros que antes não tinham comentários agora estão cobertos', () {
+    for (final bookId in [
+      'num', '1ch', 'est', 'job', 'joe', 'oba', 'nah',
+      '2co', 'gal', '1th', '2ti', 'tit', 'phm',
+    ]) {
+      expect(
+        biblicalCommentaries.any((note) => note.bookId == bookId),
+        isTrue,
+        reason: 'Um livro que antes estava sem nota agora deve ter cobertura.',
+      );
+    }
   });
 
 }

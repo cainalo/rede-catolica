@@ -47,9 +47,17 @@
 - [x] Ajustar o ciclo dominical A/B/C, cores litúrgicas e jejum/abstinência.
 - [x] Testar datas e referências dominicais de 2026–2028.
 
+## v1.4.4 — Comentários bíblicos em todo o cânone (implementado)
+
+- [x] Ampliar a biblioteca para 144 notas catequéticas originais em perícopes selecionadas.
+- [x] Garantir ao menos uma nota inicial em cada um dos 73 livros do cânone católico.
+- [x] Preencher lacunas do Pentateuco, livros sapienciais, profetas, deuterocanônicos e cartas apostólicas.
+- [x] Relacionar as notas com passagens bíblicas e referências ao Catecismo, a Dei Verbum e a outros textos da Igreja.
+- [x] Testar a cobertura dos 73 livros e a filtragem por intervalo de versículos.
+
 ## Próximas etapas de conteúdo
 
-1. **Comentários dos Evangelhos** — ampliar sistematicamente a cobertura, aproximando-a de uma organização versículo por versículo. Cada nota deve indicar claramente os versículos comentados e referências seguras ao Catecismo, Padres, Doutores, Concílios e Papas. Não atribuir paráfrases como citações literais.
+1. **Comentários bíblicos** — ampliar as notas por livro e por perícope, aproximando a organização de uma cobertura mais contínua. As 144 notas atuais são pontos iniciais, não comentários integrais. Cada nota deve indicar os versículos comentados e referências seguras; paráfrases não devem ser atribuídas como citações literais.
 2. **Lecionário local** — incorporar referências e textos litúrgicos diários somente quando houver fonte e licença adequadas para armazenamento e redistribuição. Até lá, não simular uma liturgia completa nem abrir serviço externo.
 3. **Documentos da Igreja** — ampliar as sínteses e os excertos internos. Textos integrais protegidos por direitos autorais só entram com autorização.
 4. **Santos do dia** — ampliar o catálogo local e validar as celebrações próprias do calendário brasileiro.
