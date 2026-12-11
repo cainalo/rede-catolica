@@ -479,4 +479,228 @@ const Map<String, SaintProfile> saintProfiles = {
     ],
   ),
 
+  'pedro': SaintProfile(
+    sections: [
+      SaintProfileSection(id: 'origens', title: 'Simão, pescador da Galileia', paragraphs: [
+        "Simão, filho de João ou Jonas segundo as tradições textuais dos Evangelhos, era pescador da Galileia. Vivia ligado ao ambiente do lago e trabalhava com seu irmão André. Os Evangelhos situam sua casa em Cafarnaum, e João associa sua origem a Betsaida. O Novo Testamento não oferece uma biografia juvenil detalhada; o que conhecemos começa com o encontro com Jesus e o chamado para segui-lo.",
+        "Jesus lhe deu o nome de Cefas, traduzido como Pedro. O nome novo antecipa uma missão, mas não significa que Simão já estivesse pronto ou livre de fraquezas. Os Evangelhos mostram um discípulo impulsivo, capaz de grande generosidade e também de incompreensão."
+      ]),
+      SaintProfileSection(id: 'discipulado', title: 'O chamado, a confissão e a cruz', paragraphs: [
+        "Pedro aparece entre os discípulos mais próximos de Jesus. Está presente em momentos decisivos, como a transfiguração e a oração no Getsêmani. Em Cesareia de Filipe, confessa que Jesus é o Cristo; pouco depois, rejeita a ideia de um Messias que sofre e é corrigido pelo próprio Senhor. A fé precisa amadurecer e aceitar o caminho da cruz.",
+        "Na Última Ceia, promete fidelidade, mas durante a Paixão nega conhecer Jesus. Os Evangelhos não escondem sua queda. Depois da Ressurreição, João narra o encontro à beira do lago, no qual Jesus lhe confia o cuidado de suas ovelhas e o chama novamente a segui-lo."
+      ]),
+      SaintProfileSection(id: 'igreja', title: 'Pedro nos Atos dos Apóstolos', paragraphs: [
+        "Nos primeiros capítulos dos Atos, Pedro assume papel de destaque na comunidade de Jerusalém. Anuncia a Ressurreição em Pentecostes, participa da organização da comunidade, enfrenta perseguições e testemunha a ação de Deus. Sua autoridade não é apresentada como independência em relação aos outros apóstolos, mas como serviço à missão recebida de Cristo.",
+        "A visita à casa de Cornélio é decisiva para a entrada dos gentios na Igreja. Pedro reconhece que Deus não faz acepção de pessoas e que o Espírito Santo também é concedido aos não judeus. No chamado Concílio de Jerusalém, sua experiência contribui para o discernimento comum sobre a missão universal.",
+        "Paulo relata em Gálatas que houve um confronto público com Pedro em Antioquia sobre a convivência entre cristãos de origem judaica e gentílica. O episódio mostra que a autoridade apostólica não elimina a necessidade de correção fraterna e que a unidade da Igreja exige coerência com o Evangelho."
+      ]),
+      SaintProfileSection(id: 'roma', title: 'Roma e o testemunho final', paragraphs: [
+        "A presença de Pedro em Roma e seu martírio nessa cidade pertencem à tradição cristã antiga, testemunhada por textos como a Primeira Carta de Clemente e por autores posteriores. O Novo Testamento não descreve seu processo nem informa uma data precisa de sua morte. A tradição situa o martírio no período de Nero, provavelmente na década de 60, e associa seu sepultamento à região do Vaticano.",
+        "A antiga tradição segundo a qual Pedro teria sido crucificado de cabeça para baixo aparece em testemunhos posteriores e deve ser reconhecida como tradição, não como relato escrito nos Evangelhos. A memória de seu martírio tornou-se central para a Igreja de Roma e para a compreensão do serviço petrino à comunhão."
+      ]),
+      SaintProfileSection(id: 'legado', title: 'A missão petrina e o legado', paragraphs: [
+        "A Igreja reconhece em Pedro o apóstolo a quem Cristo confiou uma missão particular de confirmar os irmãos e apascentar o rebanho. O primado petrino deve ser compreendido como serviço à unidade e à fidelidade apostólica, não como privilégio de domínio. A tradição católica vê na sucessão dos bispos de Roma a continuidade desse ministério.",
+        "A Primeira Carta de Pedro é tradicionalmente atribuída ao apóstolo e encoraja comunidades provadas a permanecerem firmes na esperança. A Segunda Carta também é recebida no cânon como carta petrina, embora sua relação direta com a redação pessoal do apóstolo seja discutida por estudiosos. A Igreja celebra São Pedro em 29 de junho, juntamente com São Paulo."
+      ])
+    ],
+    sources: [
+      'Evangelhos: Mt 16,13-20; Lc 22,31-34; Jo 21,1-19.',
+      'Atos dos Apóstolos 1–12; 15; Gálatas 2,11-14.',
+      '1 Clemente 5; Santo Irineu, Contra as Heresias III, 3, 2; Eusébio, História Eclesiástica II, 25.',
+      'Catecismo da Igreja Católica, 552–553; 880–882.',
+    ],
+    works: [
+      SaintWork(title: 'Primeira Carta de Pedro', kind: 'Carta apostólica', description: 'Exortação à esperança, santidade e perseverança de comunidades cristãs provadas. Tradicionalmente atribuída ao apóstolo.'),
+      SaintWork(title: 'Segunda Carta de Pedro', kind: 'Carta católica', description: 'Adverte contra falsos mestres e recorda a promessa da vinda do Senhor; sua história de composição é debatida.'),
+      SaintWork(title: 'Testemunho apostólico', kind: 'Tradição da Igreja', description: 'Sua pregação e missão são preservadas sobretudo nos Evangelhos e nos Atos dos Apóstolos, não em uma autobiografia escrita.')
+    ],
+    legacy: [
+      'A confissão de Jesus como Cristo e Filho do Deus vivo.',
+      'A conversão de um discípulo frágil em pastor pela graça de Cristo.',
+      'A missão de confirmar os irmãos e servir à unidade da Igreja.',
+      'A abertura da comunidade apostólica à missão entre os gentios.'
+    ],
+    quotes: [
+      SaintProfileQuote(text: 'Senhor, a quem iremos? Tu tens palavras de vida eterna.', source: 'Jo 6,68 — resposta de Pedro a Jesus.', note: 'Palavra preservada no Evangelho, não obra literária escrita por Pedro.'),
+    ],
+  ),
+  'paulo': SaintProfile(
+    sections: [
+      SaintProfileSection(id: 'origens', title: 'Saulo de Tarso e a formação judaica', paragraphs: [
+        "Saulo nasceu em Tarso, cidade importante da Cilícia, e foi formado na tradição judaica. Em suas cartas se apresenta como israelita, da tribo de Benjamim e fariseu quanto à Lei. Atos relata também sua cidadania romana. O ambiente de diáspora e a formação nas Escrituras de Israel ajudam a compreender sua linguagem e sua missão entre os povos.",
+        "Antes de seguir Jesus, Saulo perseguiu a comunidade cristã, convencido de que defendia a fidelidade religiosa. Ele próprio reconhece essa história em suas cartas. A memória de sua antiga oposição não foi apagada: tornou-se parte de seu testemunho sobre a misericórdia que o alcançou."
+      ]),
+      SaintProfileSection(id: 'conversao', title: 'O encontro com Cristo', paragraphs: [
+        "A experiência no caminho de Damasco transformou a direção de sua vida. Atos narra uma luz e uma voz que o confrontam com a perseguição aos discípulos; Paulo compreende que perseguir a Igreja é perseguir o próprio Cristo. As cartas descrevem esse acontecimento como revelação do Filho e chamado apostólico. A conversão não é simples mudança de opinião, mas encontro que reorganiza sua existência.",
+        "Depois de um período inicial de recolhimento e discernimento, Paulo começa a anunciar Jesus. A comunidade cristã de Antioquia torna-se uma base importante para sua missão. Barnabé o acompanha e o integra à vida eclesial; sua vocação é vivida em comunhão, não como iniciativa isolada."
+      ]),
+      SaintProfileSection(id: 'missoes', title: 'Viagens missionárias e Igrejas', paragraphs: [
+        "Paulo percorreu regiões da Ásia Menor e da Grécia, anunciando o Evangelho em sinagogas e cidades de cultura greco-romana. Fundou e acompanhou comunidades, formou colaboradores e manteve contato por meio de cartas. Entre seus companheiros estiveram Barnabé, Silas, Timóteo, Tito, Lucas e outros missionários.",
+        "Sua missão enfrentou prisões, conflitos, naufrágios, rejeições e debates internos. Paulo não descreve uma carreira triunfal: insiste que a força do Evangelho se manifesta também na fraqueza do apóstolo. As comunidades precisavam aprender a viver a unidade apesar de diferenças sociais, culturais e de origem religiosa.",
+        "O encontro de Jerusalém e as discussões sobre a circuncisão dos gentios foram decisivos para a missão. Paulo defendeu que os não judeus não deveriam ser obrigados a assumir os sinais rituais da antiga aliança para pertencer a Cristo. A unidade, contudo, não eliminava a comunhão com os apóstolos e a responsabilidade de construir uma Igreja reconciliada."
+      ]),
+      SaintProfileSection(id: 'teologia', title: 'O pensamento de Paulo', paragraphs: [
+        "A teologia paulina está centrada na morte e Ressurreição de Jesus. A justificação é dom da graça acolhido na fé; o Batismo une a pessoa à morte e à vida de Cristo; o Espírito forma uma comunidade em que os dons existem para o bem comum. A liberdade cristã não é licença para o egoísmo, mas capacidade de amar e servir.",
+        "Paulo desenvolve a imagem da Igreja como Corpo de Cristo, reflete sobre a Eucaristia, o matrimônio, a ressurreição dos mortos, a esperança e a vida moral. Suas cartas respondem a problemas concretos, por isso devem ser lidas em contexto, sem transformar frases isoladas em fórmulas que contradigam a unidade do Evangelho.",
+        "Sete cartas são geralmente reconhecidas pela pesquisa histórica como indiscutivelmente paulinas: Romanos, 1 e 2 Coríntios, Gálatas, Filipenses, 1 Tessalonicenses e Filemon. Outras cartas do cânon são tradicionalmente paulinas, mas a autoria direta é debatida. A Igreja as recebe como Escritura inspirada, e a questão histórica não altera sua recepção canônica."
+      ]),
+      SaintProfileSection(id: 'prisao', title: 'Prisão, chegada a Roma e martírio', paragraphs: [
+        "Atos termina com Paulo em Roma, vivendo sob custódia e anunciando o Reino. As cartas preservam referências a prisões, julgamentos e sofrimento. A tradição antiga afirma que foi martirizado em Roma durante a perseguição de Nero, provavelmente na década de 60. Ao contrário de Pedro, por ser cidadão romano, a tradição diz que foi decapitado; os detalhes pertencem ao testemunho antigo, não a uma narrativa do livro dos Atos.",
+        "Paulo não deixou um relato de sua morte. Sua influência, porém, atravessou todas as gerações cristãs. A Igreja celebra sua memória em 29 de junho com Pedro e dedica a ele a festa da Conversão em 25 de janeiro."
+      ])
+    ],
+    sources: [
+      'Atos dos Apóstolos 9; 13–28; Gálatas 1–2.',
+      'Cartas paulinas, especialmente Romanos, 1 Coríntios, Gálatas, Filipenses e 2 Coríntios.',
+      'São Clemente de Roma, 1 Clemente 5; Santo Irineu, Contra as Heresias III, 3, 2.',
+      'Bento XVI, Catequeses sobre São Paulo, Audiências Gerais de 2008 (Vaticano).',
+      'Catecismo da Igreja Católica, 442; 601; 638; 787–801.',
+    ],
+    works: [
+      SaintWork(title: 'Cartas paulinas', kind: 'Escritos apostólicos', description: 'Romanos, 1–2 Coríntios, Gálatas, Efésios, Filipenses, Colossenses, Tessalonicenses, Timóteo, Tito e Filemon. A autoria direta de algumas cartas é objeto de debate histórico.'),
+      SaintWork(title: 'Discurso no Areópago', kind: 'Pregação missionária', description: 'Atos 17,16-34 apresenta o anúncio de Paulo em Atenas, dialogando com conceitos da cultura grega.'),
+      SaintWork(title: 'Testemunho missionário', kind: 'Tradição apostólica', description: 'Sua vida e missão são preservadas em Atos e em suas cartas, que constituem fontes fundamentais para o cristianismo primitivo.')
+    ],
+    legacy: [
+      'A centralidade da morte e Ressurreição de Cristo.',
+      'A justificação pela graça e a vida nova no Espírito.',
+      'A Igreja como Corpo de Cristo, chamado à unidade e à caridade.',
+      'A missão universal do Evangelho entre judeus e gentios.'
+    ],
+    quotes: [
+      SaintProfileQuote(text: 'Já não sou eu que vivo, é Cristo que vive em mim.', source: 'Gl 2,20.', note: 'Tradução bíblica; testemunho de Paulo em sua carta.'),
+      SaintProfileQuote(text: 'Combati o bom combate, terminei a corrida, guardei a fé.', source: '2Tm 4,7.', note: 'Texto da carta tradicionalmente atribuída a Paulo.'),
+    ],
+  ),
+  'jose': SaintProfile(
+    sections: [
+      SaintProfileSection(id: 'origens', title: 'José, descendente de Davi', paragraphs: [
+        "José aparece nos Evangelhos de Mateus e Lucas como homem justo, ligado à casa de Davi e prometido em casamento a Maria. As genealogias apresentam perspectivas diferentes sobre a linhagem de Jesus; a função teológica comum é situá-lo na história de Israel e na promessa davídica. Os Evangelhos não oferecem dados seguros sobre a idade, os pais ou a profissão detalhada de José além de identificá-lo como artesão.",
+        "A expressão grega tekton indica trabalhador manual, frequentemente traduzida como carpinteiro ou artesão. José vivia em ambiente judaico e sua vida estava ligada à observância da Lei e à vida familiar de Nazaré. Fora do que os Evangelhos relatam, não é possível reconstruir uma biografia civil detalhada."
+      ]),
+      SaintProfileSection(id: 'maria', title: 'A união com Maria e a obediência da fé', paragraphs: [
+        "Mateus narra que José, ao saber da gravidez de Maria, decide agir com justiça e discrição. Em sonho, recebe a mensagem do anjo para acolhê-la, porque o que nela foi concebido vem do Espírito Santo. José responde sem discurso registrado: levanta-se e cumpre o que lhe foi pedido. Sua obediência protege Maria e acolhe Jesus na linhagem davídica.",
+        "Lucas apresenta José participando da viagem a Belém, da apresentação de Jesus no Templo e da peregrinação a Jerusalém. O episódio do menino encontrado entre os doutores revela a angústia dos pais e a consciência de que a missão de Jesus ultrapassa a compreensão familiar comum. Maria e José guardam esses acontecimentos e amadurecem na fé."
+      ]),
+      SaintProfileSection(id: 'egito', title: 'Belém, Egito e Nazaré', paragraphs: [
+        "O Evangelho de Mateus narra a fuga para o Egito diante da ameaça de Herodes e o retorno depois da morte do rei. José recebe em sonhos a orientação para proteger a criança e sua mãe. A narrativa apresenta Jesus recapitulando a história de Israel: chamado do Egito, caminhada e nova pertença ao povo da aliança.",
+        "José estabelece a família em Nazaré, na Galileia. Os Evangelhos não descrevem sua vida cotidiana em detalhes, mas o apresentam como responsável pela proteção, sustento e educação humana de Jesus. A tradição cristã contempla nesse silêncio uma forma concreta de fidelidade: trabalho, cuidado, presença e obediência."
+      ]),
+      SaintProfileSection(id: 'silencio', title: 'O silêncio dos Evangelhos e a tradição', paragraphs: [
+        "José não pronuncia nenhuma frase registrada nos Evangelhos. Esse silêncio não significa ausência de personalidade ou importância; destaca que sua missão se manifesta por decisões e ações. Os textos canônicos deixam de mencioná-lo depois dos relatos da infância, o que levou a tradição a considerar provável que tenha morrido antes do início público da missão de Jesus. Isso, porém, não é narrado explicitamente nas Escrituras.",
+        "Relatos apócrifos posteriores desenvolveram histórias sobre a idade de José, sua morte e sua relação familiar. Esses textos influenciaram a arte e a devoção, mas não possuem o mesmo estatuto dos Evangelhos canônicos. A biografia histórica deve distinguir a informação bíblica, a tradição litúrgica e os elementos lendários."
+      ]),
+      SaintProfileSection(id: 'culto', title: 'Patrono da Igreja e modelo de vocação', paragraphs: [
+        "A devoção a José cresceu ao longo dos séculos e foi enriquecida por mestres espirituais, ordens religiosas e papas. Pio IX proclamou-o patrono da Igreja universal em 1870. Leão XIII, na encíclica Quamquam Pluries, apresentou sua missão junto à Sagrada Família como fundamento especial de confiança na sua intercessão.",
+        "A Igreja celebra São José em 19 de março e São José Operário em 1º de maio. Sua figura recorda a dignidade do trabalho, a paternidade vivida como cuidado e a santidade escondida nas tarefas comuns. José não substitui o Pai eterno nem ocupa o lugar de Cristo: serve ao mistério da Encarnação com fé e responsabilidade."
+      ])
+    ],
+    sources: [
+      'Evangelho segundo Mateus 1–2; Evangelho segundo Lucas 1–2.',
+      'Pio IX, Quemadmodum Deus (1870), proclamação de São José como Patrono da Igreja Universal.',
+      'Leão XIII, Quamquam Pluries (1889).',
+      'Francisco, Patris Corde (2020).',
+      'Catecismo da Igreja Católica, 437; 488–489; 531–534.',
+    ],
+    works: [
+      SaintWork(title: 'Testemunho evangélico', kind: 'Fontes canônicas', description: 'A vida de José é preservada principalmente em Mateus 1–2 e Lucas 1–2; não há escritos atribuídos a ele.'),
+      SaintWork(title: 'Quamquam Pluries', kind: 'Magistério sobre São José', description: 'Encíclica de Leão XIII sobre a devoção e a intercessão de São José.'),
+      SaintWork(title: 'Patris Corde', kind: 'Carta apostólica', description: 'Francisco reflete sobre a paternidade, o trabalho, a coragem e a discrição de São José.')
+    ],
+    legacy: [
+      'Paternidade como responsabilidade, proteção e serviço.',
+      'Santificação do trabalho e das tarefas cotidianas.',
+      'Obediência de fé e acolhida do mistério de Cristo.',
+      'Presença discreta que sustenta a vida da Sagrada Família.'
+    ],
+  ),
+  'joao-batista': SaintProfile(
+    sections: [
+      SaintProfileSection(id: 'origens', title: 'Nascimento e família sacerdotal', paragraphs: [
+        "Lucas apresenta João como filho de Zacarias, sacerdote, e Isabel, parente de Maria. O anúncio de seu nascimento ocorre no contexto do culto do Templo e está ligado à promessa de que ele preparará um povo para o Senhor. A narrativa de sua infância o coloca em relação com Jesus desde antes do nascimento.",
+        "O texto bíblico afirma que João crescia e se fortalecia em espírito, vivendo em regiões desérticas até o momento de sua manifestação a Israel. Não há dados suficientes para reconstruir sua formação exata ou a existência de uma ligação formal com comunidades ascéticas específicas."
+      ]),
+      SaintProfileSection(id: 'missao', title: 'A pregação no deserto', paragraphs: [
+        "João aparece no deserto da Judeia anunciando um batismo de conversão para o perdão dos pecados. Sua mensagem convoca a produzir frutos dignos de conversão e denuncia a falsa segurança baseada apenas na descendência de Abraão. O profeta exige justiça nas relações econômicas e sociais: partilhar roupas e alimentos, não extorquir e não abusar do poder.",
+        "Sua austeridade de vida e a imagem do deserto recordam os antigos profetas de Israel. João não se apresenta como Messias, mas como voz que prepara o caminho do Senhor. O Evangelho de João o descreve como testemunha da luz, cuja missão é apontar para Cristo."
+      ]),
+      SaintProfileSection(id: 'jesus', title: 'O batismo de Jesus e a humildade do precursor', paragraphs: [
+        "Jesus procura João para receber o batismo no Jordão. Os Evangelhos apresentam esse gesto como manifestação da solidariedade do Filho com a humanidade e início de sua missão pública. João reconhece a precedência de Jesus e, no quarto Evangelho, afirma que convém que Cristo cresça e ele diminua.",
+        "A relação entre ambos não deve ser lida como rivalidade entre dois movimentos religiosos. A missão de João é preparatória e encontra seu sentido em Jesus. A Igreja celebra o nascimento de João em 24 de junho e seu martírio em 29 de agosto, com destaque litúrgico raro para o nascimento de um santo, por seu papel singular na história da salvação."
+      ]),
+      SaintProfileSection(id: 'martirio', title: 'Confronto com Herodes e martírio', paragraphs: [
+        "João denunciou a união de Herodes Antipas com Herodíades, considerada contrária à Lei. Foi preso e, segundo os Evangelhos, executado a pedido de Herodíades e por decisão de Herodes, durante um banquete. Marcos e Mateus relacionam o episódio à fidelidade profética e ao abuso do poder.",
+        "O historiador judeu Flávio Josefo também menciona João Batista e relata sua execução por Herodes Antipas em Maqueronte. Sua explicação enfatiza a influência popular do pregador e o temor político de uma possível agitação. O testemunho de Josefo é uma fonte externa importante, ainda que não descreva os mesmos detalhes religiosos dos Evangelhos."
+      ]),
+      SaintProfileSection(id: 'legado', title: 'O precursor na liturgia e na tradição', paragraphs: [
+        "João Batista é o último grande profeta antes da manifestação pública de Cristo e aquele que aponta diretamente para o Cordeiro de Deus. A liturgia o apresenta como modelo de testemunho, humildade e coragem diante do poder. Sua importância não diminui a missão de Jesus: mostra como a antiga aliança prepara a chegada do Salvador.",
+        "A tradição cristã o chama Precursor porque prepara a vinda do Senhor e convida todos à conversão. Sua voz continua presente no Advento, quando a Igreja escuta o chamado para preparar os caminhos do Senhor e endireitar as veredas do coração."
+      ])
+    ],
+    sources: [
+      'Evangelhos: Mt 3; 11; 14; Mc 1; 6; Lc 1; 3; 7; Jo 1; 3.',
+      'Flávio Josefo, Antiguidades Judaicas XVIII, 116–119.',
+      'Catecismo da Igreja Católica, 523; 717–720.',
+    ],
+    works: [
+      SaintWork(title: 'Pregação de João', kind: 'Testemunho profético', description: 'Não há escritos canônicos de João Batista; sua missão e suas palavras foram preservadas nos quatro Evangelhos.'),
+      SaintWork(title: 'Testemunho histórico de Josefo', kind: 'Fonte antiga', description: 'Antiguidades Judaicas XVIII, 116–119, oferece um testemunho não cristão sobre João e sua execução.')
+    ],
+    legacy: [
+      'Conversão que se manifesta em frutos concretos de justiça.',
+      'Humildade de quem reconhece que a missão aponta para Cristo.',
+      'Coragem profética diante do abuso de poder.',
+      'Testemunho de uma vida totalmente orientada para o Salvador.'
+    ],
+    quotes: [
+      SaintProfileQuote(text: 'É necessário que ele cresça e que eu diminua.', source: 'Jo 3,30.', note: 'Palavra preservada no Evangelho, que expressa a missão do Precursor.'),
+    ],
+  ),
+  'jeronimo': SaintProfile(
+    sections: [
+      SaintProfileSection(id: 'origens', title: 'Formação e estudos em Roma', paragraphs: [
+        "Jerônimo nasceu por volta de 347 em Stridon, localidade cuja localização exata é debatida, na região entre Dalmácia e Panônia. Recebeu formação literária e retórica em Roma, onde foi batizado. Sua educação clássica marcou profundamente seu estilo latino e sua capacidade de dialogar com autores pagãos e cristãos.",
+        "Depois de uma viagem pelo Oriente, passou por um período de vida ascética no deserto de Cálcis, na Síria. Estudou grego e iniciou o aprendizado do hebraico, consciente de que a interpretação bíblica exigia contato direto com os idiomas originais. A experiência ascética e o estudo das Escrituras permaneceriam unidos em sua vida."
+      ]),
+      SaintProfileSection(id: 'roma', title: 'Secretário do papa Dâmaso', paragraphs: [
+        "Jerônimo foi ordenado presbítero, mas não exerceu por muito tempo um ministério pastoral paroquial. Por volta de 382, foi chamado a Roma pelo papa Dâmaso, que lhe confiou tarefas de aconselhamento e revisão de textos bíblicos latinos. A colaboração não significa que Dâmaso tenha escrito a Vulgata; o trabalho de tradução e revisão foi realizado por Jerônimo ao longo de muitos anos.",
+        "Em Roma, Jerônimo ganhou fama como estudioso e também enfrentou conflitos. Sua defesa de uma vida ascética rigorosa e suas críticas a costumes do clero e da sociedade provocaram resistência. Depois da morte de Dâmaso, deixou Roma e voltou ao Oriente."
+      ]),
+      SaintProfileSection(id: 'belem', title: 'Belém e a tradução das Escrituras', paragraphs: [
+        "Jerônimo estabeleceu-se em Belém, onde viveu próximo a comunidades monásticas e recebeu apoio de Paula e Eustóquio, mulheres consagradas que promoveram mosteiros e o estudo da Escritura. Aprendeu hebraico com mestres judeus e trabalhou sobre os textos bíblicos em suas línguas originais.",
+        "Sua revisão dos Evangelhos latinos e a tradução de grande parte do Antigo Testamento a partir do hebraico contribuíram decisivamente para a tradição bíblica ocidental. A Vulgata não foi produzida de uma só vez: houve versões latinas anteriores, revisões e processos de recepção. Ao longo dos séculos, o texto jeronimiano tornou-se referência na Igreja latina.",
+        "Jerônimo também escreveu comentários bíblicos, tratados, cartas e obras históricas. Sua exegese combina filologia, conhecimento histórico, leitura espiritual e diálogo com a tradição judaica. Em alguns momentos, suas posições foram polêmicas e devem ser lidas no contexto dos debates antigos."
+      ]),
+      SaintProfileSection(id: 'obras', title: 'Escritos, controvérsias e erudição', paragraphs: [
+        "Entre suas obras estão os comentários a Isaías, Jeremias, Ezequiel, os Profetas menores, Mateus, Gálatas, Efésios, Tito e Filemon. Escreveu também A Vida de Paulo, o Primeiro Eremita, Sobre os Homens Ilustres, tratados contra autores que considerava errôneos e um grande conjunto de cartas.",
+        "Jerônimo defendia que a leitura espiritual da Bíblia não dispensava o sentido literal e a atenção às palavras. Sua conhecida insistência de que ignorar as Escrituras é ignorar Cristo expressa a centralidade da Palavra para a vida cristã. A tradição católica o reconhece como Doutor da Igreja e patrono dos estudiosos bíblicos."
+      ]),
+      SaintProfileSection(id: 'morte', title: 'Últimos anos e legado', paragraphs: [
+        "Jerônimo morreu em Belém em 30 de setembro de 420, depois de décadas de trabalho bíblico e vida ascética. A memória de seu estudo marcou profundamente a formação da teologia latina e a história da Bíblia no Ocidente.",
+        "A Vulgata foi usada durante muitos séculos na liturgia e no estudo da Igreja latina. A edição da Vulgata Clementina e, no século XX, a Nova Vulgata são etapas posteriores da história textual, não obras compostas diretamente por Jerônimo. Sua festa é celebrada em 30 de setembro."
+      ])
+    ],
+    sources: [
+      'São Jerônimo, Epístolas, especialmente cartas 53 e 57.',
+      'São Jerônimo, Prefácios aos livros da Vulgata; Comentários Bíblicos.',
+      'Bento XVI, Audiência Geral de 7 de novembro de 2007: São Jerônimo (Vaticano).',
+      'Catecismo da Igreja Católica, 101–141; Dei Verbum 12.',
+    ],
+    works: [
+      SaintWork(title: 'Vulgata', kind: 'Tradução bíblica', description: 'Revisão dos Evangelhos latinos e tradução de grande parte do Antigo Testamento a partir do hebraico, ao longo de muitos anos.'),
+      SaintWork(title: 'Comentários bíblicos', kind: 'Exegese', description: 'Comentários a profetas, Evangelhos e cartas apostólicas, com atenção ao texto original e ao sentido espiritual.'),
+      SaintWork(title: 'Sobre os Homens Ilustres', kind: 'História literária', description: 'Catálogo de autores cristãos e de suas obras, importante para a história da literatura antiga.'),
+      SaintWork(title: 'Cartas', kind: 'Correspondência', description: 'Textos sobre Escritura, ascese, teologia, vida monástica e controvérsias eclesiais.')
+    ],
+    legacy: [
+      'O estudo dos idiomas bíblicos a serviço da Igreja.',
+      'A atenção ao sentido literal e ao contexto das Escrituras.',
+      'A integração entre oração, ascese e estudo.',
+      'A transmissão bíblica no Ocidente latino.'
+    ],
+    quotes: [
+      SaintProfileQuote(text: 'A ignorância das Escrituras é ignorância de Cristo.', source: 'Comentário a Isaías, prólogo.', note: 'Tradução tradicional de uma frase de Jerônimo.'),
+    ],
+  ),
+
 };
