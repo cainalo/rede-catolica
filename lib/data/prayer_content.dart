@@ -190,6 +190,14 @@ const List<ClassicPrayer> classicPrayers = [
     body: 'À vossa proteção recorremos, Santa Mãe de Deus; não desprezeis as nossas súplicas nas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita.',
   ),
   ClassicPrayer(
+    id: 'sao-miguel-arcanjo',
+    title: 'São Miguel Arcanjo',
+    category: 'Intercessão e proteção',
+    reference: 'Oração tradicional associada às preces leoninas de Leão XIII (1886)',
+    latin: 'Sancte Michael Archangele, defende nos in proelio; contra nequitiam et insidias diaboli esto praesidium. Imperet illi Deus, supplices deprecamur; tuque, Princeps militiae caelestis, Satanam aliosque spiritus malignos, qui ad perditionem animarum pervagantur in mundo, divina virtute, in infernum detrude. Amen.',
+    body: 'São Miguel Arcanjo, defendei-nos no combate; sede nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos; e vós, Príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e aos outros espíritos malignos que vagueiam pelo mundo para perder as almas. Amém.',
+  ),
+  ClassicPrayer(
     id: 'regina-caeli',
     title: 'Rainha do Céu (Regina Caeli)',
     category: 'Orações marianas',
