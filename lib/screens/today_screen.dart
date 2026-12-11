@@ -554,6 +554,8 @@ class _TodayScreenState extends State<TodayScreen> {
         return const Color(0xFF2E6B34);
       case 'roxo':
         return const Color(0xFF5B2D8E);
+      case 'rosa':
+        return const Color(0xFFB76883);
       default:
         return AppTheme.goldDeep;
     }

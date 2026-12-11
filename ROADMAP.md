@@ -19,7 +19,7 @@
 ## v1.4.1 — Revisão de conteúdo e fluxos (em implementação)
 
 - [x] Ajustar retratos dos santos para preservar a imagem inteira.
-- [x] Ampliar as biografias dos 32 santos e ligar referências bíblicas à leitura correspondente.
+- [x] Ampliar as biografias dos 35 santos e ligar referências bíblicas à leitura correspondente.
 - [x] Sortear versículos entre todo o cânone ou entre os quatro Evangelhos, sem limitar a seleção a uma lista curada de capítulos.
 - [x] Permitir selecionar vários versículos e abrir comentários sob demanda.
 - [x] Acrescentar notas patrísticas com autor, obra e referência identificados, deixando claro quando o texto é síntese.
@@ -36,7 +36,16 @@
 - [x] Ampliar as 32 biografias em cinco blocos cronológicos, com referências bíblicas e fontes históricas/institucionais indicadas.
 - [x] Estruturar o sorteio bíblico como ponto de entrada para a Lectio Divina.
 - [x] Preservar metadados de títulos de seção e parágrafos do USFM para escolher a unidade de leitura.
-- [ ] Executar testes de parser, interface, análise estática e build Android com assinatura persistente.
+- [x] Executar testes de parser, interface, análise estática e build Android com assinatura persistente.
+
+## v1.4.3 — Calendário litúrgico multianual (implementado)
+
+- [x] Calcular a Páscoa pelo computus gregoriano, com testes de datas para 2026, 2027 e o ciclo seguinte.
+- [x] Calcular automaticamente Quarta-feira de Cinzas, Semana Santa, Páscoa, Pentecostes, Corpus Christi e o início do Advento.
+- [x] Aplicar as transferências nacionais da Epifania, Ascensão, São Pedro e São Paulo, Assunção e Todos os Santos.
+- [x] Transferir solenidades que coincidam com a Semana Santa, a Oitava da Páscoa ou domingos de precedência superior.
+- [x] Ajustar o ciclo dominical A/B/C, cores litúrgicas e jejum/abstinência.
+- [x] Testar datas e referências dominicais de 2026–2028.
 
 ## Próximas etapas de conteúdo
 
@@ -44,7 +53,7 @@
 2. **Lecionário local** — incorporar referências e textos litúrgicos diários somente quando houver fonte e licença adequadas para armazenamento e redistribuição. Até lá, não simular uma liturgia completa nem abrir serviço externo.
 3. **Documentos da Igreja** — ampliar as sínteses e os excertos internos. Textos integrais protegidos por direitos autorais só entram com autorização.
 4. **Santos do dia** — ampliar o catálogo local e validar as celebrações próprias do calendário brasileiro.
-5. **Calendário de 2027** — implementar cálculo anual e validar as particularidades do Brasil.
+5. **Calendário de 2027** — primeira implementação concluída; manter revisão anual e conferir as celebrações próprias da CNBB e das dioceses.
 
 ## v1.5 — Rotina espiritual
 

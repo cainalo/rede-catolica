@@ -2,7 +2,7 @@
 
 Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, estudar a fé, rezar e conhecer os santos. O aplicativo é desenvolvido em Flutter para Android e Web, com conteúdo e imagens armazenados localmente.
 
-> **Versão 1.4.0** — nova identidade visual, navegação flutuante refinada, comentários bíblicos internos e remoção das consultas externas durante o uso.
+> **Versão 1.4.3** — nova identidade visual, navegação flutuante refinada, comentários bíblicos internos e remoção das consultas externas durante o uso.
 
 ## Funcionalidades
 
@@ -11,7 +11,7 @@ Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, es
 - **Evangelhos** — comentários locais para perícopes selecionadas, apresentados somente quando o usuário seleciona um trecho e solicita a análise. Algumas notas patrísticas indicam autor, obra e passagem; as sínteses próprias são identificadas como comentários, nunca como citações literais.
 - **Estudo e documentos** — módulos catequéticos locais. A biblioteca de documentos está temporariamente vazia: resumos e excertos foram retirados e só voltarão quando houver o texto integral e a permissão de reprodução correspondente.
 - **Oração** — orações bíblicas e fórmulas tradicionais da Igreja, Angelus dividido em etapas, terço guiado com mistérios automáticos conforme o dia da semana, exame de consciência e intenções pessoais. Os atalhos para Laudes, Vésperas, Completas e novena foram retirados enquanto não houver textos integrais revisados.
-- **Santos** — catálogo local de 32 santos, com biografias cronológicas ampliadas, referências de origem ao fim de cada biografia, retratos sem recorte e referências bíblicas que abrem a passagem correspondente.
+- **Santos** — catálogo local de 35 santos, com biografias cronológicas ampliadas, referências de origem ao fim de cada biografia, retratos sem recorte e referências bíblicas que abrem a passagem correspondente.
 - **Busca global e perfil** — pesquisa no conteúdo local, progresso, estatísticas e favoritos.
 
 ## Identidade visual
@@ -37,7 +37,7 @@ A área de documentos não exibe atualmente nenhum título. Os antigos resumos e
 
 ## Limitações atuais
 
-- O calendário litúrgico local ainda contém regras e dados fixados para 2026; a edição anual de 2027 precisa ser preparada e validada.
+- O calendário calcula a Páscoa, os tempos litúrgicos e as principais datas móveis por ano, incluindo as transferências nacionais do Brasil. O santoral geral e as celebrações próprias de cada diocese ainda exigem conferência no Diretório Litúrgico correspondente.
 - A liturgia diária completa, com primeira leitura, salmo, Evangelho e versículo de destaque para todos os dias, ainda não está disponível localmente. O card incompleto foi retirado; não se apresenta uma seleção parcial como Lecionário anual.
 - A tradução oficial da CNBB e outras traduções litúrgicas não foram embutidas porque não há licença de redistribuição confirmada para o texto integral.
 - O sorteio da Bíblia começa em um versículo aleatório e segue a leitura até o fim do capítulo. A base BPM não contém os subtítulos editoriais das perícopes, portanto o aplicativo não identifica automaticamente o início de cada parábola ou seção.

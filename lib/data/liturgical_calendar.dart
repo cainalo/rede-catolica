@@ -1,26 +1,93 @@
 import '../models/models.dart';
 
-/// Calendário litúrgico de 2026.
-///
-/// A Páscoa de 2026 é 5 de abril. As festas móveis são calculadas a
-/// partir dela (Quarta-feira de Cinzas, Ramos, Tríduo Pascal, Ascensão,
-/// Pentecostes, Corpus Christi) e conferidas pelos deslocamentos.
-/// As festas fixas são as do calendário geral romano, com as
-/// particularidades do Brasil (Epifania e Ascensão celebradas no
-/// domingo; Nossa Senhora Aparecida em 12 de outubro).
-///
-/// As leituras da missa são indicadas apenas nos dias em que são
-/// conhecidas com certeza (solenidades, festas do Senhor e domingos
-/// dos tempos fortes, ano A). Nos demais dias, o aplicativo indica
-/// consultar o Lecionário — nunca inventa referências.
+/// Calendário litúrgico do Brasil. As datas móveis são calculadas pelo
+/// computus gregoriano e pelas regras de transferência adotadas no país.
+/// O ano litúrgico muda no primeiro domingo do Advento.
+DateTime easterSundayFor(int year) {
+  if (year < 1583 || year > 4099) {
+    throw ArgumentError.value(year, 'year', 'Use um ano entre 1583 e 4099.');
+  }
+  final a = year % 19;
+  final b = year ~/ 100;
+  final c = year % 100;
+  final d = b ~/ 4;
+  final e = b % 4;
+  final f = (b + 8) ~/ 25;
+  final g = (b - f + 1) ~/ 3;
+  final h = (19 * a + b - d - g + 15) % 30;
+  final i = c ~/ 4;
+  final k = c % 4;
+  final l = (32 + 2 * e + 2 * i - h - k) % 7;
+  final m = (a + 11 * h + 22 * l) ~/ 451;
+  final month = (h + l - 7 * m + 114) ~/ 31;
+  final day = ((h + l - 7 * m + 114) % 31) + 1;
+  return DateTime(year, month, day);
+}
 
-/// Páscoa de 2026.
-final DateTime easter2026 = DateTime(2026, 4, 5);
+/// Constantes públicas mantidas para compatibilidade com versões anteriores.
+final DateTime easter2026 = easterSundayFor(2026);
+final DateTime easter2027 = easterSundayFor(2027);
+
+DateTime _firstSundayInWindow(DateTime start, DateTime end) {
+  for (var date = start;
+      !date.isAfter(end);
+      date = date.add(const Duration(days: 1))) {
+    if (date.weekday == DateTime.sunday) return date;
+  }
+  throw StateError('A janela informada não contém um domingo.');
+}
+
+DateTime _epiphanyFor(int year) =>
+    _firstSundayInWindow(DateTime(year, 1, 2), DateTime(year, 1, 8));
+
+DateTime _baptismOfLordFor(int year) {
+  final epiphany = _epiphanyFor(year);
+  if (epiphany.day >= 7) {
+    return epiphany.add(const Duration(days: 1));
+  }
+  return epiphany.add(const Duration(days: 7));
+}
+
+DateTime _firstSundayOfAdvent(int year) => _firstSundayInWindow(
+      DateTime(year, 11, 27),
+      DateTime(year, 12, 3),
+    );
+
+DateTime _holyFamilyDate(int year) {
+  final christmas = DateTime(year, 12, 25);
+  if (christmas.weekday == DateTime.sunday) return DateTime(year, 12, 30);
+  for (var day = 26; day <= 31; day++) {
+    final candidate = DateTime(year, 12, day);
+    if (candidate.weekday == DateTime.sunday) return candidate;
+  }
+  return DateTime(year, 12, 26);
+}
+
+String _sundayCycleFor(DateTime date) {
+  final advent = _firstSundayOfAdvent(date.year);
+  final liturgicalYear = date.isBefore(advent) ? date.year - 1 : date.year;
+  switch ((liturgicalYear + 1) % 3) {
+    case 0: return 'C';
+    case 1: return 'A';
+    default: return 'B';
+  }
+}
+
+String _cycleReading(String cycle, {
+  required String a,
+  required String b,
+  required String c,
+}) {
+  switch (cycle) {
+    case 'A': return a;
+    case 'B': return b;
+    default: return c;
+  }
+}
 
 class _Feast {
   const _Feast(this.month, this.day, this.title, this.rank, this.color,
       [this.readings]);
-
   final int month;
   final int day;
   final String title;
@@ -29,7 +96,7 @@ class _Feast {
   final String? readings;
 }
 
-/// Festas fixas do calendário geral (com as do Brasil).
+/// Festas fixas do calendário geral (com as celebrações próprias do Brasil).
 const List<_Feast> _fixedFeasts = [
   // Janeiro.
   _Feast(1, 1, 'Santa Maria, Mãe de Deus', 'Solenidade', 'branco',
@@ -223,94 +290,163 @@ const List<_Feast> _fixedFeasts = [
   _Feast(12, 31, 'São Silvestre I', 'Memória facultativa', 'branco'),
 ];
 
-/// Festas móveis de 2026, calculadas a partir da Páscoa (5 de abril).
-///
-/// Os deslocamentos em dias são os do calendário litúrgico:
-/// Cinzas 46 dias antes da Páscoa; Ramos 7 dias antes; Quinta Santa 3;
-/// Sexta Santa 2; Ascensão 39 dias depois; Pentecostes 49; Santíssima
-/// Trindade 56; Corpus Christi 60; Sagrado Coração 68. O Advento
-/// começa no domingo mais próximo de 30 de novembro (29/11 em 2026);
-/// Cristo Rei é o domingo anterior ao Advento.
-List<_Feast> _movableFeasts2026() {
-  final easter = easter2026;
+
+/// Festas móveis calculadas para qualquer ano civil.
+List<_Feast> _movableFeastsFor(int year) {
+  final easter = easterSundayFor(year);
   DateTime at(int offset) => easter.add(Duration(days: offset));
-  // 1º Domingo do Advento de 2026: domingo mais próximo de 30/11.
-  final advent1 = DateTime(2026, 11, 29);
-  _Feast on(DateTime date, String title, String rank, String color,
-          [String? readings]) =>
+  final advent1 = _firstSundayOfAdvent(year);
+  final epiphany = _epiphanyFor(year);
+  final baptism = _baptismOfLordFor(year);
+  final saintsPeterPaul = _firstSundayInWindow(DateTime(year, 6, 28), DateTime(year, 7, 4));
+  final assumption = _firstSundayInWindow(DateTime(year, 8, 15), DateTime(year, 8, 21));
+  final allSaints = _firstSundayInWindow(DateTime(year, 11, 1), DateTime(year, 11, 7));
+  final family = _holyFamilyDate(year);
+  final easterCycle = _sundayCycleFor(easter);
+  final adventCycle = _sundayCycleFor(advent1);
+  _Feast on(DateTime date, String title, String rank, String color, [String? readings]) =>
       _Feast(date.month, date.day, title, rank, color, readings);
+
   return [
-    on(at(-46), 'Quarta-feira de Cinzas', '', 'roxo'),
-    on(at(-42), '1º Domingo da Quaresma', 'Domingo', 'roxo', 'Mt 4,1-11'),
-    on(at(-35), '2º Domingo da Quaresma', 'Domingo', 'roxo', 'Mt 17,1-9'),
-    on(at(-28), '3º Domingo da Quaresma', 'Domingo', 'roxo', 'Jo 4,5-42'),
-    on(at(-21), '4º Domingo da Quaresma', 'Domingo', 'roxo', 'Jo 9,1-41'),
-    on(at(-14), '5º Domingo da Quaresma', 'Domingo', 'roxo', 'Jo 11,1-45'),
+    on(epiphany, 'Epifania do Senhor', 'Solenidade', 'branco', 'Mt 2,1-12'),
+    on(baptism, 'Batismo do Senhor', 'Festa', 'branco',
+      _cycleReading(easterCycle, a: 'Mt 3,13-17', b: 'Mc 1,7-11', c: 'Lc 3,15-16.21-22')),
+    on(at(-46), 'Quarta-feira de Cinzas', 'Dia de jejum', 'roxo'),
+    on(at(-42), '1º Domingo da Quaresma', 'Domingo', 'roxo',
+      _cycleReading(easterCycle, a: 'Mt 4,1-11', b: 'Mc 1,12-15', c: 'Lc 4,1-13')),
+    on(at(-35), '2º Domingo da Quaresma', 'Domingo', 'roxo',
+      _cycleReading(easterCycle, a: 'Mt 17,1-9', b: 'Mc 9,2-10', c: 'Lc 9,28b-36')),
+    on(at(-28), '3º Domingo da Quaresma', 'Domingo', 'roxo',
+      _cycleReading(easterCycle, a: 'Jo 4,5-42', b: 'Jo 2,13-25', c: 'Lc 13,1-9')),
+    on(at(-21), '4º Domingo da Quaresma', 'Domingo', 'rosa',
+      _cycleReading(easterCycle, a: 'Jo 9,1-41', b: 'Jo 3,14-21', c: 'Lc 15,1-3.11-32')),
+    on(at(-14), '5º Domingo da Quaresma', 'Domingo', 'roxo',
+      _cycleReading(easterCycle, a: 'Jo 11,1-45', b: 'Jo 12,20-33', c: 'Jo 8,1-11')),
     on(at(-7), 'Domingo de Ramos', 'Domingo', 'vermelho',
-        'Mt 26,14–27,66'),
-    on(at(-3), 'Quinta-feira Santa', 'Tríduo Pascal', 'branco',
-        'Jo 13,1-15'),
-    on(at(-2), 'Sexta-feira Santa', 'Tríduo Pascal', 'vermelho',
-        'Jo 18,1–19,42'),
+      _cycleReading(easterCycle, a: 'Mt 26,14–27,66', b: 'Mc 14,1–15,47', c: 'Lc 22,14–23,56')),
+    on(at(-3), 'Quinta-feira Santa', 'Tríduo Pascal', 'branco', 'Jo 13,1-15'),
+    on(at(-2), 'Sexta-feira Santa', 'Tríduo Pascal', 'vermelho', 'Jo 18,1–19,42'),
     on(at(-1), 'Sábado Santo', 'Tríduo Pascal', 'branco'),
     on(easter, 'Páscoa do Senhor', 'Solenidade', 'branco', 'Jo 20,1-9'),
     on(at(7), '2º Domingo da Páscoa', 'Domingo', 'branco', 'Jo 20,19-31'),
-    on(at(14), '3º Domingo da Páscoa', 'Domingo', 'branco', 'Lc 24,13-35'),
-    on(at(21), '4º Domingo da Páscoa', 'Domingo', 'branco', 'Jo 10,1-10'),
-    on(at(28), '5º Domingo da Páscoa', 'Domingo', 'branco', 'Jo 14,1-12'),
-    on(at(35), '6º Domingo da Páscoa', 'Domingo', 'branco', 'Jo 14,15-21'),
-    on(at(39), 'Ascensão do Senhor', 'Solenidade', 'branco',
-        'Mt 28,16-20'),
-    on(at(42), '7º Domingo da Páscoa', 'Domingo', 'branco', 'Jo 17,1-11'),
+    on(at(14), '3º Domingo da Páscoa', 'Domingo', 'branco',
+      _cycleReading(easterCycle, a: 'Lc 24,13-35', b: 'Lc 24,35-48', c: 'Jo 21,1-19')),
+    on(at(21), '4º Domingo da Páscoa', 'Domingo', 'branco',
+      _cycleReading(easterCycle, a: 'Jo 10,1-10', b: 'Jo 10,11-18', c: 'Jo 10,27-30')),
+    on(at(28), '5º Domingo da Páscoa', 'Domingo', 'branco',
+      _cycleReading(easterCycle, a: 'Jo 14,1-12', b: 'Jo 15,1-8', c: 'Jo 13,31-33a.34-35')),
+    on(at(35), '6º Domingo da Páscoa', 'Domingo', 'branco',
+      _cycleReading(easterCycle, a: 'Jo 14,15-21', b: 'Jo 15,9-17', c: 'Jo 14,23-29')),
+    // No Brasil, a Ascensão é celebrada no 7º Domingo da Páscoa.
+    on(at(42), 'Ascensão do Senhor', 'Solenidade', 'branco',
+      _cycleReading(easterCycle, a: 'Mt 28,16-20', b: 'Mc 16,15-20', c: 'Lc 24,46-53')),
     on(at(49), 'Pentecostes', 'Solenidade', 'vermelho', 'Jo 20,19-23'),
     on(at(56), 'Santíssima Trindade', 'Solenidade', 'branco',
-        'Jo 3,16-18'),
-    on(at(60), 'Corpus Christi', 'Solenidade', 'branco', 'Jo 6,51-58'),
+      _cycleReading(easterCycle, a: 'Jo 3,16-18', b: 'Mt 28,16-20', c: 'Jo 16,12-15')),
+    on(at(60), 'Corpus Christi', 'Solenidade', 'branco',
+      _cycleReading(easterCycle, a: 'Jo 6,51-58', b: 'Mc 14,12-16.22-26', c: 'Lc 9,11b-17')),
     on(at(68), 'Sagrado Coração de Jesus', 'Solenidade', 'branco',
-        'Mt 11,25-30'),
-    on(advent1.subtract(const Duration(days: 7)), 'Cristo Rei do Universo',
-        'Solenidade', 'branco', 'Mt 25,31-46'),
-    on(advent1, '1º Domingo do Advento', 'Domingo', 'roxo', 'Mt 24,37-44'),
-    on(advent1.add(const Duration(days: 7)), '2º Domingo do Advento',
-        'Domingo', 'roxo', 'Mt 3,1-12'),
-    on(advent1.add(const Duration(days: 14)), '3º Domingo do Advento',
-        'Domingo', 'roxo', 'Mt 11,2-11'),
-    on(advent1.add(const Duration(days: 21)), '4º Domingo do Advento',
-        'Domingo', 'roxo', 'Mt 1,18-24'),
-    on(DateTime(2026, 12, 25), 'Natal do Senhor', 'Solenidade', 'branco',
-        'Jo 1,1-18'),
-    on(DateTime(2026, 12, 27), 'Sagrada Família', 'Festa', 'branco',
-        'Mt 2,13-15.19-23'),
+      _cycleReading(easterCycle, a: 'Mt 11,25-30', b: 'Jo 19,31-37', c: 'Lc 15,3-7')),
+    on(saintsPeterPaul, 'São Pedro e São Paulo', 'Solenidade', 'vermelho', 'Mt 16,13-19'),
+    on(assumption, 'Assunção de Nossa Senhora', 'Solenidade', 'branco', 'Lc 1,39-56'),
+    on(allSaints, 'Todos os Santos', 'Solenidade', 'branco', 'Mt 5,1-12a'),
+    on(advent1.subtract(const Duration(days: 7)), 'Cristo Rei do Universo', 'Solenidade', 'branco',
+      _cycleReading(adventCycle, a: 'Mt 25,31-46', b: 'Jo 18,33b-37', c: 'Lc 23,35-43')),
+    on(advent1, '1º Domingo do Advento', 'Domingo', 'roxo',
+      _cycleReading(adventCycle, a: 'Mt 24,37-44', b: 'Mc 13,33-37', c: 'Lc 21,25-28.34-36')),
+    on(advent1.add(const Duration(days: 7)), '2º Domingo do Advento', 'Domingo', 'roxo',
+      _cycleReading(adventCycle, a: 'Mt 3,1-12', b: 'Mc 1,1-8', c: 'Lc 3,1-6')),
+    on(advent1.add(const Duration(days: 14)), '3º Domingo do Advento', 'Domingo', 'rosa',
+      _cycleReading(adventCycle, a: 'Mt 11,2-11', b: 'Jo 1,6-8.19-28', c: 'Lc 3,10-18')),
+    on(advent1.add(const Duration(days: 21)), '4º Domingo do Advento', 'Domingo', 'roxo',
+      _cycleReading(adventCycle, a: 'Mt 1,18-24', b: 'Lc 1,26-38', c: 'Lc 1,39-45')),
+    on(DateTime(year, 12, 25), 'Natal do Senhor', 'Solenidade', 'branco', 'Jo 1,1-18'),
+    on(family, 'Sagrada Família', 'Festa', 'branco',
+      _cycleReading(_sundayCycleFor(family), a: 'Mt 2,13-15.19-23', b: 'Lc 2,22-40', c: 'Lc 2,41-52')),
   ];
 }
 
-/// Tempo litúrgico de uma data de 2026.
+/// Solenidades fixas que coincidem com celebrações de precedência superior
+/// são transferidas para o próximo dia liturgicamente disponível.
+List<_Feast> _fixedFeastsFor(int year) {
+  const transferredInBrazil = {
+    'Epifania do Senhor', 'Batismo do Senhor', 'São Pedro e São Paulo',
+    'Assunção de Nossa Senhora', 'Todos os Santos',
+  };
+  final easter = easterSundayFor(year);
+  final regular = <_Feast>[];
+  final transferred = <_Feast>[];
+
+  for (final feast in _fixedFeasts) {
+    if (transferredInBrazil.contains(feast.title)) continue;
+    var date = DateTime(year, feast.month, feast.day);
+    var isTransferred = false;
+    if (feast.rank == 'Solenidade') {
+      final easterConflict =
+          !date.isBefore(easter.subtract(const Duration(days: 7))) &&
+              !date.isAfter(easter.add(const Duration(days: 7)));
+      final season = seasonFor(date);
+      final sundayConflict = date.weekday == DateTime.sunday &&
+          (season == 'Advento' || season == 'Quaresma' || season == 'Tempo Pascal');
+      if (easterConflict) {
+        date = easter.add(const Duration(days: 8));
+        isTransferred = true;
+      } else if (sundayConflict) {
+        date = date.add(const Duration(days: 1));
+        isTransferred = true;
+      }
+    }
+    final adjusted = _Feast(date.month, date.day, feast.title, feast.rank,
+        feast.color, feast.readings);
+    if (isTransferred) {
+      transferred.add(adjusted);
+    } else {
+      regular.add(adjusted);
+    }
+  }
+  return [...regular, ...transferred];
+}
+
+
+/// Tempo litúrgico de uma data, calculado para o respectivo ano civil.
 String seasonFor(DateTime date) {
   final d = DateTime(date.year, date.month, date.day);
-  if (d.isBefore(DateTime(2026, 1, 12))) return 'Tempo do Natal';
-  if (d.isBefore(DateTime(2026, 2, 18))) return 'Tempo Comum';
-  if (d.isBefore(DateTime(2026, 4, 5))) return 'Quaresma';
-  if (d.isBefore(DateTime(2026, 5, 25))) return 'Tempo Pascal';
-  if (d.isBefore(DateTime(2026, 11, 29))) return 'Tempo Comum';
-  if (d.isBefore(DateTime(2026, 12, 25))) return 'Advento';
-  return 'Tempo do Natal';
+  final easter = easterSundayFor(d.year);
+  final baptism = _baptismOfLordFor(d.year);
+  final ashWednesday = easter.subtract(const Duration(days: 46));
+  final pentecost = easter.add(const Duration(days: 49));
+  final advent1 = _firstSundayOfAdvent(d.year);
+
+  if (!d.isAfter(baptism) || !d.isBefore(DateTime(d.year, 12, 25))) {
+    return 'Tempo do Natal';
+  }
+  if (!d.isBefore(ashWednesday) && d.isBefore(easter)) return 'Quaresma';
+  if (!d.isBefore(easter) && !d.isAfter(pentecost)) return 'Tempo Pascal';
+  if (!d.isBefore(advent1)) return 'Advento';
+  return 'Tempo Comum';
+}
+
+bool _isSolemnityOnDate(DateTime date) {
+  final all = [..._movableFeastsFor(date.year), ..._fixedFeastsFor(date.year)];
+  return all.any((feast) =>
+      feast.month == date.month &&
+      feast.day == date.day &&
+      feast.rank == 'Solenidade');
 }
 
 /// Jejum e abstinência do dia, quando houver.
 String? fastingFor(DateTime date) {
   final d = DateTime(date.year, date.month, date.day);
-  final ashWednesday = easter2026.subtract(const Duration(days: 46));
-  final goodFriday = easter2026.subtract(const Duration(days: 2));
+  final easter = easterSundayFor(d.year);
+  final ashWednesday = easter.subtract(const Duration(days: 46));
+  final goodFriday = easter.subtract(const Duration(days: 2));
   if (d == ashWednesday || d == goodFriday) {
     return 'Jejum e abstinência de carne';
   }
-  if (date.weekday == DateTime.friday) {
-    if (seasonFor(date) == 'Quaresma') {
-      return 'Abstinência de carne';
-    }
-    return 'Abstinência de carne ou outra penitência';
-  }
-  return null;
+  if (d.weekday != DateTime.friday) return null;
+  if (_isSolemnityOnDate(d)) return null;
+  if (seasonFor(d) == 'Quaresma') return 'Abstinência de carne';
+  return 'Abstinência de carne ou outra penitência';
 }
 
 /// Cor litúrgica padrão do tempo, quando o dia não tem festa própria.
@@ -326,42 +462,30 @@ String _seasonColor(String season) {
   }
 }
 
-/// Informação litúrgica completa de um dia de 2026.
-///
-/// As festas móveis (Tríduo, Páscoa, domingos, solenidades) têm
-/// precedência sobre as festas fixas: no calendário real, uma memória
-/// de santo cede lugar ao Tríduo Pascal e aos domingos — por exemplo,
-/// em 2 de abril de 2026 celebra-se a Quinta-feira Santa, e não a
-/// memória de São Francisco de Paula.
+/// Informação litúrgica de um dia, respeitando o ano civil e a precedência
+/// das celebrações móveis sobre as memórias e festas fixas.
 LiturgicalDay liturgicalDayFor(DateTime date) {
-  final d = DateTime(2026, date.month, date.day);
+  final d = DateTime(date.year, date.month, date.day);
   final season = seasonFor(d);
-  final all = [..._movableFeasts2026(), ..._fixedFeasts];
+  final all = [..._movableFeastsFor(d.year), ..._fixedFeastsFor(d.year)];
   for (final feast in all) {
     if (feast.month == d.month && feast.day == d.day) {
       return LiturgicalDay(
-        date: d,
-        season: season,
-        title: feast.title,
-        rank: feast.rank,
-        color: feast.color,
-        readings: feast.readings,
-        fasting: fastingFor(d),
+        date: d, season: season, title: feast.title, rank: feast.rank,
+        color: feast.color, readings: feast.readings, fasting: fastingFor(d),
       );
     }
   }
   final isSunday = d.weekday == DateTime.sunday;
   return LiturgicalDay(
-    date: d,
-    season: season,
+    date: d, season: season,
     title: isSunday ? 'Domingo do $season' : season,
     rank: isSunday ? 'Domingo' : '',
-    color: _seasonColor(season),
-    fasting: fastingFor(d),
+    color: _seasonColor(season), fasting: fastingFor(d),
   );
 }
 
-/// Todos os dias com festa em um mês de 2026 (para o calendário).
+/// Dias com celebração ou domingo em um mês, para qualquer ano suportado.
 List<LiturgicalDay> feastsOfMonth(int year, int month) {
   final days = <LiturgicalDay>[];
   final last = DateTime(year, month + 1, 0).day;

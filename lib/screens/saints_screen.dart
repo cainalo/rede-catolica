@@ -10,7 +10,7 @@ import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'saint_detail_screen.dart';
 
-/// Tela dos Santos: 32 santos, com busca por nome e filtro por mês
+/// Tela dos Santos, com busca por nome e filtro por mês
 /// da festa litúrgica.
 ///
 /// Cada santo tem retrato, festa litúrgica e biografia. A lista é
@@ -77,10 +77,10 @@ class _SaintsScreenState extends State<SaintsScreen> {
       ),
       children: [
         const SectionTitle(title: 'Santos'),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(32, 0, 32, 8),
           child: Text(
-            '32 SANTOS  ·  FESTAS LITÚRGICAS  ·  BIOGRAFIAS',
+            '${saints.length} SANTOS  ·  FESTAS LITÚRGICAS  ·  BIOGRAFIAS',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 10.5,

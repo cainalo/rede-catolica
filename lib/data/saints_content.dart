@@ -1,6 +1,6 @@
 import '../models/models.dart';
 
-/// Vida dos santos: 32 santos dos mais conhecidos, de várias épocas —
+/// Vida dos santos: catálogo local de santos de várias épocas —
 /// Apóstolos, mártires, Padres e Doutores da Igreja, fundadores e
 /// santos brasileiros. Cada biografia traz fatos verificáveis;
 /// detalhes incertos foram omitidos. As imagens são retratos
