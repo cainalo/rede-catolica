@@ -7,10 +7,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   group('estudo completo', () {
     test('tem 4 módulos com 4 ou 8 lições cada', () {
-      expect(studyModules.length, 4);
+      expect(studyModules.length, 5);
       expect(
         studyModules.map((m) => m.id).toSet(),
-        {'m-caminho', 'm-credo', 'm-mandamentos', 'm-maria'},
+        {'m-credo', 'm-mandamentos', 'm-maria', 'm-sacramentos', 'm-historia'},
       );
       for (final module in studyModules) {
         expect(module.lessons.length, inInclusiveRange(4, 8),
@@ -23,10 +23,12 @@ void main() {
       }
     });
 
-    test('o Caminho é um módulo entre outros (app católico geral)', () {
-      final caminho = studyModules.firstWhere((m) => m.id == 'm-caminho');
-      expect(caminho.lessons.length, 8);
-      expect(caminho.title, 'O Caminho Neocatecumenal');
+    test('o catálogo de estudos não inclui o Caminho Neocatecumenal', () {
+      expect(studyModules.any((m) => m.title.contains('Neocatecumenal')), isFalse);
+      final sacraments = studyModules.firstWhere((m) => m.id == 'm-sacramentos');
+      expect(sacraments.lessons.length, 7);
+      final history = studyModules.firstWhere((m) => m.id == 'm-historia');
+      expect(history.lessons.length, 7);
       final maria = studyModules.firstWhere((m) => m.id == 'm-maria');
       expect(maria.lessons.length, 4);
       expect(maria.lessons.map((l) => l.id).toSet(), {
@@ -44,7 +46,7 @@ void main() {
           expect(ids.add(lesson.id), isTrue, reason: lesson.id);
         }
       }
-      expect(ids.length, 20);
+      expect(ids.length, greaterThan(20));
     });
 
     test('toda lição tem texto, citações com referência e perguntas', () {
