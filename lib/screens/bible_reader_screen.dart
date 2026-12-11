@@ -4,12 +4,12 @@ import '../data/bible_canon.dart';
 import '../data/bible_text.dart';
 import '../data/gospel_commentary.dart';
 import '../data/store.dart';
-import '../data/study_content.dart';
+import '../data/study_topics.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
-import 'lesson_reader_screen.dart';
+import 'topic_detail_screen.dart';
 
 /// Leitura de um capítulo bíblico com texto integral incluído.
 ///
@@ -192,20 +192,12 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     );
   }
 
-  void _openAllianceStudy() {
-    final track = studyModules.firstWhere(
-      (item) => item.id == 'm-mandamentos',
-    );
-    final lesson = track.lessons.firstWhere(
-      (item) => item.id == 'm-mandamentos-l1',
-    );
+  void _openStudyTopic(StudyTopic topic) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => LessonReaderScreen(
+        builder: (_) => TopicDetailScreen(
+          topic: topic,
           store: widget.store,
-          track: track,
-          lesson: lesson,
-          onProgressChanged: () {},
         ),
       ),
     );
@@ -514,7 +506,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                         note: _notes[_verseKey(verse.number)],
                         onTap: () => _toggleVerseSelection(verse.number),
                         onLongPress: () => _verseActions(verse),
-                        onKeywordTap: _openAllianceStudy,
+                        onKeywordTap: _openStudyTopic,
                       ),
                     ),
                   ),
@@ -620,10 +612,23 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
 
 List<InlineSpan> _keywordSpans(
   String text,
-  VoidCallback onKeywordTap,
+  ValueChanged<StudyTopic> onKeywordTap,
   double fontScale,
 ) {
-  final matches = RegExp(r'aliança', caseSensitive: false).allMatches(text);
+  final topicByKeyword = <String, StudyTopic>{};
+  for (final topic in studyTopics) {
+    for (final keyword in topic.keywords) {
+      topicByKeyword[keyword.toLowerCase()] = topic;
+    }
+  }
+  final keywords = topicByKeyword.keys.toList()
+    ..sort((a, b) => b.length.compareTo(a.length));
+  if (keywords.isEmpty) return [TextSpan(text: text)];
+  final pattern = RegExp(
+    r'(?<![A-Za-zÀ-ÿ])(?:${keywords.map(RegExp.escape).join('|')})(?![A-Za-zÀ-ÿ])',
+    caseSensitive: false,
+  );
+  final matches = pattern.allMatches(text);
   if (matches.isEmpty) return [TextSpan(text: text)];
   final spans = <InlineSpan>[];
   var cursor = 0;
@@ -632,27 +637,32 @@ List<InlineSpan> _keywordSpans(
       spans.add(TextSpan(text: text.substring(cursor, match.start)));
     }
     final word = text.substring(match.start, match.end);
-    spans.add(
-      WidgetSpan(
-        alignment: PlaceholderAlignment.baseline,
-        baseline: TextBaseline.alphabetic,
-        child: GestureDetector(
-          onTap: onKeywordTap,
-          child: Text(
-            word,
-            style: TextStyle(
-              fontFamily: 'Georgia',
-              fontSize: 17 * fontScale,
-              height: 1.82,
-              color: AppTheme.crimson,
-              decoration: TextDecoration.underline,
-              decorationColor: AppTheme.goldDeep,
-              fontWeight: FontWeight.w700,
+    final topic = topicByKeyword[word.toLowerCase()];
+    if (topic == null) {
+      spans.add(TextSpan(text: word));
+    } else {
+      spans.add(
+        WidgetSpan(
+          alignment: PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: GestureDetector(
+            onTap: () => onKeywordTap(topic),
+            child: Text(
+              word,
+              style: TextStyle(
+                fontFamily: 'Georgia',
+                fontSize: 17 * fontScale,
+                height: 1.82,
+                color: AppTheme.crimson,
+                decoration: TextDecoration.underline,
+                decorationColor: AppTheme.goldDeep,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    }
     cursor = match.end;
   }
   if (cursor < text.length) spans.add(TextSpan(text: text.substring(cursor)));
@@ -682,7 +692,7 @@ class _VerseTile extends StatelessWidget {
   final String? note;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
-  final VoidCallback onKeywordTap;
+  final ValueChanged<StudyTopic> onKeywordTap;
 
   @override
   Widget build(BuildContext context) {
