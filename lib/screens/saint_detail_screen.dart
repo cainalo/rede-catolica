@@ -126,6 +126,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
       if (profile != null) ...{
         for (final section in profile.sections) section.id: GlobalKey(),
         if (profile.works.isNotEmpty) 'obras': GlobalKey(),
+        if (profile.quotes.isNotEmpty) 'citacoes': GlobalKey(),
         if (profile.legacy.isNotEmpty) 'legado': GlobalKey(),
       },
     };
@@ -255,6 +256,12 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                                 label: const Text('Obras'),
                                 onPressed: () => _scrollToSection(sectionKeys['obras']!),
                               ),
+                            if (profile.quotes.isNotEmpty)
+                              ActionChip(
+                                avatar: const Icon(Icons.format_quote_rounded, size: 15),
+                                label: const Text('Citações'),
+                                onPressed: () => _scrollToSection(sectionKeys['citacoes']!),
+                              ),
                             if (profile.legacy.isNotEmpty)
                               ActionChip(
                                 avatar: const Icon(Icons.lightbulb_outline, size: 15),
@@ -353,6 +360,75 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                                             work.description,
                                             style: const TextStyle(height: 1.5),
                                           ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                        if (profile.quotes.isNotEmpty) ...[
+                          Padding(
+                            key: sectionKeys['citacoes'],
+                            padding: const EdgeInsets.only(top: 4, bottom: 20),
+                            child: Column(
+                              children: [
+                                const Text(
+                                  'CITAÇÕES E ENSINAMENTOS',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: AppTheme.goldDeep,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1.1,
+                                    fontSize: 10.5,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                for (final quote in profile.quotes)
+                                  Card(
+                                    margin: const EdgeInsets.only(bottom: 8),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(16),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          const Icon(
+                                            Icons.format_quote_rounded,
+                                            color: AppTheme.goldDeep,
+                                            size: 22,
+                                          ),
+                                          const SizedBox(height: 6),
+                                          Text(
+                                            '“${quote.text}”',
+                                            style: const TextStyle(
+                                              fontFamily: 'Georgia',
+                                              fontSize: 15.5,
+                                              height: 1.6,
+                                              color: AppTheme.ink,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 9),
+                                          Text(
+                                            quote.source,
+                                            style: const TextStyle(
+                                              fontSize: 11.5,
+                                              height: 1.4,
+                                              color: AppTheme.muted,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                          if (quote.note != null) ...[
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              quote.note!,
+                                              style: const TextStyle(
+                                                color: AppTheme.muted,
+                                                fontSize: 10.5,
+                                                height: 1.35,
+                                              ),
+                                            ),
+                                          ],
                                         ],
                                       ),
                                     ),
