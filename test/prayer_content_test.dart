@@ -4,17 +4,18 @@ import 'package:rede_catolica/data/prayer_content.dart';
 void main() {
   group('orações clássicas', () {
     test('tem ao menos 10 orações com texto integral', () {
-      expect(classicPrayers.length, 17);
+      expect(classicPrayers.length, 19);
       final ids = <String>{};
       for (final prayer in classicPrayers) {
         expect(ids.add(prayer.id), isTrue, reason: prayer.id);
         expect(prayer.title, isNotEmpty);
+        expect(prayer.category, isNotEmpty);
         expect(prayer.body.trim().length, greaterThan(40),
             reason: prayer.id);
       }
     });
 
-    test('inclui as orações fundamentais', () {
+    test('inclui as orações fundamentais e antífonas tradicionais', () {
       final ids = classicPrayers.map((p) => p.id).toSet();
       for (final id in [
         'pai-nosso',
@@ -34,6 +35,8 @@ void main() {
         'anima-christi',
         'memorare',
         'oracao-fatima',
+        'sub-tuum-praesidium',
+        'regina-caeli',
       ]) {
         expect(ids, contains(id));
       }
