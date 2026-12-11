@@ -70,6 +70,25 @@ void main() {
       expect(saintProfiles['teresinha']!.sections.length, greaterThan(4));
     });
 
+    test('os perfis são individuais e apresentam citações com fonte', () {
+      final ids = saints.map((item) => item.id).toSet();
+      expect(saintProfiles.keys.every(ids.contains), isTrue);
+      final thomas = saintProfiles['tomas-aquino']!;
+      final damasus = saintProfiles['damaso']!;
+      expect(thomas.sections.length, greaterThan(damasus.sections.length));
+      expect(thomas.works.length, greaterThan(damasus.works.length));
+      expect(thomas.quotes, isNotEmpty);
+      expect(saintProfiles['agostinho']!.quotes, isNotEmpty);
+      expect(saintProfiles['francisco-assis']!.quotes, isNotEmpty);
+      for (final profile in saintProfiles.values) {
+        expect(profile.sources, isNotEmpty);
+        for (final quote in profile.quotes) {
+          expect(quote.text, isNotEmpty);
+          expect(quote.source, isNotEmpty);
+        }
+      }
+    });
+
     test('festas conhecidas conferem', () {
       final byId = {for (final s in saints) s.id: s};
       expect(byId['pedro']!.feastDay, 29);
