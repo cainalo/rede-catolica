@@ -123,7 +123,7 @@ class _TodayScreenState extends State<TodayScreen> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(28),
         child: SizedBox(
-          height: 224,
+          height: 272,
           child: Stack(
             fit: StackFit.expand,
             children: [

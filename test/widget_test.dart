@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/app.dart';
 import 'package:rede_catolica/data/store.dart';
+import 'package:rede_catolica/data/prayer_content.dart';
 import 'package:rede_catolica/widgets/floating_header.dart';
 import 'package:rede_catolica/widgets/floating_nav.dart';
 import 'package:rede_catolica/widgets/logo.dart';
@@ -108,9 +109,8 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
 
-    expect(find.text('ORAÇÃO DO DIA'), findsOneWidget);
     expect(find.text('TERÇO'), findsOneWidget);
-    expect(find.text('ORAÇÕES CLÁSSICAS'), findsOneWidget);
+    expect(find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'), findsOneWidget);
     expect(find.text('INTENÇÕES DE ORAÇÃO'), findsOneWidget);
   });
 
@@ -135,12 +135,15 @@ void main() {
     await tester.tap(find.text('Rezar o terço'));
     await tester.pumpAndSettle();
 
-    expect(find.text('COMO SE REZA'), findsOneWidget);
-    expect(find.text('MISTÉRIOS'), findsOneWidget);
-    expect(find.text('Mistérios Gozosos'), findsOneWidget);
-    expect(find.text('Mistérios Luminosos'), findsOneWidget);
-    expect(find.text('Mistérios Dolorosos'), findsOneWidget);
-    expect(find.text('Mistérios Gloriosos'), findsOneWidget);
+    final todayMysteries = rosarySetFor(DateTime.now());
+    expect(find.text('TERÇO GUIADO'), findsOneWidget);
+    expect(find.text(todayMysteries.title), findsOneWidget);
+    expect(find.text('PASSO 1 DE 78'), findsOneWidget);
+    expect(find.text('Sinal da Cruz'), findsOneWidget);
+    expect(find.text('Mistérios Gozosos'), findsNothing);
+    expect(find.text('Mistérios Luminosos'), findsNothing);
+    expect(find.text('Mistérios Dolorosos'), findsNothing);
+    expect(find.text('Mistérios Gloriosos'), findsNothing);
   });
 
   testWidgets('navega para a aba de Estudo', (tester) async {
