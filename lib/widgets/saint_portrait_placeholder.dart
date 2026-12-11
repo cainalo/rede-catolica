@@ -80,7 +80,7 @@ class _SaintPortraitPainter extends CustomPainter {
 
     final face = Paint()..color = const Color(0xFFDDAA82);
     canvas.drawOval(
-      const Rect.fromCenter(
+      Rect.fromCenter(
         center: Offset(200, 223),
         width: 112,
         height: 152,
