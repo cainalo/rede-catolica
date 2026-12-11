@@ -176,20 +176,36 @@ class _PrayerScreenState extends State<PrayerScreen>
         const SizedBox(height: 24),
         const _SectionLabel('ORAÇÕES DA TRADIÇÃO DA IGREJA'),
         const SizedBox(height: 8),
-        Card(
-          margin: EdgeInsets.zero,
-          child: Column(
-            children: [
-              for (final prayer in classicPrayers)
-                _PrayerRow(
-                  prayerTitle: prayer.title,
-                  favorite:
-                      widget.store.favoritePrayers.contains(prayer.id),
-                  onOpen: () => _openPrayer(prayer.id),
-                ),
-            ],
-          ),
-        ),
+        for (final category in const [
+          'Orações fundamentais',
+          'Profissão de fé',
+          'Orações marianas',
+          'Espírito Santo',
+          'Louvor e adoração',
+          'Conversão e confiança',
+        ])
+          if (classicPrayers.any((prayer) => prayer.category == category)) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 10, bottom: 7),
+              child: _SectionLabel(category.toUpperCase()),
+            ),
+            Card(
+              margin: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  for (final prayer in classicPrayers.where(
+                    (item) => item.category == category,
+                  ))
+                    _PrayerRow(
+                      prayerTitle: prayer.title,
+                      favorite:
+                          widget.store.favoritePrayers.contains(prayer.id),
+                      onOpen: () => _openPrayer(prayer.id),
+                    ),
+                ],
+              ),
+            ),
+          ],
         const SizedBox(height: 24),
         const _SectionLabel('CONFISSÃO'),
         const SizedBox(height: 8),
