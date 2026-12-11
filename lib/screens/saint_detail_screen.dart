@@ -117,6 +117,10 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
     final saint = widget.saint;
     final paragraphs = saint.bio;
     final profile = saintProfiles[saint.id];
+    final sourceReferences = <String>{
+      ...saint.sources,
+      ...?profile?.sources,
+    }.toList();
     final scriptureReferences = _scriptureReferences(paragraphs.join(' '));
     final sectionKeys = <String, GlobalKey>{
       if (profile != null) ...{
@@ -453,7 +457,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                           ],
                         ),
                       ],
-                      if (saint.sources.isNotEmpty) ...[
+                      if (sourceReferences.isNotEmpty) ...[
                         const SizedBox(height: 12),
                         const Text(
                           'FONTES E REFERÊNCIAS',
@@ -466,7 +470,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                           ),
                         ),
                         const SizedBox(height: 10),
-                        for (final source in saint.sources)
+                        for (final source in sourceReferences)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
