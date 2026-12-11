@@ -7,6 +7,7 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/saint_portrait_placeholder.dart';
 import '../widgets/motion.dart';
 import 'bible_reader_screen.dart';
 
@@ -143,21 +144,17 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                         child: SizedBox(
                           width: double.infinity,
                           height: MediaQuery.sizeOf(context).height * 0.62,
-                          child: Image.asset(
-                            saint.image,
-                            fit: BoxFit.cover,
-                            // Preenche o mesmo quadro em todos os perfis,
-                            // priorizando a região superior onde fica o rosto.
-                            alignment: const Alignment(0, -0.14),
-                            errorBuilder: (context, error, stackTrace) =>
-                                const Center(
-                              child: Icon(
-                                Icons.image_not_supported_outlined,
-                                color: AppTheme.muted,
-                                size: 42,
-                              ),
-                            ),
-                          ),
+                          child: saint.image == null
+                              ? SaintPortraitPlaceholder(name: saint.name)
+                              : Image.asset(
+                                  saint.image!,
+                                  fit: BoxFit.cover,
+                                  // Preenche o mesmo quadro em todos os perfis,
+                                  // priorizando a região superior onde fica o rosto.
+                                  alignment: const Alignment(0, -0.14),
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      SaintPortraitPlaceholder(name: saint.name),
+                                ),
                         ),
                       ),
                     ),
