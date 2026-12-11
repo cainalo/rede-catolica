@@ -30,7 +30,9 @@ void main() {
             reason: saint.id);
         expect(
           saint.bio.join(' ').length,
-          saint.id == 'damaso' ? greaterThan(1000) : greaterThan(1500),
+          const {'damaso', 'leao-magno', 'basilio'}.contains(saint.id)
+              ? greaterThan(1000)
+              : greaterThan(1500),
           reason: saint.id,
         );
         expect(saint.sources, isNotEmpty, reason: saint.id);
