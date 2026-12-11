@@ -1,0 +1,496 @@
+/// Temas doutrinais e bíblicos da Rede Católica.
+/// Cada verbete é uma síntese catequética própria, sustentada por referências
+/// bíblicas e pelo Catecismo ou Magistério. As referências são navegáveis.
+class TopicBibleReference {
+  const TopicBibleReference({
+    required this.label,
+    required this.bookId,
+    required this.chapter,
+    required this.startVerse,
+    required this.endVerse,
+  });
+
+  final String label;
+  final String bookId;
+  final int chapter;
+  final int startVerse;
+  final int endVerse;
+}
+
+class TopicSection {
+  const TopicSection({required this.title, required this.paragraphs});
+
+  final String title;
+  final List<String> paragraphs;
+}
+
+class StudyTopic {
+  const StudyTopic({
+    required this.id,
+    required this.term,
+    required this.summary,
+    required this.keywords,
+    required this.sections,
+    required this.bibleReferences,
+    required this.churchReferences,
+  });
+
+  final String id;
+  final String term;
+  final String summary;
+  final List<String> keywords;
+  final List<TopicSection> sections;
+  final List<TopicBibleReference> bibleReferences;
+  final List<String> churchReferences;
+}
+
+const List<StudyTopic> studyTopics = [
+  StudyTopic(
+    id: 'alianca',
+    term: 'Aliança',
+    summary: 'A relação de comunhão que Deus estabelece livremente com a humanidade e leva à plenitude em Jesus Cristo.',
+    keywords: ['aliança', 'alianças'],
+    sections: [
+      TopicSection(title: 'Deus toma a iniciativa', paragraphs: [
+        'Na Bíblia, aliança não é apenas um acordo entre partes com poder equivalente. É a iniciativa de Deus que chama, promete, estabelece uma relação e convida o ser humano a responder com fé e fidelidade. A criação já manifesta a bondade de Deus; depois da queda, a história da salvação mostra o Senhor procurando o homem e reabrindo o caminho da comunhão.',
+        'A aliança com Noé manifesta a fidelidade de Deus à vida e à criação. Com Abraão, a promessa ganha uma dimensão histórica: dele surgirá um povo e, nele, serão abençoadas todas as nações. A escolha de Israel nunca é um privilégio fechado em si mesmo; carrega uma missão em favor de todos os povos.',
+      ]),
+      TopicSection(title: 'Sinai, reis e profetas', paragraphs: [
+        'No Sinai, Deus liberta Israel da escravidão antes de lhe dar os mandamentos. A Lei, portanto, é resposta à libertação, não o preço para comprá-la. O povo é chamado a viver como propriedade particular de Deus, reino de sacerdotes e nação santa. A infidelidade de Israel não anula a fidelidade divina, mas provoca a pregação dos profetas, que denunciam a idolatria e anunciam uma renovação interior.',
+        'A promessa feita à casa de Davi alimenta a esperança de um rei justo. Os profetas falam de uma aliança nova, na qual a Lei será inscrita no coração e o conhecimento de Deus não ficará restrito a uma observância exterior.',
+      ]),
+      TopicSection(title: 'A nova e eterna aliança em Cristo', paragraphs: [
+        'Na Última Ceia, Jesus identifica o cálice com o sangue da nova aliança. Sua entrega na cruz e sua Ressurreição realizam aquilo para o qual as alianças anteriores apontavam. A Eucaristia torna sacramentalmente presente o sacrifício de Cristo e reúne o povo da nova aliança. A Igreja não substitui a fidelidade de Deus a Israel por uma interpretação de desprezo; lê a história bíblica à luz de Cristo, reconhecendo a raiz judaica da fé cristã.',
+        'Viver a aliança significa acolher a graça, permanecer em Cristo e deixar que a comunhão com Deus transforme relações, justiça, perdão e caridade. A aliança é dom e também vocação: Deus é fiel e chama seu povo a responder com todo o coração.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Gn 9,8-17', bookId: 'gen', chapter: 9, startVerse: 8, endVerse: 17),
+      TopicBibleReference(label: 'Gn 15,1-18', bookId: 'gen', chapter: 15, startVerse: 1, endVerse: 18),
+      TopicBibleReference(label: 'Ex 19,3-8', bookId: 'exo', chapter: 19, startVerse: 3, endVerse: 8),
+      TopicBibleReference(label: 'Jr 31,31-34', bookId: 'jer', chapter: 31, startVerse: 31, endVerse: 34),
+      TopicBibleReference(label: 'Lc 22,14-20', bookId: 'luk', chapter: 22, startVerse: 14, endVerse: 20),
+      TopicBibleReference(label: '1Cor 11,23-26', bookId: '1co', chapter: 11, startVerse: 23, endVerse: 26),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 54–64; 781–786; 1612–1617; 1961–1964', 'Dei Verbum, 14–16'],
+  ),
+  StudyTopic(
+    id: 'batismo',
+    term: 'Batismo',
+    summary: 'O primeiro sacramento da iniciação cristã: novo nascimento em Cristo, perdão dos pecados e incorporação à Igreja.',
+    keywords: ['batismo', 'batizar', 'batizado', 'batizada'],
+    sections: [
+      TopicSection(title: 'Fundamento bíblico', paragraphs: [
+        'Jesus ressuscitado envia os discípulos a fazer discípulos de todos os povos, batizando em nome do Pai, do Filho e do Espírito Santo. O batismo cristão não é apenas um símbolo público de uma decisão já concluída: é sacramento instituído por Cristo, no qual Deus age e comunica a vida nova.',
+        'No diálogo com Nicodemos, Jesus fala de nascer da água e do Espírito. Paulo descreve o batismo como participação na morte e na Ressurreição de Cristo: o batizado é chamado a viver uma existência nova, já não escravizada ao pecado.',
+      ]),
+      TopicSection(title: 'O que a Igreja ensina', paragraphs: [
+        'Pelo Batismo, os pecados são perdoados, a pessoa renasce como filha de Deus pela graça, torna-se membro de Cristo e é incorporada à Igreja. O caráter batismal é permanente; por isso, o sacramento é recebido uma única vez e não pode ser repetido. A água e a fórmula trinitária são os sinais essenciais do rito.',
+        'A Igreja batiza também crianças porque a salvação é dom gratuito e a fé é acolhida numa comunidade que se compromete a educá-las. No caso dos adultos, exige-se preparação catequética, conversão e profissão de fé. Em todos os casos, o Batismo chama a uma vida que deve amadurecer na fé e na caridade.',
+      ]),
+      TopicSection(title: 'Vida batismal', paragraphs: [
+        'Ser batizado é participar do sacerdócio comum dos fiéis, da missão profética e da missão real de Cristo. Isso não elimina as diferenças entre os ministérios na Igreja; estabelece a dignidade fundamental comum a todos os cristãos. A identidade batismal deve aparecer na oração, no perdão, na vida moral, no serviço e no testemunho.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mt 28,18-20', bookId: 'mat', chapter: 28, startVerse: 18, endVerse: 20),
+      TopicBibleReference(label: 'Jo 3,1-8', bookId: 'jhn', chapter: 3, startVerse: 1, endVerse: 8),
+      TopicBibleReference(label: 'At 2,37-41', bookId: 'act', chapter: 2, startVerse: 37, endVerse: 41),
+      TopicBibleReference(label: 'Rm 6,3-11', bookId: 'rom', chapter: 6, startVerse: 3, endVerse: 11),
+      TopicBibleReference(label: 'Gl 3,26-28', bookId: 'gal', chapter: 3, startVerse: 26, endVerse: 28),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1213–1284', 'Lumen Gentium, 11; 31'],
+  ),
+  StudyTopic(
+    id: 'caridade',
+    term: 'Caridade',
+    summary: 'A virtude teologal pela qual amamos a Deus sobre todas as coisas e ao próximo por amor de Deus.',
+    keywords: ['caridade', 'amor ao próximo', 'amar'],
+    sections: [
+      TopicSection(title: 'O amor tem sua fonte em Deus', paragraphs: [
+        'A caridade cristã não se reduz a simpatia, filantropia ou sentimento espontâneo. É virtude infundida por Deus, pela qual o ser humano participa do próprio amor divino. Seu primeiro movimento é amar a Deus por Ele mesmo; desse amor nasce a disposição de amar o próximo como criatura querida por Deus.',
+        'Jesus reúne a Lei e os Profetas no duplo mandamento do amor a Deus e ao próximo. Ele não apresenta dois caminhos concorrentes: o amor ao próximo torna visível a autenticidade do amor a Deus, e o amor a Deus purifica e amplia nosso modo de amar as pessoas.',
+      ]),
+      TopicSection(title: 'A caridade toma forma concreta', paragraphs: [
+        'A parábola do bom samaritano mostra que o próximo não é apenas quem pertence ao nosso círculo. É aquele cuja necessidade encontramos e a quem nos fazemos próximos. As obras de misericórdia corporais e espirituais traduzem esse princípio em gestos concretos: alimentar, acolher, visitar, consolar, ensinar, aconselhar e perdoar.',
+        'Paulo afirma que dons extraordinários perdem seu valor quando falta a caridade. Ela não substitui a verdade nem a justiça; impede que sejam usadas sem amor. A correção fraterna, a defesa da dignidade humana e a busca do bem comum também podem ser expressões da caridade quando praticadas com retidão.',
+      ]),
+      TopicSection(title: 'Caridade e santidade', paragraphs: [
+        'A caridade é a forma de todas as virtudes porque ordena a vida inteira para Deus. Não significa aprovar qualquer comportamento ou eliminar a necessidade de conversão; significa desejar verdadeiramente o bem da pessoa, inclusive sua salvação. A santidade cresce quando a fé se torna operante pelo amor.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Dt 6,4-5', bookId: 'deu', chapter: 6, startVerse: 4, endVerse: 5),
+      TopicBibleReference(label: 'Mt 22,34-40', bookId: 'mat', chapter: 22, startVerse: 34, endVerse: 40),
+      TopicBibleReference(label: 'Lc 10,25-37', bookId: 'luk', chapter: 10, startVerse: 25, endVerse: 37),
+      TopicBibleReference(label: '1Cor 13,1-13', bookId: '1co', chapter: 13, startVerse: 1, endVerse: 13),
+      TopicBibleReference(label: '1Jo 4,7-21', bookId: '1jn', chapter: 4, startVerse: 7, endVerse: 21),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1822–1829; 1939–1942; 2447', 'Deus Caritas Est, 1–18'],
+  ),
+  StudyTopic(
+    id: 'criacao',
+    term: 'Criação',
+    summary: 'A verdade de que tudo o que existe recebe de Deus o ser, é bom e depende continuamente do Criador.',
+    keywords: ['criação', 'criador', 'criatura', 'criaturas'],
+    sections: [
+      TopicSection(title: 'Deus é o Criador', paragraphs: [
+        'A fé na criação afirma que o mundo não é Deus nem existe por necessidade própria: tudo recebe o ser de Deus, que cria livremente e por amor. A criação não é uma parte de Deus, e o Criador não se confunde com as criaturas. Essa distinção fundamenta a dignidade do mundo e, ao mesmo tempo, impede sua divinização.',
+        'Gênesis proclama que a criação é boa e que o ser humano é criado à imagem e semelhança de Deus. A linguagem do relato é teológica e litúrgica, não um manual de física. A Igreja ensina que a interpretação deve considerar os gêneros literários, o contexto histórico e a unidade da Escritura, sem opor a verdade da fé à investigação legítima da natureza.',
+      ]),
+      TopicSection(title: 'A dignidade humana e o cuidado da casa comum', paragraphs: [
+        'Homem e mulher recebem uma vocação particular: cuidar da criação e cultivá-la de modo responsável. O domínio humano não é licença para exploração destrutiva. A criação é dom confiado à liberdade humana, e o uso dos bens deve respeitar a dignidade das pessoas, especialmente dos pobres, e o bem das gerações futuras.',
+        'A providência divina sustenta o universo sem anular a ação das causas criadas. A fé cristã pode, portanto, acolher o estudo científico do mundo, reconhecendo que ciência e teologia tratam de perguntas distintas e podem dialogar sem confusão.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Gn 1,1-31', bookId: 'gen', chapter: 1, startVerse: 1, endVerse: 31),
+      TopicBibleReference(label: 'Gn 2,4-25', bookId: 'gen', chapter: 2, startVerse: 4, endVerse: 25),
+      TopicBibleReference(label: 'Sl 104,1-35', bookId: 'psa', chapter: 104, startVerse: 1, endVerse: 35),
+      TopicBibleReference(label: 'Cl 1,15-20', bookId: 'col', chapter: 1, startVerse: 15, endVerse: 20),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 279–324; 355–373', 'Dei Verbum, 11–13', 'Laudato Si’, 65–75'],
+  ),
+  StudyTopic(
+    id: 'eucaristia',
+    term: 'Eucaristia',
+    summary: 'O sacramento do Corpo e Sangue de Cristo, memorial sacramental de sua Páscoa e fonte e ápice da vida cristã.',
+    keywords: ['eucaristia', 'eucarístico', 'comunhão', 'santíssimo sacramento'],
+    sections: [
+      TopicSection(title: 'Instituição e promessa', paragraphs: [
+        'A Eucaristia está enraizada na Páscoa de Israel e foi instituída por Jesus na Última Ceia. Ao entregar o pão e o cálice, Cristo anuncia que sua vida será oferecida por nós e manda que a Igreja faça isso em sua memória. O memorial bíblico não é simples lembrança mental: na liturgia, a Igreja celebra sacramentalmente o único sacrifício de Cristo.',
+        'Em João 6, Jesus se apresenta como pão vivo descido do céu e afirma que sua carne é verdadeira comida e seu sangue verdadeira bebida. A Igreja lê esse discurso em unidade com a instituição da Eucaristia e com a fé apostólica transmitida desde as primeiras comunidades.',
+      ]),
+      TopicSection(title: 'Presença real e sacrifício', paragraphs: [
+        'A Igreja ensina que Cristo está presente verdadeira, real e substancialmente sob as espécies do pão e do vinho. Pela consagração, ocorre a conversão de toda a substância do pão no Corpo de Cristo e de toda a substância do vinho no seu Sangue; a Igreja chama essa mudança de transubstanciação. Permanecem as aparências sensíveis do pão e do vinho.',
+        'A Missa torna presente sacramentalmente o sacrifício da cruz, sem repeti-lo. A celebração inclui a proclamação da Palavra, a oração eucarística, a comunhão e o envio. A adoração eucarística prolonga a fé na presença do Senhor e conduz à caridade, não se separando da participação na liturgia.',
+      ]),
+      TopicSection(title: 'Comunhão e vida eclesial', paragraphs: [
+        'Receber a Comunhão exige disposição adequada, fé e preparação espiritual; quem tem consciência de pecado grave deve buscar antes o sacramento da Reconciliação. A Eucaristia une a Cristo e fortalece a unidade da Igreja, mas também compromete o cristão a reconhecer o Corpo de Cristo nos irmãos, sobretudo nos pobres e necessitados.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mt 26,26-29', bookId: 'mat', chapter: 26, startVerse: 26, endVerse: 29),
+      TopicBibleReference(label: 'Jo 6,51-58', bookId: 'jhn', chapter: 6, startVerse: 51, endVerse: 58),
+      TopicBibleReference(label: '1Cor 10,16-17', bookId: '1co', chapter: 10, startVerse: 16, endVerse: 17),
+      TopicBibleReference(label: '1Cor 11,23-29', bookId: '1co', chapter: 11, startVerse: 23, endVerse: 29),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1322–1419', 'Sacrosanctum Concilium, 47–48', 'Ecclesia de Eucharistia, 11–20'],
+  ),
+  StudyTopic(
+    id: 'encarnacao',
+    term: 'Encarnação',
+    summary: 'O mistério pelo qual o Filho eterno de Deus assumiu verdadeira natureza humana em Jesus Cristo.',
+    keywords: ['encarnação', 'encarnado', 'verbo', 'palavra feita carne'],
+    sections: [
+      TopicSection(title: 'O Verbo se fez carne', paragraphs: [
+        'A Encarnação não significa que Deus deixou de ser Deus ou que Jesus apenas aparentou ser humano. O Filho eterno assumiu uma natureza humana completa, corpo e alma racional, sem deixar de possuir a natureza divina. Jesus Cristo é uma só Pessoa divina em duas naturezas, verdadeira Deus e verdadeiro homem.',
+        'Os Evangelhos apresentam essa realidade de modos complementares: Mateus e Lucas narram a concepção virginal e o nascimento; João proclama que o Verbo se fez carne e habitou entre nós. A Encarnação acontece para a nossa salvação: o Filho entra na história humana para nos reconciliar com o Pai e comunicar a vida divina.',
+      ]),
+      TopicSection(title: 'Consequências para a fé', paragraphs: [
+        'Porque o Filho assumiu a condição humana, a humanidade não é desprezada nem substituída. Cristo santifica as realidades humanas e revela plenamente o homem ao próprio homem. Sua vida concreta, suas relações, seu trabalho, sua compaixão e sua obediência ao Pai pertencem ao mistério da salvação.',
+        'A Igreja combateu desde os primeiros séculos interpretações que negavam a divindade ou a humanidade de Cristo. O Concílio de Calcedônia confessou que o mesmo Filho é reconhecido em duas naturezas, sem confusão, mudança, divisão ou separação. Essa linguagem protege o mistério anunciado nas Escrituras.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mt 1,18-25', bookId: 'mat', chapter: 1, startVerse: 18, endVerse: 25),
+      TopicBibleReference(label: 'Lc 1,26-38', bookId: 'luk', chapter: 1, startVerse: 26, endVerse: 38),
+      TopicBibleReference(label: 'Jo 1,1-18', bookId: 'jhn', chapter: 1, startVerse: 1, endVerse: 18),
+      TopicBibleReference(label: 'Fl 2,5-11', bookId: 'php', chapter: 2, startVerse: 5, endVerse: 11),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 456–483', 'Dei Verbum, 2', 'Gaudium et Spes, 22'],
+  ),
+  StudyTopic(
+    id: 'esperanca',
+    term: 'Esperança',
+    summary: 'A virtude teologal pela qual desejamos e esperamos de Deus a vida eterna e as graças necessárias para alcançá-la.',
+    keywords: ['esperança', 'esperar', 'vida eterna'],
+    sections: [
+      TopicSection(title: 'A promessa que sustenta o caminho', paragraphs: [
+        'A esperança cristã não é otimismo psicológico nem previsão de que tudo dará certo segundo nossos planos. É confiança em Deus, que prometeu a vida eterna e permanece fiel. Seu fundamento é a Ressurreição de Jesus: porque Cristo venceu a morte, o futuro não está fechado no fracasso, no pecado ou no túmulo.',
+        'A esperança permite atravessar o sofrimento sem chamar o mal de bem. Ela sustenta a perseverança, a oração e o trabalho pela justiça. O cristão não foge das responsabilidades do mundo; age nele sabendo que o Reino de Deus já começou em Cristo e ainda aguarda sua consumação.',
+      ]),
+      TopicSection(title: 'Esperança, paciência e vida eterna', paragraphs: [
+        'A virtude da esperança protege do desânimo e da presunção. Não presume que a salvação possa ser conquistada pelas próprias forças, nem conclui que a misericórdia de Deus torna desnecessária a conversão. Esperar é permanecer aberto à graça e caminhar com fidelidade.',
+        'A esperança também se expressa na oração pelos mortos e na fé na ressurreição da carne. A vida eterna não é mera sobrevivência da alma: é comunhão plena com Deus, que inclui a redenção da pessoa inteira.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Rm 5,1-5', bookId: 'rom', chapter: 5, startVerse: 1, endVerse: 5),
+      TopicBibleReference(label: 'Rm 8,18-25', bookId: 'rom', chapter: 8, startVerse: 18, endVerse: 25),
+      TopicBibleReference(label: '1Pd 1,3-9', bookId: '1pe', chapter: 1, startVerse: 3, endVerse: 9),
+      TopicBibleReference(label: 'Ap 21,1-7', bookId: 'rev', chapter: 21, startVerse: 1, endVerse: 7),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1817–1821; 988–1019', 'Spe Salvi, 1–12'],
+  ),
+  StudyTopic(
+    id: 'fe',
+    term: 'Fé',
+    summary: 'A resposta livre e sobrenatural do ser humano a Deus que se revela: confiar nele e acolher como verdade o que comunica.',
+    keywords: ['fé', 'crer', 'crença', 'fiel'],
+    sections: [
+      TopicSection(title: 'Deus chama e o ser humano responde', paragraphs: [
+        'A fé começa pela iniciativa de Deus, que se revela e oferece sua amizade. O ser humano responde livremente, entregando-se a Deus e acolhendo a verdade que Ele comunica. Por isso, a fé envolve a inteligência e a vontade: não é sentimento passageiro, nem aceitação cega de uma opinião sem fundamento.',
+        'A fé é dom da graça e, ao mesmo tempo, ato verdadeiramente humano. A pessoa não é forçada a crer; é movida por Deus e pode responder com liberdade. A fé cristã tem como centro Jesus Cristo, mediador e plenitude da Revelação.',
+      ]),
+      TopicSection(title: 'Fé recebida e professada na Igreja', paragraphs: [
+        'Ninguém inventa sozinho o conteúdo da fé. O cristão recebe o testemunho apostólico, transmitido na Escritura e na Tradição, e professa a fé na comunhão da Igreja. O Credo resume os principais artigos dessa fé e acompanha a vida litúrgica e catequética.',
+        'A fé busca compreender: estudar, perguntar e aprofundar não são atitudes contrárias à confiança em Deus. A razão pode reconhecer sinais de credibilidade e servir a uma compreensão mais profunda do mistério, sem pretender esgotá-lo.',
+      ]),
+      TopicSection(title: 'A fé age pela caridade', paragraphs: [
+        'A fé viva transforma a existência. As obras não compram a graça, mas a fé que acolheu a graça produz frutos de caridade. Uma profissão de fé sem conversão concreta contradiz o próprio chamado de Cristo. A perseverança inclui oração, sacramentos, formação e vida comunitária.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Gn 15,1-6', bookId: 'gen', chapter: 15, startVerse: 1, endVerse: 6),
+      TopicBibleReference(label: 'Mc 9,14-29', bookId: 'mrk', chapter: 9, startVerse: 14, endVerse: 29),
+      TopicBibleReference(label: 'Jo 20,24-31', bookId: 'jhn', chapter: 20, startVerse: 24, endVerse: 31),
+      TopicBibleReference(label: 'Rm 10,8-17', bookId: 'rom', chapter: 10, startVerse: 8, endVerse: 17),
+      TopicBibleReference(label: 'Hb 11,1-6', bookId: 'heb', chapter: 11, startVerse: 1, endVerse: 6),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 142–165; 1814–1816', 'Dei Verbum, 5', 'Fides et Ratio, 13'],
+  ),
+  StudyTopic(
+    id: 'graca',
+    term: 'Graça',
+    summary: 'O dom gratuito pelo qual Deus nos torna participantes de sua vida e nos capacita a responder ao seu chamado.',
+    keywords: ['graça', 'graças', 'gracioso'],
+    sections: [
+      TopicSection(title: 'Dom gratuito', paragraphs: [
+        'A graça é favor, auxílio e participação gratuita na vida de Deus. Não é uma energia impessoal nem uma recompensa que Deus paga por desempenho. A iniciativa da salvação pertence a Deus, que nos ama primeiro e torna possível nossa resposta.',
+        'A graça santificante é um dom habitual que aperfeiçoa a pessoa para viver com Deus e agir por amor. As graças atuais são intervenções e auxílios de Deus que iluminam a inteligência e fortalecem a vontade em situações concretas. A graça não destrói a liberdade; cura-a e eleva-a.',
+      ]),
+      TopicSection(title: 'Graça e liberdade', paragraphs: [
+        'A salvação é sempre dom, mas o dom pede acolhida. A liberdade humana, ferida pelo pecado, pode cooperar com a ação divina. Isso não significa que a pessoa seja autora da própria salvação: até a capacidade de responder é sustentada pela graça.',
+        'As boas obras são fruto da graça e têm valor porque Deus quis associar a criatura à sua obra. O mérito cristão não coloca Deus em dívida conosco; é possível porque Ele, em sua bondade, permite que os frutos de sua graça sejam também atos verdadeiramente nossos.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Jo 1,14-17', bookId: 'jhn', chapter: 1, startVerse: 14, endVerse: 17),
+      TopicBibleReference(label: 'Rm 3,21-26', bookId: 'rom', chapter: 3, startVerse: 21, endVerse: 26),
+      TopicBibleReference(label: 'Ef 2,1-10', bookId: 'eph', chapter: 2, startVerse: 1, endVerse: 10),
+      TopicBibleReference(label: '2Cor 12,7-10', bookId: '2co', chapter: 12, startVerse: 7, endVerse: 10),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1996–2005; 2006–2011', 'Dei Verbum, 2'],
+  ),
+  StudyTopic(
+    id: 'igreja',
+    term: 'Igreja',
+    summary: 'O povo reunido pelo Pai, constituído Corpo de Cristo e templo do Espírito Santo, enviado em missão.',
+    keywords: ['igreja', 'igrejas', 'povo de deus', 'corpo de cristo'],
+    sections: [
+      TopicSection(title: 'Origem e mistério', paragraphs: [
+        'A Igreja não nasce de uma associação espontânea de pessoas que admiram Jesus. Ela está no desígnio do Pai, é fundada por Cristo e manifestada pelo Espírito Santo. Jesus anuncia o Reino, reúne discípulos, escolhe os Doze e confia a Pedro uma missão particular de serviço e unidade.',
+        'Em Pentecostes, o Espírito capacita os apóstolos a testemunhar a Ressurreição. A comunidade persevera no ensinamento apostólico, na comunhão, na fração do pão e nas orações. A Igreja é, ao mesmo tempo, realidade visível e mistério de comunhão com Deus.',
+      ]),
+      TopicSection(title: 'Una, santa, católica e apostólica', paragraphs: [
+        'A Igreja é una porque tem um só Senhor, uma só fé, um só Batismo e vive da unidade do Espírito. É santa porque Cristo a santifica e lhe comunica os meios de santidade, embora seus membros ainda precisem de conversão. É católica porque recebe a plenitude dos meios de salvação e é enviada a todos os povos. É apostólica porque está fundada no testemunho dos apóstolos e continua sua missão.',
+        'A Igreja possui uma estrutura hierárquica instituída para servir à comunhão e à missão. Pastores e fiéis compartilham a dignidade batismal, mas exercem responsabilidades diferentes. A diversidade de carismas e vocações não destrói a unidade; deve servir à edificação do único Corpo.',
+      ]),
+      TopicSection(title: 'Missão e história', paragraphs: [
+        'A missão da Igreja é evangelizar, santificar e servir. Ao longo da história, ela gerou obras de educação, cuidado dos enfermos, missão e cultura, mas seus membros também cometeram pecados e causaram feridas que exigem reconhecimento, purificação e reforma. A visão católica da história não precisa esconder falhas para reconhecer a ação da graça.',
+        'A Igreja peregrina caminha na história, sustentada pela promessa de Cristo, e aguarda a consumação do Reino. Por isso, não se identifica simplesmente com qualquer regime, povo ou cultura, embora esteja presente em todos e dialogue com eles.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mt 16,13-20', bookId: 'mat', chapter: 16, startVerse: 13, endVerse: 20),
+      TopicBibleReference(label: 'Mt 28,16-20', bookId: 'mat', chapter: 28, startVerse: 16, endVerse: 20),
+      TopicBibleReference(label: 'At 2,42-47', bookId: 'act', chapter: 2, startVerse: 42, endVerse: 47),
+      TopicBibleReference(label: '1Cor 12,12-27', bookId: '1co', chapter: 12, startVerse: 12, endVerse: 27),
+      TopicBibleReference(label: 'Ef 4,1-16', bookId: 'eph', chapter: 4, startVerse: 1, endVerse: 16),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 748–870', 'Lumen Gentium, 1–8; 18–29', 'Ad Gentes, 2–6'],
+  ),
+  StudyTopic(
+    id: 'misericordia',
+    term: 'Misericórdia',
+    summary: 'O amor de Deus que se inclina sobre a miséria humana, perdoa, cura e chama à conversão.',
+    keywords: ['misericórdia', 'misericordioso', 'perdão'],
+    sections: [
+      TopicSection(title: 'O rosto misericordioso do Pai', paragraphs: [
+        'A misericórdia não é indiferença diante do mal. É o amor de Deus que vê a miséria humana e age para libertar, curar e restaurar a comunhão. Na parábola do pai misericordioso, o Pai acolhe o filho que retorna, mas o reencontro também revela a necessidade de reconhecer o próprio pecado e levantar-se.',
+        'Em Jesus, a misericórdia torna-se visível nos encontros com pecadores, enfermos e excluídos. Ele oferece perdão e dignidade, mas também chama à conversão: “vai e não peques mais” é parte da lógica evangélica da misericórdia.',
+      ]),
+      TopicSection(title: 'Perdão e justiça', paragraphs: [
+        'Perdoar não significa declarar que a injustiça nunca aconteceu nem dispensar a reparação possível. A reconciliação exige verdade, arrependimento e, quando possível, restituição. A misericórdia cristã não protege abusos nem obriga vítimas a permanecer em situações de perigo; ela procura a conversão do pecador e a proteção de quem sofreu.',
+        'As obras de misericórdia corporais e espirituais educam a Igreja para reconhecer Cristo nos necessitados. A misericórdia recebida de Deus deve tornar-se misericórdia praticada, especialmente com os vulneráveis.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Ex 34,5-7', bookId: 'exo', chapter: 34, startVerse: 5, endVerse: 7),
+      TopicBibleReference(label: 'Sl 51,1-19', bookId: 'psa', chapter: 51, startVerse: 1, endVerse: 19),
+      TopicBibleReference(label: 'Lc 15,11-32', bookId: 'luk', chapter: 15, startVerse: 11, endVerse: 32),
+      TopicBibleReference(label: 'Jo 8,1-11', bookId: 'jhn', chapter: 8, startVerse: 1, endVerse: 11),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1422–1498; 2447', 'Misericordiae Vultus, 1–25'],
+  ),
+  StudyTopic(
+    id: 'oracao',
+    term: 'Oração',
+    summary: 'A relação viva e pessoal com Deus: diálogo de aliança, escuta da Palavra, louvor, súplica e contemplação.',
+    keywords: ['oração', 'orar', 'rezar', 'prece'],
+    sections: [
+      TopicSection(title: 'Deus chama ao diálogo', paragraphs: [
+        'A oração cristã nasce porque Deus toma a iniciativa e chama o ser humano à comunhão. A resposta pode ser louvor, ação de graças, súplica, intercessão, pedido de perdão ou silêncio contemplativo. A oração não serve para informar Deus sobre o que Ele ignora, mas para abrir o coração à sua vontade e à sua presença.',
+        'Jesus ensina os discípulos a rezar e entrega o Pai-Nosso como síntese do Evangelho. Ele próprio se retira para orar, agradece ao Pai, intercede e permanece fiel em meio à Paixão. A oração cristã participa da oração filial de Jesus no Espírito Santo.',
+      ]),
+      TopicSection(title: 'Formas e fontes da oração', paragraphs: [
+        'A Igreja distingue oração vocal, meditação e contemplação, sem separá-las. A oração vocal envolve o corpo e a comunidade; a meditação busca compreender e acolher a Palavra; a contemplação é olhar de fé e amor para Deus. A liturgia é a fonte e o ápice da vida de oração da Igreja.',
+        'A Sagrada Escritura, especialmente os Salmos, é alimento privilegiado da oração. A tradição cristã também conserva orações litúrgicas e devocionais, como o Rosário e o Angelus, que conduzem à contemplação dos mistérios de Cristo.',
+      ]),
+      TopicSection(title: 'Dificuldades e perseverança', paragraphs: [
+        'Distração, aridez, cansaço e aparente silêncio de Deus fazem parte da experiência de oração. Não são prova automática de ausência de fé. O cristão é chamado a perseverar com humildade, a examinar o próprio coração e a buscar acompanhamento espiritual quando necessário.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mt 6,5-15', bookId: 'mat', chapter: 6, startVerse: 5, endVerse: 15),
+      TopicBibleReference(label: 'Lc 11,1-13', bookId: 'luk', chapter: 11, startVerse: 1, endVerse: 13),
+      TopicBibleReference(label: 'Sl 63,1-9', bookId: 'psa', chapter: 63, startVerse: 1, endVerse: 9),
+      TopicBibleReference(label: '1Ts 5,16-18', bookId: '1th', chapter: 5, startVerse: 16, endVerse: 18),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 2558–2865', 'Sacrosanctum Concilium, 10; 83–101'],
+  ),
+  StudyTopic(
+    id: 'pecado',
+    term: 'Pecado',
+    summary: 'Uma ruptura livre da relação com Deus, com o próximo e com a própria dignidade, que exige conversão e graça.',
+    keywords: ['pecado', 'pecados', 'pecador', 'pecadora'],
+    sections: [
+      TopicSection(title: 'A realidade do pecado', paragraphs: [
+        'A Bíblia apresenta o pecado como desobediência, ruptura de aliança e recusa da confiança em Deus. Não é apenas erro social ou fragilidade psicológica: é um ato pelo qual a liberdade humana se afasta do bem. O pecado fere a relação com Deus, prejudica a pessoa e atinge a comunhão humana.',
+        'O pecado original designa a condição ferida em que todos nascem, não uma culpa pessoal cometida por cada criança. A doutrina católica ensina que essa condição é transmitida por propagação e é remida pelo Batismo; permanecem, porém, inclinações ao mal e a necessidade de combate espiritual.',
+      ]),
+      TopicSection(title: 'Pecado mortal e venial', paragraphs: [
+        'A Igreja distingue pecado mortal e venial. Para que haja pecado mortal, é necessária matéria grave, pleno conhecimento e consentimento deliberado. O pecado venial enfraquece a caridade, mas não rompe totalmente a aliança com Deus. O discernimento não deve ser superficial: exige formação da consciência e consideração das circunstâncias.',
+        'Reconhecer o pecado não é cultivar culpa sem saída. O Evangelho anuncia que Cristo veio salvar e reconciliar. A conversão inclui arrependimento, mudança concreta, reparação possível e confiança na misericórdia de Deus.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Gn 3,1-24', bookId: 'gen', chapter: 3, startVerse: 1, endVerse: 24),
+      TopicBibleReference(label: 'Sl 51,1-19', bookId: 'psa', chapter: 51, startVerse: 1, endVerse: 19),
+      TopicBibleReference(label: 'Rm 5,12-21', bookId: 'rom', chapter: 5, startVerse: 12, endVerse: 21),
+      TopicBibleReference(label: '1Jo 1,5-10', bookId: '1jn', chapter: 1, startVerse: 5, endVerse: 10),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 385–421; 1846–1876', 'Reconciliatio et Paenitentia, 13–18'],
+  ),
+  StudyTopic(
+    id: 'ressurreicao',
+    term: 'Ressurreição',
+    summary: 'A vitória real de Jesus sobre a morte e a promessa da ressurreição dos mortos no fim dos tempos.',
+    keywords: ['ressurreição', 'ressuscitar', 'ressuscitado', 'ressuscitou'],
+    sections: [
+      TopicSection(title: 'A Ressurreição de Cristo', paragraphs: [
+        'A Ressurreição não é apenas a sobrevivência da mensagem de Jesus na memória dos discípulos, nem uma metáfora para a renovação interior. O Novo Testamento anuncia que o Crucificado foi ressuscitado por Deus e apareceu aos seus. O corpo de Jesus é o mesmo que foi crucificado, mas entra numa condição gloriosa, não mais sujeito à morte.',
+        'A fé pascal nasce do encontro com o Ressuscitado e do testemunho apostólico. O túmulo vazio, as aparições e a transformação dos discípulos são apresentados nos Evangelhos e nas cartas como sinais convergentes. A Ressurreição é o centro da pregação cristã e a confirmação da identidade e da missão de Jesus.',
+      ]),
+      TopicSection(title: 'Nossa esperança', paragraphs: [
+        'Cristo é as primícias dos que morreram. A Ressurreição inaugura o futuro prometido à humanidade: a morte não terá a última palavra. A esperança cristã inclui a ressurreição do corpo, porque Deus salva a pessoa inteira, e não apenas uma dimensão espiritual desligada da criação.',
+        'A vida ressuscitada permanece mistério que ultrapassa as imagens humanas. A Igreja confessa a ressurreição da carne e a vida eterna, aguardando a vinda gloriosa de Cristo e a renovação de todas as coisas.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mt 28,1-10', bookId: 'mat', chapter: 28, startVerse: 1, endVerse: 10),
+      TopicBibleReference(label: 'Lc 24,1-12', bookId: 'luk', chapter: 24, startVerse: 1, endVerse: 12),
+      TopicBibleReference(label: 'Jo 20,1-29', bookId: 'jhn', chapter: 20, startVerse: 1, endVerse: 29),
+      TopicBibleReference(label: '1Cor 15,12-28', bookId: '1co', chapter: 15, startVerse: 12, endVerse: 28),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 638–658; 988–1019', 'Lumen Gentium, 48'],
+  ),
+  StudyTopic(
+    id: 'salvacao',
+    term: 'Salvação',
+    summary: 'A libertação do pecado e da morte e a comunhão com Deus, oferecidas gratuitamente em Jesus Cristo.',
+    keywords: ['salvação', 'salvar', 'salvador', 'redenção', 'redentor'],
+    sections: [
+      TopicSection(title: 'A iniciativa de Deus', paragraphs: [
+        'A salvação é obra de Deus: o Pai envia o Filho, que se entrega por nós, e o Espírito comunica os frutos da Páscoa. O ser humano não consegue libertar-se do pecado e da morte apenas por esforço moral. A graça precede, acompanha e sustenta a resposta de fé.',
+        'A história de Israel prepara a compreensão cristã da salvação: Deus liberta, estabelece aliança, perdoa e promete um Salvador. Em Jesus, essas promessas chegam à plenitude. Sua cruz não é derrota acidental, mas entrega livre por amor; sua Ressurreição vence o poder da morte.',
+      ]),
+      TopicSection(title: 'Justificação e vida nova', paragraphs: [
+        'A justificação é a passagem do estado de pecado para a vida da graça em Cristo. Inclui perdão e renovação interior: Deus não apenas declara alguém exteriormente justo, mas o torna participante de sua vida. A fé acolhe o dom, e a caridade manifesta a transformação recebida.',
+        'A salvação é oferecida a todos, mas não anula a liberdade humana. A pessoa é chamada a cooperar com a graça, viver os mandamentos, receber os sacramentos e perseverar na fé. A Igreja proclama que Deus deseja a salvação de todos e que Cristo é o único Mediador e Salvador.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Jo 3,16-21', bookId: 'jhn', chapter: 3, startVerse: 16, endVerse: 21),
+      TopicBibleReference(label: 'At 4,8-12', bookId: 'act', chapter: 4, startVerse: 8, endVerse: 12),
+      TopicBibleReference(label: 'Rm 3,21-26', bookId: 'rom', chapter: 3, startVerse: 21, endVerse: 26),
+      TopicBibleReference(label: 'Ef 2,1-10', bookId: 'eph', chapter: 2, startVerse: 1, endVerse: 10),
+      TopicBibleReference(label: '1Tm 2,1-6', bookId: '1ti', chapter: 2, startVerse: 1, endVerse: 6),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 599–618; 1987–2029', 'Lumen Gentium, 14–16'],
+  ),
+  StudyTopic(
+    id: 'santissima-trindade',
+    term: 'Santíssima Trindade',
+    summary: 'O mistério central da fé cristã: um só Deus em três Pessoas realmente distintas, Pai, Filho e Espírito Santo.',
+    keywords: ['trindade', 'santíssima trindade', 'pai filho e espírito santo'],
+    sections: [
+      TopicSection(title: 'Um só Deus, três Pessoas', paragraphs: [
+        'A fé cristã não professa três deuses nem três partes de Deus. Existe um só Deus, cuja única natureza divina subsiste eternamente em três Pessoas: Pai, Filho e Espírito Santo. As Pessoas são realmente distintas pelas relações de origem, mas possuem a mesma divindade, glória e majestade.',
+        'A Trindade é mistério revelado por Deus. O Antigo Testamento prepara a revelação, enquanto o Novo Testamento manifesta a relação do Pai com o Filho e a missão do Espírito. No Batismo de Jesus, na promessa do Paráclito e na fórmula batismal de Mateus, a fé trinitária aparece de modo progressivo e explícito.',
+      ]),
+      TopicSection(title: 'A Trindade na vida cristã', paragraphs: [
+        'A vida cristã começa no nome do Pai, do Filho e do Espírito Santo. A oração, a liturgia e os sacramentos são trinitários: dirigimo-nos ao Pai, por Cristo, no Espírito Santo. A criação, a redenção e a santificação são obras inseparáveis do único Deus, embora a tradição atribua certas missões de modo apropriado a cada Pessoa.',
+        'A Trindade não é um problema matemático a resolver, mas a verdade de que Deus é comunhão de amor. Essa fé ilumina a dignidade humana, a vocação à comunhão e a missão da Igreja.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mt 3,13-17', bookId: 'mat', chapter: 3, startVerse: 13, endVerse: 17),
+      TopicBibleReference(label: 'Mt 28,18-20', bookId: 'mat', chapter: 28, startVerse: 18, endVerse: 20),
+      TopicBibleReference(label: 'Jo 14,15-26', bookId: 'jhn', chapter: 14, startVerse: 15, endVerse: 26),
+      TopicBibleReference(label: '2Cor 13,13', bookId: '2co', chapter: 13, startVerse: 13, endVerse: 13),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 232–267', 'Concílio de Niceia (325); Concílio de Constantinopla I (381)'],
+  ),
+  StudyTopic(
+    id: 'espirito-santo',
+    term: 'Espírito Santo',
+    summary: 'A terceira Pessoa da Santíssima Trindade, Senhor e vivificador, que santifica a Igreja e conduz os fiéis a Cristo.',
+    keywords: ['espírito santo', 'espírito', 'paráclito', 'consolador'],
+    sections: [
+      TopicSection(title: 'Pessoa divina e dom', paragraphs: [
+        'O Espírito Santo não é uma força impessoal nem apenas um símbolo da ação de Deus. É Pessoa divina, consubstancial ao Pai e ao Filho, que procede eternamente do Pai e do Filho segundo a fé católica. Ele é enviado à Igreja e aos corações dos fiéis para fazer presente a vida de Cristo.',
+        'Jesus promete o Paráclito, que ensinará e recordará suas palavras, dará testemunho dele e conduzirá os discípulos à verdade. No Pentecostes, o Espírito desce sobre a comunidade reunida e a torna capaz de anunciar o Evangelho a todos os povos.',
+      ]),
+      TopicSection(title: 'Dons, frutos e missão', paragraphs: [
+        'O Espírito distribui carismas para o bem comum, concede dons que aperfeiçoam a vida cristã e produz frutos como caridade, alegria, paz, paciência e domínio de si. Os carismas devem ser discernidos e vividos em comunhão com a Igreja; nenhum dom particular autoriza desprezar a unidade e o serviço.',
+        'O Espírito age na liturgia, nos sacramentos, na leitura da Escritura e na vida de oração. Sua missão é glorificar Cristo e configurar os fiéis a Ele, conduzindo a Igreja à santidade e ao testemunho.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Jo 14,15-27', bookId: 'jhn', chapter: 14, startVerse: 15, endVerse: 27),
+      TopicBibleReference(label: 'Jo 16,5-15', bookId: 'jhn', chapter: 16, startVerse: 5, endVerse: 15),
+      TopicBibleReference(label: 'At 2,1-13', bookId: 'act', chapter: 2, startVerse: 1, endVerse: 13),
+      TopicBibleReference(label: '1Cor 12,4-13', bookId: '1co', chapter: 12, startVerse: 4, endVerse: 13),
+      TopicBibleReference(label: 'Gl 5,16-25', bookId: 'gal', chapter: 5, startVerse: 16, endVerse: 25),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 683–747; 1830–1832', 'Lumen Gentium, 4; 12'],
+  ),
+  StudyTopic(
+    id: 'revelacao',
+    term: 'Revelação',
+    summary: 'A autocomunicação de Deus na história, que alcança sua plenitude em Jesus Cristo e é transmitida na Escritura e na Tradição.',
+    keywords: ['revelação', 'revelar', 'palavra de deus'],
+    sections: [
+      TopicSection(title: 'Deus se dá a conhecer', paragraphs: [
+        'A Revelação não é apenas informação religiosa sobre Deus. É o próprio Deus que, por amor, se comunica e convida à comunhão. Ele se revela por palavras e acontecimentos ligados entre si, conduzindo progressivamente a humanidade ao conhecimento de seu desígnio de salvação.',
+        'Jesus Cristo é o mediador e a plenitude da Revelação. Depois dele, não se espera uma nova revelação pública que complete o Evangelho. A Igreja aprofunda ao longo do tempo a compreensão do único depósito da fé, sem acrescentar outro fundamento àquilo que recebeu dos apóstolos.',
+      ]),
+      TopicSection(title: 'Escritura, Tradição e Magistério', paragraphs: [
+        'A Palavra de Deus foi transmitida na Sagrada Escritura e na Sagrada Tradição, que brotam da mesma fonte divina e tendem ao mesmo fim. O Magistério não está acima da Palavra, mas a serve, guardando-a e interpretando-a autenticamente em nome de Cristo.',
+        'A interpretação católica da Bíblia considera o que os autores humanos quiseram afirmar, os gêneros literários, o contexto histórico e cultural, a unidade de toda a Escritura, a Tradição viva da Igreja e a analogia da fé. Isso evita tanto o fundamentalismo quanto leituras que separam o texto da fé da Igreja.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Hb 1,1-4', bookId: 'heb', chapter: 1, startVerse: 1, endVerse: 4),
+      TopicBibleReference(label: 'Jo 1,1-18', bookId: 'jhn', chapter: 1, startVerse: 1, endVerse: 18),
+      TopicBibleReference(label: 'Jo 14,6-11', bookId: 'jhn', chapter: 14, startVerse: 6, endVerse: 11),
+      TopicBibleReference(label: '2Tm 3,14-17', bookId: '2ti', chapter: 3, startVerse: 14, endVerse: 17),
+    ],
+    churchReferences: ['Dei Verbum, 2–13', 'Catecismo da Igreja Católica, 50–141'],
+  ),
+];
+
+StudyTopic studyTopicById(String id) =>
+    studyTopics.firstWhere((topic) => topic.id == id);
