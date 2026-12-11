@@ -625,7 +625,7 @@ List<InlineSpan> _keywordSpans(
     ..sort((a, b) => b.length.compareTo(a.length));
   if (keywords.isEmpty) return [TextSpan(text: text)];
   final pattern = RegExp(
-    r'(?<![A-Za-zÀ-ÿ])(?:${keywords.map(RegExp.escape).join('|')})(?![A-Za-zÀ-ÿ])',
+    '(^|[^A-Za-zÀ-ÿ])(${keywords.map(RegExp.escape).join('|')})(?=$|[^A-Za-zÀ-ÿ])',
     caseSensitive: false,
   );
   final matches = pattern.allMatches(text);
@@ -633,10 +633,12 @@ List<InlineSpan> _keywordSpans(
   final spans = <InlineSpan>[];
   var cursor = 0;
   for (final match in matches) {
-    if (match.start > cursor) {
-      spans.add(TextSpan(text: text.substring(cursor, match.start)));
+    final prefix = match.group(1) ?? '';
+    final word = match.group(2) ?? '';
+    final wordStart = match.start + prefix.length;
+    if (wordStart > cursor) {
+      spans.add(TextSpan(text: text.substring(cursor, wordStart)));
     }
-    final word = text.substring(match.start, match.end);
     final topic = topicByKeyword[word.toLowerCase()];
     if (topic == null) {
       spans.add(TextSpan(text: word));
@@ -663,7 +665,7 @@ List<InlineSpan> _keywordSpans(
         ),
       );
     }
-    cursor = match.end;
+    cursor = wordStart + word.length;
   }
   if (cursor < text.length) spans.add(TextSpan(text: text.substring(cursor)));
   return spans;
