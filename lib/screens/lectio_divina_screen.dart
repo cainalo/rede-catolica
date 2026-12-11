@@ -175,7 +175,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
-                onPressed: _openFullChapter,
+                onPressed: _openBiblePassage,
                 icon: const Icon(Icons.menu_book_rounded, size: 17),
                 label: const Text('Abrir este trecho na Bíblia'),
               ),
