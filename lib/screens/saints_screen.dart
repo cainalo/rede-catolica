@@ -151,46 +151,78 @@ class _SaintsScreenState extends State<SaintsScreen> {
                 ),
                 child: Card(
                   margin: EdgeInsets.zero,
-                  child: ListTile(
-                    leading: Hero(
-                      tag: 'saint-${filtered[i].id}',
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(13),
-                        child: Image.asset(
-                          filtered[i].image,
-                          width: 48,
-                          height: 48,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, _, _) => Container(
-                            width: 48,
-                            height: 48,
-                            color: AppTheme.gold.withValues(alpha: 0.2),
-                            child: const Icon(
-                              Icons.person,
-                              color: AppTheme.goldDeep,
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => _openSaint(filtered[i]),
+                    child: SizedBox(
+                      height: 94,
+                      child: Row(
+                        children: [
+                          Hero(
+                            tag: 'saint-${filtered[i].id}',
+                            child: SizedBox(
+                              width: 86,
+                              height: 94,
+                              child: Image.asset(
+                                filtered[i].image,
+                                width: 86,
+                                height: 94,
+                                fit: BoxFit.cover,
+                                alignment: const Alignment(0, -0.22),
+                                errorBuilder: (_, _, _) => ColoredBox(
+                                  color: AppTheme.gold.withValues(alpha: 0.2),
+                                  child: const Center(
+                                    child: Icon(
+                                      Icons.person,
+                                      color: AppTheme.goldDeep,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
-                        ),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(14, 10, 4, 10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    filtered[i].name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 5),
+                                  Text(
+                                    '${filtered[i].category} · ${filtered[i].feastDay} de ${_months[filtered[i].feastMonth - 1]}',
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(right: 12),
+                            child: _favorites.contains(filtered[i].id)
+                                ? const Icon(
+                                    Icons.bookmark,
+                                    color: AppTheme.goldDeep,
+                                    size: 20,
+                                  )
+                                : const Icon(
+                                    Icons.chevron_right,
+                                    color: AppTheme.muted,
+                                  ),
+                          ),
+                        ],
                       ),
                     ),
-                    title: Text(
-                      filtered[i].name,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    subtitle: Text(
-                      '${filtered[i].category} · ${filtered[i].feastDay} de ${_months[filtered[i].feastMonth - 1]}',
-                    ),
-                    trailing: _favorites.contains(filtered[i].id)
-                        ? const Icon(
-                            Icons.bookmark,
-                            color: AppTheme.goldDeep,
-                            size: 20,
-                          )
-                        : const Icon(
-                            Icons.chevron_right,
-                            color: AppTheme.muted,
-                          ),
-                    onTap: () => _openSaint(filtered[i]),
                   ),
                 ),
               ),
