@@ -86,14 +86,16 @@ class _PrayerScreenState extends State<PrayerScreen>
     final intentions = widget.store.intentions;
     final todaySet = rosarySetFor(DateTime.now());
 
-    final content = ListView(
-      padding: const EdgeInsets.fromLTRB(
-        16,
-        FloatingHeader.topPadding,
-        16,
-        120,
-      ),
-      children: [
+    final content = ColoredBox(
+      color: AppTheme.paper,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(
+          16,
+          FloatingHeader.topPadding,
+          16,
+          120,
+        ),
+        children: [
         const _SectionTitle(title: 'Oração'),
         // Círculo de respiração: um convite sereno a parar e rezar.
         Center(
@@ -255,7 +257,8 @@ class _PrayerScreenState extends State<PrayerScreen>
               ),
             ),
           ),
-      ],
+        ],
+      ),
     );
 
     if (!widget.standalone) return content;
