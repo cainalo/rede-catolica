@@ -178,6 +178,7 @@ class _PrayerScreenState extends State<PrayerScreen>
         const SizedBox(height: 8),
         for (final category in const [
           'Orações fundamentais',
+          'Intercessão e proteção',
           'Profissão de fé',
           'Orações marianas',
           'Espírito Santo',
