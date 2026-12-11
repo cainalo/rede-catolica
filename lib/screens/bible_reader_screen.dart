@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
 import 'topic_detail_screen.dart';
+import 'bible_book_overview_screen.dart';
 
 /// Leitura de um capítulo bíblico com texto integral incluído.
 ///
@@ -456,7 +457,20 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: mutedColor),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => BibleBookOverviewScreen(
+                      book: widget.book,
+                      store: widget.store,
+                    ),
+                  ),
+                ),
+                icon: const Icon(Icons.auto_stories_outlined, size: 16),
+                label: const Text('Conhecer este livro'),
+              ),
+              const SizedBox(height: 8),
               Text(
                 'Toque nos versículos para selecionar um trecho. Mantenha pressionado para marcar, anotar ou compartilhar.',
                 textAlign: TextAlign.center,
