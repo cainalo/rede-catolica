@@ -160,7 +160,7 @@ class _SaintsScreenState extends State<SaintsScreen> {
                           filtered[i].image,
                           width: 48,
                           height: 48,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.contain,
                           errorBuilder: (_, _, _) => Container(
                             width: 48,
                             height: 48,

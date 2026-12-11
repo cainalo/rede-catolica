@@ -6,12 +6,12 @@ Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, es
 
 ## Funcionalidades
 
-- **Hoje** — destaque visual do tempo litúrgico, calendário local, jejum e abstinência quando previstos, santo do dia somente quando existe biografia no catálogo local, referências bíblicas conhecidas e rotina de oração.
-- **Bíblia** — os 73 livros do cânone católico, incluindo os sete deuterocanônicos, com texto local da Bíblia Portuguesa Mundial (BPM), leitura por livro/capítulo/intervalo, busca, favoritos, destaques, anotações, ajuste de fonte, modo noturno e sorteio de leituras.
-- **Evangelhos** — acesso direto a Mateus, Marcos, Lucas e João; comentários originais integrados para perícopes selecionadas dos quatro Evangelhos, com referências ao Catecismo e ao Magistério. As notas aparecem somente quando correspondem ao capítulo e ao intervalo aberto.
-- **Estudo e documentos** — módulos catequéticos, sínteses e trechos selecionados do Catecismo, do Concílio Vaticano II e de documentos pontifícios, todos guardados no aplicativo.
-- **Oração** — orações clássicas, terço, novenas, Liturgia das Horas, exame de consciência, guia de confissão e intenções pessoais.
-- **Santos** — catálogo local com biografias e datas litúrgicas.
+- **Hoje** — destaque visual do tempo litúrgico, calendário local, jejum e abstinência quando previstos, santo do dia quando há biografia local e sorteio de leituras a partir de um versículo de todo o cânone ou dos quatro Evangelhos.
+- **Bíblia** — os 73 livros do cânone católico, incluindo os sete deuterocanônicos, com texto local da Bíblia Portuguesa Mundial (BPM), leitura por livro/capítulo/intervalo, seleção de vários versículos, comentários sob demanda, busca, favoritos, destaques, anotações, ajuste de fonte, modo noturno e sorteio de versículos.
+- **Evangelhos** — comentários locais para perícopes selecionadas, apresentados somente quando o usuário seleciona um trecho e solicita a análise. Algumas notas patrísticas indicam autor, obra e passagem; as sínteses próprias são identificadas como comentários, nunca como citações literais.
+- **Estudo e documentos** — módulos catequéticos locais. A biblioteca de documentos está temporariamente vazia: resumos e excertos foram retirados e só voltarão quando houver o texto integral e a permissão de reprodução correspondente.
+- **Oração** — orações bíblicas e fórmulas tradicionais da Igreja, Angelus dividido em etapas, terço guiado com mistérios automáticos conforme o dia da semana, exame de consciência e intenções pessoais. Os atalhos para Laudes, Vésperas, Completas e novena foram retirados enquanto não houver textos integrais revisados.
+- **Santos** — catálogo local de 32 santos, com biografias ampliadas, retratos sem recorte e referências bíblicas que abrem a passagem correspondente.
 - **Busca global e perfil** — pesquisa no conteúdo local, progresso, estatísticas e favoritos.
 
 ## Identidade visual
@@ -31,15 +31,16 @@ O texto bíblico é gerado a partir de um pacote USFM arquivado no repositório.
 
 Os comentários bíblicos são textos de síntese próprios, relacionados a passagens específicas e acompanhados de referências doutrinais. Não são apresentados como citações literais dos Padres ou dos Papas, nem como reprodução integral da *Catena Aurea*. A biblioteca atual cobre perícopes selecionadas dos quatro Evangelhos; a cobertura versículo por versículo ainda precisa ser ampliada.
 
-A área de documentos contém sínteses e excertos selecionados. Não se apresenta como texto integral dos documentos quando o conteúdo completo não está incorporado.
+A área de documentos não exibe atualmente nenhum título. Os antigos resumos e excertos foram retirados para cumprir o requisito de texto integral. A presença de um documento no portal do Vaticano não prova, por si só, que uma edição ou tradução possa ser redistribuída dentro do aplicativo.
 
 **O aplicativo não consulta serviços externos durante o uso.** Não há chamadas HTTP, abertura de páginas externas ou links externos na interface. A permissão Android de Internet foi removida. O conteúdo disponível, o calendário, as orações e as imagens são locais. Quando uma referência ou biografia não existe no acervo interno, ela não é substituída por uma consulta externa.
 
 ## Limitações atuais
 
 - O calendário litúrgico local ainda contém regras e dados fixados para 2026; a edição anual de 2027 precisa ser preparada e validada.
-- As referências da Missa são apresentadas apenas nos dias em que a base local possui informação conhecida. O Lecionário completo e os textos integrais da liturgia diária ainda não foram incorporados.
-- A tradução oficial da CNBB não foi embutida porque não há licença de redistribuição confirmada para o texto integral.
+- A liturgia diária completa, com primeira leitura, salmo, Evangelho e versículo de destaque para todos os dias, ainda não está disponível localmente. O card incompleto foi retirado; não se apresenta uma seleção parcial como Lecionário anual.
+- A tradução oficial da CNBB e outras traduções litúrgicas não foram embutidas porque não há licença de redistribuição confirmada para o texto integral.
+- O sorteio da Bíblia começa em um versículo aleatório e segue a leitura até o fim do capítulo. A base BPM não contém os subtítulos editoriais das perícopes, portanto o aplicativo não identifica automaticamente o início de cada parábola ou seção.
 - Os comentários dos Evangelhos cobrem perícopes selecionadas, não todos os versículos.
 
 ## Como rodar

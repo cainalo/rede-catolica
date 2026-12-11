@@ -46,7 +46,7 @@ class DocumentsScreen extends StatelessWidget {
               const Padding(
                 padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
                 child: Text(
-                  'Catecismo, Concílio Vaticano II e ensinamentos dos Papas, organizados para leitura e estudo dentro do aplicativo.',
+                  'A biblioteca foi revisada: resumos e excertos que não correspondiam ao texto integral foram retirados. Só serão incluídos documentos completos com permissão de reprodução confirmada.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
@@ -55,7 +55,37 @@ class DocumentsScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              for (final kind in kinds) ...[
+              if (churchDocuments.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+                  child: Container(
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      color: AppTheme.card,
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(color: AppTheme.border),
+                    ),
+                    child: Column(
+                      children: [
+                        const Icon(Icons.menu_book_rounded, color: AppTheme.goldDeep, size: 34),
+                        const SizedBox(height: 12),
+                        Text(
+                          'Textos integrais em revisão',
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'Os textos anteriores eram resumos e trechos, não documentos completos. Foram retirados para que a biblioteca não apresente conteúdo parcial como se fosse integral.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(height: 1.55),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (churchDocuments.isNotEmpty)
+                for (final kind in kinds) ...[
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
                   child: SectionLabel(kind.toUpperCase()),

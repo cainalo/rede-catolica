@@ -7,6 +7,8 @@ class GospelCommentary {
     required this.bookId, required this.chapter, required this.startVerse,
     required this.endVerse, required this.title, required this.body,
     required this.sources,
+    this.author,
+    this.sourceReference,
   });
   final String bookId;
   final int chapter;
@@ -15,10 +17,60 @@ class GospelCommentary {
   final String title;
   final String body;
   final String sources;
+  final String? author;
+  final String? sourceReference;
   String get reference => '$chapter,$startVerse–$endVerse';
 }
 
 const List<GospelCommentary> gospelCommentaries = [
+
+  GospelCommentary(
+    bookId: 'mat',
+    chapter: 1,
+    startVerse: 18,
+    endVerse: 25,
+    title: 'A justiça e a delicadeza de José',
+    body: 'São João Crisóstomo chama a atenção para a discrição de José: mesmo diante da perplexidade, ele não procura expor Maria publicamente. A homilia lê esse comportamento como sinal de mansidão e justiça. Esta é uma síntese do argumento do Padre da Igreja, não uma citação literal.',
+    sources: 'Mt 1,18-25',
+    author: 'São João Crisóstomo',
+    sourceReference: 'Homilia IV sobre Mateus, especialmente §10 (Mt 1,18-25).',
+  ),
+  GospelCommentary(
+    bookId: 'jhn',
+    chapter: 20,
+    startVerse: 24,
+    endVerse: 29,
+    title: 'Tomé e a fé dos que não viram',
+    body: 'Santo Agostinho observa que a palavra de Jesus sobre os que creem sem ver alcança também os cristãos de gerações posteriores: eles não tocaram as chagas, mas receberam o testemunho apostólico e creram. A passagem aponta para a fé que acolhe o testemunho e encontra vida em Cristo.',
+    sources: 'Jo 20,24-29',
+    author: 'Santo Agostinho',
+    sourceReference: 'Tratados sobre o Evangelho de João, Tratado 121 (Jo 20,10-29).',
+  ),
+
+
+  GospelCommentary(
+    bookId: 'jhn',
+    chapter: 3,
+    startVerse: 6,
+    endVerse: 21,
+    title: 'Nascer da água e do Espírito',
+    body: 'Santo Agostinho lê o diálogo com Nicodemos à luz da vida nova que vem do Espírito: não se trata de uma simples mudança exterior, mas de um nascimento que tem origem em Deus e conduz à fé no Filho. A água e o Espírito apontam para a regeneração sacramental e para a ação gratuita da graça. Esta nota resume o argumento do tratado, sem reproduzir literalmente a tradução.',
+    sources: 'Jo 3,6-21',
+    author: 'Santo Agostinho',
+    sourceReference: 'Tratados sobre o Evangelho de João, Tratado 12 (Jo 3,6-21).',
+  ),
+  GospelCommentary(
+    bookId: 'jhn',
+    chapter: 6,
+    startVerse: 41,
+    endVerse: 59,
+    title: 'O pão da vida e a fé em Cristo',
+    body: 'Santo Agostinho conduz o leitor do alimento material ao mistério de Cristo, pão vivo descido do céu. A fé é indispensável para reconhecer o dom; comer o pão da vida significa permanecer unido a Cristo e participar da vida que ele comunica. A leitura patrística relaciona a comunhão com o Senhor à unidade do seu Corpo, a Igreja. Esta é uma síntese, não uma citação literal.',
+    sources: 'Jo 6,41-59',
+    author: 'Santo Agostinho',
+    sourceReference: 'Tratados sobre o Evangelho de João, Tratado 26 (Jo 6,41-59).',
+  ),
+
   GospelCommentary(bookId: "mat", chapter: 1, startVerse: 18, endVerse: 25, title: "O nascimento de Jesus: Deus conosco", body: "Mateus apresenta a origem humana de Jesus sem esconder o mistério: Maria concebe por obra do Espírito Santo, e José é chamado a acolher esse dom em obediência e confiança. O nome Jesus anuncia a missão de salvar; Emanuel proclama que a salvação não é uma ideia distante, mas a presença de Deus entre nós. A justiça de José aparece como fidelidade que protege a vida e se deixa conduzir pela Palavra.", sources: "CIC 430–452; 484–489; Dei Verbum 2"),
   GospelCommentary(bookId: "mat", chapter: 2, startVerse: 1, endVerse: 12, title: "Os magos e a manifestação do Rei", body: "Os magos representam os povos que procuram a verdade e reconhecem em Jesus o Rei prometido. A estrela conduz, mas é a Escritura que esclarece o lugar do nascimento: fé e razão não competem, antes se ajudam na busca de Deus. Herodes, ao contrário, transforma o poder em ameaça; os magos oferecem seus dons e regressam por outro caminho, imagem de uma vida renovada pelo encontro com Cristo.", sources: "CIC 528; 711–716"),
   GospelCommentary(bookId: "mat", chapter: 4, startVerse: 1, endVerse: 11, title: "A tentação de Jesus no deserto", body: "Jesus enfrenta o tentador como Filho obediente, recusando transformar a filiação divina em privilégio, espetáculo ou domínio. As respostas retiradas da Escritura mostram que a liberdade humana amadurece na confiança e na adoração do Pai. Cristo vence onde Israel foi infiel e abre para nós o caminho da conversão: não basta conhecer a Palavra, é preciso vivê-la.", sources: "CIC 538–540; 1505"),

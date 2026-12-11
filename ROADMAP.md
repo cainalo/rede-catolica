@@ -16,6 +16,19 @@
 - [x] Remover os avisos e atalhos que levavam a fontes externas.
 - [x] Testar a biblioteca interna de comentários.
 
+## v1.4.1 — Revisão de conteúdo e fluxos (em implementação)
+
+- [x] Ajustar retratos dos santos para preservar a imagem inteira.
+- [x] Ampliar as biografias dos 32 santos e ligar referências bíblicas à leitura correspondente.
+- [x] Sortear versículos entre todo o cânone ou entre os quatro Evangelhos, sem limitar a seleção a uma lista curada de capítulos.
+- [x] Permitir selecionar vários versículos e abrir comentários sob demanda.
+- [x] Acrescentar notas patrísticas com autor, obra e referência identificados, deixando claro quando o texto é síntese.
+- [x] Retirar orações redigidas para o aplicativo e conservar apenas fórmulas bíblicas e tradicionais identificadas.
+- [x] Dividir o Angelus em aclamações, Ave-Marias e oração conclusiva.
+- [x] Guiar o terço oração por oração e selecionar automaticamente os mistérios pelo dia da semana.
+- [x] Retirar atalhos para Liturgia das Horas e documentos quando o conteúdo integral ou a licença de reprodução não estão confirmados.
+- [ ] Completar e validar o Lecionário diário para todos os dias do ano e obter autorização para as traduções que serão incorporadas.
+
 ## Próximas etapas de conteúdo
 
 1. **Comentários dos Evangelhos** — ampliar sistematicamente a cobertura, aproximando-a de uma organização versículo por versículo. Cada nota deve indicar claramente os versículos comentados e referências seguras ao Catecismo, Padres, Doutores, Concílios e Papas. Não atribuir paráfrases como citações literais.

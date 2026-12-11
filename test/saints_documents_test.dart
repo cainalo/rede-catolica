@@ -25,11 +25,11 @@ void main() {
             reason: saint.id);
         expect(saint.category, isNotEmpty);
         expect(saint.years, isNotEmpty);
-        expect(saint.bio.length, greaterThanOrEqualTo(2),
+        expect(saint.bio.length, greaterThanOrEqualTo(3),
             reason: saint.id);
         expect(
           saint.bio.join(' ').length,
-          greaterThan(300),
+          greaterThan(500),
           reason: saint.id,
         );
         expect(saint.image, 'assets/images/santos/${saint.id}.webp');
@@ -64,45 +64,8 @@ void main() {
   });
 
   group('documentos da Igreja', () {
-    test('tem 12 documentos com ids únicos', () {
-      expect(churchDocuments.length, 12);
-      final ids = <String>{};
-      for (final doc in churchDocuments) {
-        expect(ids.add(doc.id), isTrue, reason: doc.id);
-      }
-    });
-
-    test('cada documento tem resumo e toda citação possui referência', () {
-      for (final doc in churchDocuments) {
-        expect(doc.title, isNotEmpty);
-        expect(doc.year, inInclusiveRange(1891, 2020), reason: doc.id);
-        expect(doc.summary.length, greaterThanOrEqualTo(2),
-            reason: doc.id);
-        expect(doc.summary.every((p) => p.trim().length > 40), isTrue,
-            reason: doc.id);
-        for (final quote in doc.excerpts) {
-          expect(quote.text.trim(), isNotEmpty);
-          expect(quote.reference.trim(), isNotEmpty);
-        }
-      }
-    });
-
-    test('inclui Catecismo, Vaticano II e encíclicas', () {
-      final kinds = churchDocuments.map((d) => d.kind).toSet();
-      expect(kinds, containsAll(['Catecismo', 'Concílio Vaticano II', 'Encíclica']));
-      final ids = churchDocuments.map((d) => d.id).toSet();
-      for (final id in [
-        'catecismo',
-        'lumen-gentium',
-        'sacrosanctum-concilium',
-        'dei-verbum',
-        'gaudium-et-spes',
-        'evangelii-gaudium',
-        'laudato-si',
-        'rerum-novarum',
-      ]) {
-        expect(ids, contains(id));
-      }
+    test('não publica resumos nem excertos como se fossem documentos integrais', () {
+      expect(churchDocuments, isEmpty);
     });
   });
 }

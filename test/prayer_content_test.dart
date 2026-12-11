@@ -4,7 +4,7 @@ import 'package:rede_catolica/data/prayer_content.dart';
 void main() {
   group('orações clássicas', () {
     test('tem ao menos 10 orações com texto integral', () {
-      expect(classicPrayers.length, greaterThanOrEqualTo(10));
+      expect(classicPrayers.length, 17);
       final ids = <String>{};
       for (final prayer in classicPrayers) {
         expect(ids.add(prayer.id), isTrue, reason: prayer.id);
@@ -33,15 +33,16 @@ void main() {
         'veni-creator',
         'anima-christi',
         'memorare',
+        'oracao-fatima',
       ]) {
         expect(ids, contains(id));
       }
     });
 
-    test('ao menos 14 orações têm a versão oficial em latim', () {
+    test('as orações tradicionais mantêm as formas latinas identificadas', () {
       final withLatin =
           classicPrayers.where((p) => p.latin != null).toList();
-      expect(withLatin.length, greaterThanOrEqualTo(14));
+      expect(withLatin.length, greaterThanOrEqualTo(12));
       for (final prayer in withLatin) {
         expect(prayer.latin!.trim().length, greaterThan(40),
             reason: prayer.id);
@@ -107,6 +108,20 @@ void main() {
       expect(rosarySetFor(DateTime(2026, 12, 12)).id, 'gozosos'); // sábado
     });
 
+    test('cada mistério tem meditação desenvolvida e leitura bíblica', () {
+      for (final set in rosarySets) {
+        expect(set.mysteries.length, 5, reason: set.id);
+        for (final mystery in set.mysteries) {
+          expect(mystery.scripture, isNotEmpty, reason: mystery.title);
+          expect(
+            mystery.meditation.length,
+            greaterThan(250),
+            reason: mystery.title,
+          );
+        }
+      }
+    });
+
     test('passos de como rezar o terço estão completos', () {
       expect(rosarySteps.length, 7);
       expect(rosarySteps.first, contains('Credo'));
@@ -154,29 +169,4 @@ void main() {
     });
   });
 
-  group('oração do dia', () {
-    test('tem uma oração para cada dia da semana', () {
-      expect(dailyPrayers.length, 7);
-      final weekdays = dailyPrayers.map((d) => d.weekday).toSet();
-      expect(weekdays, {1, 2, 3, 4, 5, 6, 7});
-      final prayerIds = classicPrayers.map((p) => p.id).toSet();
-      for (final daily in dailyPrayers) {
-        expect(daily.title, isNotEmpty);
-        expect(daily.intro.trim().length, greaterThan(20));
-        expect(prayerIds, contains(daily.prayerId),
-            reason: 'oração ${daily.prayerId} existe');
-      }
-    });
-
-    test('dailyPrayerFor devolve a oração do dia certo', () {
-      // 2026-12-10 é quinta-feira: adoração.
-      final thursday = dailyPrayerFor(DateTime(2026, 12, 10));
-      expect(thursday.weekday, DateTime.thursday);
-      expect(thursday.prayerId, 'adoracao');
-      // 2026-12-13 é domingo: oração da manhã.
-      final sunday = dailyPrayerFor(DateTime(2026, 12, 13));
-      expect(sunday.weekday, DateTime.sunday);
-      expect(sunday.prayerId, 'oracao-manha');
-    });
-  });
 }

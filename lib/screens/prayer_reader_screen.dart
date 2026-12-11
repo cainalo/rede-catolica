@@ -37,6 +37,86 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
     _favorite = widget.store.favoritePrayers.contains(widget.prayerId);
   }
 
+  List<Widget> _angelusCards() {
+    final aveMaria = classicPrayerById('ave-maria');
+    final latin = _showLatin;
+    final parts = <({String title, String text})>[
+      (
+        title: '1 · Anúncio',
+        text: latin
+            ? 'Angelus Domini nuntiavit Mariae.\nEt concepit de Spiritu Sancto.'
+            : 'O Anjo do Senhor anunciou a Maria.\nE Ela concebeu do Espírito Santo.',
+      ),
+      (title: 'Ave Maria', text: latin ? aveMaria.latin! : aveMaria.body),
+      (
+        title: '2 · Resposta de Maria',
+        text: latin
+            ? 'Ecce ancilla Domini.\nFiat mihi secundum verbum tuum.'
+            : 'Eis aqui a serva do Senhor.\nFaça-se em mim segundo a vossa palavra.',
+      ),
+      (title: 'Ave Maria', text: latin ? aveMaria.latin! : aveMaria.body),
+      (
+        title: '3 · Encarnação do Verbo',
+        text: latin
+            ? 'Et Verbum caro factum est.\nEt habitavit in nobis.'
+            : 'E o Verbo se fez carne.\nE habitou entre nós.',
+      ),
+      (title: 'Ave Maria', text: latin ? aveMaria.latin! : aveMaria.body),
+      (
+        title: 'Versículo',
+        text: latin
+            ? 'Ora pro nobis, sancta Dei Genetrix.\nUt digni efficiamur promissionibus Christi.'
+            : 'Rogai por nós, Santa Mãe de Deus.\nPara que sejamos dignos das promessas de Cristo.',
+      ),
+      (
+        title: 'Oração conclusiva',
+        text: latin
+            ? 'Oremus.\nGratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem eius et crucem, ad resurrectionis gloriam perducamur. Per eundem Christum Dominum nostrum. Amen.'
+            : 'Oremos.\nInfundi, Senhor, a vossa graça em nossas almas, para que, conhecendo pela anunciação do Anjo a encarnação de vosso Filho, cheguemos, por sua Paixão e Cruz, à glória da Ressurreição. Por Cristo, nosso Senhor. Amém.',
+      ),
+    ];
+    return [
+      for (var i = 0; i < parts.length; i++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: i.isEven ? AppTheme.cream : AppTheme.paper,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppTheme.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  parts[i].title.toUpperCase(),
+                  style: const TextStyle(
+                    color: AppTheme.goldDeep,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 10,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  parts[i].text,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: 'Georgia',
+                    fontSize: 16,
+                    height: 1.65,
+                    color: AppTheme.ink,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+    ];
+  }
+
   Future<void> _toggleFavorite() async {
     await widget.store.toggleFavoritePrayer(widget.prayerId);
     setState(() => _favorite = !_favorite);
@@ -131,7 +211,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                 const SizedBox(height: 8),
                 Text(
                   _showLatin
-                      ? 'Versão oficial em latim (texto de domínio público)'
+                      ? 'Texto tradicional em latim'
                       : 'Versão em português',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
@@ -162,22 +242,24 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                       ],
                     ),
                     child: Column(
-                      children: [
-                        for (final paragraph in paragraphs)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 14),
-                            child: Text(
-                              paragraph,
-                              textAlign: TextAlign.justify,
-                              style: const TextStyle(
-                                fontFamily: 'Georgia',
-                                fontSize: 17,
-                                height: 1.78,
-                                color: AppTheme.ink,
-                              ),
-                            ),
-                          ),
-                      ],
+                      children: prayer.id == 'angelus'
+                          ? _angelusCards()
+                          : [
+                              for (final paragraph in paragraphs)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 14),
+                                  child: Text(
+                                    paragraph,
+                                    textAlign: TextAlign.justify,
+                                    style: const TextStyle(
+                                      fontFamily: 'Georgia',
+                                      fontSize: 17,
+                                      height: 1.78,
+                                      color: AppTheme.ink,
+                                    ),
+                                  ),
+                                ),
+                            ],
                     ),
                   ),
                 ),

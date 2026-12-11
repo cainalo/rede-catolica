@@ -6,13 +6,10 @@ import '../theme/app_theme.dart';
 import '../widgets/app_icons.dart';
 import '../widgets/floating_header.dart';
 import 'confession_screen.dart';
-import 'hours_screen.dart';
-import 'novena_screen.dart';
 import 'prayer_reader_screen.dart';
 import 'rosary_screen.dart';
 
-/// Tela de Oração: oração do dia, terço, orações clássicas, novena,
-/// Liturgia das Horas e intenções.
+/// Tela de Oração: terço guiado, orações tradicionais e intenções.
 ///
 /// Visual minimalista e simétrico: títulos centralizados em serifada,
 /// filete dourado, textos justificados e cartões claros com borda fina.
@@ -71,18 +68,6 @@ class _PrayerScreenState extends State<PrayerScreen>
     );
   }
 
-  void _openNovena() {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const NovenaScreen()),
-    );
-  }
-
-  void _openHours() {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const HoursScreen()),
-    );
-  }
-
   void _openConfession() {
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -94,8 +79,6 @@ class _PrayerScreenState extends State<PrayerScreen>
   @override
   Widget build(BuildContext context) {
     final intentions = widget.store.intentions;
-    final daily = dailyPrayerFor(DateTime.now());
-    final dailyPrayer = classicPrayerById(daily.prayerId);
     final todaySet = rosarySetFor(DateTime.now());
 
     return ListView(
@@ -138,42 +121,13 @@ class _PrayerScreenState extends State<PrayerScreen>
         const SizedBox(height: 10),
         const Center(
           child: Text(
-            'Respire. Deus está aqui.',
+            'Escolha uma oração da tradição da Igreja.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Georgia',
               fontSize: 17,
               fontStyle: FontStyle.italic,
               color: AppTheme.crimson,
-            ),
-          ),
-        ),
-        const SizedBox(height: 24),
-        const _SectionLabel('ORAÇÃO DO DIA'),
-        const SizedBox(height: 8),
-        Card(
-          margin: EdgeInsets.zero,
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
-                Text(
-                  daily.title,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  daily.intro,
-                  textAlign: TextAlign.justify,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () => _openPrayer(daily.prayerId),
-                  child: Text('Rezar: ${dailyPrayer.title}'),
-                ),
-              ],
             ),
           ),
         ),
@@ -193,7 +147,7 @@ class _PrayerScreenState extends State<PrayerScreen>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Os quatro conjuntos de mistérios — Gozosos, Luminosos, Dolorosos e Gloriosos — com a passagem bíblica e a meditação de cada um.',
+                  'Os mistérios próprios deste dia, com leitura bíblica e meditação, serão apresentados em cinco dezenas guiadas.',
                   textAlign: TextAlign.justify,
                 ),
                 const SizedBox(height: 8),
@@ -213,7 +167,7 @@ class _PrayerScreenState extends State<PrayerScreen>
           ),
         ),
         const SizedBox(height: 24),
-        const _SectionLabel('ORAÇÕES CLÁSSICAS'),
+        const _SectionLabel('ORAÇÕES DA TRADIÇÃO DA IGREJA'),
         const SizedBox(height: 8),
         Card(
           margin: EdgeInsets.zero,
@@ -230,30 +184,14 @@ class _PrayerScreenState extends State<PrayerScreen>
           ),
         ),
         const SizedBox(height: 24),
-        const _SectionLabel('NOVENA, HORAS E CONFISSÃO'),
+        const _SectionLabel('CONFISSÃO'),
         const SizedBox(height: 8),
         Card(
           margin: EdgeInsets.zero,
-          child: Column(
-            children: [
-              _LinkRow(
-                title: 'Novena ao Espírito Santo',
-                subtitle: 'Nove dias de preparação para Pentecostes',
-                onTap: _openNovena,
-              ),
-              const Divider(height: 1),
-              _LinkRow(
-                title: 'Liturgia das Horas',
-                subtitle: 'A oração oficial da Igreja ao longo do dia',
-                onTap: _openHours,
-              ),
-              const Divider(height: 1),
-              _LinkRow(
-                title: 'Exame de consciência e confissão',
-                subtitle: 'Prepare-se para o sacramento da Penitência',
-                onTap: _openConfession,
-              ),
-            ],
+          child: _LinkRow(
+            title: 'Exame de consciência e confissão',
+            subtitle: 'Prepare-se para o sacramento da Penitência',
+            onTap: _openConfession,
           ),
         ),
         const SizedBox(height: 24),

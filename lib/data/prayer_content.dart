@@ -9,7 +9,7 @@ import '../models/models.dart';
 /// são as tradicionalmente associadas a cada mistério e a cada dia da
 /// novena; as meditações são textos curtos escritos para o aplicativo.
 
-/// Orações clássicas, com texto integral.
+/// Orações tradicionais e litúrgicas, com texto integral.
 const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'pai-nosso',
@@ -156,33 +156,13 @@ const List<ClassicPrayer> classicPrayers = [
         'Lembrai-vos, ó piíssima Virgem Maria, de que nunca se ouviu dizer que alguém, tendo recorrido à vossa proteção, implorado o vosso auxílio e reclamado o vosso socorro, tenha sido por vós abandonado. Animado com esta confiança, a vós, ó Virgem das virgens, ó Mãe, recorro; a vós venho e, gemendo, como pecador, me prostro diante de vós. Não desprezeis as minhas palavras, ó Mãe do Verbo; ouvi-me com bondade e atendei-me. Amém.',
   ),
   ClassicPrayer(
-    id: 'oracao-manha',
-    title: 'Oração da manhã',
-    reference: 'Tradição da Igreja',
+    id: 'oracao-fatima',
+    title: 'Oração de Fátima — Ó meu Jesus',
     body:
-        'Senhor, no silêncio deste dia que começa, venho pedir-te a paz, a sabedoria e a força. Quero olhar hoje o mundo com os olhos cheios de amor, ser paciente, compreensivo e prudente. Amém.',
+        'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno; levai as almas todas para o Céu e socorrei principalmente as que mais precisarem.',
+    reference: 'Oração tradicional de Fátima — memória da aparição de 13 de julho de 1917',
   ),
-  ClassicPrayer(
-    id: 'oracao-noite',
-    title: 'Oração da noite',
-    reference: 'Tradição da Igreja',
-    body:
-        'Senhor, antes de dormir, entrego-vos este dia: o que fiz de bom, as minhas falhas e as pessoas que encontrei. Perdoai-me, guardai o meu sono e acordai-me amanhã com o coração disposto a recomeçar. Amém.',
-  ),
-  ClassicPrayer(
-    id: 'sao-jose',
-    title: 'Oração a São José',
-    reference: 'Tradição da Igreja',
-    body:
-        'São José, guardião da Sagrada Família e padroeiro da Igreja, vós que cuidastes de Jesus e de Maria com silêncio e fidelidade, olhai por nós e por nossas famílias. Ensinai-nos a trabalhar com honestidade, a obedecer a Deus nas coisas simples e a confiar nele quando não entendemos os seus caminhos. Rogai por nós. Amém.',
-  ),
-  ClassicPrayer(
-    id: 'adoracao',
-    title: 'Oração diante do Santíssimo',
-    reference: 'Tradição da Igreja',
-    body:
-        'Jesus, presente no Santíssimo Sacramento, eu vos adoro. Ficai comigo neste silêncio: não tenho muitas palavras, mas trago o meu coração. Fazei-me ouvir a vossa voz, curai o que está ferido em mim e ensinai-me a amar como vós amais. Amém.',
-  ),
+
 ];
 
 /// O terço completo: os quatro conjuntos de mistérios.
@@ -195,32 +175,27 @@ const List<RosarySet> rosarySets = [
       RosaryMystery(
         title: 'A Anunciação do Anjo a Maria',
         scripture: 'Lc 1,26-38',
-        meditation:
-            'Maria escuta o anúncio e responde com um sim. Peçamos a graça de acolher a vontade de Deus com a mesma disponibilidade.',
+        meditation: "O anjo Gabriel anuncia que o Filho do Altíssimo será concebido pelo Espírito Santo. Maria não recebe um roteiro completo, mas confia na palavra de Deus e responde livremente: faça-se em mim segundo a tua palavra. Contemple a humildade, a escuta e a obediência da Virgem. Peça a graça de acolher a vontade de Deus mesmo quando ainda não compreende todo o caminho.",
       ),
       RosaryMystery(
         title: 'A Visitação de Maria a Isabel',
         scripture: 'Lc 1,39-56',
-        meditation:
-            'Maria sai apressada para servir a prima. Peçamos um coração pronto a ajudar quem precisa, sem esperar recompensa.',
+        meditation: "Maria, tendo recebido a Palavra, põe-se a caminho e vai servir Isabel. O encontro das duas mulheres torna-se louvor: João estremece, Isabel reconhece a Mãe do Senhor e Maria proclama as maravilhas de Deus no Magnificat. Contemple uma fé que se transforma em caridade concreta. Peça um coração disponível para visitar, escutar e servir quem precisa.",
       ),
       RosaryMystery(
         title: 'O Nascimento de Jesus em Belém',
         scripture: 'Lc 2,1-20',
-        meditation:
-            'Deus nasce pobre, numa manjedoura. Peçamos a simplicidade de coração para reconhecer Deus nas coisas pequenas.',
+        meditation: "O Filho eterno entra na história na pobreza de Belém. O sinal oferecido aos pastores não é um palácio, mas uma criança envolta em faixas e deitada numa manjedoura. Os primeiros a acolher a notícia são pessoas simples, que glorificam a Deus e partilham o que viram. Contemple a humildade da Encarnação e peça desapego, simplicidade e atenção à presença de Cristo nos pequenos.",
       ),
       RosaryMystery(
         title: 'A Apresentação de Jesus no Templo',
         scripture: 'Lc 2,22-40',
-        meditation:
-            'Maria e José oferecem o Menino a Deus. Peçamos a graça de entregar a Deus o que temos de mais precioso.',
+        meditation: "Maria e José apresentam Jesus ao Senhor, em fidelidade à Lei, e encontram Simeão e Ana, que esperavam a consolação de Israel. Simeão reconhece a salvação preparada para todos os povos e anuncia que a missão do Menino será também sinal de contradição. Contemple a fidelidade cotidiana da Sagrada Família e peça a graça de oferecer a Deus sua vida, seus planos e aqueles que ama.",
       ),
       RosaryMystery(
         title: 'A Perda e o Encontro de Jesus no Templo',
         scripture: 'Lc 2,41-52',
-        meditation:
-            'Depois de três dias de busca, Maria encontra Jesus na casa do Pai. Peçamos perseverança para procurar Deus também quando parece distante.',
+        meditation: "Depois de três dias de procura, Maria e José encontram Jesus entre os doutores, ocupado com as coisas do Pai. A angústia dos pais não é desprezada: Jesus regressa com eles e lhes permanece obediente. O mistério une a prioridade da missão do Filho e a vida escondida de Nazaré. Contemple a busca perseverante de Deus e peça que Cristo seja sempre o centro de sua família.",
       ),
     ],
   ),
@@ -232,32 +207,27 @@ const List<RosarySet> rosarySets = [
       RosaryMystery(
         title: 'O Batismo de Jesus no Jordão',
         scripture: 'Mt 3,13-17',
-        meditation:
-            'O céu se abre e o Pai declara: "Este é o meu Filho amado". Recordemos o nosso Batismo e a nossa identidade de filhos de Deus.',
+        meditation: "Jesus, sem pecado, entra nas águas do Jordão e solidariza-se com a humanidade que veio salvar. O céu se abre, o Espírito desce e a voz do Pai manifesta o Filho amado. O Batismo do Senhor ilumina também a dignidade do nosso Batismo e a vocação de viver como filhos no Filho. Contemple sua identidade batismal e peça fidelidade às promessas que recebeu.",
       ),
       RosaryMystery(
         title: 'As Bodas de Caná',
         scripture: 'Jo 2,1-12',
-        meditation:
-            'Maria diz aos serventes: "Fazei tudo o que ele vos disser". Peçamos a obediência confiante à palavra de Jesus.',
+        meditation: "Em uma festa de casamento, Maria percebe a necessidade dos noivos e a apresenta a Jesus. Sua orientação permanece como síntese da vida cristã: fazei tudo o que ele vos disser. Jesus transforma a água em vinho e manifesta sua glória, suscitando a fé dos discípulos. Contemple a intercessão de Maria e a abundância dos dons de Cristo. Peça confiança para obedecer à sua palavra.",
       ),
       RosaryMystery(
         title: 'O Anúncio do Reino de Deus',
         scripture: 'Mc 1,14-15',
-        meditation:
-            '"Convertei-vos e crede no Evangelho." Peçamos um coração convertido, capaz de mudar de vida a cada dia.',
+        meditation: "Jesus percorre a Galileia anunciando que o Reino de Deus está próximo e chamando à conversão e à fé no Evangelho. O Reino não é apenas uma promessa futura: começa onde a pessoa acolhe o senhorio de Deus, recebe a misericórdia e aprende a viver segundo a justiça e o amor. Contemple a urgência da conversão e peça coragem para mudar atitudes concretas.",
       ),
       RosaryMystery(
         title: 'A Transfiguração de Jesus',
         scripture: 'Mt 17,1-9',
-        meditation:
-            'No alto do monte, Jesus mostra a sua glória. Peçamos a fé que enxerga, por trás das dificuldades, a luz da Ressurreição.',
+        meditation: "No alto do monte, Jesus manifesta sua glória diante de Pedro, Tiago e João. A presença de Moisés e Elias mostra a unidade da história da salvação, e a voz do Pai ordena: escutai-o. A luz da Transfiguração prepara os discípulos para a cruz e antecipa a glória da Ressurreição. Contemple Cristo como centro da Lei e dos Profetas e peça perseverança na fé nos momentos difíceis.",
       ),
       RosaryMystery(
         title: 'A Instituição da Eucaristia',
         scripture: 'Mt 26,26-28',
-        meditation:
-            '"Isto é o meu corpo." Jesus se entrega como alimento. Peçamos amor à Eucaristia e gratidão por tão grande dom.',
+        meditation: "Na Última Ceia, Jesus toma o pão e o cálice, dá graças e os entrega como seu Corpo e Sangue. A Eucaristia é memorial sacramental de sua entrega e presença real, alimento para a Igreja peregrina. O dom recebido torna-se também chamado a oferecer a própria vida. Contemple o amor que se faz alimento e sacrifício e peça reverência, gratidão e comunhão com Cristo e seus irmãos.",
       ),
     ],
   ),
@@ -269,32 +239,27 @@ const List<RosarySet> rosarySets = [
       RosaryMystery(
         title: 'A Agonia de Jesus no Horto',
         scripture: 'Mt 26,36-46',
-        meditation:
-            '"Pai, não seja como eu quero, mas como tu queres." Peçamos a força de rezar também nas horas de angústia.',
+        meditation: "No Getsêmani, Jesus experimenta a angústia diante da Paixão e reza ao Pai com confiança: não se faça a minha vontade, mas a tua. Os discípulos adormecem, mas o Filho permanece em oração e entrega-se livremente. Contemple a humanidade verdadeira de Cristo e sua obediência amorosa. Apresente a Deus seus medos e peça força para permanecer fiel nas horas de provação.",
       ),
       RosaryMystery(
         title: 'A Flagelação de Jesus',
         scripture: 'Mt 27,26',
-        meditation:
-            'Jesus é ferido por nossos pecados. Peçamos a contrição sincera e a vontade de não pecar mais.',
+        meditation: "Jesus é entregue à violência e sofre a flagelação, embora seja inocente. A contemplação deste mistério não busca o sofrimento por si mesmo: recorda o preço do pecado e o amor com que Cristo se entrega para nos reconciliar com o Pai. Contemple a dignidade do corpo humano e a compaixão de Deus pelos feridos. Peça conversão, respeito pela vida e compromisso contra toda violência.",
       ),
       RosaryMystery(
         title: 'A Coroação de Espinhos',
         scripture: 'Mt 27,27-31',
-        meditation:
-            'O Rei do universo é coroado de espinhos e escarnecido. Peçamos humildade para aceitar as humilhações sem revolta.',
+        meditation: "Os soldados vestem Jesus com um manto de púrpura, colocam-lhe uma coroa de espinhos e zombam de sua realeza. Aquele que é Rei não domina pela força: reina entregando-se e permanecendo fiel ao Pai. Contemple a humildade de Cristo diante da humilhação e peça liberdade diante da vaidade, do orgulho e da necessidade de aprovação.",
       ),
       RosaryMystery(
         title: 'A Subida de Jesus ao Calvário',
         scripture: 'Jo 19,17',
-        meditation:
-            'Jesus carrega a cruz e cai sob o seu peso. Peçamos paciência para carregar a nossa cruz de cada dia.',
+        meditation: "Jesus carrega a cruz até o lugar da execução. No caminho, encontra pessoas que o acompanham e recebe a ajuda de Simão de Cirene. O discípulo não contempla a cruz de longe: é chamado a seguir Cristo e a carregar, com amor e esperança, os pesos da vida. Peça paciência nas provações e disponibilidade para aliviar o sofrimento do próximo.",
       ),
       RosaryMystery(
         title: 'A Crucificação e a Morte de Jesus',
         scripture: 'Jo 19,25-30',
-        meditation:
-            'Na cruz, Jesus entrega o espírito e nos dá Maria como Mãe. Peçamos a graça de permanecer fiéis até o fim.',
+        meditation: "No Calvário, Jesus entrega a vida por amor. Do alto da cruz perdoa, confia sua Mãe ao discípulo amado e entrega o espírito nas mãos do Pai. Seu lado aberto torna-se sinal do amor que salva e fonte da vida sacramental da Igreja. Contemple a misericórdia que vai até o extremo e peça fidelidade, perdão e esperança diante da morte.",
       ),
     ],
   ),
@@ -306,32 +271,27 @@ const List<RosarySet> rosarySets = [
       RosaryMystery(
         title: 'A Ressurreição de Jesus',
         scripture: 'Mt 28,1-10',
-        meditation:
-            '"Ele não está aqui: ressuscitou!" Peçamos a alegria da Páscoa e a certeza de que a morte não tem a última palavra.',
+        meditation: "O túmulo está vazio: o Crucificado vive. As mulheres recebem o anúncio e são enviadas a comunicar aos discípulos que Jesus os precede. A Ressurreição não é retorno à vida anterior, mas vitória definitiva sobre o pecado e a morte, fundamento da esperança cristã. Contemple o Senhor vivo e peça que a alegria pascal transforme suas escolhas e sua maneira de enfrentar as dificuldades.",
       ),
       RosaryMystery(
         title: 'A Ascensão de Jesus ao Céu',
         scripture: 'At 1,6-11',
-        meditation:
-            'Jesus sobe ao céu e promete o Espírito Santo. Peçamos a esperança do céu e o desejo das coisas do alto.',
+        meditation: "O Ressuscitado sobe ao Pai e não abandona os discípulos: promete o Espírito Santo e os envia como testemunhas até os confins da terra. A Ascensão revela a humanidade de Cristo glorificada e abre para nós a esperança de participar de sua vida. Contemple a missão recebida no Batismo e peça que seu coração permaneça voltado para o céu sem fugir das responsabilidades da terra.",
       ),
       RosaryMystery(
         title: 'A Descida do Espírito Santo',
         scripture: 'At 2,1-11',
-        meditation:
-            'O Espírito desce sobre os apóstolos e a Igreja nasce. Peçamos os dons do Espírito para a nossa vida e missão.',
+        meditation: "Reunidos em oração, Maria e os discípulos recebem o Espírito Santo em Pentecostes. O medo dá lugar à coragem, e a Igreja começa a anunciar as maravilhas de Deus a todos os povos. O Espírito cria comunhão sem apagar a diversidade e capacita os cristãos para testemunhar. Contemple o nascimento missionário da Igreja e peça seus dons para viver e anunciar o Evangelho.",
       ),
       RosaryMystery(
         title: 'A Assunção de Maria ao Céu',
         scripture: 'Ap 12,1',
-        meditation:
-            'Maria, Mãe de Deus, é elevada ao céu de corpo e alma. Peçamos a graça de viver já aqui a vida do céu.',
+        meditation: "A Igreja contempla Maria, Mãe de Jesus, glorificada em corpo e alma. Nela aparece, por antecipação, o destino prometido a todos os que pertencem a Cristo: a vida plena junto de Deus. O sinal da mulher revestida de sol recorda a esperança da vitória do Senhor sobre o mal. Contemple a fidelidade de Deus e peça perseverança na esperança da ressurreição.",
       ),
       RosaryMystery(
         title: 'A Coroação de Maria no Céu',
         scripture: 'Ap 12,1',
-        meditation:
-            'Maria é coroada Rainha do céu e da terra. Peçamos a sua intercessão de Mãe em todas as nossas necessidades.',
+        meditation: "A tradição contempla Maria exaltada por Deus como Rainha, não por poder terreno, mas por sua união singular com Cristo e por sua humilde disponibilidade. Sua grandeza permanece a de serva do Senhor, que reconhece que o Todo-Poderoso fez nela maravilhas. Contemple a comunhão dos santos e peça que a intercessão materna de Maria conduza sua vida sempre a Jesus.",
       ),
     ],
   ),
@@ -461,68 +421,6 @@ const List<LiturgyHourInfo> liturgyHours = [
         'Exame de consciência · hino · salmos · leitura breve · responsório · Nunc dimittis (Lc 2,29-32) · oração conclusiva · antífona de Nossa Senhora.',
   ),
 ];
-
-/// A oração do dia: uma oração clássica para cada dia da semana.
-/// O dia da semana segue DateTime.weekday (1 = segunda ... 7 = domingo).
-const List<DailyPrayer> dailyPrayers = [
-  DailyPrayer(
-    weekday: 1,
-    title: 'Segunda-feira: sob a guarda do Anjo',
-    prayerId: 'anjo-guarda',
-    intro:
-        'A semana começa. Antes de sair, confiemos o dia ao anjo que Deus nos deu como guardião.',
-  ),
-  DailyPrayer(
-    weekday: 2,
-    title: 'Terça-feira: pedir o Espírito Santo',
-    prayerId: 'vinde-espirito',
-    intro:
-        'Peçamos ao Espírito Santo que ilumine as decisões desta terça-feira e acenda em nós o fogo do seu amor.',
-  ),
-  DailyPrayer(
-    weekday: 3,
-    title: 'Quarta-feira: com São José',
-    prayerId: 'sao-jose',
-    intro:
-        'No meio da semana, recorramos a São José, homem do silêncio e do trabalho, padroeiro da Igreja.',
-  ),
-  DailyPrayer(
-    weekday: 4,
-    title: 'Quinta-feira: adoração',
-    prayerId: 'adoracao',
-    intro:
-        'Na quinta-feira, dia da Eucaristia, façamos uma pausa diante do Senhor presente no Santíssimo Sacramento.',
-  ),
-  DailyPrayer(
-    weekday: 5,
-    title: 'Sexta-feira: contrição',
-    prayerId: 'ato-contricao',
-    intro:
-        'Na sexta-feira, dia da Paixão do Senhor, examinemos o coração e peçamos perdão com sinceridade.',
-  ),
-  DailyPrayer(
-    weekday: 6,
-    title: 'Sábado: com Nossa Senhora',
-    prayerId: 'salve-rainha',
-    intro:
-        'O sábado é o dia de Maria. Saudemos a Mãe de misericórdia e confiemos-lhe a semana que termina.',
-  ),
-  DailyPrayer(
-    weekday: 7,
-    title: 'Domingo: a manhã do Senhor',
-    prayerId: 'oracao-manha',
-    intro:
-        'Domingo, dia do Senhor: comecemos o dia em silêncio, pedindo paz, sabedoria e força para a semana.',
-  ),
-];
-
-/// Oração do dia de hoje, conforme o dia da semana.
-DailyPrayer dailyPrayerFor(DateTime date) {
-  return dailyPrayers.firstWhere(
-    (d) => d.weekday == date.weekday,
-    orElse: () => dailyPrayers.last,
-  );
-}
 
 /// Conjunto de mistérios do terço para hoje, pela tradição da Igreja.
 RosarySet rosarySetFor(DateTime date) {

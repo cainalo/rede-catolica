@@ -4,11 +4,13 @@ import '../data/bible_canon.dart';
 import '../data/bible_text.dart';
 import '../data/gospel_commentary.dart';
 import '../data/store.dart';
+import '../data/study_content.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
+import 'lesson_reader_screen.dart';
 
 /// Leitura de um capítulo bíblico com texto integral incluído.
 ///
@@ -42,6 +44,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
   late Set<String> _bookmarks;
   late Set<String> _highlights;
   late Map<String, String> _notes;
+  final Set<int> _selectedVerses = <int>{};
 
   @override
   void initState() {
@@ -213,21 +216,6 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     final bg = _nightMode ? AppTheme.nightBackground : AppTheme.paper;
     final textColor = _nightMode ? AppTheme.nightText : AppTheme.ink;
     final mutedColor = _nightMode ? AppTheme.nightMuted : AppTheme.muted;
-    final isGospel = const ['mat', 'mrk', 'luk', 'jhn'].contains(widget.book.id);
-    final displayedVerses = chapter?.verses.where((verse) {
-      final verseEnd = verse.endNumber ?? verse.number;
-      return (widget.startVerse == null || verseEnd >= widget.startVerse!) &&
-          (widget.endVerse == null || verse.number <= widget.endVerse!);
-    }).toList() ?? const <BibleVerse>[];
-    final commentaries = isGospel
-        ? gospelCommentariesFor(
-            widget.book.id,
-            widget.chapter,
-            startVerse: widget.startVerse,
-            endVerse: widget.endVerse,
-          )
-        : const <GospelCommentary>[];
-
     return Scaffold(
       backgroundColor: bg,
       body: Stack(
@@ -252,7 +240,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                '${widget.book.name} ${widget.chapter}${widget.startVerse != null ? ', versículos ${widget.startVerse}–${widget.endVerse}' : ''}',
+                '${widget.book.name} ${widget.chapter}${widget.startVerse != null ? ', a partir do versículo ${widget.startVerse}' : ''}',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: textColor,
@@ -275,8 +263,13 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: mutedColor),
               ),
-              const SizedBox(height: 16),
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
+              Text(
+                'Toque nos versículos para selecionar um trecho. Mantenha pressionado para marcar, anotar ou compartilhar.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, height: 1.4, color: mutedColor),
+              ),
+              const SizedBox(height: 18),
               if (chapter == null)
                 const Text(
                   'Este capítulo ainda não tem texto integral incluído.',
@@ -301,85 +294,14 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                             _bookmarks.contains(_verseKey(verse.number)),
                         highlighted:
                             _highlights.contains(_verseKey(verse.number)),
+                        selected: _selectedVerses.contains(verse.number),
                         note: _notes[_verseKey(verse.number)],
-                        onTap: () => _verseActions(verse),
+                        onTap: () => _toggleVerseSelection(verse.number),
+                        onLongPress: () => _verseActions(verse),
+                        onKeywordTap: _openAllianceStudy,
                       ),
                     ),
                   ),
-              if (commentaries.isNotEmpty) ...[
-                const SizedBox(height: 18),
-                const SectionTitle(title: 'À luz da tradição'),
-                for (final commentary in commentaries)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Container(
-                      padding: const EdgeInsets.all(18),
-                      decoration: BoxDecoration(
-                        color: _nightMode
-                            ? AppTheme.nightSurface
-                            : AppTheme.card,
-                        borderRadius: BorderRadius.circular(22),
-                        border: Border.all(
-                          color: AppTheme.gold.withValues(alpha: 0.34),
-                        ),
-                        boxShadow: _nightMode
-                            ? const []
-                            : [
-                                BoxShadow(
-                                  color: AppTheme.wine.withValues(alpha: 0.05),
-                                  blurRadius: 14,
-                                  offset: const Offset(0, 5),
-                                ),
-                              ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'VERSÍCULOS ${commentary.reference}',
-                            style: const TextStyle(
-                              color: AppTheme.goldDeep,
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.2,
-                            ),
-                          ),
-                          const SizedBox(height: 7),
-                          Text(
-                            commentary.title,
-                            style: TextStyle(
-                              fontFamily: 'Georgia',
-                              fontSize: 19,
-                              height: 1.2,
-                              fontWeight: FontWeight.w600,
-                              color: textColor,
-                            ),
-                          ),
-                          const SizedBox(height: 9),
-                          Text(
-                            commentary.body,
-                            textAlign: TextAlign.justify,
-                            style: TextStyle(
-                              fontSize: 14.5,
-                              height: 1.65,
-                              color: textColor,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            'REFERÊNCIAS: ${commentary.sources}',
-                            style: TextStyle(
-                              color: mutedColor,
-                              fontSize: 11.5,
-                              height: 1.4,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
               const SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -439,8 +361,85 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
           ),
         ],
       ),
+      bottomNavigationBar: _selectedVerses.isEmpty
+          ? null
+          : SafeArea(
+              top: false,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                decoration: BoxDecoration(
+                  color: AppTheme.card,
+                  border: Border(top: BorderSide(color: AppTheme.border)),
+                ),
+                child: Row(
+                  children: [
+                    Text(
+                      '${_selectedVerses.length} selecionado(s)',
+                      style: const TextStyle(
+                        color: AppTheme.crimson,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: () => setState(_selectedVerses.clear),
+                      child: const Text('Limpar'),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: _showSelectedCommentaries,
+                        icon: const Icon(Icons.auto_stories_rounded, size: 18),
+                        label: const Text('Ver comentários'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
     );
   }
+}
+
+List<InlineSpan> _keywordSpans(
+  String text,
+  VoidCallback onKeywordTap,
+  double fontScale,
+) {
+  final matches = RegExp(r'aliança', caseSensitive: false).allMatches(text);
+  if (matches.isEmpty) return [TextSpan(text: text)];
+  final spans = <InlineSpan>[];
+  var cursor = 0;
+  for (final match in matches) {
+    if (match.start > cursor) {
+      spans.add(TextSpan(text: text.substring(cursor, match.start)));
+    }
+    final word = text.substring(match.start, match.end);
+    spans.add(
+      WidgetSpan(
+        alignment: PlaceholderAlignment.baseline,
+        baseline: TextBaseline.alphabetic,
+        child: GestureDetector(
+          onTap: onKeywordTap,
+          child: Text(
+            word,
+            style: TextStyle(
+              fontFamily: 'Georgia',
+              fontSize: 17 * fontScale,
+              height: 1.82,
+              color: AppTheme.crimson,
+              decoration: TextDecoration.underline,
+              decorationColor: AppTheme.goldDeep,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ),
+    );
+    cursor = match.end;
+  }
+  if (cursor < text.length) spans.add(TextSpan(text: text.substring(cursor)));
+  return spans;
 }
 
 class _VerseTile extends StatelessWidget {
@@ -450,8 +449,11 @@ class _VerseTile extends StatelessWidget {
     required this.nightMode,
     required this.bookmarked,
     required this.highlighted,
+    required this.selected,
     this.note,
     required this.onTap,
+    required this.onLongPress,
+    required this.onKeywordTap,
   });
 
   final BibleVerse verse;
@@ -459,21 +461,27 @@ class _VerseTile extends StatelessWidget {
   final bool nightMode;
   final bool bookmarked;
   final bool highlighted;
+  final bool selected;
   final String? note;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
+  final VoidCallback onKeywordTap;
 
   @override
   Widget build(BuildContext context) {
     final textColor = nightMode ? AppTheme.nightText : AppTheme.ink;
     return GestureDetector(
       onTap: onTap,
+      onLongPress: onLongPress,
       child: Container(
         margin: const EdgeInsets.only(bottom: 6),
         padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
         decoration: BoxDecoration(
-          color: highlighted
-              ? AppTheme.gold.withValues(alpha: nightMode ? 0.3 : 0.25)
-              : null,
+          color: selected
+              ? AppTheme.gold.withValues(alpha: nightMode ? 0.38 : 0.34)
+              : highlighted
+                  ? AppTheme.gold.withValues(alpha: nightMode ? 0.3 : 0.25)
+                  : null,
           borderRadius: BorderRadius.circular(11),
         ),
         child: Column(
@@ -497,7 +505,7 @@ class _VerseTile extends StatelessWidget {
                       fontSize: 13,
                     ),
                   ),
-                  TextSpan(text: verse.text),
+                  ..._keywordSpans(verse.text, onKeywordTap, fontScale),
                   if (bookmarked)
                     const WidgetSpan(
                       alignment: PlaceholderAlignment.middle,

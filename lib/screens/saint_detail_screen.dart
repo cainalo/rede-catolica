@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../data/store.dart';
+import '../data/bible_canon.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
+import 'bible_reader_screen.dart';
 
 /// Detalhe de um santo: retrato com parallax, festa litúrgica e
 /// biografia completa.
@@ -28,7 +30,6 @@ class SaintDetailScreen extends StatefulWidget {
 }
 
 class _SaintDetailScreenState extends State<SaintDetailScreen> {
-  final _scrollController = ScrollController();
   late bool _favorite;
 
   static const _months = [
@@ -42,10 +43,54 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
     _favorite = widget.store.favoriteSaints.contains(widget.saint.id);
   }
 
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
+  List<_SaintScriptureReference> _scriptureReferences(String text) {
+    const bookIds = <String, String>{
+      'Mt': 'mat', 'Mc': 'mrk', 'Lc': 'luk', 'Jo': 'jhn', 'At': 'act',
+      'Rm': 'rom', '1Co': '1co', '2Co': '2co', 'Fl': 'phi', '2Tm': '2ti',
+      'Ap': 'rev', '1Jo': '1jn',
+    };
+    final pattern = RegExp(
+      r'\b(Mt|Mc|Lc|Jo|At|Rm|1Co|2Co|Fl|2Tm|Ap|1Jo)\s+(\d+),(\d+)(?:[-–](\d+))?',
+    );
+    final found = <String, _SaintScriptureReference>{};
+    for (final match in pattern.allMatches(text)) {
+      final bookId = bookIds[match.group(1)];
+      final chapter = int.tryParse(match.group(2) ?? '');
+      final start = int.tryParse(match.group(3) ?? '');
+      final end = int.tryParse(match.group(4) ?? '') ?? start;
+      if (bookId == null || chapter == null || start == null || end == null) {
+        continue;
+      }
+      final key = '$bookId:$chapter:$start:$end';
+      found.putIfAbsent(
+        key,
+        () => _SaintScriptureReference(
+          bookId: bookId,
+          chapter: chapter,
+          startVerse: start,
+          endVerse: end,
+          label: match.group(0)!,
+        ),
+      );
+    }
+    return found.values.toList();
+  }
+
+  void _openScripture(_SaintScriptureReference reference) {
+    final book = bibleCanon.firstWhere(
+      (item) => item.id == reference.bookId,
+    );
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => BibleReaderScreen(
+          store: widget.store,
+          book: book,
+          chapter: reference.chapter,
+          startVerse: reference.startVerse,
+          endVerse: reference.endVerse,
+        ),
+      ),
+    );
   }
 
   Future<void> _toggleFavorite() async {
@@ -57,11 +102,11 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
   Widget build(BuildContext context) {
     final saint = widget.saint;
     final paragraphs = saint.bio;
+    final scriptureReferences = _scriptureReferences(paragraphs.join(' '));
     return Scaffold(
       body: Stack(
         children: [
           CustomScrollView(
-            controller: _scrollController,
             slivers: [
               SliverToBoxAdapter(
                 child: Hero(
@@ -72,10 +117,22 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                       borderRadius: const BorderRadius.vertical(
                         bottom: Radius.circular(26),
                       ),
-                      child: ParallaxImage(
-                        controller: _scrollController,
-                        image: saint.image,
-                        height: 320,
+                      child: Image.asset(
+                        saint.image,
+                        width: double.infinity,
+                        fit: BoxFit.fitWidth,
+                        alignment: Alignment.topCenter,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const SizedBox(
+                          height: 220,
+                          child: Center(
+                            child: Icon(
+                              Icons.image_not_supported_outlined,
+                              color: AppTheme.muted,
+                              size: 42,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -141,14 +198,28 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                         style: const TextStyle(color: AppTheme.muted),
                       ),
                       const SizedBox(height: 24),
-                      for (final paragraph in paragraphs)
+                      for (var i = 0; i < paragraphs.length; i++) ...[
+                        if (i == 2) ...[
+                          const SizedBox(height: 8),
+                          const Text(
+                            'TESTEMUNHO E LEGADO NA VIDA DA IGREJA',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: AppTheme.goldDeep,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.2,
+                              fontSize: 10.5,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
                         Padding(
                           padding: const EdgeInsets.only(bottom: 14),
                           child: Center(
                             child: ConstrainedBox(
                               constraints: const BoxConstraints(maxWidth: 720),
                               child: Text(
-                                paragraph,
+                                paragraphs[i],
                                 textAlign: TextAlign.justify,
                                 style: const TextStyle(
                                   fontFamily: 'Georgia',
@@ -160,6 +231,34 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                             ),
                           ),
                         ),
+                      ],
+                      if (scriptureReferences.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        const Text(
+                          'PASSAGENS BÍBLICAS RELACIONADAS',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppTheme.goldDeep,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.2,
+                            fontSize: 10.5,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final reference in scriptureReferences)
+                              ActionChip(
+                                label: Text(reference.label),
+                                onPressed: () => _openScripture(reference),
+                                avatar: const Icon(Icons.menu_book_rounded, size: 15),
+                              ),
+                          ],
+                        ),
+                      ],
                       const SizedBox(height: 16),
                       OutlinedButton.icon(
                         onPressed: () => shareText(
@@ -190,4 +289,20 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
       ),
     );
   }
+}
+
+class _SaintScriptureReference {
+  const _SaintScriptureReference({
+    required this.bookId,
+    required this.chapter,
+    required this.startVerse,
+    required this.endVerse,
+    required this.label,
+  });
+
+  final String bookId;
+  final int chapter;
+  final int startVerse;
+  final int endVerse;
+  final String label;
 }

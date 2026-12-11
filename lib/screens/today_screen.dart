@@ -78,43 +78,23 @@ class _TodayScreenState extends State<TodayScreen> {
 
   void _openRandomReading({required bool gospelOnly}) {
     const gospelIds = {'mat', 'mrk', 'luk', 'jhn'};
-    final choices = bibleChapters
-        .where((chapter) => !gospelOnly || gospelIds.contains(chapter.bookId))
-        .toList();
+    final choices = <({BibleChapter chapter, BibleVerse verse})>[
+      for (final chapter in bibleChapters)
+        if (!gospelOnly || gospelIds.contains(chapter.bookId))
+          for (final verse in chapter.verses)
+            (chapter: chapter, verse: verse),
+    ];
     if (choices.isEmpty) return;
     final chosen = choices[Random().nextInt(choices.length)];
-    final book = _bookById(chosen.bookId);
+    final book = _bookById(chosen.chapter.bookId);
     if (book == null) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => BibleReaderScreen(
           store: widget.store,
           book: book,
-          chapter: chosen.chapter,
-        ),
-      ),
-    );
-  }
-
-  void _openLiturgicalReading(String reference) {
-    final match = RegExp(r'(Mt|Mc|Lc|Jo)\s+(\d+)').firstMatch(reference);
-    if (match == null) return;
-    final id = switch (match.group(1)) {
-      'Mt' => 'mat',
-      'Mc' => 'mrk',
-      'Lc' => 'luk',
-      'Jo' => 'jhn',
-      _ => '',
-    };
-    final book = _bookById(id);
-    final chapter = int.tryParse(match.group(2) ?? '');
-    if (book == null || chapter == null) return;
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => BibleReaderScreen(
-          store: widget.store,
-          book: book,
-          chapter: chapter,
+          chapter: chosen.chapter.chapter,
+          startVerse: chosen.verse.number,
         ),
       ),
     );
@@ -261,85 +241,6 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _dailyLiturgyCard(LiturgicalDay day) {
-    final reference = day.readings;
-    if (reference == null ||
-        !RegExp(r'(Mt|Mc|Lc|Jo)\s+(\d+)').hasMatch(reference)) {
-      return const SizedBox.shrink();
-    }
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      child: Container(
-        padding: const EdgeInsets.all(17),
-        decoration: BoxDecoration(
-          color: const Color(0xFFE8EFE8),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: const Color(0xFFD2E0D3)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(
-                color: const Color(0xFFD4E1D4),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const Icon(
-                Icons.menu_book_rounded,
-                color: Color(0xFF355D4B),
-                size: 23,
-              ),
-            ),
-            const SizedBox(width: 13),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'PALAVRA DA CELEBRAÇÃO',
-                    style: TextStyle(
-                      color: Color(0xFF355D4B),
-                      fontWeight: FontWeight.w800,
-                      fontSize: 9.5,
-                      letterSpacing: 1.1,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    reference,
-                    style: const TextStyle(
-                      color: AppTheme.ink,
-                      fontFamily: 'Georgia',
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  const Text(
-                    'Referência disponível nesta edição local',
-                    style: TextStyle(
-                      color: AppTheme.muted,
-                      fontSize: 11.5,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            IconButton(
-              tooltip: 'Abrir leitura',
-              onPressed: () => _openLiturgicalReading(reference),
-              icon: const Icon(
-                Icons.arrow_forward_rounded,
-                color: Color(0xFF355D4B),
-              ),
-            ),
-          ],
         ),
       ),
     );
@@ -666,35 +567,6 @@ class _TodayScreenState extends State<TodayScreen> {
     }
   }
 
-  /// Hora da Liturgia das Horas para o momento do dia.
-  (String, String) _currentHour() {
-    final hour = DateTime.now().hour;
-    if (hour >= 5 && hour < 8) {
-      return ('Laudes', 'Oração da manhã — o louvor do dia que nasce.');
-    }
-    if (hour >= 8 && hour < 12) {
-      return ('Hora Média — Terça', 'Pequena pausa de oração no meio da manhã.');
-    }
-    if (hour >= 12 && hour < 15) {
-      return ('Hora Média — Sexta', 'Pausa do meio-dia. Às 12h, reza-se o Angelus.');
-    }
-    if (hour >= 15 && hour < 18) {
-      return ('Hora Média — Noa', 'Pausa da tarde, na hora da Paixão do Senhor.');
-    }
-    if (hour >= 18 && hour < 21) {
-      return ('Vésperas', 'Oração da tarde — o louvor do fim do dia.');
-    }
-    if (hour >= 21 || hour < 5) {
-      return ('Completas', 'Oração da noite, antes do descanso.');
-    }
-    return ('Ofício das Leituras', 'A oração da Palavra, em qualquer hora.');
-  }
-
-  bool get _isAngelusHour {
-    final hour = DateTime.now().hour;
-    return hour == 6 || hour == 12 || hour == 18;
-  }
-
   BibleBook? _bookById(String id) {
     for (final book in bibleCanon) {
       if (book.id == id) return book;
@@ -755,7 +627,6 @@ class _TodayScreenState extends State<TodayScreen> {
   Widget build(BuildContext context) {
     final today = liturgicalDayFor(DateTime.now());
     final selected = liturgicalDayFor(_selected);
-    final hour = _currentHour();
     final lastLesson = widget.store.lastLesson;
     final lastBible = widget.store.lastBible;
 
@@ -785,8 +656,7 @@ class _TodayScreenState extends State<TodayScreen> {
           index: 0,
           child: _liturgicalHero(today),
         ),
-        // Leituras do dia, santo do dia e rotina de oração.
-        _dailyLiturgyCard(today),
+        // Santo do dia e rotina de oração.
         _saintOfDayCard(DateTime.now()),
         _readingAndPrayerCard(),
         // Jejum e abstinência.
@@ -827,55 +697,6 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ),
           ),
-        // Hora de oração do momento.
-        AnimatedEntrance(
-          index: 2,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.schedule,
-                      color: AppTheme.crimson,
-                      size: 28,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            _isAngelusHour
-                                ? 'Hora do Angelus — ${hour.$1}'
-                                : hour.$1,
-                            style: const TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                          Text(hour.$2, style: const TextStyle(height: 1.5)),
-                        ],
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => PrayerReaderScreen(
-                              store: widget.store,
-                              prayerId: 'angelus',
-                            ),
-                          ),
-                        );
-                      },
-                      child: const Text('Rezar'),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
         // Continuar de onde parei.
         if (lastLesson != null || lastBible != null)
           AnimatedEntrance(
