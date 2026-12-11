@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../data/study_topics.dart';
+import '../data/store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/floating_header.dart';
 import 'topic_detail_screen.dart';
 
 /// Índice alfabético dos temas bíblicos e doutrinais.
 class TopicsScreen extends StatefulWidget {
-  const TopicsScreen({super.key});
+  const TopicsScreen({super.key, required this.store});
+
+  final LocalStore store;
 
   @override
   State<TopicsScreen> createState() => _TopicsScreenState();
@@ -82,7 +85,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
                     borderRadius: BorderRadius.circular(16),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => TopicDetailScreen(topic: topic),
+                        builder: (_) => TopicDetailScreen(topic: topic, store: widget.store),
                       ),
                     ),
                     child: Padding(
