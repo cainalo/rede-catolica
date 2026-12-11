@@ -1,20 +1,15 @@
 import 'package:flutter/material.dart';
 
-import 'motion.dart';
-
-/// Entrada animada escalonada para itens de lista.
-///
-/// O item surge com fade + leve subida, com atraso proporcional ao
-/// índice, criando o efeito de cascata nas listas do app. O atraso é
-/// limitado (no máximo 420 ms) para os últimos itens não demorarem
-/// demais, e o efeito acontece só no carregamento inicial da tela.
-class AnimatedEntrance extends StatefulWidget {
+/// Entrada discreta de lista: todos os itens ficam visíveis imediatamente,
+/// sem cascata, transparência inicial ou temporizadores por posição.
+/// A animação é apenas um pequeno deslocamento e ajuste de escala.
+class AnimatedEntrance extends StatelessWidget {
   const AnimatedEntrance({
     super.key,
     required this.index,
     required this.child,
-    this.delayStep = const Duration(milliseconds: 60),
-    this.maxDelay = const Duration(milliseconds: 420),
+    this.delayStep = Duration.zero,
+    this.maxDelay = Duration.zero,
   });
 
   final int index;
@@ -23,46 +18,22 @@ class AnimatedEntrance extends StatefulWidget {
   final Duration maxDelay;
 
   @override
-  State<AnimatedEntrance> createState() => _AnimatedEntranceState();
-}
-
-class _AnimatedEntranceState extends State<AnimatedEntrance>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _fade;
-  late final Animation<Offset> _slide;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 450),
-    );
-    _fade = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
-    _slide = Tween<Offset>(
-      begin: const Offset(0, 0.18),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Motion.standard));
-    final delay = widget.delayStep * widget.index;
-    final capped =
-        delay > widget.maxDelay ? widget.maxDelay : delay;
-    Future.delayed(capped, () {
-      if (mounted) _controller.forward();
-    });
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _fade,
-      child: SlideTransition(position: _slide, child: widget.child),
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 170),
+      curve: Curves.easeOutCubic,
+      child: child,
+      builder: (context, progress, child) {
+        return Transform.translate(
+          offset: Offset(0, (1 - progress) * 7),
+          child: Transform.scale(
+            scale: 0.985 + (progress * 0.015),
+            alignment: Alignment.center,
+            child: child,
+          ),
+        );
+      },
     );
   }
 }
