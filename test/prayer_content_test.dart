@@ -4,7 +4,7 @@ import 'package:rede_catolica/data/prayer_content.dart';
 void main() {
   group('orações clássicas', () {
     test('tem ao menos 10 orações com texto integral', () {
-      expect(classicPrayers.length, 19);
+      expect(classicPrayers.length, 20);
       final ids = <String>{};
       for (final prayer in classicPrayers) {
         expect(ids.add(prayer.id), isTrue, reason: prayer.id);
@@ -37,6 +37,7 @@ void main() {
         'oracao-fatima',
         'sub-tuum-praesidium',
         'regina-caeli',
+        'sao-miguel-arcanjo',
       ]) {
         expect(ids, contains(id));
       }
@@ -45,7 +46,7 @@ void main() {
     test('as orações tradicionais mantêm as formas latinas identificadas', () {
       final withLatin =
           classicPrayers.where((p) => p.latin != null).toList();
-      expect(withLatin.length, greaterThanOrEqualTo(12));
+      expect(withLatin.length, greaterThanOrEqualTo(13));
       for (final prayer in withLatin) {
         expect(prayer.latin!.trim().length, greaterThan(40),
             reason: prayer.id);
@@ -65,6 +66,7 @@ void main() {
       expect(byId['veni-creator']!.latin, startsWith('Veni, Creator'));
       expect(byId['anima-christi']!.latin, startsWith('Anima Christi'));
       expect(byId['memorare']!.latin, startsWith('Memorare, o piissima'));
+      expect(byId['sao-miguel-arcanjo']!.latin, startsWith('Sancte Michael Archangele'));
     });
 
     test('Pai Nosso e Ave Maria têm a referência bíblica', () {
