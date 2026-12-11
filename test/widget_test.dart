@@ -227,7 +227,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('O Caminho Neocatecumenal'), findsOneWidget);
+    expect(find.text('O Caminho Neocatecumenal'), findsNothing);
     // Os últimos módulos só são construídos ao rolar a lista.
     await tester.scrollUntilVisible(
       find.text('O Credo e os Sacramentos'),
@@ -254,10 +254,12 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Documentos da Igreja'), findsOneWidget);
-    // Deixa os timers de entrada escalonada dos últimos itens
-    // dispararem antes do fim do teste.
-    await tester.pump(const Duration(milliseconds: 600));
+    await tester.scrollUntilVisible(find.text('Os sete sacramentos'), 300);
     await tester.pumpAndSettle();
+    expect(find.text('Os sete sacramentos'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('História da Igreja'), 300);
+    await tester.pumpAndSettle();
+    expect(find.text('História da Igreja'), findsOneWidget);
   });
 
   testWidgets('abre a leitura de uma lição', (tester) async {
@@ -277,7 +279,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('O que é o Caminho').first);
+    await tester.scrollUntilVisible(find.text('Batismo: nascer da água e do Espírito'), 300);
+    await tester.tap(find.text('Batismo: nascer da água e do Espírito').first);
     await tester.pumpAndSettle();
 
     expect(find.text('Palavra para guardar'), findsOneWidget);
