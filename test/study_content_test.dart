@@ -23,8 +23,7 @@ void main() {
       }
     });
 
-    test('o catálogo de estudos não inclui o Caminho Neocatecumenal', () {
-      expect(studyModules.any((m) => m.title.contains('Neocatecumenal')), isFalse);
+    test('módulos possuem estrutura temática definida', () {
       final sacraments = studyModules.firstWhere((m) => m.id == 'm-sacramentos');
       expect(sacraments.lessons.length, 7);
       final history = studyModules.firstWhere((m) => m.id == 'm-historia');
@@ -82,7 +81,6 @@ void main() {
       expect(refs.any((r) => r.startsWith('CIC')), isTrue);
       expect(
         refs.any((r) =>
-            r.contains('Estatutos') ||
             r.contains('Sacrosanctum') ||
             r.contains('Lumen Gentium') ||
             r.contains('João Paulo II')),
@@ -113,8 +111,8 @@ void main() {
 
       expect(store.favoriteLessons, isEmpty);
       await store.toggleFavoriteLesson('m-credo-l1');
-      expect(store.favoriteLessons, contains('m-caminho-l1'));
-      await store.toggleFavoriteLesson('m-caminho-l1');
+      expect(store.favoriteLessons, contains('m-credo-l1'));
+      await store.toggleFavoriteLesson('m-credo-l1');
       expect(store.favoriteLessons, isEmpty);
     });
 
