@@ -639,7 +639,7 @@ List<InlineSpan> _keywordSpans(
     ..sort((a, b) => b.length.compareTo(a.length));
   if (keywords.isEmpty) return [TextSpan(text: text)];
   final pattern = RegExp(
-    '(^|[^A-Za-zÀ-ÿ])(${keywords.map(RegExp.escape).join('|')})(?=$|[^A-Za-zÀ-ÿ])',
+    '(^|[^A-Za-zÀ-ÿ])(${keywords.map(RegExp.escape).join('|')})(?=\$|[^A-Za-zÀ-ÿ])',
     caseSensitive: false,
   );  final matches = pattern.allMatches(text);
   if (matches.isEmpty) return [TextSpan(text: text)];
