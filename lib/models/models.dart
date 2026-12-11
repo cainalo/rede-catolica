@@ -250,13 +250,25 @@ class BibleBook {
 
 /// Um versículo com texto integral.
 class BibleVerse {
-  const BibleVerse(this.number, this.text, {this.endNumber});
+  const BibleVerse(
+    this.number,
+    this.text, {
+    this.endNumber,
+    this.sectionTitle,
+    this.paragraphStart = false,
+  });
 
   /// Primeiro número do versículo ou intervalo.
   final int number;
 
   /// Último número quando a fonte reúne mais de um versículo.
   final int? endNumber;
+
+  /// Título de seção preservado da edição USFM, quando disponível.
+  final String? sectionTitle;
+
+  /// Início de parágrafo/estrofe conforme a marcação editorial da fonte.
+  final bool paragraphStart;
 
   final String text;
 
@@ -288,6 +300,7 @@ class Saint {
     required this.category,
     required this.years,
     required this.bio,
+    this.sources = const <String>[],
     required this.image,
   });
 
@@ -307,6 +320,9 @@ class Saint {
 
   /// Biografia em parágrafos (fatos reais e verificáveis).
   final List<String> bio;
+
+  /// Referências bíblicas, fontes antigas e biografias institucionais consultadas.
+  final List<String> sources;
 
   /// Caminho do asset da imagem (ex.: 'assets/images/santos/pedro.webp').
   final String image;

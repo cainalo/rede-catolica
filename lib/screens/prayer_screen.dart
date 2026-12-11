@@ -14,9 +14,14 @@ import 'rosary_screen.dart';
 /// Visual minimalista e simétrico: títulos centralizados em serifada,
 /// filete dourado, textos justificados e cartões claros com borda fina.
 class PrayerScreen extends StatefulWidget {
-  const PrayerScreen({super.key, required this.store});
+  const PrayerScreen({
+    super.key,
+    required this.store,
+    this.standalone = false,
+  });
 
   final LocalStore store;
+  final bool standalone;
 
   @override
   State<PrayerScreen> createState() => _PrayerScreenState();
@@ -81,7 +86,7 @@ class _PrayerScreenState extends State<PrayerScreen>
     final intentions = widget.store.intentions;
     final todaySet = rosarySetFor(DateTime.now());
 
-    return ListView(
+    final content = ListView(
       padding: const EdgeInsets.fromLTRB(
         16,
         FloatingHeader.topPadding,
@@ -251,6 +256,24 @@ class _PrayerScreenState extends State<PrayerScreen>
             ),
           ),
       ],
+    );
+
+    if (!widget.standalone) return content;
+
+    return Scaffold(
+      backgroundColor: AppTheme.paper,
+      body: Stack(
+        children: [
+          content,
+          FloatingHeader(
+            leading: FloatingHeaderButton(
+              icon: Icons.arrow_back,
+              tooltip: 'Voltar',
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

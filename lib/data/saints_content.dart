@@ -16,11 +16,15 @@ const List<Saint> saints = [
     category: 'Apóstolo',
     years: 'c. 1 – 67',
     bio: [
-
-          'Simão, pescador de Betsaida, irmão de André, foi chamado por Jesus às margens do lago da Galileia e recebeu o nome de Pedro, a pedra sobre a qual Cristo edificaria a sua Igreja (Mt 16,18). Foi o primeiro a confessar Jesus como o Cristo, o Filho do Deus vivo, e também o que, na noite da Paixão, o negou três vezes — e três vezes o Senhor o confirmou no amor (Jo 21,15-17).',
-
-          'Depois de Pentecostes, Pedro pregou com ousadia em Jerusalém e presidiu a comunidade nascente. Segundo a tradição, morreu mártir em Roma, sob o imperador Nero, crucificado de cabeça para baixo, por não se julgar digno de morrer como o Mestre. Seu túmulo, sob a Basílica de São Pedro, no Vaticano, é lugar de peregrinação há quase dois mil anos. É o primeiro Papa e padroeiro da Igreja.',
-      "A trajetória de Pedro reúne chamado, fragilidade, perdão e missão. Jesus não apaga sua queda: transforma-a em ocasião de conversão e lhe confia o cuidado dos irmãos (Lc 22,31-32; Jo 21,15-19). Por isso, a tradição cristã contempla nele o apóstolo restaurado pela misericórdia e chamado a servir à unidade da Igreja."
+      "Simão nasceu em uma família judaica da Galileia e trabalhava como pescador no lago de Genesaré. Era de Betsaida e, mais tarde, aparece ligado a Cafarnaum. Seu irmão André também trabalhava na pesca e foi quem o apresentou a Jesus. Os Evangelhos mostram que Simão era casado, pois Jesus curou sua sogra. O cotidiano da pesca, a vida familiar e a convivência com outros trabalhadores formavam o mundo concreto do qual ele foi chamado.",
+      "Jesus deu a Simão o nome de Cefas, traduzido como Pedro. Ele se tornou um dos Doze e aparece frequentemente como porta-voz do grupo. Confessou que Jesus era o Messias, mas também teve dificuldade para compreender o caminho da cruz. Esteve presente na Transfiguração e no Getsêmani. Na noite da prisão, negou conhecer Jesus três vezes; depois da Ressurreição, o Senhor o encontrou e lhe confiou novamente o cuidado do rebanho. A tradição da Igreja lê esse percurso como uma vocação marcada tanto pela graça quanto pela fragilidade humana.",
+      "Depois de Pentecostes, Pedro tomou a palavra em Jerusalém e anunciou a Ressurreição. Atos dos Apóstolos relata sua atuação na comunidade, sua prisão, sua defesa pública da fé e o encontro com Cornélio, que abriu de modo decisivo a missão aos não judeus. Participou das questões que surgiram na Igreja nascente e manteve relação com Paulo, que o chama Cefas em suas cartas. A documentação do Novo Testamento mostra um apóstolo que precisou aprender, discernir e corrigir a própria compreensão da missão.",
+      "Os textos do Novo Testamento não registram uma narrativa completa dos últimos anos de Pedro. A tradição cristã antiga, porém, o associa à Igreja de Roma e ao martírio durante a perseguição de Nero, na década de 60 do século I. A crucifixão de cabeça para baixo é uma tradição antiga, mas os pormenores da execução chegam por relatos posteriores e devem ser identificados como tradição. A memória de seu túmulo está ligada ao lugar onde se ergue a Basílica de São Pedro.",
+      "Pedro é venerado como apóstolo e testemunha fundamental da fé pascal. A Igreja reconhece nele o serviço de unidade e de confirmação dos irmãos, sem apagar o fato de que sua missão foi exercida por um homem que conheceu o medo e a necessidade de conversão. Suas cartas, recebidas no cânone do Novo Testamento, convidam as comunidades a permanecer firmes na esperança, cuidar do rebanho sem dominar e responder ao sofrimento com fidelidade a Cristo.",
+    ],
+    sources: [
+      "Bíblia: Mt 4,18-22; Mt 16,13-20; Jo 21,15-19; At 1–12; 1Pd 5,1-4.",
+      "Bento XVI, Audiências gerais sobre São Pedro, 17 e 24 de maio e 7 de junho de 2006.",
     ],
     image: 'assets/images/santos/pedro.webp',
   ),
@@ -32,11 +36,15 @@ const List<Saint> saints = [
     category: 'Apóstolo',
     years: 'c. 5 – 67',
     bio: [
-
-          'Saulo de Tarso, fariseu zeloso, perseguia os cristãos até que, no caminho de Damasco, o Ressuscitado o derrubou do cavalo e lhe perguntou: "Saulo, Saulo, por que me persegues?" (At 9,4). Batizado por Ananias, tornou-se o Apóstolo das nações.',
-
-          'Em três grandes viagens missionárias, Paulo anunciou o Evangelho por toda a bacia do Mediterrâneo e escreveu cartas que formam o coração do Novo Testamento: Romanos, Coríntios, Gálatas, Filipenses. Preso em Roma, foi decapitado por volta do ano 67, no mesmo período do martírio de Pedro. A Igreja celebra os dois apóstolos juntos no dia 29 de junho.',
-      "A conversão de Paulo mostra que a graça pode reorientar uma vida inteira. Suas cartas insistem que a salvação é dom de Cristo e que a comunidade, apesar da diversidade de dons e origens, forma um só corpo (1Cor 12,12-27). Sua missão permanece ligada ao anúncio de Cristo crucificado e ressuscitado (1Cor 15,1-11)."
+      "Saulo nasceu em Tarso, na Cilícia, cidade de cultura grega e importante centro urbano do Império Romano. Era judeu, pertencia à tribo de Benjamim e se identificava com a tradição farisaica. Em Jerusalém recebeu formação religiosa e conhecia profundamente a Lei. Também possuía cidadania romana, dado que aparece nos Atos dos Apóstolos. Para seu sustento, exercia um ofício manual ligado à fabricação de tendas ou artigos de couro. Suas próprias cartas permitem perceber um homem culto, zeloso e profundamente formado na fé de Israel.",
+      "Antes de se tornar discípulo de Cristo, Saulo perseguiu comunidades cristãs e aprovou a morte de Estêvão. A caminho de Damasco, teve um encontro com Jesus ressuscitado que mudou radicalmente sua vida. Ficou temporariamente sem enxergar, foi acolhido por Ananias e recebeu o batismo. Paulo descreve essa experiência como uma revelação de Cristo e um chamado à missão entre os povos. Não foi simples mudança de opinião: ele passou a compreender a própria história de Israel à luz da morte e Ressurreição de Jesus.",
+      "Integrado à comunidade de Antioquia, Paulo realizou viagens missionárias com diferentes companheiros, entre eles Barnabé, Silas, Timóteo e Lucas. Anunciou o Evangelho na Ásia Menor, na Macedônia e na Grécia, fundando e acompanhando comunidades. Suas cartas respondem a problemas concretos de fé, unidade, moral, liturgia e organização das Igrejas. Defendeu que os gentios não precisavam tornar-se judeus para receber a salvação em Cristo. Essa convicção esteve no centro das discussões apostólicas sobre a missão universal.",
+      "Em Jerusalém, Paulo foi preso depois de conflitos ligados à sua presença no Templo. Por ser cidadão romano, apelou ao imperador e foi enviado a Roma, enfrentando uma viagem marítima difícil e um naufrágio. Atos termina com sua permanência em Roma anunciando o Reino de Deus, mas não narra sua morte. A tradição antiga situa seu martírio em Roma durante a perseguição de Nero, provavelmente na década de 60. Por ser cidadão romano, a tradição afirma que foi decapitado; os detalhes exatos não são conhecidos com a mesma segurança que os dados de suas cartas.",
+      "As cartas de Paulo e o testemunho dos Atos mostram um missionário que uniu convicção e capacidade de diálogo, coragem e consciência de suas próprias limitações. Ele escreveu sobre a graça, a justificação, a liberdade cristã, a Eucaristia, a Igreja como Corpo de Cristo e a esperança da Ressurreição. Sua vida não foi uma sequência de triunfos: incluiu prisões, conflitos, doença, viagens perigosas e tensões entre comunidades. A Igreja o celebra com Pedro em 29 de junho e o reconhece como Apóstolo das Nações.",
+    ],
+    sources: [
+      "Bíblia: At 7–28; Gl 1–2; 1Cor 15; Fl 3.",
+      "Bento XVI, Audiência geral sobre a vida de São Paulo, 27 de agosto de 2008.",
     ],
     image: 'assets/images/santos/paulo.webp',
   ),
@@ -48,11 +56,15 @@ const List<Saint> saints = [
     category: 'Apóstolo',
     years: 'c. 6 – 100',
     bio: [
-
-          'João, filho de Zebedeu e irmão de Tiago, era pescador quando Jesus o chamou. A tradição o chama "o discípulo amado": reclinou a cabeça sobre o peito do Senhor na Última Ceia e foi o único apóstolo que permaneceu ao pé da cruz, recebendo Maria como mãe (Jo 19,26-27).',
-
-          'A ele a Igreja atribui o quarto Evangelho, três cartas e o Apocalipse. Viveu seus últimos anos em Éfeso, cuidando da Mãe de Jesus, e morreu já idoso, por volta do ano 100 — o único apóstolo a não morrer mártir. Seu Evangelho, com o prólogo "No princípio era o Verbo" (Jo 1,1), é uma das páginas mais altas da fé cristã.',
-      "O Evangelho atribuído a João convida o leitor a reconhecer em Jesus o Verbo eterno feito carne e a permanecer no amor recebido de Deus (Jo 1,1-18; 1Jo 4,7-12). A memória do discípulo amado torna-se chamado a testemunhar a fé com fidelidade, contemplação e caridade."
+      "João, filho de Zebedeu, era pescador na Galileia e irmão de Tiago Maior. Os Evangelhos apresentam os dois irmãos trabalhando com o pai quando Jesus os chamou. João pertenceu ao grupo mais próximo de Jesus, junto com Pedro e Tiago, e esteve presente em momentos decisivos: a ressurreição da filha de Jairo, a Transfiguração e a oração no Getsêmani. O apelido de filhos do trovão, dado aos irmãos, sugere um temperamento impetuoso que precisou ser transformado pelo discipulado.",
+      "No Evangelho segundo João aparece a figura do discípulo amado, apresentado junto de Jesus na Última Ceia, ao pé da cruz e na manhã da Ressurreição. A tradição cristã antiga identificou esse discípulo com o apóstolo João, embora a relação entre o apóstolo, o autor do quarto Evangelho e o responsável final pela tradição joanina seja objeto de estudo histórico. O texto apresenta um testemunho profundo sobre a identidade de Cristo, sua relação com o Pai, o amor fraterno e a vida eterna.",
+      "Depois da Ressurreição, João aparece com Pedro em Jerusalém e na cura do homem junto à Porta Formosa. Atos mostra os dois anunciando Cristo, sendo interrogados pelas autoridades e permanecendo firmes na missão. As cartas atribuídas à tradição joanina insistem no vínculo inseparável entre fé em Jesus Cristo, verdade e caridade. O Apocalipse também foi associado a João desde a Antiguidade; a identificação exata de seu autor com o apóstolo não é afirmada com certeza por todos os estudiosos.",
+      "Uma tradição antiga situa João em Éfeso, onde teria cuidado de comunidades cristãs da Ásia Menor e vivido até idade avançada. Relatos posteriores narram seu exílio em Patmos e sua morte natural, em contraste com os demais apóstolos que são tradicionalmente venerados como mártires. Os dados sobre seu percurso após os acontecimentos narrados em Atos são limitados; por isso, as viagens e episódios de sua velhice devem ser lidos como tradição e não como cronologia documental completa.",
+      "A Igreja celebra João como apóstolo e evangelista, especialmente em 27 de dezembro. Seu testemunho teológico apresenta Jesus como o Verbo eterno feito carne e chama o cristão a permanecer nele por meio da fé e do amor. O símbolo da águia tornou-se associado ao seu Evangelho pela profundidade de sua contemplação. A tradição espiritual joanina não separa conhecimento de Deus e caridade: quem afirma conhecer o Senhor é chamado a amar os irmãos, caminhar na luz e guardar os mandamentos.",
+    ],
+    sources: [
+      "Bíblia: Mc 1,19-20; Jo 13–21; 1Jo; Ap 1.",
+      "Bento XVI, Audiências gerais sobre João, 5 de julho, 9 e 23 de agosto de 2006.",
     ],
     image: 'assets/images/santos/joao.webp',
   ),
@@ -64,11 +76,15 @@ const List<Saint> saints = [
     category: 'Apóstolo',
     years: 'séc. I',
     bio: [
-
-          'Tiago, filho de Zebedeu e irmão de João, foi um dos três apóstolos presentes na Transfiguração e na agonia do Getsêmani. Jesus chamou os dois irmãos de "filhos do trovão", pelo temperamento ardente.',
-
-          'Foi o primeiro apóstolo a dar a vida por Cristo: Herodes Agripa I mandou decapitá-lo em Jerusalém por volta do ano 44 (At 12,2). Segundo a tradição, seus restos foram levados para a Galícia, na Espanha, onde se ergueu a catedral de Santiago de Compostela — destino do Caminho de Santiago, percorrido por milhões de peregrinos.',
-      "A presença de Tiago nos momentos decisivos da vida de Jesus ensina que proximidade com o Mestre não é busca de prestígio. Quando os discípulos discutem os primeiros lugares, Cristo apresenta o serviço e a entrega como medida da verdadeira grandeza (Mc 10,35-45). Seu testemunho recorda o custo do discipulado."
+      "Tiago, filho de Zebedeu e irmão de João, era pescador na Galileia. Jesus chamou os dois enquanto trabalhavam com o pai e outros trabalhadores. Tiago tornou-se um dos Doze e integrou, com Pedro e João, o grupo de discípulos que acompanhou Jesus em acontecimentos reservados. Esteve na Transfiguração, na ressurreição da filha de Jairo e na oração de Jesus no Getsêmani. Esses episódios mostram que sua formação apostólica foi construída pela proximidade com o Mestre e também pela dificuldade de compreender o caminho da cruz.",
+      "Os Evangelhos registram que Tiago e João receberam de Jesus o apelido de Boanerges, filhos do trovão. Em certa ocasião, pediram lugares de honra no Reino e demonstraram não compreender ainda a lógica do serviço. Jesus respondeu que a grandeza entre os discípulos não é dominar, mas servir e entregar a vida. A presença de Tiago nos relatos da Paixão e da Transfiguração ajuda a perceber o contraste entre entusiasmo inicial e maturidade que nasce do seguimento de Cristo.",
+      "Depois de Pentecostes, Atos dos Apóstolos quase não oferece informações sobre sua atividade missionária. Seu dado biográfico mais seguro fora dos Evangelhos é a morte ordenada por Herodes Agripa I, por volta do ano 44, relatada em At 12,2. Assim, Tiago é tradicionalmente considerado o primeiro dos Doze a sofrer martírio depois da morte de Estêvão. A brevidade do relato bíblico impede reconstruir com segurança os lugares em que pregou ou a duração de sua missão.",
+      "A tradição medieval associou Tiago à evangelização da Hispânia e à descoberta de seu túmulo na Galícia. A peregrinação a Santiago de Compostela tornou-se uma das maiores rotas espirituais da cristandade ocidental. Esses relatos tiveram enorme influência religiosa e cultural, mas não possuem a mesma base documental que a notícia de seu martírio em Jerusalém. É importante distinguir o núcleo bíblico da memória peregrina desenvolvida ao longo dos séculos.",
+      "Celebrado em 25 de julho, Tiago Maior é venerado como apóstolo, mártir e patrono da Espanha. O Caminho de Santiago mantém viva uma prática de peregrinação que reúne oração, penitência, hospitalidade e encontro com outros caminhantes. Sua vida recorda que a proximidade de Jesus não elimina a necessidade de conversão: o discípulo precisa abandonar a busca por prestígio e aprender a servir. Seu testemunho culmina na entrega da própria vida por causa do Evangelho.",
+    ],
+    sources: [
+      "Bíblia: Mt 4,21-22; Mc 10,35-45; Mc 14,33; At 12,1-2.",
+      "Bento XVI, Audiência geral sobre Tiago Maior, 21 de junho de 2006.",
     ],
     image: 'assets/images/santos/tiago-maior.webp',
   ),
@@ -80,11 +96,15 @@ const List<Saint> saints = [
     category: 'Apóstolo',
     years: 'séc. I',
     bio: [
-
-          'André, irmão de Pedro, era discípulo de João Batista quando ouviu: "Eis o Cordeiro de Deus" (Jo 1,36). Foi o primeiro a seguir Jesus e logo levou a Ele o irmão Simão. No Evangelho, é André quem apresenta o menino dos cinco pães e dois peixes (Jo 6,8-9).',
-
-          'Segundo a tradição, André anunciou o Evangelho na Grécia e foi crucificado em Patras numa cruz em forma de X, que leva o seu nome. É padroeiro da Escócia, da Rússia e da Grécia, e sua festa, em 30 de novembro, abre o tempo do Advento.',
-      "André aparece como alguém que conduz outras pessoas até Jesus: primeiro seu irmão Simão e, depois, o menino que traz os pães e os peixes (Jo 1,40-42; 6,8-9). Seu exemplo é simples e missionário: encontrar Cristo e ajudar outros a encontrá-lo, sem ocupar o centro da cena."
+      "André era pescador da Galileia e irmão de Simão Pedro. O quarto Evangelho o apresenta inicialmente como discípulo de João Batista. Ao ouvir o testemunho sobre Jesus, seguiu o Mestre e depois procurou seu irmão para lhe anunciar que havia encontrado o Messias. Os Evangelhos o identificam como um dos Doze e o mostram em episódios nos quais aproxima outras pessoas de Jesus, como quando apresenta o menino que traz os pães e os peixes antes da multiplicação.",
+      "Seu nome é grego, circunstância que combina com a presença de diferentes culturas na Galileia do século I. André aparece nas listas dos apóstolos e em momentos significativos da narrativa joanina: conduz pessoas a Jesus, pergunta sobre o sinal do fim dos tempos e participa da vida do grupo apostólico. O Novo Testamento, entretanto, não oferece uma biografia extensa de sua infância, família além de Pedro, ou formação antes de encontrar João Batista.",
+      "Depois da Ressurreição, André aparece entre os discípulos reunidos em oração em Jerusalém. Atos não descreve suas viagens missionárias posteriores. A memória cristã antiga e a tradição litúrgica o associam à pregação em regiões gregas, sobretudo na Acaia, e à morte em Patras. O relato de que foi amarrado a uma cruz em forma de X tornou-se muito conhecido, mas os pormenores da execução dependem de tradições posteriores e não são narrados pelos textos canônicos.",
+      "André é chamado de Protocletos, isto é, o primeiro chamado, em referência ao relato do Evangelho de João. Sua festa é celebrada em 30 de novembro. É venerado como padroeiro de diferentes povos e Igrejas, especialmente na Escócia, na Grécia e na Rússia. Sua figura ocupa também um lugar importante nas relações entre a Igreja de Roma e as Igrejas do Oriente, que reconhecem nele um dos primeiros testemunhos apostólicos.",
+      "O traço mais constante de André nos Evangelhos é a disposição de conduzir outros a Cristo. Ele não ocupa o centro da narrativa, mas percebe pessoas, necessidades e oportunidades de encontro. A tradição espiritual o apresenta como modelo de evangelização simples: primeiro escutar, depois seguir, e então compartilhar com alguém aquilo que encontrou. Sua vida ensina que o apostolado pode começar por um gesto discreto, como levar um irmão até Jesus.",
+    ],
+    sources: [
+      "Bíblia: Jo 1,35-42; Jo 6,8-9; Mt 10,2; At 1,13.",
+      "Bento XVI, Audiência geral sobre Santo André, 14 de junho de 2006.",
     ],
     image: 'assets/images/santos/andre.webp',
   ),
@@ -96,11 +116,15 @@ const List<Saint> saints = [
     category: 'Apóstolo',
     years: 'séc. I',
     bio: [
-
-          'Mateus, também chamado Levi, era cobrador de impostos em Cafarnaum quando Jesus passou e lhe disse: "Segue-me" (Mt 9,9). Ele deixou tudo, levantou-se e o seguiu — e deu um banquete em sua casa, para o escândalo dos fariseus.',
-
-          'A tradição antiga atribui a Mateus o primeiro Evangelho, escrito para mostrar aos judeus que Jesus é o Messias prometido, cumprindo as Escrituras. Depois de Pentecostes, teria anunciado o Evangelho no Oriente e morrido mártir. É padroeiro dos cobradores de impostos, dos banqueiros e dos contadores.',
-      "O chamado de Mateus está unido à misericórdia de Jesus, que se aproxima de quem era desprezado e declara ter vindo chamar pecadores (Mt 9,9-13). A tradição do Evangelho que leva seu nome apresenta Jesus como cumprimento das promessas de Israel e termina com o envio missionário a todos os povos (Mt 28,16-20)."
+      "Mateus, também chamado Levi nos Evangelhos de Marcos e Lucas, trabalhava como cobrador de impostos em Cafarnaum. Essa função o colocava em contato com a administração romana e fazia com que fosse visto com desconfiança por muitos judeus, seja pelo vínculo com o poder estrangeiro, seja pelos abusos associados à cobrança. Jesus passou por seu local de trabalho e o chamou. Mateus levantou-se e o seguiu, deixando para trás a atividade que exercia.",
+      "O chamado foi acompanhado por uma refeição na qual Jesus se sentou à mesa com cobradores de impostos e pecadores. A reação dos fariseus levou Jesus a explicar que viera chamar os pecadores, não os justos. A cena permite compreender a conversão de Mateus como experiência de misericórdia e mudança de vida. A partir desse momento, ele integra o grupo dos Doze e participa do caminho de Jesus até Jerusalém.",
+      "Após Pentecostes, o Novo Testamento não fornece uma narrativa detalhada de suas viagens. A tradição antiga associa Mateus ao Evangelho que leva seu nome. Esse texto apresenta Jesus como cumprimento das promessas feitas a Israel, reúne ensinamentos importantes como o Sermão da Montanha e termina com o envio dos discípulos a todas as nações. A composição e a história editorial do Evangelho são questões estudadas pela exegese; a atribuição tradicional a Mateus é parte importante da recepção eclesial.",
+      "Relatos posteriores situam a atividade missionária de Mateus em diferentes regiões do Oriente e da África, mas divergem quanto aos lugares e à forma de sua morte. Por isso, não é possível apresentar uma rota apostólica precisa como fato comprovado. A memória litúrgica conservou sua festa em 21 de setembro e sua imagem tornou-se associada ao anjo, um dos quatro símbolos tradicionais dos evangelistas.",
+      "Mateus é venerado como apóstolo e evangelista. Sua história recorda que o chamado de Cristo alcança pessoas inseridas em estruturas sociais controversas e oferece a possibilidade de uma vida nova. Seu Evangelho insiste na justiça, na misericórdia, no perdão e na responsabilidade comunitária. A conversão não terminou no momento em que deixou a mesa de impostos: ela se tornou serviço de memória, escrita e anúncio da palavra de Jesus às comunidades cristãs.",
+    ],
+    sources: [
+      "Bíblia: Mt 9,9-13; Mt 10,1-4; Mt 28,16-20.",
+      "Bento XVI, Audiência geral sobre Mateus, o publicano, 30 de agosto de 2006.",
     ],
     image: 'assets/images/santos/mateus.webp',
   ),
@@ -112,11 +136,15 @@ const List<Saint> saints = [
     category: 'Apóstolo',
     years: 'séc. I',
     bio: [
-
-          'Tomé ficou conhecido pela dúvida: ausente quando o Ressuscitado apareceu aos discípulos, disse que só acreditaria se visse e tocasse as chagas. Oito dias depois, diante de Jesus, professou a maior confissão de fé do Evangelho: "Meu Senhor e meu Deus!" (Jo 20,28).',
-
-          'Segundo a tradição, Tomé levou o Evangelho até a Índia, onde fundou comunidades cristãs que existem até hoje — os cristãos de São Tomé, no Malabar — e ali morreu mártir. É padroeiro da Índia e dos arquitetos.',
-      "A profissão de fé de Tomé conduz ao objetivo declarado do quarto Evangelho: levar o leitor a crer que Jesus é o Cristo, o Filho de Deus, e a encontrar nele a vida (Jo 20,29-31). A narrativa não ridiculariza a pergunta do apóstolo; mostra como o encontro com o Ressuscitado a transforma em confissão de fé."
+      "Tomé é apresentado nos Evangelhos como um dos Doze. Seu nome aparece acompanhado do apelido Dídimo, palavra grega que significa gêmeo; o motivo desse sobrenome não é conhecido. O quarto Evangelho registra três momentos que ajudam a compreender sua personalidade: sua disposição de acompanhar Jesus mesmo diante do perigo, sua pergunta sobre o caminho para o Pai e sua dificuldade inicial em aceitar o testemunho da Ressurreição.",
+      "Quando Jesus decide voltar à Judeia, Tomé diz aos outros discípulos que também devem ir para morrer com ele. Na Última Ceia, pergunta como poderão conhecer o caminho se não sabem para onde Jesus vai. Essas falas mostram um discípulo que deseja compreender e que não esconde suas dúvidas. Sua pergunta recebe uma resposta central para a fé cristã: Jesus se apresenta como o caminho, a verdade e a vida.",
+      "Depois da Ressurreição, Tomé não estava presente quando Jesus apareceu aos outros discípulos. Ele afirmou que precisava ver as marcas da crucifixão para crer. Oito dias depois, Jesus voltou e o convidou a tocar suas chagas. Tomé respondeu: Meu Senhor e meu Deus. O Evangelho não termina ridicularizando sua demora; apresenta sua profissão de fé como culminação da narrativa e dirige uma bem-aventurança aos que creem sem ter visto.",
+      "Atos dos Apóstolos não descreve a missão posterior de Tomé. Uma tradição cristã muito antiga, especialmente viva nas comunidades da Índia conhecidas como cristãos de São Tomé, afirma que ele levou o Evangelho ao Oriente e morreu mártir na região de Mylapore, perto da atual Chennai. A cronologia precisa e os detalhes de suas viagens provêm de relatos posteriores e não podem ser reconstruídos como um diário histórico.",
+      "A Igreja celebra Tomé em 3 de julho e reconhece nele um apóstolo cuja pergunta se transformou em confissão de fé. Sua figura ajuda a compreender que a fé cristã não exige fingir que não existem dúvidas: ela convida a levar as perguntas ao encontro com Cristo e ao testemunho da comunidade apostólica. A tradição indiana conserva sua memória como fundador espiritual e testemunha do Evangelho no Oriente.",
+    ],
+    sources: [
+      "Bíblia: Jo 11,16; Jo 14,5-6; Jo 20,24-29; Jo 21,2.",
+      "Bento XVI, Audiência geral sobre Tomé, 27 de setembro de 2006.",
     ],
     image: 'assets/images/santos/tome.webp',
   ),
@@ -128,11 +156,15 @@ const List<Saint> saints = [
     category: 'Apóstolo',
     years: 'séc. I',
     bio: [
-
-          'Judas Tadeu, chamado "Tadeu" para distingui-lo de Judas Iscariotes, foi um dos Doze. Na Última Ceia, perguntou ao Senhor por que Ele se manifestaria aos discípulos e não ao mundo (Jo 14,22). A ele é atribuída a breve Carta de Judas, no Novo Testamento.',
-
-          'Segundo a tradição, evangelizou a Pérsia com Simão, o Zelote, e ali os dois morreram mártires — por isso a Igreja os celebra juntos, em 28 de outubro. É invocado como padroeiro das causas impossíveis e desesperadas.',
-      "A breve Carta de Judas exorta os cristãos a permanecerem firmes na fé recebida e, ao mesmo tempo, a tratarem com misericórdia os que vacilam (Jd 1,20-23). Esse equilíbrio entre fidelidade e compaixão ajuda a compreender o testemunho atribuído ao apóstolo e sua presença na memória devocional da Igreja."
+      "Judas Tadeu é contado entre os Doze apóstolos, mas os Evangelhos e Atos usam formas diferentes para designá-lo. Mateus e Marcos o chamam Tadeu; Lucas o apresenta como Judas, filho de Tiago. O apelido Tadeu ajudou a distingui-lo de Judas Iscariotes. A documentação sobre sua vida é muito menor do que a disponível sobre Pedro, Paulo ou João, de modo que uma biografia detalhada de sua infância e origem não pode ser afirmada com segurança.",
+      "O quarto Evangelho registra uma pergunta feita por Judas — identificado ali como Judas, não o Iscariotes — durante a Última Ceia. Ele pergunta por que Jesus se manifestaria aos discípulos e não ao mundo. A resposta de Jesus relaciona sua manifestação ao amor, à guarda de sua palavra e à presença do Pai. Essa passagem é a principal cena individual que o Novo Testamento conserva sobre ele.",
+      "Uma carta breve do Novo Testamento leva o nome de Judas e exorta os cristãos a permanecerem firmes na fé recebida. A identificação exata do autor com o apóstolo é uma questão discutida pela história da interpretação, pois o texto apresenta seu autor como irmão de Tiago. A tradição eclesial associou a carta ao apóstolo Tadeu, mas é importante distinguir essa recepção da certeza documental sobre sua autoria.",
+      "Tradições posteriores dizem que Judas Tadeu evangelizou a Mesopotâmia ou a Pérsia, por vezes em companhia de Simão, o Zelote, e que ali sofreu o martírio. Os relatos sobre o método de sua morte e sobre as viagens variam entre as fontes. A devoção popular o invoca como intercessor nas causas difíceis ou desesperadas, mas esse título devocional não substitui a mensagem central de sua vida: perseverar na fé e praticar a misericórdia.",
+      "Celebrado em 28 de outubro juntamente com Simão, Judas Tadeu é venerado como apóstolo e testemunha da fidelidade de Cristo. A pouca quantidade de informações biográficas não diminui sua importância no colégio apostólico. Sua memória convida a ouvir a palavra do Senhor, permanecer na comunhão da Igreja e tratar com misericórdia aqueles que vacilam, como recomenda a Carta de Judas.",
+    ],
+    sources: [
+      "Bíblia: Mt 10,3; Mc 3,18; Jo 14,22; Jd 1,17-23.",
+      "Bento XVI, Audiência geral sobre Simão e Judas, 11 de outubro de 2006.",
     ],
     image: 'assets/images/santos/judas-tadeu.webp',
   ),
@@ -144,11 +176,15 @@ const List<Saint> saints = [
     category: 'Esposo de Maria',
     years: 'séc. I a.C. – séc. I',
     bio: [
-
-          'José, da casa de Davi, era carpinteiro em Nazaré e estava noivo de Maria quando o anjo lhe revelou que o filho gerado nela era obra do Espírito Santo (Mt 1,20). Homem justo e silencioso — o Evangelho não registra uma só palavra sua —, José acolheu Maria, deu nome ao Menino, protegeu a família na fuga para o Egito e sustentou Jesus com o trabalho de suas mãos.',
-
-          'Pio IX o proclamou padroeiro da Igreja universal em 1870. São José é modelo dos pais de família, dos trabalhadores e dos que morrem bem: a tradição o apresenta morrendo assistido por Jesus e Maria. Sua festa é 19 de março; em 1º de maio, a Igreja celebra São José Operário.',
-      "A Escritura apresenta José como homem justo que escuta a palavra de Deus e a transforma em ação. Ele acolhe Maria, protege o Menino e atravessa com a família a experiência do exílio (Mt 1,18-25; 2,13-15.19-23). Seu silêncio evangélico não é passividade, mas obediência concreta e cuidado responsável."
+      "Os Evangelhos apresentam José como descendente da casa de Davi e esposo de Maria. Mateus o chama de homem justo. Antes de viverem juntos, José percebeu a gravidez de Maria e, sem querer expô-la, decidiu afastar-se em segredo. O relato afirma que um anjo lhe explicou em sonho que a criança fora concebida pelo Espírito Santo. José acolheu Maria, deu ao Menino o nome de Jesus e assumiu a responsabilidade paterna diante da Lei e da comunidade.",
+      "José aparece como guardião da infância de Jesus. Em Mateus, recebe em sonhos orientações para partir para o Egito a fim de proteger o Menino da violência de Herodes e, depois, retornar a Israel, estabelecendo-se em Nazaré. Lucas relata a apresentação de Jesus no Templo, a peregrinação a Jerusalém quando ele tinha doze anos e a obediência do Menino a seus pais. Esses episódios mostram uma família que viveu as obrigações religiosas e também a experiência de deslocamento, insegurança e trabalho.",
+      "O Evangelho chama José de tekton, palavra que pode indicar artesão ou trabalhador da construção, não apenas carpinteiro no sentido moderno. Ele sustentou a família por meio do trabalho e ensinou a Jesus uma vida cotidiana em Nazaré. A Escritura não registra falas de José, mas mostra suas decisões: escuta, protege, parte, retorna e cumpre o que lhe é confiado. Seu silêncio é uma forma de responsabilidade ativa, não ausência de ação.",
+      "Depois do episódio de Jesus no Templo, José deixa de aparecer na narrativa evangélica. Não sabemos a data, o local nem as circunstâncias de sua morte. A tradição cristã o considera falecido antes do início da vida pública de Jesus e o representa assistido por Maria e pelo próprio Cristo, mas o Novo Testamento não descreve esse momento. Também não há informação segura sobre seus pais, idade ou vida anterior ao casamento.",
+      "A devoção a São José cresceu especialmente na espiritualidade monástica, na liturgia e no magistério dos papas. Pio IX declarou-o padroeiro da Igreja universal em 1870; Pio XII instituiu a memória de São José Operário em 1º de maio. O Papa Francisco dedicou-lhe a carta Patris corde em 2020. Sua festa principal é celebrada em 19 de março. A Igreja o contempla como esposo fiel, trabalhador e protetor de Jesus e Maria.",
+    ],
+    sources: [
+      "Bíblia: Mt 1–2; Lc 1–2; Mt 13,55.",
+      "Francisco, Carta apostólica Patris corde (2020); Bento XVI, Audiência geral sobre São José, 1º de dezembro de 2021.",
     ],
     image: 'assets/images/santos/jose.webp',
   ),
@@ -160,11 +196,15 @@ const List<Saint> saints = [
     category: 'Precursor',
     years: 'séc. I a.C. – c. 30',
     bio: [
-
-          'Filho de Zacarias e Isabel, João nasceu seis meses antes de Jesus e foi o Precursor anunciado pelos profetas. No deserto da Judeia, vestindo pele de camelo e alimentando-se de gafanhotos e mel silvestre, pregava: "Arrependei-vos, porque o Reino dos céus está próximo" (Mt 3,2). Batizou multidões no Jordão e, ao ver Jesus, apontou: "Eis o Cordeiro de Deus, que tira o pecado do mundo" (Jo 1,29).',
-
-          'Denunciou o adultério de Herodes Antipas e foi preso e decapitado — martírio lembrado em 29 de agosto. A Igreja celebra seu nascimento, em 24 de junho, porque ele já nasceu santificado, e o chama o maior dos nascidos de mulher (Mt 11,11).',
-      "João Batista define sua missão como testemunho, não como protagonismo: é necessário que Cristo cresça e que ele diminua (Jo 1,19-34; 3,27-30). Sua pregação chama à conversão e prepara o povo para reconhecer Jesus. A Igreja o contempla como modelo de coragem profética e humildade diante do Senhor."
+      "João Batista era filho de Zacarias, sacerdote, e Isabel, parente de Maria. O Evangelho de Lucas narra que sua concepção ocorreu quando os pais já eram idosos e que o anúncio de seu nascimento foi feito a Zacarias durante o serviço no Templo. A narrativa diz que João nasceu antes de Jesus e que sua infância transcorreu em regiões desérticas até o momento de sua manifestação a Israel. As datas exatas de nascimento e os detalhes de sua formação não são conhecidos.",
+      "João iniciou sua pregação no deserto, chamando o povo à conversão e ao batismo como sinal de arrependimento. Sua mensagem incluía exigências concretas de justiça: partilhar com quem não tinha, não extorquir e não abusar do poder. Atraía multidões ao Jordão e batizou Jesus, embora os Evangelhos apresentem diferentes detalhes desse encontro. João não se colocou como Messias; afirmou ser aquele que prepara o caminho e apontou Jesus como o Cordeiro de Deus.",
+      "Seus discípulos incluíam pessoas que depois seguiram Jesus. O quarto Evangelho conserva a imagem de João como testemunha que se alegra ao reconhecer a voz do Esposo e declara que Cristo deve crescer. Os relatos sinóticos mostram também que João denunciou publicamente a união de Herodes Antipas com Herodíades, considerada ilícita segundo a Lei. Sua coragem profética provocou a prisão e o conflito com a autoridade política.",
+      "João foi executado por ordem de Herodes Antipas. Marcos relata a festa em que a filha de Herodíades pediu a cabeça do Batista; Flávio Josefo também menciona a prisão e morte de João, relacionando a decisão de Herodes ao receio de sua influência popular. O testemunho de Josefo confirma a existência histórica e a execução, embora não conte a mesma motivação religiosa dos Evangelhos. A Igreja celebra o nascimento de João em 24 de junho e o martírio em 29 de agosto.",
+      "João Batista é o único santo, além de Maria, cujo nascimento terreno é celebrado de modo solene no calendário romano. A liturgia o apresenta como Precursor e ponte entre a antiga e a nova aliança. Sua vida recorda que a missão profética não consiste em atrair seguidores para si, mas preparar pessoas para acolher Cristo. Sua humildade, coragem diante do poder e chamado à conversão continuam centrais para a espiritualidade cristã.",
+    ],
+    sources: [
+      "Bíblia: Lc 1; Mt 3; Mc 6,17-29; Jo 1,19-34.",
+      "Flávio Josefo, Antiguidades Judaicas, XVIII, 5,2; Calendário Romano Geral.",
     ],
     image: 'assets/images/santos/joao-batista.webp',
   ),
@@ -176,11 +216,15 @@ const List<Saint> saints = [
     category: 'Discípula',
     years: 'séc. I',
     bio: [
-
-          'Maria Madalena, de Magdala, foi liberta por Jesus de sete demônios (Lc 8,2) e tornou-se uma de suas discípulas mais fiéis, servindo-o com seus bens. Permaneceu ao pé da cruz quando quase todos fugiram e, na manhã da Páscoa, foi a primeira a ver o túmulo vazio e a encontrar o Ressuscitado, que a chamou pelo nome (Jo 20,16).',
-
-          'Jesus a enviou aos apóstolos com o anúncio: "Eu vi o Senhor". Por isso a tradição a chama "apóstola dos apóstolos". Em 2016, o Papa Francisco elevou sua memória à categoria de festa, no mesmo nível dos apóstolos.',
-      "O encontro de Maria Madalena com o Ressuscitado é pessoal e missionário: Jesus a chama pelo nome, e ela recebe a tarefa de anunciar aos discípulos aquilo que viu (Jo 20,11-18). Seu testemunho lembra que a Páscoa não é apenas uma notícia a conservar, mas uma verdade que transforma a vida e é comunicada à comunidade."
+      "Maria Madalena era originária de Magdala, povoado da Galileia. Lucas afirma que Jesus a libertou de sete demônios e a inclui entre as mulheres que o acompanhavam e ajudavam a sustentar o grupo com seus bens. Os Evangelhos não oferecem informações seguras sobre sua infância, parentesco ou estado civil. Também não dizem que ela fosse prostituta. A identificação de Maria Madalena com a mulher pecadora de Lucas 7 ou com Maria de Betânia pertenceu a tradições interpretativas posteriores e não é uma informação explícita dos textos bíblicos.",
+      "Ela acompanhou Jesus durante sua missão e permaneceu perto da cruz quando muitos discípulos se afastaram. Os Evangelhos a incluem entre as mulheres que observaram o sepultamento e foram ao túmulo depois do sábado. Essa fidelidade é importante porque as narrativas pascais apresentam mulheres como primeiras testemunhas da descoberta do túmulo vazio e do anúncio de que Jesus ressuscitou.",
+      "João descreve de forma especial o encontro de Maria Madalena com o Ressuscitado. Ela permanece chorando junto ao túmulo, confunde Jesus com o jardineiro e o reconhece quando ele a chama pelo nome. Recebe então a missão de ir aos discípulos e anunciar que viu o Senhor. Por isso, a tradição cristã lhe deu o título de apóstola dos apóstolos, expressão que sublinha seu papel de testemunha e mensageira da Páscoa.",
+      "Depois dos acontecimentos pascais, o Novo Testamento não registra seu percurso. Tradições ocidentais posteriores a associaram à evangelização da Provença, no sul da França, e a uma vida de penitência numa gruta; essas narrativas não têm confirmação nos escritos canônicos e não devem ser tratadas como biografia comprovada. A Igreja preservou sua memória litúrgica e, em 2016, o Papa Francisco elevou sua celebração de memória a festa no calendário romano.",
+      "A festa de Santa Maria Madalena é celebrada em 22 de julho. Sua história bíblica apresenta uma discípula que recebeu cura, acompanhou Jesus, permaneceu fiel na Paixão e se tornou testemunha da Ressurreição. O Papa Francisco a descreveu como testemunha da misericórdia e da esperança pascal. Sua vida convida a compreender a dignidade do discipulado feminino na comunidade apostólica sem acrescentar identidades ou episódios que os Evangelhos não afirmam.",
+    ],
+    sources: [
+      "Bíblia: Lc 8,1-3; Mc 15–16; Jo 19–20.",
+      "Francisco, Decreto da Congregação para o Culto Divino sobre a celebração de Santa Maria Madalena como festa (2016).",
     ],
     image: 'assets/images/santos/maria-madalena.webp',
   ),
@@ -192,11 +236,15 @@ const List<Saint> saints = [
     category: 'Mártir',
     years: 'séc. I',
     bio: [
-
-          'Estêvão foi um dos sete diáconos escolhidos para servir às mesas e à pregação (At 6,5). "Cheio de graça e de poder", realizava sinais e prodígios, e ninguém podia resistir à sabedoria com que falava. Acusado de blasfêmia, defendeu-se diante do Sinédrio com um longo discurso sobre a história da salvação — e, vendo o céu aberto, exclamou ver "o Filho do Homem em pé à direita de Deus" (At 7,56).',
-
-          'Foi apedrejado fora da cidade, rezando como o Mestre: "Senhor Jesus, recebe o meu espírito" e "Senhor, não lhes imputes este pecado". Entre os que assistiam estava Saulo, o futuro São Paulo. Estêvão é o protomártir, o primeiro a dar a vida por Cristo, celebrado no dia seguinte ao Natal.',
-      "O relato do martírio de Estêvão aproxima seu testemunho do próprio Cristo: ele entrega o espírito a Jesus e pede perdão por seus perseguidores (At 7,54-60). A Igreja reconhece nele que o martírio cristão não é vingança nem ódio, mas fidelidade ao Evangelho sustentada pelo Espírito Santo."
+      "Estêvão aparece nos Atos dos Apóstolos como membro da comunidade cristã de Jerusalém. Seu nome é grego, e ele é apresentado entre os sete homens escolhidos para atender às necessidades das viúvas de língua grega, evitando que fossem esquecidas na distribuição diária. A comunidade o descreve como homem cheio de fé e do Espírito Santo. Atos não informa sua idade, família ou cidade de origem, mas registra seu serviço e sua atuação pública.",
+      "Além do serviço comunitário, Estêvão anunciava o Evangelho e realizava sinais. Alguns membros de sinagogas discutiram com ele, mas não conseguiram responder à sabedoria com que falava. Foi acusado de blasfêmia contra Moisés, contra Deus e contra o Templo, e levado diante do Sinédrio. Em sua defesa, percorreu a história de Israel desde Abraão, José e Moisés até os profetas, apontando a resistência do povo à ação de Deus.",
+      "Seu discurso termina com a visão do céu aberto e do Filho do Homem à direita de Deus. Essa confissão provocou a reação dos ouvintes, que o levaram para fora da cidade e o apedrejaram. Estêvão entregou o espírito a Jesus e pediu que o pecado de seus perseguidores não lhes fosse imputado. O relato sublinha a semelhança entre sua morte e a Paixão de Cristo: oração, perdão e entrega confiante.",
+      "Saulo, que mais tarde se tornaria Paulo, aparece entre os que aprovaram a execução e guardaram as vestes dos que apedrejavam Estêvão. A morte do diácono desencadeou perseguição e dispersão de cristãos, que passaram a anunciar o Evangelho em outras regiões. Assim, o martírio de Estêvão está ligado ao início da expansão missionária da Igreja para além de Jerusalém.",
+      "A Igreja o venera como protomártir, isto é, o primeiro cristão de quem os Atos narram o martírio. Sua festa é celebrada em 26 de dezembro, logo depois do Natal, para recordar que a Encarnação conduz ao testemunho até a entrega da vida. A memória de Estêvão associa serviço aos necessitados, coragem na proclamação da fé e perdão aos perseguidores.",
+    ],
+    sources: [
+      "Bíblia: At 6–8.",
+      "Martirológio Romano; Atos dos Apóstolos, relato do primeiro martírio cristão.",
     ],
     image: 'assets/images/santos/estevao.webp',
   ),
@@ -208,11 +256,15 @@ const List<Saint> saints = [
     category: 'Mártir',
     years: 'c. 225 – 258',
     bio: [
-
-          'Lourenço era um dos sete diáconos de Roma, encarregado dos bens da Igreja e da assistência aos pobres. Quando o imperador Valeriano ordenou a perseguição, o prefeito exigiu que entregasse os tesouros da Igreja. Lourenço pediu três dias, reuniu os pobres, os doentes e os órfãos e apresentou-os ao prefeito, dizendo: "Eis os tesouros da Igreja".',
-
-          'Foi condenado a morrer sobre uma grelha em brasa, em 10 de agosto de 258. A tradição conta que, no meio do suplício, disse com serenidade: "Já estou assado deste lado; virai-me e comei". É um dos mártires mais venerados de Roma e padroeiro dos diáconos e dos cozinheiros.',
-      "A tradição sobre Lourenço concentra-se na relação entre a riqueza da Igreja e o serviço aos necessitados. A imagem dos pobres como tesouro expressa uma convicção evangélica: Cristo se deixa encontrar nos pequenos, nos famintos, nos enfermos e nos esquecidos (Mt 25,31-46). Seu testemunho inspira uma caridade concreta e corajosa."
+      "Lourenço foi diácono da Igreja de Roma no século III e serviu durante o pontificado do Papa Sisto II. Como diácono, tinha responsabilidade concreta na assistência aos pobres e na administração dos bens destinados à comunidade. As fontes antigas o recordam entre os principais ministros da Igreja romana durante a perseguição do imperador Valeriano. Não há dados seguros sobre sua infância, família ou formação anterior ao serviço eclesial.",
+      "Em agosto de 258, durante a repressão às lideranças cristãs, o Papa Sisto II foi preso e executado no cemitério de Calisto. A tradição relata que Lourenço encontrou o pontífice a caminho do martírio e quis acompanhá-lo. Por ser responsável pelos bens da Igreja, recebeu a ordem de entregar os tesouros aos agentes imperiais. A memória cristã associa sua resposta ao cuidado dos pobres: os necessitados eram a verdadeira riqueza confiada à comunidade.",
+      "Lourenço foi preso e submetido a tortura. A tradição mais conhecida afirma que morreu numa grelha em brasa, mas os pormenores do suplício chegaram por relatos hagiográficos posteriores e não têm a mesma segurança documental da notícia antiga de seu martírio. O essencial da memória histórica é sua morte em Roma, em 10 de agosto de 258, durante a perseguição de Valeriano, poucos dias depois de Sisto II.",
+      "Seu culto se difundiu rapidamente em Roma e em outras regiões. Basílicas e igrejas foram dedicadas a ele, e seu nome aparece na oração eucarística romana antiga. Santo Ambrósio e outros autores cristãos recordaram sua coragem e seu serviço. A iconografia passou a representá-lo com a grelha, objeto que se tornou atributo tradicional, ainda que o instrumento exato do martírio pertença à narrativa hagiográfica.",
+      "A Igreja celebra São Lourenço em 10 de agosto como diácono e mártir. Sua vida une o ministério litúrgico ao serviço da caridade: os bens e estruturas da Igreja existem para servir a Cristo nos pobres. Sua memória recorda que o cuidado dos necessitados não é uma atividade secundária, mas parte constitutiva da missão cristã. Por isso ele é considerado modelo dos diáconos e da caridade eclesial.",
+    ],
+    sources: [
+      "Martirológio Romano; Ambrósio de Milão, De officiis ministrorum, II, 28.",
+      "Tradição litúrgica romana sobre São Lourenço, diácono e mártir.",
     ],
     image: 'assets/images/santos/lourenco.webp',
   ),
@@ -224,11 +276,15 @@ const List<Saint> saints = [
     category: 'Mártir',
     years: 'c. 291 – 304',
     bio: [
-
-          'Inês era uma jovem romana de família nobre que, ainda adolescente, consagrara sua virgindade a Cristo. Recusou os pedidos de casamento, dizendo que já tinha um Esposo, e foi denunciada como cristã durante a perseguição de Diocleciano.',
-
-          'A tradição conta que foi condenada ao martírio com cerca de treze anos, por volta do ano 304, e morreu firme na fé. Seu nome, que significa "cordeiro" em latim e "pura" em grego, ficou ligado à inocência e à coragem. É padroeira das jovens e das virgens, e sua festa é celebrada com a bênção dos cordeirinhos cuja lã faz os pálios dos arcebispos.',
-      "A memória de Inês associa juventude, consagração e firmeza diante da perseguição. A Escritura apresenta a fidelidade a Cristo como uma entrega que não depende da idade nem da posição social (Ap 14,4; 1Cor 7,32-35). Sua veneração recorda que a dignidade da pessoa e a liberdade da consciência merecem respeito."
+      "Santa Inês é uma das mártires romanas mais antigas e veneradas. Seu nome aparece em testemunhos litúrgicos e em inscrições ligadas à basílica construída sobre seu túmulo, na Via Nomentana, em Roma. A documentação histórica segura sobre sua infância e família é muito limitada. A tradição a apresenta como uma jovem cristã que viveu durante a perseguição de Diocleciano, no início do século IV, quando confessar a fé podia significar perder a liberdade e a vida.",
+      "Os relatos hagiográficos afirmam que Inês recusou propostas de casamento porque havia consagrado a própria vida a Cristo. Sua recusa teria provocado a denúncia às autoridades e a tentativa de obrigá-la a renunciar à fé. As narrativas posteriores descrevem ameaças, humilhações e julgamentos, mas seus detalhes não podem ser tratados como registro contemporâneo. O núcleo da memória cristã é o testemunho de uma jovem que permaneceu fiel em meio à perseguição.",
+      "A idade exata de Inês no momento da morte não é conhecida. Algumas tradições afirmam que era adolescente, por volta dos doze ou treze anos; outras oferecem informações diferentes. Santo Ambrósio escreveu sobre ela no século IV e a apresentou como exemplo de firmeza e consagração. O fato de seu culto ter surgido muito cedo em Roma indica que sua memória foi recebida como testemunho importante da Igreja local.",
+      "Seu nome foi incorporado ao Cânon Romano da Missa, sinal da antiga veneração que recebeu. A associação com o cordeiro se desenvolveu a partir da semelhança entre o nome latino Agnes e a palavra agnus, além da imagem bíblica da pureza e da entrega. Na festa de 21 de janeiro, a tradição romana abençoa cordeiros cuja lã será usada na confecção dos pálios dos arcebispos metropolitanos.",
+      "Santa Inês é celebrada em 21 de janeiro como virgem e mártir. Sua história deve ser contada com honestidade sobre os limites das fontes: não sabemos todos os episódios de sua vida nem podemos assegurar cada detalhe das narrativas posteriores. O testemunho que a Igreja preserva é o de uma jovem que não negociou sua fidelidade a Cristo diante da coerção. Sua memória fala de liberdade interior, dignidade e coragem.",
+    ],
+    sources: [
+      "Ambrósio de Milão, De virginibus, I, 2–3; Martirológio Romano.",
+      "Inscrições e culto antigo ligados à Basílica de Santa Inês na Via Nomentana.",
     ],
     image: 'assets/images/santos/ines.webp',
   ),
@@ -240,11 +296,15 @@ const List<Saint> saints = [
     category: 'Mártir',
     years: 'c. 256 – 288',
     bio: [
-
-          'Sebastião, nascido em Narbona e criado em Milão, era oficial da guarda do imperador Diocleciano e, em segredo, cristão. Aproveitava sua posição para visitar os cristãos presos, confortá-los e convertê-los. Denunciado, foi condenado a morrer crivado de flechas — imagem que se tornou uma das mais famosas da arte cristã.',
-
-          'Sobreviveu às flechas e, recuperado, apresentou-se de novo ao imperador para repreendê-lo; foi então espancado até a morte, por volta do ano 288. É padroeiro dos soldados, dos atletas e contra as epidemias, e um dos santos mais populares do Brasil.',
-      "A história transmitida sobre Sebastião é memória de uma fé que não se reduz a convicções privadas: ela se expressa no cuidado dos perseguidos e na coragem de testemunhar. O Evangelho pede que os discípulos não cedam ao medo quando precisam confessar Cristo (Mt 10,26-33). Essa coragem deve permanecer unida à caridade."
+      "São Sebastião é venerado como mártir de Roma, provavelmente durante a perseguição de Diocleciano, no final do século III ou início do IV. As fontes antigas que mencionam seu culto o associam ao sepultamento na Via Ápia, em Roma. Uma narrativa hagiográfica posterior diz que ele nasceu em Narbona, foi criado em Milão e alcançou posição de oficial na guarda imperial. Esses detalhes biográficos não são todos confirmados por fontes contemporâneas, e devem ser reconhecidos como tradição.",
+      "Segundo a Passio de Sebastião, ele era cristão e usava sua posição militar para visitar presos, fortalecer cristãos perseguidos e ajudar pessoas ameaçadas. Ao ser descoberto, teria sido condenado a morrer por flechas, amarrado a uma árvore ou poste. A iconografia cristã difundiu essa cena e ela se tornou a imagem mais conhecida do santo. Contudo, o relato detalhado das flechas pertence a uma tradição escrita posterior, não a um registro judicial preservado.",
+      "A mesma narrativa afirma que Sebastião sobreviveu ao primeiro suplício, foi tratado por Irene e voltou a apresentar-se ao imperador para denunciar a perseguição. Em seguida teria sido morto por espancamento e lançado em um esgoto, de onde seu corpo foi recuperado e sepultado. Esses episódios pertencem à tradição hagiográfica e não têm confirmação independente. Historicamente, o que se pode afirmar com maior segurança é a existência de um culto antigo em Roma associado a um mártir chamado Sebastião.",
+      "Seu sepulcro na Via Ápia tornou-se lugar de peregrinação e foi integrado ao complexo das catacumbas que levam seu nome. A veneração se espalhou pela Europa medieval, quando sua intercessão foi invocada especialmente durante epidemias. No Brasil, tornou-se padroeiro da cidade do Rio de Janeiro, cuja festa litúrgica é celebrada em 20 de janeiro. Sua imagem de soldado mártir aparece em igrejas, irmandades e manifestações de religiosidade popular.",
+      "A Igreja celebra São Sebastião como mártir e testemunha da fidelidade cristã. Ao narrar sua vida, é importante não confundir a força da devoção com certeza sobre cada detalhe da Passio. Sua memória convida a permanecer solidário com os perseguidos e a não usar a posição social para oprimir, mas para servir. O testemunho de um mártir não glorifica a violência sofrida: proclama que a fidelidade a Cristo não pode ser comprada por poder ou medo.",
+    ],
+    sources: [
+      "Martirológio Romano; culto antigo associado à Via Ápia.",
+      "Passio sancti Sebastiani: fonte hagiográfica tardia, usada com ressalva para os detalhes lendários.",
     ],
     image: 'assets/images/santos/sebastiao.webp',
   ),
@@ -256,11 +316,15 @@ const List<Saint> saints = [
     category: 'Doutor da Igreja',
     years: '354 – 430',
     bio: [
-
-          'Agostinho nasceu em Tagaste, no norte da África, filho de Mônica, cristã fervorosa, e de Patrício, pagão. Jovem brilhante e inquieto, viveu anos longe da fé, buscando a verdade entre os maniqueus e a filosofia. Em Milão, ouviu as pregações de Santo Ambrósio e, no jardim, ao ouvir uma voz de criança — "Toma e lê" —, abriu as cartas de São Paulo e converteu-se. Foi batizado por Ambrósio em 387.',
-
-          'Bispo de Hipona por 35 anos, Agostinho escreveu as Confissões, uma das maiores obras da literatura cristã, e A Cidade de Deus. É um dos maiores Doutores da Igreja e padroeiro dos que buscam a verdade. Sua festa é 28 de agosto, um dia depois da de sua mãe, Santa Mônica.',
-      "As Confissões mostram uma busca que atravessa desejos desordenados, perguntas intelectuais e o encontro com a graça. A experiência de Agostinho ajuda a ler a parábola do filho que retorna ao pai como imagem da conversão e da misericórdia (Lc 15,11-32). Sua obra convida a unir inteligência, humildade e oração."
+      "Agostinho nasceu em Tagaste, no norte da África romana, em 13 de novembro de 354. Seu pai, Patrício, ainda não era cristão no início da vida do filho; sua mãe, Mônica, era uma cristã fervorosa que marcou profundamente sua formação. Recebeu educação em gramática e retórica em Tagaste, Madaura e Cartago. Desde jovem demonstrou inteligência e gosto pelo debate, mas também reconheceu nas Confissões que viveu dividido entre a busca da verdade e desejos que não conseguia ordenar.",
+      "Em Cartago aproximou-se do maniqueísmo, movimento religioso que prometia explicar a origem do bem e do mal. Depois de anos de estudo e ensino, trabalhou em Roma e Milão como professor de retórica. Em Milão ouviu as pregações do bispo Ambrósio, que o ajudaram a compreender a Escritura de maneira menos literalista. A leitura de autores neoplatônicos e das cartas de Paulo também contribuiu para sua mudança interior. A mãe o acompanhou e rezou por sua conversão durante anos.",
+      "Em 386, depois de uma profunda crise espiritual, Agostinho decidiu abandonar a carreira de retórico e preparar-se para o batismo. Foi batizado por Ambrósio na Vigília Pascal de 387, junto com seu filho Adeodato e o amigo Alípio. Pouco depois, Mônica morreu em Óstia enquanto a família se preparava para retornar à África. Agostinho voltou a Tagaste, organizou uma comunidade de vida cristã e dedicou-se à oração, ao estudo e ao serviço eclesial.",
+      "Foi ordenado sacerdote em Hipona em 391 e, alguns anos depois, tornou-se bispo da cidade, exercendo o ministério até sua morte. Pregava regularmente, acompanhava a formação do clero, administrava a comunidade e respondia a controvérsias sobre a unidade da Igreja, a graça, a liberdade e a interpretação bíblica. Escreveu obras de grande alcance, entre elas Confissões, A Cidade de Deus, A Trindade e numerosos comentários e sermões. Suas cartas mostram também um pastor atento aos problemas cotidianos de seu povo.",
+      "Agostinho morreu em Hipona em 430, enquanto os vândalos sitiavam a cidade. Sua reflexão marcou profundamente a teologia ocidental, sobretudo nos temas da graça, do pecado, da liberdade, da memória e do desejo de Deus. A Igreja o celebra em 28 de agosto como bispo e Doutor. Sua autobiografia espiritual é fonte indispensável para a compreensão de sua trajetória, mas não é um relato neutro: é uma confissão escrita para louvar a graça que o conduziu à fé.",
+    ],
+    sources: [
+      "Agostinho, Confissões; A Cidade de Deus; A Trindade.",
+      "Bento XVI, Audiências gerais sobre Santo Agostinho, 9 e 16 de janeiro de 2008.",
     ],
     image: 'assets/images/santos/agostinho.webp',
   ),
@@ -272,11 +336,15 @@ const List<Saint> saints = [
     category: 'Doutor da Igreja',
     years: 'c. 347 – 420',
     bio: [
-
-          'Jerônimo, nascido na Dalmácia, foi um dos homens mais eruditos de seu tempo. Depois de estudar em Roma, retirou-se para o deserto da Síria e, mais tarde, fixou-se em Belém, onde passou os últimos 35 anos de vida estudando as Escrituras.',
-
-          'Sua obra maior foi a Vulgata, a tradução da Bíblia para o latim a partir do hebraico e do grego, que serviu à Igreja por mais de mil anos. Dizia: "Ignorar as Escrituras é ignorar a Cristo". Temperamento forte e polemista, era também de uma humildade profunda diante da Palavra. É padroeiro dos estudiosos da Bíblia, dos tradutores e dos bibliotecários.',
-      "A dedicação de Jerônimo às línguas e aos textos bíblicos recorda que a leitura da Escritura exige estudo, contexto e oração. A própria Escritura afirma que é inspirada por Deus e útil para ensinar e formar na justiça (2Tm 3,14-17). Seu legado inspira a Igreja a aproximar-se da Palavra com rigor e reverência."
+      "Jerônimo nasceu por volta de 347, em Stridon, região situada entre a Dalmácia e a Panônia, em uma família cristã. Ainda jovem foi enviado a Roma para estudar gramática, retórica e literatura clássica. Recebeu o batismo provavelmente na década de 360 e começou a aproximar-se de grupos de vida ascética. Seu interesse pelas línguas e pela cultura antiga seria decisivo para o trabalho bíblico que marcaria sua vida.",
+      "Depois de passar por Aquileia, viajou para o Oriente e viveu durante certo período no deserto de Cálcis, na Síria. Ali aprofundou o estudo da Bíblia e do hebraico, enfrentando também dificuldades físicas e espirituais. Foi ordenado presbítero em Antioquia, mas sua vocação principal permaneceu ligada ao estudo e à vida monástica. Em Constantinopla conheceu a tradição teológica grega e aproximou-se da obra de Orígenes e de outros autores antigos.",
+      "Em Roma, a partir de 382, trabalhou como secretário e colaborador do Papa Dâmaso. Recebeu a tarefa de revisar traduções latinas dos Evangelhos, que circulavam em versões diferentes. Depois da morte de Dâmaso, mudou-se para Belém, onde estabeleceu uma comunidade monástica com o apoio de Paula e Eustóquia. Nesse ambiente desenvolveu a tradução e revisão de grande parte da Bíblia latina a partir dos textos hebraicos e gregos, obra que seria conhecida como Vulgata.",
+      "Jerônimo escreveu comentários bíblicos, cartas, estudos históricos e textos ascéticos. Sua personalidade era intensa e, por vezes, áspera; suas correspondências revelam debates vigorosos com contemporâneos, mas também amizade, orientação espiritual e cuidado pela formação de comunidades. Defendia que o estudo da Escritura exigia conhecimento das línguas, comparação de manuscritos e atenção ao contexto. A frase sobre ignorar as Escrituras e ignorar Cristo resume essa convicção.",
+      "Morreu em Belém, em 420, e foi sepultado junto à Basílica da Natividade, segundo a tradição local. É celebrado em 30 de setembro como presbítero e Doutor da Igreja, patrono dos biblistas, tradutores e estudiosos. Sua importância não está apenas na tradução latina: está também em ter transmitido à Igreja uma forma disciplinada de aproximar-se da Palavra, unindo filologia, exegese, oração e vida ascética.",
+    ],
+    sources: [
+      "Jerônimo, Cartas e comentários bíblicos; Prólogo ao Comentário sobre Isaías.",
+      "Bento XVI, Audiências gerais sobre São Jerônimo, 7 e 14 de novembro de 2007.",
     ],
     image: 'assets/images/santos/jeronimo.webp',
   ),
@@ -288,11 +356,15 @@ const List<Saint> saints = [
     category: 'Doutor da Igreja',
     years: '1225 – 1274',
     bio: [
-
-          'Tomás nasceu numa família nobre do sul da Itália e, contra a vontade da família, entrou para a Ordem dos Dominicanos. Estudou em Paris com Santo Alberto Magno e tornou-se o maior teólogo da Idade Média.',
-
-          'Sua obra-prima, a Suma Teológica, organizou toda a fé cristã num sistema de rara clareza, unindo a filosofia de Aristóteles à revelação. Perto do fim da vida, após uma experiência mística, disse que tudo o que escrevera lhe parecia palha diante do que vira. Morreu a caminho do Concílio de Lyon, em 1274. É o Doutor Angélico, padroeiro das escolas católicas e dos estudantes.',
-      "Tomás procurou mostrar que a fé não teme a investigação racional, porque toda verdade tem sua origem em Deus. Ao mesmo tempo, a teologia permanece diante do mistério de Cristo, sabedoria e poder de Deus (1Cor 1,18-25). Seu trabalho é um convite ao estudo paciente, sem transformar o mistério cristão em mero exercício intelectual."
+      "Tomás nasceu entre 1224 e 1225 no castelo da família em Roccasecca, perto de Aquino, no sul da Itália. Seus pais pertenciam à nobreza e o enviaram ainda criança para receber formação inicial em Monte Cassino. Depois estudou na Universidade de Nápoles, onde teve contato com o pensamento de Aristóteles. A convivência com os dominicanos despertou nele a vocação para a Ordem dos Pregadores, apesar das expectativas familiares de que seguisse uma carreira eclesiástica ligada à posição social da família.",
+      "Quando decidiu entrar para os dominicanos, encontrou forte oposição dos parentes e foi levado de volta para a família, permanecendo sob restrição por um período. Conseguiu retomar sua formação e foi enviado a Paris, onde estudou com Alberto Magno, a quem acompanhou também em Colônia. Desenvolveu uma capacidade extraordinária de organizar argumentos, fazer perguntas e dialogar com autores antigos. Não via a razão como inimiga da fé: procurava mostrar como a investigação filosófica podia esclarecer questões humanas sem substituir a Revelação.",
+      "Tomás ensinou em diferentes centros dominicanos e universitários, especialmente Paris, Orvieto, Roma e Nápoles. Produziu comentários às Escrituras e a Aristóteles, questões disputadas, sermões e obras sistemáticas. Sua Suma contra os Gentios procurou apresentar racionalmente a fé cristã; a Suma Teológica organizou questões centrais sobre Deus, criação, virtudes, lei, Cristo e sacramentos. Também compôs textos litúrgicos para a festa de Corpus Christi, entre eles hinos eucarísticos transmitidos pela tradição da Igreja.",
+      "Em dezembro de 1273, depois de uma experiência espiritual durante a celebração da Missa, Tomás deixou de escrever e ditou pouco mais. Afirmou ao secretário Reginaldo que tudo o que havia produzido lhe parecia palha diante do que lhe fora revelado. Em 1274, a caminho do Concílio de Lyon, adoeceu e foi acolhido na Abadia cisterciense de Fossanova, onde morreu em 7 de março. Sua vida uniu estudo rigoroso, ensino, oração, amizade e serviço pastoral.",
+      "Foi canonizado em 1323 e proclamado Doutor da Igreja em 1567. Leão XIII o declarou patrono das escolas e universidades católicas em 1880. A tradição o chama Doutor Angélico, mas sua santidade não se resume à capacidade intelectual: Bento XVI recordou a profundidade de sua vida de oração e sua devoção eucarística. A festa litúrgica de São Tomás é celebrada atualmente em 28 de janeiro.",
+    ],
+    sources: [
+      "Tomás de Aquino, Suma Teológica; Suma contra os Gentios.",
+      "Bento XVI, Audiências gerais sobre São Tomás de Aquino, 2 e 16 de junho de 2010.",
     ],
     image: 'assets/images/santos/tomas-aquino.webp',
   ),
@@ -304,11 +376,15 @@ const List<Saint> saints = [
     category: 'Fundador',
     years: '1181 – 1226',
     bio: [
-
-          'Francisco, filho de um rico comerciante de Assis, viveu uma juventude de festas e sonhos de glória militar até que, diante do crucifixo de São Damião, ouviu: "Francisco, vai e repara a minha Igreja". Renunciou à riqueza, abraçou a pobreza e começou a viver o Evangelho ao pé da letra.',
-
-          'Fundou a Ordem dos Frades Menores, pregou a paz, compôs o Cântico das Criaturas e, em 1224, no monte Alverne, recebeu os estigmas da Paixão. Morreu em 1226, cantando, e foi canonizado dois anos depois. É o santo mais amado da Igreja, padroeiro da Itália e da ecologia, e sua festa é celebrada no mundo inteiro.',
-      "A pobreza de Francisco nasce do desejo de seguir Jesus de modo concreto: confiar no Pai, aproximar-se dos pequenos e construir a paz. As bem-aventuranças e o chamado a amar os inimigos iluminam esse caminho (Mt 5,1-12.43-48). Seu cuidado com a criação brota da fraternidade com todas as criaturas."
+      "Francisco nasceu em Assis, provavelmente no fim de 1181 ou no início de 1182, filho do comerciante de tecidos Pietro Bernardone e de Pica. Foi batizado como João, mas seu pai passou a chamá-lo Francesco. Cresceu em ambiente de prosperidade e participou da vida social dos jovens de sua cidade, sonhando com prestígio e feitos militares. Em 1202 participou de um conflito entre Assis e Perugia e ficou prisioneiro por cerca de um ano; depois, uma enfermidade e outras experiências iniciaram um processo de mudança interior.",
+      "Durante a convalescença e em experiências de oração, Francisco foi progressivamente atraído pelo Evangelho. O episódio do crucifixo de São Damião, que o teria chamado a reparar a Igreja, marcou sua vocação. Começou a cuidar de leprosos e a reconstruir pequenas igrejas. O conflito com o pai chegou ao ponto de Francisco renunciar publicamente aos bens familiares diante do bispo de Assis, escolhendo viver sem propriedade e confiar na providência de Deus.",
+      "Outros homens se aproximaram dele e passaram a viver o Evangelho em fraternidade. Francisco apresentou uma forma simples de vida ao Papa Inocêncio III, que concedeu aprovação inicial ao grupo por volta de 1209. A fraternidade cresceu, e a Regra foi confirmada definitivamente por Honório III em 1223. Francisco viajou ao Oriente em 1219 e encontrou o sultão al-Kamil durante a Quinta Cruzada, buscando diálogo e testemunho cristão em meio à guerra.",
+      "Nos últimos anos, enfrentou doenças e dificuldades relacionadas ao crescimento da Ordem. Em 1224, durante um retiro no monte Alverne, recebeu os estigmas segundo a tradição franciscana. Compôs o Cântico das Criaturas, texto de louvor a Deus pela criação, e deixou orientações espirituais aos irmãos. Morreu em Assis na noite de 3 de outubro de 1226, pedindo para ser colocado no chão e acolhendo a morte como irmã. Foi canonizado em 1228 por Gregório IX.",
+      "Francisco deixou uma família religiosa que se desenvolveu em diferentes ramos, além de inspirar Clara de Assis e o movimento das Clarissas. Sua memória é celebrada em 4 de outubro. A Igreja o apresenta como exemplo de pobreza evangélica, fraternidade, paz e cuidado com a criação. Seu testemunho deve ser compreendido em seu tempo: não foi uma teoria moderna sobre natureza, mas uma forma de louvar o Criador e reconhecer a dignidade de todas as criaturas.",
+    ],
+    sources: [
+      "Tomás de Celano, Primeira e Segunda Vida de São Francisco; Regra Bulada.",
+      "Bento XVI, Audiência geral sobre São Francisco de Assis, 27 de janeiro de 2010.",
     ],
     image: 'assets/images/santos/francisco-assis.webp',
   ),
@@ -320,11 +396,15 @@ const List<Saint> saints = [
     category: 'Fundadora',
     years: '1193 – 1253',
     bio: [
-
-          'Clara, de família nobre de Assis, ouviu Francisco pregar e decidiu segui-lo. Na noite do Domingo de Ramos de 1212, fugiu de casa e, na Porciúncula, recebeu o hábito e cortou os cabelos. Fundou a Ordem das Clarissas, vivendo em pobreza radical e oração contemplativa no mosteiro de São Damião.',
-
-          'A tradição conta que, certa vez, diante de um ataque de soldados à cidade, Clara saiu com o ostensório e o exército recuou. Morreu em 1253, depois de quarenta anos de vida monástica, e foi canonizada dois anos depois. É padroeira da televisão, por sua devoção à Eucaristia.',
-      "A vida contemplativa de Clara não é fuga das necessidades do mundo, mas concentração em Cristo. O Evangelho apresenta Maria de Betânia escutando a palavra do Senhor como imagem da prioridade da oração (Lc 10,38-42). Sua forma de pobreza e comunhão fraterna testemunha que a liberdade cristã pode florescer na simplicidade."
+      "Clara nasceu em Assis, por volta de 1193, em uma família nobre. Desde jovem conheceu a pregação de Francisco e ficou impressionada com a possibilidade de viver o Evangelho em pobreza e simplicidade. A decisão de abandonar o modo de vida esperado para uma jovem de sua posição não foi aceita pela família. Na noite do Domingo de Ramos de 1212, deixou a casa e foi recebida por Francisco e seus companheiros na Porciúncula.",
+      "Francisco cortou seus cabelos e a encaminhou para uma comunidade religiosa, primeiro em Bastia e depois em Santo Ângelo de Panzo. Outras mulheres, inclusive sua irmã Inês, juntaram-se a ela. O grupo se estabeleceu junto à pequena igreja de São Damião, onde Clara viveu por mais de quarenta anos. Ali organizou uma forma de vida comunitária centrada na oração, trabalho, pobreza e fraternidade, que se tornaria a origem da Ordem das Clarissas.",
+      "Clara defendeu com determinação o chamado à pobreza evangélica, inclusive diante de autoridades eclesiásticas que desejavam assegurar rendas e propriedades para a comunidade. Pediu e obteve o chamado privilégio da pobreza, que protegia a opção de não possuir bens em comum. Acompanhou espiritualmente suas irmãs e manteve correspondência com pessoas de diferentes regiões. Sua relação com Francisco foi de amizade espiritual e comunhão de vocação, embora cada um tenha desenvolvido uma forma própria de vida religiosa.",
+      "Nos últimos anos, Clara enfrentou doenças prolongadas, mas continuou a acompanhar a comunidade. Em 1253, pouco antes de morrer, recebeu a confirmação pontifícia da Regra escrita por ela, documento importante para a autonomia e identidade da comunidade. Morreu em São Damião em 11 de agosto de 1253 e foi canonizada em 1255 por Alexandre IV. O relato de que defendeu Assis com o ostensório pertence à tradição hagiográfica posterior.",
+      "A Igreja celebra Santa Clara em 11 de agosto. Sua vida não foi apenas uma imitação de Francisco, mas uma contribuição própria para a espiritualidade franciscana: insistiu na pobreza, na comunhão fraterna e na liberdade de uma comunidade de mulheres que desejava seguir Cristo sem privilégios. Sua Regra e suas cartas preservam a voz de uma fundadora que governou, ensinou, cuidou das irmãs e permaneceu fiel à sua escolha até a morte.",
+    ],
+    sources: [
+      "Clara de Assis, Testamento e Regra; Processo de Canonização.",
+      "Bento XVI, Audiência geral sobre Santa Clara de Assis, 15 de setembro de 2010.",
     ],
     image: 'assets/images/santos/clara.webp',
   ),
@@ -336,11 +416,15 @@ const List<Saint> saints = [
     category: 'Doutor da Igreja',
     years: '1195 – 1231',
     bio: [
-
-          'Fernando de Bulhões nasceu em Lisboa e entrou para os agostinianos, mas, tocado pelo martírio de franciscanos no Marrocos, tornou-se frade menor e tomou o nome de Antônio. Destinado às missões, um naufrágio o levou à Itália, onde se revelou um pregador extraordinário.',
-
-          'São Francisco o encarregou de ensinar teologia aos frades, e seus sermões, de clareza e ardor raros, converteram multidões. Morreu em Pádua, em 1231, com apenas 36 anos, e foi canonizado no ano seguinte. É Doutor da Igreja, padroeiro de Portugal e do Brasil, e o santo mais invocado para encontrar coisas perdidas — e, na devoção popular, um bom casamento.',
-      "A pregação de Antônio estava profundamente ligada à Escritura e à formação cristã. São Paulo recorda que a fé nasce da escuta da mensagem de Cristo e que alguém precisa anunciá-la (Rm 10,14-17). Seu legado une estudo, clareza doutrinal e proximidade com o povo, sobretudo com quem procura orientação."
+      "Fernando Martins nasceu em Lisboa por volta de 1195, em uma família de condição favorável. Recebeu formação junto aos cônegos de Santo Agostinho, primeiro em Lisboa e depois no Mosteiro de Santa Cruz de Coimbra, um importante centro intelectual de Portugal. Estudou a Bíblia e os Padres da Igreja, preparando-se para a vida religiosa e para o ministério sacerdotal. Sua formação agostiniana forneceu a base teológica que mais tarde se tornaria evidente em sua pregação.",
+      "Em 1220, a chegada a Coimbra dos restos de franciscanos martirizados no Marrocos despertou nele o desejo de ingressar na Ordem dos Frades Menores e anunciar o Evangelho em terras de missão. Tomou o nome de Antônio e partiu para o norte da África, mas adoeceu e precisou retornar. Uma tempestade desviou o navio e ele chegou à Sicília, de onde se dirigiu ao encontro franciscano reunido em Assis em 1221.",
+      "Por algum tempo, viveu de modo discreto, mas suas capacidades de pregador foram percebidas quando precisou falar numa ordenação. Francisco de Assis o autorizou a ensinar teologia aos frades, com a condição de que esse estudo não enfraquecesse a vida de oração. Antônio ensinou e pregou em várias cidades do norte da Itália e do sul da França. Seus sermões mostram profundo conhecimento das Escrituras e preocupação com os pobres, os devedores e as pessoas exploradas.",
+      "Fixou-se em Pádua, onde sua pregação atraiu multidões. A tradição o associa à defesa dos pobres e à crítica da usura. Seus sermões foram organizados e preservados, constituindo fonte importante para conhecer seu pensamento. Morreu em Arcella, perto de Pádua, em 13 de junho de 1231, com cerca de 36 anos. Foi canonizado em 1232 por Gregório IX, apenas um ano depois de sua morte, e proclamado Doutor da Igreja em 1946.",
+      "A Igreja celebra Santo Antônio em 13 de junho e o reconhece como Doutor Evangélico. Sua devoção popular é ampla e inclui a intercessão para encontrar objetos perdidos, mas sua trajetória histórica foi principalmente a de um pregador, formador e servidor dos necessitados. A imagem com o Menino Jesus se desenvolveu na tradição iconográfica e está ligada a relatos devocionais de sua vida. Seu exemplo une estudo bíblico, anúncio do Evangelho e caridade prática.",
+    ],
+    sources: [
+      "Antônio de Pádua, Sermões.",
+      "Bento XVI, Audiência geral sobre Santo Antônio de Pádua, 10 de fevereiro de 2010.",
     ],
     image: 'assets/images/santos/antonio.webp',
   ),
@@ -352,11 +436,15 @@ const List<Saint> saints = [
     category: 'Fundador',
     years: 'c. 480 – 547',
     bio: [
-
-          'Bento nasceu em Núrsia, na Itália, e estudou em Roma, mas, decepcionado com a vida da cidade, retirou-se para uma gruta em Subiaco, onde viveu três anos como eremita. Discípulos se reuniram ao seu redor e, em 529, fundou o mosteiro de Monte Cassino.',
-
-          'Ali escreveu a Regra, um equilíbrio admirável de oração, trabalho e leitura — "ora et labora" — que se tornou a base do monaquismo ocidental e ajudou a preservar a cultura e a fé na Europa após a queda do Império Romano. Morreu em 547, e sua irmã gêmea, Santa Escolástica, é celebrada em 10 de fevereiro. Bento é padroeiro da Europa.',
-      "A Regra de Bento organiza a vida comum em torno da oração, da escuta, do trabalho e da hospitalidade. Ela procura traduzir em ritmo cotidiano o mandamento de amar a Deus e ao próximo, acolhendo cada pessoa com respeito (Rm 12,9-13). Sua influência recorda que a santidade também se constrói na perseverança das tarefas simples."
+      "Bento nasceu em Núrsia, na Itália central, por volta do ano 480, em uma família de recursos. Foi enviado a Roma para estudar, mas se afastou da vida urbana, que julgava moralmente desordenada. Retirou-se para Subiaco, onde viveu como eremita em uma gruta. Sua busca de solidão atraiu discípulos e, com o passar do tempo, ele organizou pequenas comunidades monásticas na região.",
+      "A tradição biográfica mais antiga sobre Bento foi escrita por Gregório Magno nos Diálogos, décadas depois de sua morte. Ela apresenta episódios de discernimento, conflitos com monges e sinais extraordinários. Esses relatos devem ser lidos como hagiografia espiritual, não como documentação administrativa. O testemunho histórico mais duradouro de Bento está ligado à organização da vida monástica e à Regra que leva seu nome.",
+      "Por volta de 529, Bento estabeleceu-se em Monte Cassino, onde organizou uma comunidade e redigiu sua Regra. O texto equilibra oração comunitária, leitura, trabalho, hospitalidade, obediência e cuidado dos doentes. O abade é chamado a servir e prestar contas; os monges devem tratar os hóspedes como Cristo e não abandonar os irmãos nas dificuldades. A Regra não foi pensada como sistema rígido de punição, mas como caminho gradual de vida comum.",
+      "Gregório Magno conta que Bento morreu depois de receber a Eucaristia, sustentado pelos discípulos, provavelmente por volta de 547. Também relata sua relação espiritual com a irmã Escolástica, cuja memória litúrgica é celebrada em 10 de fevereiro. O relato da morte e muitos episódios de sua vida foram transmitidos pela tradição monástica. A Regra, por sua vez, continua sendo a fonte principal para compreender a forma de vida que propôs.",
+      "A Igreja celebra São Bento em 11 de julho e o reconhece como patrono da Europa. Sua influência atravessou a história do monaquismo ocidental: mosteiros beneditinos preservaram escolas, manuscritos, hospitalidade e trabalho agrícola, embora essa história tenha assumido formas diferentes em cada época. Bento não deixou a fórmula literal 'ora et labora' como resumo da Regra; a expressão resume posteriormente o equilíbrio entre oração e trabalho que orienta sua proposta.",
+    ],
+    sources: [
+      "Regra de São Bento; Gregório Magno, Diálogos, Livro II.",
+      "Calendário Romano Geral e tradição monástica beneditina.",
     ],
     image: 'assets/images/santos/bento.webp',
   ),
@@ -368,11 +456,15 @@ const List<Saint> saints = [
     category: 'Doutora da Igreja',
     years: '1515 – 1582',
     bio: [
-
-          'Teresa de Cepeda y Ahumada nasceu em Ávila, na Espanha, e entrou para o Carmelo aos 20 anos. Depois de anos de oração morna, uma experiência diante de uma imagem de Cristo sofredor transformou sua vida. Empreendeu a reforma da Ordem, fundando conventos de clausura austera, apesar de resistências e perseguições.',
-
-          'Escreveu obras-primas da mística, como O Castelo Interior e o Caminho de Perfeição, e fundou 17 mosteiros. Morreu em Alba de Tormes, em 1582, dizendo: "Morro filha da Igreja". Foi a primeira mulher proclamada Doutora da Igreja, em 1970. Seu lema: "Nada te perturbe, nada te espante; tudo passa, Deus não muda".',
-      "Teresa descreve a oração como relação de amizade com Aquele que sabemos que nos ama. Essa imagem se aproxima do convite de Jesus a permanecer nele como o ramo permanece na videira (Jo 15,1-11). Sua experiência ensina que a vida interior não se mede por fenômenos extraordinários, mas pelo crescimento da caridade e da humildade."
+      "Teresa de Ahumada nasceu em Ávila, na Espanha, em 1515, em uma família numerosa e cristã. Quando criança, gostava de ler vidas de santos e chegou a imaginar uma fuga para buscar o martírio. Depois da morte da mãe, encontrou nas irmãs e no pai um ambiente de afeto, mas também viveu as inquietações da adolescência. Entrou no Carmelo da Encarnação em 1535, apesar das dificuldades de saúde e das hesitações que descreveu em sua autobiografia.",
+      "Nos primeiros anos de vida religiosa, Teresa atravessou períodos de enfermidade grave e de oração irregular. Uma experiência diante de uma imagem de Cristo flagelado despertou nela uma conversão mais profunda. Passou a dedicar-se à oração mental e a descrever os estados interiores da vida espiritual com grande precisão. Seus relatos mostram que o caminho contemplativo foi acompanhado por lutas, discernimento, orientação espiritual e receio de ser enganada por experiências extraordinárias.",
+      "Em 1562 fundou em Ávila o mosteiro de São José, início da reforma do Carmelo que buscava maior recolhimento, pobreza e vida fraterna. Com o apoio de colaboradores, entre eles São João da Cruz, fundou outras comunidades de carmelitas descalças e ajudou a reforma dos frades. Enfrentou viagens difíceis, resistência de autoridades, enfermidades e conflitos internos. Apesar disso, percorreu grande parte da Espanha e fundou dezessete mosteiros femininos.",
+      "Teresa escreveu obras fundamentais da espiritualidade cristã, entre elas Livro da Vida, Caminho de Perfeição, Fundações e Castelo Interior. Sua escrita combina experiência pessoal, análise psicológica, teologia e conselhos práticos para a vida comunitária. Não apresentava a oração como fuga da realidade, mas como amizade com Cristo que deve produzir humildade, serviço e amor. Seus escritos ajudam a compreender a relação entre experiência mística e discernimento eclesial.",
+      "Morreu em Alba de Tormes em 4 de outubro de 1582, durante a implantação do calendário gregoriano, e foi canonizada em 1622. Em 1970, Paulo VI proclamou-a Doutora da Igreja, uma das primeiras mulheres a receber esse título. Sua festa é celebrada em 15 de outubro. A Igreja a apresenta como mestra de oração e reforma, cuja experiência espiritual permaneceu ligada à vida concreta das comunidades e à fidelidade à Igreja.",
+    ],
+    sources: [
+      "Teresa de Jesus, Livro da Vida; Caminho de Perfeição; Castelo Interior; Fundações.",
+      "Bento XVI, Audiência geral sobre Santa Teresa de Jesus, 2 de fevereiro de 2011.",
     ],
     image: 'assets/images/santos/teresa-avila.webp',
   ),
@@ -384,11 +476,15 @@ const List<Saint> saints = [
     category: 'Doutora da Igreja',
     years: '1873 – 1897',
     bio: [
-
-          'Teresa Martin nasceu em Alençon, na França, e entrou no Carmelo de Lisieux aos 15 anos. Não realizou grandes obras nem sofreu martírio: sua santidade foi a "pequena via" — fazer as coisas mais simples com imenso amor, como uma criança confiante nos braços do Pai.',
-
-          'Morreu de tuberculose aos 24 anos, deixando a autobiografia História de uma Alma, que correu o mundo. Prometeu passar o céu fazendo bem na terra e derramando uma "chuva de rosas". Foi canonizada em 1925 e proclamada Doutora da Igreja em 1997, a mais jovem a receber o título. É padroeira das missões, com São Francisco Xavier.',
-      "A pequena via de Teresinha encontra sua chave na confiança filial e na disposição de receber o Reino com simplicidade (Mt 18,1-4). Ela não despreza os grandes desafios: propõe vivê-los por meio de pequenos atos de amor, oferecidos com fidelidade. Sua espiritualidade recorda que a santidade é vocação de todos."
+      "Teresa Martin nasceu em Alençon, na França, em 2 de janeiro de 1873, filha de Luís e Zélia Martin. Era a caçula de uma família de nove filhos, dos quais quatro morreram ainda pequenos. Sua mãe morreu quando Teresa tinha quatro anos, e o pai mudou-se com as filhas para Lisieux. O ambiente familiar era profundamente religioso e afetuoso, mas a perda materna marcou a infância da menina, que se tornou muito sensível e encontrou apoio especial na irmã Paulina.",
+      "Teresa recebeu educação das beneditinas de Lisieux e fez a Primeira Comunhão em 1884. Desde cedo desejava entrar no Carmelo, onde duas irmãs já viviam. Como era muito jovem, precisou pedir autorização especial. Durante uma peregrinação a Roma em 1887, falou diretamente ao Papa Leão XIII sobre seu desejo de entrar na clausura. Em 9 de abril de 1888, aos quinze anos, ingressou no Carmelo de Lisieux, onde recebeu o hábito e fez os votos religiosos em 1890.",
+      "Na vida comunitária, Teresa recebeu tarefas simples e nem sempre agradáveis, como cuidar da lavanderia, da sacristia e de irmãs difíceis. Desenvolveu uma espiritualidade de confiança filial, que chamou de pequena via: aceitar a própria pobreza e amar a Deus por meio dos pequenos atos cotidianos. Isso não significava passividade, mas uma decisão consciente de fazer tudo por amor. Sua vida espiritual atravessou também períodos de aridez e dúvidas profundas sobre a fé, especialmente durante a doença final.",
+      "Por ordem das superioras, Teresa escreveu recordações da infância e de sua vida religiosa, que depois foram reunidas em História de uma Alma. O texto tornou-se conhecido em muitas línguas e influenciou profundamente a espiritualidade do século XX. Acometida de tuberculose, sofreu durante meses e morreu em 30 de setembro de 1897, aos 24 anos. Sua última fase foi marcada por uma experiência de escuridão interior, que a levou a partilhar a esperança com quem atravessa a dúvida.",
+      "Teresa foi canonizada em 1925 e proclamada Doutora da Igreja em 1997. João Paulo II destacou a força teológica de sua doutrina sobre o amor e a confiança. Pio XI a declarou padroeira das missões, embora tenha vivido toda a sua vida religiosa em clausura. Sua festa é celebrada em 1º de outubro. A Igreja recorda que sua pequena via não reduz a santidade a sentimentos suaves: ela exige perseverança, humildade e caridade concreta.",
+    ],
+    sources: [
+      "Teresa do Menino Jesus, Manuscritos autobiográficos (História de uma Alma).",
+      "João Paulo II, Divini Amoris Scientia (1997); Bento XVI, Audiência geral de 6 de abril de 2011.",
     ],
     image: 'assets/images/santos/teresinha.webp',
   ),
@@ -400,11 +496,15 @@ const List<Saint> saints = [
     category: 'Confessor',
     years: '1887 – 1968',
     bio: [
-
-          'Francesco Forgione nasceu em Pietrelcina, no sul da Itália, e tornou-se frade capuchinho com o nome de Pio. Em 1918, recebeu os estigmas — as chagas de Cristo nas mãos, nos pés e no lado —, que carregou por cinquenta anos. Viveu no convento de San Giovanni Rotondo, onde passava horas no confessionário e celebrava a Missa com profunda devoção.',
-
-          'Sofreu incompreensões e investigações, que suportou em silêncio e obediência. Fundou o hospital Casa Sollievo della Sofferenza, "Casa do Alívio do Sofrimento". Morreu em 1968 e foi canonizado em 2002, por João Paulo II, diante de uma multidão imensa.',
-      "A dedicação de Padre Pio à confissão, à Eucaristia e aos doentes expressa uma espiritualidade centrada em Cristo e no cuidado das pessoas concretas. São Paulo convida a carregar os fardos uns dos outros e a completar assim a lei de Cristo (Gl 6,2). Seu testemunho também pede discernimento e fidelidade à vida sacramental."
+      "Francesco Forgione nasceu em Pietrelcina, no sul da Itália, em 25 de maio de 1887, numa família camponesa. Desde jovem manifestou desejo de vida religiosa e entrou para os capuchinhos em 1903, tomando o nome de Pio. Fez seus estudos e foi ordenado sacerdote em 1910. Sua saúde era frágil e, por razões médicas, passou períodos fora do convento. A formação franciscana e a vida de oração marcaram o início de seu ministério.",
+      "Em 1916 foi enviado ao convento de San Giovanni Rotondo, onde permaneceria quase toda a vida. Em 20 de setembro de 1918 recebeu os estigmas, que permaneceram visíveis por cinquenta anos e foram objeto de exames e investigações eclesiásticas. A presença de multidões que buscavam a Missa e a confissão atraiu atenção internacional, mas também provocou questionamentos e períodos em que sua atividade pública foi restringida. Padre Pio aceitou as determinações da Igreja e continuou a vida de oração e obediência.",
+      "Seu ministério ficou particularmente ligado ao sacramento da Reconciliação. Passava longas horas atendendo penitentes e insistia na conversão, na frequência sacramental e na oração. Também organizou grupos de oração que se difundiram em diferentes países. Em 1956 inaugurou a Casa Sollievo della Sofferenza, hospital que pretendia oferecer assistência médica de qualidade aos doentes, especialmente aos pobres. A instituição tornou-se uma das obras mais conhecidas associadas à sua vida.",
+      "Nos últimos anos, Padre Pio continuou a celebrar a Missa, atender pessoas e orientar espiritualmente os fiéis, apesar das limitações físicas. Morreu em 23 de setembro de 1968, em San Giovanni Rotondo. O fluxo de peregrinos ao seu túmulo cresceu rapidamente. João Paulo II o beatificou em 1999 e canonizou em 16 de junho de 2002, reconhecendo a santidade de sua vida e o testemunho de serviço sacerdotal.",
+      "A Igreja celebra São Pio de Pietrelcina em 23 de setembro. Sua história deve ser contada sem sensacionalismo: os estigmas e os fenômenos associados a eles foram objeto de discernimento, mas o centro de seu testemunho foi a vida sacramental, a oração, a obediência e a caridade. Seu hospital e os grupos de oração continuam associados a esse compromisso. A devoção ao santo não substitui cuidados médicos nem dispensa o discernimento eclesial.",
+    ],
+    sources: [
+      "Biografia oficial da Santa Sé sobre Padre Pio de Pietrelcina.",
+      "Documentação da causa de canonização e homilia de canonização de João Paulo II, 16 de junho de 2002.",
     ],
     image: 'assets/images/santos/padre-pio.webp',
   ),
@@ -416,11 +516,15 @@ const List<Saint> saints = [
     category: 'Papa',
     years: '1920 – 2005',
     bio: [
-
-          'Karol Wojtyła nasceu em Wadowice, na Polônia, e perdeu a mãe, o irmão e o pai ainda jovem. Trabalhou numa pedreira durante a ocupação nazista, estudou em seminário clandestino e foi ordenado padre em 1946. Arcebispo de Cracóvia e cardeal, foi eleito Papa em 1978, o primeiro não italiano em mais de quatro séculos.',
-
-          'Seu pontificado de 26 anos atravessou a queda do comunismo, criou as Jornadas Mundiais da Juventude, escreveu a encíclica sobre a misericórdia e pediu perdão pelos erros dos filhos da Igreja. Atingido por um atentado em 1981, perdoou o agressor. Morreu em 2005, e a multidão na Praça de São Pedro gritava "Santo subito!". Foi canonizado em 2014.',
-      "O magistério de João Paulo II colocou no centro a dignidade de cada pessoa, a misericórdia e a vocação universal à santidade. O encontro de Jesus com Pedro, que lhe confia o cuidado do rebanho, ilumina o serviço pastoral (Jo 21,15-19). Sua vida também recorda que a fé deve dialogar com a história e a cultura."
+      "Karol Józef Wojtyła nasceu em Wadowice, na Polônia, em 18 de maio de 1920. Perdeu a mãe quando tinha nove anos, o irmão mais velho alguns anos depois e o pai em 1941. Foi educado em ambiente católico, gostava de literatura e teatro e estudou filosofia na Universidade Jaguelônica, em Cracóvia. Durante a ocupação nazista trabalhou em pedreira e fábrica química e participou de atividades culturais clandestinas, enquanto se preparava para o sacerdócio em um seminário secreto.",
+      "Foi ordenado sacerdote em 1946 e enviado a Roma para estudos de teologia. Ao retornar à Polônia, trabalhou com jovens, universitários e famílias, desenvolvendo um ministério marcado pela formação e pelo diálogo. Em 1958 foi nomeado bispo auxiliar de Cracóvia; em 1964 tornou-se arcebispo e em 1967 cardeal. Participou ativamente do Concílio Vaticano II, especialmente das discussões sobre a Igreja no mundo contemporâneo e a dignidade da pessoa humana.",
+      "Foi eleito Papa em 16 de outubro de 1978, adotando o nome João Paulo II. Seu pontificado durou mais de vinte e seis anos e foi marcado por numerosas viagens apostólicas, encontros com povos e religiões, formação de jovens e grande produção magisterial. Publicou encíclicas sobre Cristo Redentor, misericórdia, trabalho, vida humana, moral, fé e razão. Criou as Jornadas Mundiais da Juventude e teve papel público importante durante as transformações políticas que contribuíram para a queda dos regimes comunistas do Leste Europeu.",
+      "Em 13 de maio de 1981 foi gravemente ferido por um atentado na Praça de São Pedro. Depois de recuperar-se, encontrou-se com o agressor e declarou que o perdoava. Nos anos seguintes enfrentou a doença de Parkinson e outras limitações, mas permaneceu no ministério até os últimos dias. Morreu em 2 de abril de 2005, no Vaticano. Sua morte reuniu multidões em Roma e em vários países, e sua beatificação ocorreu em 2011.",
+      "João Paulo II foi canonizado em 27 de abril de 2014. A Igreja celebra sua memória em 22 de outubro, data de início de seu pontificado. Seu legado inclui a defesa da dignidade humana, a teologia do corpo, a promoção da misericórdia e o chamado universal à santidade. Uma biografia equilibrada também reconhece debates e críticas sobre decisões de governo e respostas institucionais de seu pontificado. Sua vida pode ser estudada por seus documentos, viagens, atos pastorais e pelo contexto histórico do século XX.",
+    ],
+    sources: [
+      "Santa Sé, Perfil biográfico de João Paulo II (1920–2005).",
+      "Documentos do Concílio Vaticano II e magistério pontifício de João Paulo II.",
     ],
     image: 'assets/images/santos/joao-paulo-ii.webp',
   ),
@@ -432,11 +536,15 @@ const List<Saint> saints = [
     category: 'Religiosa',
     years: '1914 – 1992',
     bio: [
-
-          'Maria Rita de Sousa Brito nasceu em Salvador, na Bahia, e desde jovem dedicava-se aos pobres. Entrou para as Irmãs Imaculadas Conceição da Mãe de Deus como Irmã Dulce e começou a acolher doentes e moradores de rua — primeiro no galinheiro do convento, depois em prédios ocupados.',
-
-          'Fundou as Obras Sociais Irmã Dulce, hoje um dos maiores complexos de saúde filantrópicos do Brasil, que atende milhares de pessoas gratuitamente. Conhecida como o "Anjo Bom da Bahia", foi beatificada em 2011 e canonizada pelo Papa Francisco em 2019 — a primeira santa nascida no Brasil. Sua festa é 13 de agosto.',
-      "A caridade de Dulce torna visível o chamado de Jesus a reconhecê-lo nos famintos, doentes, estrangeiros e desamparados (Mt 25,31-46). Seu testemunho mostra que a compaixão pode transformar-se em instituições e cuidado duradouro, sem perder a proximidade com cada pessoa atendida."
+      "Maria Rita de Sousa Brito Lopes Pontes nasceu em Salvador, na Bahia, em 26 de maio de 1914. Cresceu em uma família católica e, ainda adolescente, demonstrou interesse em visitar pobres e doentes. Estudou enfermagem e trabalhou em atividades educativas. Em 1933 ingressou na Congregação das Irmãs Missionárias da Imaculada Conceição da Mãe de Deus, recebendo o nome religioso de Irmã Dulce. Sua espiritualidade franciscana e mariana sustentou uma vida marcada pela assistência direta aos mais necessitados.",
+      "Em Salvador, Irmã Dulce começou a acolher doentes e pessoas sem moradia em espaços improvisados, enfrentando resistência e falta de recursos. Em 1949 ocupou com doentes um galinheiro ao lado do convento, depois de buscar autorização de sua superiora. Essa iniciativa foi um passo importante na formação de uma obra de assistência que cresceria gradualmente. A religiosa buscava leitos, alimentação, remédios e apoio para pessoas que não encontravam atendimento adequado.",
+      "Seu trabalho deu origem às Obras Sociais Irmã Dulce, organização que reuniu hospital, ambulatório, centro educacional, abrigo e diferentes serviços de assistência. Irmã Dulce procurava doações, mobilizava voluntários e desenvolvia parcerias para manter o atendimento gratuito ou acessível. Sua atuação tornou-se conhecida no Brasil, mas não foi resultado de um gesto isolado: envolveu organização, persistência, negociação institucional e uma rede de colaboradores.",
+      "Nos últimos anos, enfrentou problemas respiratórios e de saúde, mas continuou acompanhando a obra dentro de suas possibilidades. Morreu em Salvador em 13 de março de 1992. Sua causa de beatificação destacou a vida de caridade e o testemunho cristão junto aos pobres. Foi beatificada em 2011 e canonizada pelo Papa Francisco em 13 de outubro de 2019, tornando-se a primeira santa nascida no Brasil a ser canonizada.",
+      "A Igreja a celebra como Santa Dulce dos Pobres em 13 de agosto. Sua história é recordada como exemplo de caridade organizada, que não se limita a sentimentos de compaixão, mas se transforma em estruturas concretas de cuidado. Sua obra continua ativa na Bahia. A memória de Irmã Dulce convida a reconhecer a dignidade dos doentes, dos sem-teto e dos pobres como parte essencial da missão da Igreja.",
+    ],
+    sources: [
+      "Santa Sé, documentação da canonização de Santa Dulce dos Pobres (2019).",
+      "Obras Sociais Irmã Dulce, cronologia institucional.",
     ],
     image: 'assets/images/santos/dulce.webp',
   ),
@@ -448,11 +556,15 @@ const List<Saint> saints = [
     category: 'Missionário',
     years: '1534 – 1597',
     bio: [
-
-          'José de Anchieta nasceu nas Ilhas Canárias e, aos 19 anos, veio para o Brasil como jesuíta, na segunda expedição da Companhia de Jesus. Viveu entre os índios, aprendeu o tupi e escreveu a primeira gramática dessa língua, além de catecismos, peças de teatro e poesias.',
-
-          'Em 1554, participou da fundação da aldeia de São Paulo de Piratininga, origem da cidade de São Paulo. Foi o "Apóstolo do Brasil": catequizou, defendeu os índios, fundou aldeias e colégios, e compôs em tupi o poema à Virgem Maria. Morreu em 1597, no Espírito Santo, e foi canonizado em 2014.',
-      "A missão de Anchieta recorda que anunciar o Evangelho exige aprender a língua, a cultura e a realidade das pessoas às quais se dirige. A missão cristã é envio para testemunhar Cristo e formar discípulos entre todos os povos (Mt 28,16-20). Seu legado deve ser lido com atenção ao trabalho missionário e ao contexto histórico em que ocorreu."
+      "José de Anchieta nasceu em 19 de março de 1534, em San Cristóbal de La Laguna, nas Ilhas Canárias, então parte da monarquia hispânica. Era filho de família cristã e recebeu formação humanística. Em 1551 entrou para a Companhia de Jesus, em Coimbra, e estudou humanidades. Sua saúde era frágil, mas isso não impediu que fosse enviado em missão ao Brasil em 1553, na expedição que acompanhou o segundo governador-geral, Duarte da Costa.",
+      "Na América portuguesa, Anchieta trabalhou em colégios e missões jesuíticas, aprendeu a língua tupi e produziu textos de gramática, catequese, poesia e teatro. Em 1554 participou da fundação do colégio de São Paulo de Piratininga, origem da cidade de São Paulo, ao lado de Manuel da Nóbrega e outros jesuítas. A atividade missionária incluía ensino, assistência, pregação e mediação em conflitos entre colonizadores e populações indígenas.",
+      "Em 1563 acompanhou Nóbrega em negociações com os tamoios e permaneceu algum tempo em Iperoig, enquanto se buscava um acordo de paz. Durante esse período compôs parte do poema latino dedicado à Virgem Maria, segundo a tradição biográfica. Mais tarde foi ordenado sacerdote, exerceu funções de superior e provincial e atuou em diferentes regiões do litoral brasileiro. Seus escritos mostram domínio linguístico e esforço de adaptação da catequese às línguas locais.",
+      "Anchieta morreu em 9 de junho de 1597, em Reritiba, atual cidade de Anchieta, no Espírito Santo. Sua memória missionária cresceu ao longo dos séculos e foi beatificado por João Paulo II em 1980 e canonizado pelo Papa Francisco em 2014. Sua atuação deve ser lida no contexto da colonização portuguesa: a missão católica esteve ligada a instituições coloniais, e a catequese podia também participar de processos de transformação cultural e de deslocamento das sociedades indígenas.",
+      "A Igreja celebra São José de Anchieta em 9 de junho e recorda sua capacidade de comunicação, estudo das línguas e dedicação pastoral. Uma biografia historicamente responsável não o transforma em personagem sem ambiguidades nem ignora o sofrimento das populações originárias durante a colonização. Seu trabalho linguístico e missionário é parte da história do Brasil, e sua memória suscita reflexão sobre evangelização, respeito aos povos e responsabilidade cristã diante da dignidade humana.",
+    ],
+    sources: [
+      "Cartas e escritos de José de Anchieta; documentação histórica da Companhia de Jesus no Brasil.",
+      "Santa Sé, documentação da canonização de José de Anchieta (2014).",
     ],
     image: 'assets/images/santos/anchieta.webp',
   ),
@@ -464,11 +576,15 @@ const List<Saint> saints = [
     category: 'Fundadora',
     years: '1865 – 1942',
     bio: [
-
-          'Amábile Lucia Visintainer nasceu na Itália e emigrou com a família para Santa Catarina, no Brasil. Aos 25 anos, com uma amiga, começou a cuidar de uma mulher doente e abandonada; assim nasceu, em 1890, a Congregação das Irmãzinhas da Imaculada Conceição, a primeira fundada no Brasil.',
-
-          'Madre Paulina dedicou a vida aos pobres, aos doentes e às crianças, abrindo escolas e hospitais pelo país. Morreu em 1942 e foi canonizada em 2002, por João Paulo II — a primeira santa canonizada que viveu no Brasil. Seu santuário fica em Nova Trento (SC).',
-      "O serviço de Paulina aos doentes, pobres e crianças concretiza a forma de amor ensinada por Jesus: não um sentimento abstrato, mas cuidado oferecido a quem precisa. A comunidade cristã é chamada a carregar as fraquezas uns dos outros e a fazer o bem de modo perseverante (Gl 6,2.9-10)."
+      "Amábile Lúcia Visintainer nasceu em 16 de dezembro de 1865 em Vigolo Vattaro, no então Império Austríaco, hoje região italiana do Trentino. Em 1875 emigrou com a família para o Brasil e estabeleceu-se em Santa Catarina. Desde jovem participou da vida religiosa da comunidade e ajudou na catequese e no cuidado de pessoas doentes. Sua experiência como imigrante e a vida simples da colônia marcaram o início de sua vocação de serviço.",
+      "Em 1890, com a amiga Virgínia Nicolodi, passou a cuidar de uma mulher gravemente enferma e abandonada em um pequeno abrigo em Vígolo, na região de Nova Trento. A iniciativa cresceu e atraiu outras mulheres interessadas na mesma forma de vida. Com o reconhecimento eclesiástico, nasceu uma congregação dedicada à educação, saúde e assistência aos pobres: as Irmãzinhas da Imaculada Conceição. Amábile passou a ser conhecida como Madre Paulina.",
+      "A congregação se expandiu para diferentes localidades e assumiu escolas, hospitais e obras sociais. Em 1903, Paulina foi afastada do governo da congregação e enviada a trabalhar em Bragança Paulista. Aceitou a decisão com espírito de obediência, permanecendo dedicada às tarefas que lhe foram confiadas. Em 1918 foi chamada novamente à casa-mãe, onde passou a ser reconhecida como cofundadora e testemunha da origem da obra.",
+      "Paulina viveu os últimos anos em São Paulo, em ambiente de oração e vida comunitária, enfrentando problemas de saúde, inclusive diabetes e complicações que levaram à amputação de um braço. Morreu em 9 de julho de 1942. A congregação continuou a desenvolver sua missão no Brasil e em outros países. João Paulo II a beatificou em 1991 e canonizou em 19 de maio de 2002, durante a celebração do Jubileu.",
+      "A Igreja celebra Santa Paulina em 9 de julho. Sua trajetória é marcada pela atenção a uma pessoa doente, pela capacidade de transformar um serviço local em uma congregação e pela aceitação de um período de afastamento sem abandonar a vocação. Sua santidade é recordada na prática do cuidado, da educação e da assistência aos vulneráveis. A canonização reconheceu sua vida de fé e caridade, sem transformar cada episódio de sua trajetória em modelo simplificado.",
+    ],
+    sources: [
+      "Santa Sé, biografia de Paulina do Coração Agonizante de Jesus (canonização de 2002).",
+      "Congregação das Irmãzinhas da Imaculada Conceição, história da fundação.",
     ],
     image: 'assets/images/santos/paulina.webp',
   ),
@@ -480,11 +596,15 @@ const List<Saint> saints = [
     category: 'Religioso',
     years: '1739 – 1822',
     bio: [
-
-          'Antônio de Sant\'Anna Galvão nasceu em Guaratinguetá (SP), filho de família rica, e tornou-se franciscano. Foi o construtor do Mosteiro da Luz, em São Paulo, onde viveu com as irmãs concepcionistas que ajudou a fundar.',
-
-          'Ficou conhecido pelas "pílulas de Frei Galvão": pedacinhos de papel com uma oração à Virgem Maria, enrolados, que ele entregava aos doentes e que, segundo a devoção popular, operavam curas. Morreu em 1822 e foi canonizado em 2007, por Bento XVI — o primeiro santo nascido no Brasil.',
-      "A vida de Frei Galvão associa serviço pastoral, vida franciscana e devoção mariana. A verdadeira veneração de Maria conduz ao seguimento de Cristo e à escuta de sua palavra, como nas bodas de Caná (Jo 2,1-11). A devoção popular ligada às pílulas deve ser compreendida no contexto da fé e da confiança na intercessão, sem substituir cuidados médicos."
+      "Antônio de Sant'Anna Galvão nasceu em Guaratinguetá, na Capitania de São Paulo, em 1739, em uma família de posição social e econômica favorável. Recebeu formação religiosa e estudou em colégio jesuíta na Bahia antes de ingressar na Ordem dos Frades Menores, em 1760. Foi ordenado sacerdote em 1762 e passou a exercer atividades pastorais, de pregação, confissão e acompanhamento espiritual em São Paulo e regiões próximas.",
+      "Frei Galvão viveu em um período de fortes mudanças políticas e religiosas no Brasil colonial. Atuou como pregador e confessor, foi membro de associações religiosas e tornou-se conhecido por sua dedicação ao sacramento da Reconciliação. Também acompanhou mulheres que desejavam viver vida consagrada. Sua atuação envolveu direção espiritual, apoio a obras de caridade e participação na vida da cidade de São Paulo.",
+      "Em 1774 colaborou para a fundação do Recolhimento de Nossa Senhora da Conceição da Divina Providência, conhecido como Mosteiro da Luz, em São Paulo. A comunidade enfrentou dificuldades para obter reconhecimento e recursos, mas cresceu e se tornou uma obra duradoura. Frei Galvão acompanhou a construção do mosteiro e a formação das religiosas, mantendo uma relação próxima com a comunidade ao longo de décadas.",
+      "Frei Galvão morreu em São Paulo em 23 de dezembro de 1822. Foi beatificado por João Paulo II em 1998 e canonizado por Bento XVI em 11 de maio de 2007, durante visita do Papa ao Brasil. A devoção popular também associa seu nome às chamadas pílulas de Frei Galvão, pequenos papéis com uma oração mariana. Essa prática pertence à tradição devocional e não deve ser apresentada como tratamento médico nem substituir cuidados de saúde.",
+      "A Igreja celebra São Frei Galvão em 25 de outubro. Sua trajetória reúne serviço pastoral, vida franciscana, direção espiritual e apoio à vida religiosa feminina no Brasil. O Mosteiro da Luz permanece como testemunho material de sua atuação. Sua memória convida a compreender a santidade como fidelidade cotidiana, cuidado espiritual e construção de espaços comunitários de oração e serviço.",
+    ],
+    sources: [
+      "Santa Sé, biografia de Frei Antônio de Sant'Anna Galvão e documentação de canonização (2007).",
+      "Mosteiro da Luz, memória histórica da comunidade.",
     ],
     image: 'assets/images/santos/frei-galvao.webp',
   ),
@@ -496,11 +616,15 @@ const List<Saint> saints = [
     category: 'Mãe',
     years: '331 – 387',
     bio: [
-
-          'Mônica nasceu em Tagaste, no norte da África, casou-se com Patrício, homem de temperamento difícil, e foi mãe de Agostinho. Durante anos, rezou e chorou pela conversão do filho, que vivia longe da fé. Um bispo lhe disse as palavras que a confortaram: "É impossível que se perca o filho de tantas lágrimas".',
-
-          'Em 386, Agostinho converteu-se e foi batizado; no ano seguinte, Mônica morreu em Óstia, a caminho da África, dizendo ao filho que nada mais a prendia a este mundo. Agostinho contou sua vida nas Confissões e a chamou de santa. É padroeira das mães que rezam pelos filhos.',
-      "A perseverança de Mônica na oração por Agostinho é uma imagem da esperança que não abandona as pessoas. A parábola da viúva persistente ensina a rezar sem desanimar (Lc 18,1-8). Seu testemunho não promete resultados imediatos: recorda que o amor acompanha, intercede e confia a Deus o caminho de cada filho."
+      "Mônica nasceu por volta de 331 em Tagaste, no norte da África romana, em uma família cristã. Casou-se com Patrício, que não era cristão e tinha temperamento difícil, e tornou-se mãe de Agostinho, Navigius e de uma filha cujo nome não é preservado por Agostinho. As Confissões descrevem sua vida familiar e sua paciência, mas também mostram que ela não era uma figura passiva: buscava orientação espiritual, aconselhava os filhos e mantinha firme a prática da oração.",
+      "Agostinho afastou-se da fé cristã durante a juventude e passou por diferentes correntes filosóficas e religiosas. Mônica sofreu com suas escolhas e rezou durante anos por sua conversão. Quando ele partiu para Roma e depois para Milão, ela o acompanhou. Em Milão conheceu o bispo Ambrósio e encontrou apoio pastoral para compreender a situação do filho. O testemunho de Mônica é narrado principalmente pelo próprio Agostinho, que reconhece nela uma presença decisiva em sua formação.",
+      "Em 386 Agostinho passou por uma conversão profunda e decidiu preparar-se para o batismo. Mônica acompanhou essa mudança com alegria e esperança. Na Vigília Pascal de 387, Agostinho foi batizado por Ambrósio. Pouco depois, mãe e filho conversaram em Óstia sobre a vida eterna e a contemplação de Deus, episódio conhecido como êxtase de Óstia, descrito no livro IX das Confissões.",
+      "Mônica adoeceu durante a preparação para a viagem de retorno à África e morreu em Óstia, em 387, aos cerca de 56 anos. Agostinho recorda suas últimas palavras, nas quais ela declara que já não tinha motivo para permanecer neste mundo depois de ver o filho cristão. Foi sepultada em Óstia, e sua memória foi venerada progressivamente em diferentes comunidades. Os detalhes da infância e juventude de Mônica são menos conhecidos do que o período narrado por Agostinho.",
+      "A Igreja celebra Santa Mônica em 27 de agosto, na véspera da memória de Santo Agostinho. Ela é invocada de modo especial por mães e famílias que rezam pela conversão dos filhos. Seu testemunho não promete que toda oração produzirá resultados imediatos ou iguais; mostra perseverança, diálogo, confiança e acompanhamento. A fonte mais importante para sua vida são as Confissões de Agostinho, que devem ser lidas como memória espiritual de um filho agradecido.",
+    ],
+    sources: [
+      "Agostinho, Confissões, Livros V–IX.",
+      "Martirológio Romano; tradição litúrgica da Igreja.",
     ],
     image: 'assets/images/santos/monica.webp',
   ),
@@ -512,11 +636,15 @@ const List<Saint> saints = [
     category: 'Fundador',
     years: '1491 – 1556',
     bio: [
-
-          'Inácio de Loyola, fidalgo basco e soldado, foi ferido por uma bala de canhão no cerco de Pamplona, em 1521. Durante a longa convalescença, sem romances de cavalaria para ler, leu a vida de Cristo e dos santos — e percebeu que os pensamentos de Deus lhe deixavam uma alegria duradoura, diferente das vaidades do mundo.',
-
-          'Converteu-se, peregrinou a Jerusalém e, em Paris, reuniu os primeiros companheiros com quem fundou a Companhia de Jesus, em 1540. Escreveu os Exercícios Espirituais, um método de oração que formou gerações. Os jesuítas se espalharam pelo mundo, fundando escolas e missões — inclusive no Brasil, com Anchieta e Nóbrega.',
-      "A experiência de Inácio deu origem a um método de oração e discernimento que procura reconhecer os movimentos interiores e escolher aquilo que conduz a Deus. São Paulo convida a renovar a mente para discernir a vontade divina (Rm 12,1-2). Seus Exercícios Espirituais ajudam a unir oração, liberdade interior e decisão apostólica."
+      "Inácio nasceu em 1491 no castelo de Loyola, no País Basco, em uma família nobre. Seu nome de batismo era Íñigo. Na juventude viveu em ambientes cortesãos e serviu como soldado. Em 1521, durante a defesa de Pamplona contra as tropas francesas, foi ferido por uma bala de canhão e precisou retornar ao castelo da família para longa recuperação. A convalescença interrompeu os projetos militares e abriu espaço para uma mudança de vida.",
+      "Durante a recuperação, leu livros sobre a vida de Cristo e dos santos, pois não havia romances de cavalaria disponíveis. Percebeu que os pensamentos ligados à vaidade o deixavam vazio, enquanto aqueles que o conduziam a Deus produziam alegria duradoura. Depois de deixar Loyola, peregrinou a Montserrat e passou um período em Manresa, onde viveu penitência, oração e discernimento. Ali começou a desenvolver experiências que mais tarde seriam organizadas nos Exercícios Espirituais.",
+      "Em 1523 foi a Jerusalém, desejando permanecer nos lugares da vida de Jesus, mas recebeu ordem de retornar. Decidiu então estudar para servir melhor à missão: frequentou escolas na Espanha e, depois, a Universidade de Paris. Em Paris reuniu companheiros que desejavam dedicar-se à pobreza, à missão e à obediência à Igreja. Em 1534 fizeram votos em Montmartre, comprometendo-se a peregrinar à Terra Santa ou colocar-se à disposição do Papa.",
+      "Em 1540 Paulo III aprovou a Companhia de Jesus. Inácio foi escolhido como primeiro superior geral e organizou a formação, a missão educativa, a pregação e o envio de jesuítas a diferentes regiões da Europa, Ásia e América. A Companhia desenvolveu colégios, universidades, missões e obras de direção espiritual. Inácio escreveu as Constituições e acompanhou de Roma a expansão da Ordem, mantendo correspondência extensa com missionários e superiores.",
+      "Inácio morreu em Roma em 31 de julho de 1556. Foi canonizado em 1622 por Gregório XV. Sua festa litúrgica é celebrada em 31 de julho. Os Exercícios Espirituais tornaram-se uma das grandes escolas de oração e discernimento da Igreja, ajudando pessoas a ordenar a vida segundo o Evangelho e buscar a vontade de Deus. Sua trajetória mostra como uma carreira militar foi transformada em serviço apostólico, educação e missão universal.",
+    ],
+    sources: [
+      "Inácio de Loyola, Autobiografia; Exercícios Espirituais; Constituições da Companhia de Jesus.",
+      "Bento XVI, catequeses sobre Santo Inácio e a tradição dos Exercícios Espirituais.",
     ],
     image: 'assets/images/santos/inacio.webp',
   ),

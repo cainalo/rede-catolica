@@ -11,11 +11,13 @@ class FloatingHeader extends StatelessWidget {
     this.leading,
     this.trailing,
     this.visible = true,
+    this.showWordmark = true,
   });
 
   final Widget? leading;
   final Widget? trailing;
   final bool visible;
+  final bool showWordmark;
 
   static const double height = 60;
   static const double topPadding = 112;
@@ -46,37 +48,38 @@ class FloatingHeader extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                padding: EdgeInsets.symmetric(
-                  horizontal: visible ? 17 : 19,
-                  vertical: visible ? 10 : 9,
-                ),
-                decoration: BoxDecoration(
-                  color: AppTheme.card.withValues(
-                    alpha: visible ? 0.96 : 0.90,
+              if (showWordmark)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: visible ? 17 : 19,
+                    vertical: visible ? 10 : 9,
                   ),
-                  borderRadius: BorderRadius.circular(40),
-                  border: Border.all(
-                    color: AppTheme.gold.withValues(alpha: 0.30),
-                    width: 0.8,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppTheme.wine.withValues(alpha: 0.10),
-                      blurRadius: 18,
-                      offset: const Offset(0, 5),
+                  decoration: BoxDecoration(
+                    color: AppTheme.card.withValues(
+                      alpha: visible ? 0.96 : 0.90,
                     ),
-                  ],
+                    borderRadius: BorderRadius.circular(40),
+                    border: Border.all(
+                      color: AppTheme.gold.withValues(alpha: 0.30),
+                      width: 0.8,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppTheme.wine.withValues(alpha: 0.10),
+                        blurRadius: 18,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  child: const RedeCatolicaWordmark(
+                    fontSize: 18,
+                    color: AppTheme.wine,
+                    accent: AppTheme.goldDeep,
+                    showRule: false,
+                  ),
                 ),
-                child: const RedeCatolicaWordmark(
-                  fontSize: 18,
-                  color: AppTheme.wine,
-                  accent: AppTheme.goldDeep,
-                  showRule: false,
-                ),
-              ),
               if (leading != null)
                 Positioned(left: 0, top: 10, child: _action(leading!, visible)),
               if (trailing != null)

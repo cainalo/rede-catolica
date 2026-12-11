@@ -27,6 +27,8 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Test USFM section and paragraph parsing
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Generate complete offline Catholic Bible
         run: python3 scripts/generate_bible_text.py
       - name: Install dependencies

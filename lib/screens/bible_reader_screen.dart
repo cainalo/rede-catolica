@@ -483,7 +483,22 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   textAlign: TextAlign.center,
                 )
               else
-                for (final verse in displayedVerses)
+                for (final verse in displayedVerses) ...[
+                  if (verse.sectionTitle != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16, bottom: 8),
+                      child: Text(
+                        verse.sectionTitle!,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: mutedColor,
+                          fontFamily: 'Georgia',
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          height: 1.35,
+                        ),
+                      ),
+                    ),
                   Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 760),
@@ -503,6 +518,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                       ),
                     ),
                   ),
+                ],
               const SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

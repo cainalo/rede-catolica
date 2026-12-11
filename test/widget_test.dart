@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/app.dart';
 import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/data/prayer_content.dart';
+import 'package:rede_catolica/screens/prayer_screen.dart';
+import 'package:rede_catolica/theme/app_theme.dart';
 import 'package:rede_catolica/widgets/floating_header.dart';
 import 'package:rede_catolica/widgets/floating_nav.dart';
 import 'package:rede_catolica/widgets/logo.dart';
@@ -112,6 +114,55 @@ void main() {
     expect(find.text('TERÇO'), findsOneWidget);
     expect(find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'), findsOneWidget);
     expect(find.text('INTENÇÕES DE ORAÇÃO'), findsOneWidget);
+  });
+
+  testWidgets('Explorar todas as orações abre a página clara de oração', (tester) async {
+    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final store = await _testStore();
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
+    await tester.pumpAndSettle();
+
+    final link = find.text('Explorar todas as orações');
+    await tester.ensureVisible(link);
+    await tester.tap(link);
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'), findsOneWidget);
+    final prayer = find.byType(PrayerScreen);
+    expect(prayer, findsOneWidget);
+    expect(tester.widget<PrayerScreen>(prayer).standalone, isTrue);
+    final routeScaffold = find.descendant(
+      of: prayer,
+      matching: find.byType(Scaffold),
+    );
+    expect(routeScaffold, findsOneWidget);
+    expect(
+      tester.widget<Scaffold>(routeScaffold).backgroundColor,
+      AppTheme.paper,
+    );
+  });
+
+  testWidgets('Evangelho ao acaso abre a Lectio Divina guiada', (tester) async {
+    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final store = await _testStore();
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
+    await tester.pumpAndSettle();
+
+    final button = find.text('Evangelho ao acaso');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('LEITURA ORANTE DA PALAVRA'), findsOneWidget);
+    expect(find.text('ETAPA 1 DE 4'), findsOneWidget);
+    expect(find.text('O que o texto diz?'), findsOneWidget);
+    expect(find.text('Abrir este trecho na Bíblia'), findsOneWidget);
   });
 
   testWidgets('abre o terço a partir da aba de Oração', (tester) async {

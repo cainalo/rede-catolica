@@ -11,7 +11,7 @@ Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, es
 - **Evangelhos** — comentários locais para perícopes selecionadas, apresentados somente quando o usuário seleciona um trecho e solicita a análise. Algumas notas patrísticas indicam autor, obra e passagem; as sínteses próprias são identificadas como comentários, nunca como citações literais.
 - **Estudo e documentos** — módulos catequéticos locais. A biblioteca de documentos está temporariamente vazia: resumos e excertos foram retirados e só voltarão quando houver o texto integral e a permissão de reprodução correspondente.
 - **Oração** — orações bíblicas e fórmulas tradicionais da Igreja, Angelus dividido em etapas, terço guiado com mistérios automáticos conforme o dia da semana, exame de consciência e intenções pessoais. Os atalhos para Laudes, Vésperas, Completas e novena foram retirados enquanto não houver textos integrais revisados.
-- **Santos** — catálogo local de 32 santos, com biografias ampliadas, retratos sem recorte e referências bíblicas que abrem a passagem correspondente.
+- **Santos** — catálogo local de 32 santos, com biografias cronológicas ampliadas, referências de origem ao fim de cada biografia, retratos sem recorte e referências bíblicas que abrem a passagem correspondente.
 - **Busca global e perfil** — pesquisa no conteúdo local, progresso, estatísticas e favoritos.
 
 ## Identidade visual

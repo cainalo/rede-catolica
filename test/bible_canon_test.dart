@@ -93,6 +93,22 @@ void main() {
       }
     });
 
+    test('preserva títulos de seção e inícios de parágrafo da fonte USFM', () {
+      final gospelChapters = bibleChapters
+          .where((chapter) => const {'mat', 'mrk', 'luk', 'jhn'}
+              .contains(chapter.bookId));
+      expect(
+        gospelChapters.expand((chapter) => chapter.verses)
+            .any((verse) => verse.sectionTitle != null),
+        isTrue,
+      );
+      expect(
+        gospelChapters.expand((chapter) => chapter.verses)
+            .any((verse) => verse.paragraphStart),
+        isTrue,
+      );
+    });
+
     test('preserva referências representativas dos dois testamentos', () {
       for (final key in [
         'gen:1', 'psa:23', 'psa:91', 'mat:5', 'jhn:3', 'rom:8',

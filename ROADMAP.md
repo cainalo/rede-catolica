@@ -29,6 +29,15 @@
 - [x] Retirar atalhos para Liturgia das Horas e documentos quando o conteúdo integral ou a licença de reprodução não estão confirmados.
 - [ ] Completar e validar o Lecionário diário para todos os dias do ano e obter autorização para as traduções que serão incorporadas.
 
+## v1.4.2 — navegação de oração, biografias e leitura orante (em implementação)
+
+- [x] Corrigir a abertura independente da página de Orações, com fundo, cabeçalho e retorno próprios.
+- [x] Retirar a wordmark da área superior dos retratos de santos, mantendo voltar e favorito.
+- [x] Ampliar as 32 biografias em cinco blocos cronológicos, com referências bíblicas e fontes históricas/institucionais indicadas.
+- [x] Estruturar o sorteio bíblico como ponto de entrada para a Lectio Divina.
+- [x] Preservar metadados de títulos de seção e parágrafos do USFM para escolher a unidade de leitura.
+- [ ] Executar testes de parser, interface, análise estática e build Android com assinatura persistente.
+
 ## Próximas etapas de conteúdo
 
 1. **Comentários dos Evangelhos** — ampliar sistematicamente a cobertura, aproximando-a de uma organização versículo por versículo. Cada nota deve indicar claramente os versículos comentados e referências seguras ao Catecismo, Padres, Doutores, Concílios e Papas. Não atribuir paráfrases como citações literais.

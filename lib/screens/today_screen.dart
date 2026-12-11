@@ -3,8 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../data/bible_canon.dart';
-import '../data/bible_text.dart';
 import '../data/liturgical_calendar.dart';
+import '../data/reading_passage_picker.dart';
 import '../data/store.dart';
 import '../data/saints_content.dart';
 import '../data/study_content.dart';
@@ -15,6 +15,7 @@ import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'bible_reader_screen.dart';
 import 'lesson_reader_screen.dart';
+import 'lectio_divina_screen.dart';
 import 'prayer_reader_screen.dart';
 import 'prayer_screen.dart';
 import 'saint_detail_screen.dart';
@@ -23,10 +24,9 @@ import 'saint_detail_screen.dart';
 ///
 /// O aplicativo gira em torno do calendário litúrgico: aqui aparecem
 /// a data, o tempo litúrgico, a festa ou memória do dia, a cor
-/// litúrgica, as leituras da missa (quando conhecidas), o jejum ou a
-/// abstinência do dia, a hora de oração do momento e o que continuar
-/// ("continuar de onde parei"). Abaixo, o calendário navegável de 2026
-/// marca os dias de festa com a cor litúrgica.
+/// litúrgica, o jejum ou abstinência quando previstos, o santo do dia,
+/// propostas de leitura orante e o que continuar de onde parei. Abaixo,
+/// o calendário navegável de 2026 marca os dias de festa com a cor litúrgica.
 class TodayScreen extends StatefulWidget {
   const TodayScreen({super.key, required this.store});
 
@@ -71,30 +71,22 @@ class _TodayScreenState extends State<TodayScreen> {
   void _openPrayerArea() {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => PrayerScreen(store: widget.store),
+        builder: (_) => PrayerScreen(store: widget.store, standalone: true),
       ),
     );
   }
 
   void _openRandomReading({required bool gospelOnly}) {
-    const gospelIds = {'mat', 'mrk', 'luk', 'jhn'};
-    final choices = <({BibleChapter chapter, BibleVerse verse})>[
-      for (final chapter in bibleChapters)
-        if (!gospelOnly || gospelIds.contains(chapter.bookId))
-          for (final verse in chapter.verses)
-            (chapter: chapter, verse: verse),
-    ];
-    if (choices.isEmpty) return;
-    final chosen = choices[Random().nextInt(choices.length)];
-    final book = _bookById(chosen.chapter.bookId);
-    if (book == null) return;
+    final passage = pickRandomBiblePassage(
+      gospelOnly: gospelOnly,
+      random: Random(),
+    );
+    if (passage == null) return;
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => BibleReaderScreen(
+        builder: (_) => LectioDivinaScreen(
           store: widget.store,
-          book: book,
-          chapter: chosen.chapter.chapter,
-          startVerse: chosen.verse.number,
+          passage: passage,
         ),
       ),
     );
@@ -404,7 +396,7 @@ class _TodayScreenState extends State<TodayScreen> {
                           ),
                           SizedBox(height: 4),
                           Text(
-                            'Abra uma passagem da Bíblia sem sair do aplicativo.',
+                            'Um versículo é sorteado como ponto de entrada; o aplicativo abre a seção bíblica para a leitura orante.',
                             style: TextStyle(
                               color: Color(0xFFE0E9E0),
                               fontSize: 12,

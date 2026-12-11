@@ -52,6 +52,8 @@ SOURCE_TO_BOOK_ID = OrderedDict([
 CHAPTER_RE = re.compile(r"^\\c\s+(\d+)\s*$", re.MULTILINE)
 VERSE_RE = re.compile(r"^\\v\s+(\d+)(?:-(\d+))?\s+", re.MULTILINE)
 NOTE_RE = re.compile(r"\\(?:f|x)\s[\s\S]*?\\(?:f|x)\*")
+SECTION_RE = re.compile(r"(?m)^[ \t]*\\(?:s[1-4]?|ms[1-4]?|mr|sr)\s+([^\r\n]+)")
+PARAGRAPH_RE = re.compile(r"(?m)^[ \t]*\\(?:p|m|pi[1-4]?|mi|q[1-4]?|qr|qc|qm[1-4]?|li[1-4]?|b|nb)\b")
 
 
 def strip_usfm(value: str) -> str:
@@ -65,32 +67,83 @@ def strip_usfm(value: str) -> str:
     return unicodedata.normalize("NFC", value)
 
 
-def parse_usfm(source: str) -> dict[int, list[tuple[int, int, str]]]:
+def parse_usfm(source: str) -> dict[int, list[tuple[int, int, str, str | None, bool]]]:
+    """Keep source section headings and paragraph boundaries beside each verse.
+
+    A heading or paragraph marker between two verse markers applies to the
+    following verse. It is metadata and must not be appended to the preceding
+    verse's text.
+    """
     source = source.removeprefix("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
     chapter_markers = list(CHAPTER_RE.finditer(source))
-    parsed: dict[int, list[tuple[int, int, str]]] = {}
+    parsed: dict[int, list[tuple[int, int, str, str | None, bool]]] = {}
+
+    def metadata_before(value: str) -> tuple[str | None, bool]:
+        headings = [
+            strip_usfm(match.group(1))
+            for match in SECTION_RE.finditer(value)
+        ]
+        heading = next((item for item in reversed(headings) if item), None)
+        paragraph_start = PARAGRAPH_RE.search(value) is not None
+        return heading, paragraph_start
+
     for index, marker in enumerate(chapter_markers):
         chapter = int(marker.group(1))
         start = marker.end()
-        end = chapter_markers[index + 1].start() if index + 1 < len(chapter_markers) else len(source)
+        end = (
+            chapter_markers[index + 1].start()
+            if index + 1 < len(chapter_markers)
+            else len(source)
+        )
         body = source[start:end]
         verse_markers = list(VERSE_RE.finditer(body))
-        verses: list[tuple[int, int, str]] = []
+        verses: list[tuple[int, int, str, str | None, bool]] = []
+        if not verse_markers:
+            continue
+
+        pending_heading, pending_paragraph = metadata_before(
+            body[:verse_markers[0].start()]
+        )
+
         for verse_index, verse_marker in enumerate(verse_markers):
             text_start = verse_marker.end()
-            text_end = verse_markers[verse_index + 1].start() if verse_index + 1 < len(verse_markers) else len(body)
-            text = strip_usfm(body[text_start:text_end])
+            text_end = (
+                verse_markers[verse_index + 1].start()
+                if verse_index + 1 < len(verse_markers)
+                else len(body)
+            )
+            raw_segment = body[text_start:text_end]
+            # Heading lines are layout metadata, not biblical verse text.
+            text_source = SECTION_RE.sub(" ", raw_segment)
+            text = strip_usfm(text_source)
             if not text:
-                # A number whose entire content is in a footnote is not
-                # replaced by invented text or by the footnote itself.
+                # An empty verse is not replaced by invented content.
+                next_heading, next_paragraph = metadata_before(raw_segment)
+                pending_heading = next_heading
+                pending_paragraph = next_paragraph or next_heading is not None
                 continue
+
             verse_start = int(verse_marker.group(1))
             verse_end = int(verse_marker.group(2) or verse_marker.group(1))
-            verses.append((verse_start, verse_end, text))
+            verses.append((
+                verse_start,
+                verse_end,
+                text,
+                pending_heading,
+                pending_paragraph or pending_heading is not None,
+            ))
+
+            # Only the first verse after a heading carries sectionTitle.
+            # Metadata found after this verse is pending for the next verse.
+            next_heading, next_paragraph = metadata_before(raw_segment)
+            pending_heading = next_heading
+            pending_paragraph = next_paragraph or next_heading is not None
+
         if verses:
             if chapter in parsed:
                 raise ValueError(f"Duplicate chapter marker: {chapter}")
             parsed[chapter] = verses
+
     if not parsed:
         raise ValueError("USFM work contains no readable verses.")
     return parsed
@@ -131,7 +184,7 @@ def main() -> None:
     if len(SOURCE_TO_BOOK_ID) != 73 or set(SOURCE_TO_BOOK_ID.values()) != canonical_ids:
         raise SystemExit("The USFM-to-Catholic-canon mapping does not match all 73 app books.")
 
-    by_book: dict[str, dict[int, list[tuple[int, int, str]]]] = {
+    by_book: dict[str, dict[int, list[tuple[int, int, str, str | None, bool]]]] = {
         book_id: {} for book_id in canonical_ids
     }
     selected_codes: set[str] = set()
@@ -164,8 +217,8 @@ def main() -> None:
                     # as Mal 3:19-24.
                     target_chapter = 3
                     verses = [
-                        (start + 18, end + 18, body)
-                        for start, end, body in verses
+                        (start + 18, end + 18, body, section_title, paragraph_start)
+                        for start, end, body, section_title, paragraph_start in verses
                     ]
                 if target_chapter in by_book[book_id]:
                     if source_code == "MAL" and source_chapter == 4:
@@ -192,7 +245,7 @@ def main() -> None:
             )
         for chapter, verses in by_book[book_id].items():
             previous_end = 0
-            for start, end, body in verses:
+            for start, end, body, section_title, paragraph_start in verses:
                 if start <= previous_end or end < start or not body.strip():
                     raise SystemExit(f"Invalid verse sequence in {book_id}:{chapter}:{start}.")
                 previous_end = end
@@ -221,8 +274,15 @@ def main() -> None:
                 f"    chapter: {chapter},",
                 "    verses: [",
             ])
-            for start, end, body in by_book[book_id][chapter]:
-                suffix = f", endNumber: {end}" if end != start else ""
+            for start, end, body, section_title, paragraph_start in by_book[book_id][chapter]:
+                named = []
+                if end != start:
+                    named.append(f"endNumber: {end}")
+                if section_title is not None:
+                    named.append(f"sectionTitle: {dart_string(section_title)}")
+                if paragraph_start:
+                    named.append("paragraphStart: true")
+                suffix = f", {', '.join(named)}" if named else ""
                 lines.append(f"      BibleVerse({start}, {dart_string(body)}{suffix}),")
                 verse_total += 1
             lines.extend(["    ],", "  ),"])

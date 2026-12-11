@@ -25,13 +25,14 @@ void main() {
             reason: saint.id);
         expect(saint.category, isNotEmpty);
         expect(saint.years, isNotEmpty);
-        expect(saint.bio.length, greaterThanOrEqualTo(3),
+        expect(saint.bio.length, greaterThanOrEqualTo(5),
             reason: saint.id);
         expect(
           saint.bio.join(' ').length,
-          greaterThan(500),
+          greaterThan(1600),
           reason: saint.id,
         );
+        expect(saint.sources, isNotEmpty, reason: saint.id);
         expect(saint.image, 'assets/images/santos/${saint.id}.webp');
       }
     });

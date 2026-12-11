@@ -46,11 +46,12 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
   List<_SaintScriptureReference> _scriptureReferences(String text) {
     const bookIds = <String, String>{
       'Mt': 'mat', 'Mc': 'mrk', 'Lc': 'luk', 'Jo': 'jhn', 'At': 'act',
-      'Rm': 'rom', '1Co': '1co', '2Co': '2co', 'Fl': 'phi', '2Tm': '2ti',
-      'Ap': 'rev', '1Jo': '1jn',
+      'Rm': 'rom', '1Co': '1co', '2Co': '2co', '1Cor': '1co', '2Cor': '2co',
+      'Gl': 'gal', 'Fl': 'phi', '2Tm': '2ti', 'Jd': 'jud', 'Ap': 'rev',
+      '1Jo': '1jn', '1Pd': '1pe', '2Pd': '2pe',
     };
     final pattern = RegExp(
-      r'\b(Mt|Mc|Lc|Jo|At|Rm|1Co|2Co|Fl|2Tm|Ap|1Jo)\s+(\d+),(\d+)(?:[-–](\d+))?',
+      r'\b(Mt|Mc|Lc|Jo|At|Rm|1Co|2Co|1Cor|2Cor|Gl|Fl|2Tm|Jd|Ap|1Jo|1Pd|2Pd)\s+(\d+),(\d+)(?:[-–](\d+))?',
     );
     final found = <String, _SaintScriptureReference>{};
     for (final match in pattern.allMatches(text)) {
@@ -199,12 +200,16 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                       ),
                       const SizedBox(height: 24),
                       for (var i = 0; i < paragraphs.length; i++) ...[
-                        if (i == 2) ...[
+                        if (i == 0 || i == 2 || i == 4) ...[
                           const SizedBox(height: 8),
-                          const Text(
-                            'TESTEMUNHO E LEGADO NA VIDA DA IGREJA',
+                          Text(
+                            i == 0
+                                ? 'ORIGENS E VOCAÇÃO'
+                                : i == 2
+                                    ? 'MISSÃO E TESTEMUNHO'
+                                    : 'ÚLTIMOS ANOS E LEGADO',
                             textAlign: TextAlign.center,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: AppTheme.goldDeep,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.2,
@@ -259,6 +264,33 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                           ],
                         ),
                       ],
+                      if (saint.sources.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        const Text(
+                          'FONTES E REFERÊNCIAS',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppTheme.goldDeep,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.2,
+                            fontSize: 10.5,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        for (final source in saint.sources)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Text(
+                              source,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: AppTheme.muted,
+                                fontSize: 11.5,
+                                height: 1.4,
+                              ),
+                            ),
+                          ),
+                      ],
                       const SizedBox(height: 16),
                       OutlinedButton.icon(
                         onPressed: () => shareText(
@@ -275,6 +307,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
             ],
           ),
           FloatingHeader(
+            showWordmark: false,
             leading: FloatingHeaderButton(
               icon: Icons.arrow_back,
               tooltip: 'Voltar',
