@@ -451,6 +451,242 @@ const List<BiblicalCommentary> biblicalCommentaries = [
     sources: "Fm 1,8-21; Gl 3,28; CIC 1939-1942; 2414",
   ),
 
+
+  BiblicalCommentary(
+    bookId: "gen",
+    chapter: 9,
+    startVerse: 8,
+    endVerse: 17,
+    title: "A aliança com Noé e a preservação da criação",
+    body: "Depois do dilúvio, Deus estabelece uma aliança não apenas com Noé e seus descendentes, mas com os seres vivos e com a própria terra. O arco nas nuvens funciona como sinal de uma promessa de fidelidade: a violência humana não anula a decisão divina de sustentar a criação. A passagem não apresenta a humanidade como proprietária absoluta do mundo, mas como parte de uma ordem recebida de Deus e chamada a respeitar a vida.",
+    sources: "Gn 9,8-17; CIC 56-58; 71; 2415-2418"
+  ),
+  BiblicalCommentary(
+    bookId: "exo",
+    chapter: 19,
+    startVerse: 3,
+    endVerse: 8,
+    title: "Israel é chamado a viver a aliança",
+    body: "No Sinai, a libertação do Egito conduz a uma relação de aliança. Deus recorda o que fez e convida Israel a escutar sua voz e guardar a aliança. A expressão povo de propriedade, reino de sacerdotes e nação santa descreve uma vocação: o povo deve pertencer ao Senhor e testemunhar sua santidade entre as nações. A eleição não é privilégio para desprezar os outros, mas responsabilidade recebida gratuitamente.",
+    sources: "Ex 19,3-8; Dt 7,6-8; CIC 62-64; 204-205"
+  ),
+  BiblicalCommentary(
+    bookId: "deu",
+    chapter: 18,
+    startVerse: 15,
+    endVerse: 22,
+    title: "O profeta suscitado por Deus",
+    body: "Moisés anuncia que Deus continuará conduzindo seu povo por meio de profetas, que deverão falar em seu nome e permanecer fiéis à aliança. Israel não deve procurar orientação em práticas de adivinhação, mas discernir se a palavra anunciada procede realmente do Senhor. A leitura cristã reconhece em Jesus o profeta definitivo prometido, aplicação feita no anúncio apostólico; isso não apaga o contexto original, no qual se ensina também a responsabilidade de avaliar os falsos profetas.",
+    sources: "Dt 18,15-22; At 3,22-23; CIC 64; 522"
+  ),
+  BiblicalCommentary(
+    bookId: "rut",
+    chapter: 2,
+    startVerse: 8,
+    endVerse: 13,
+    title: "A dignidade da estrangeira e a generosidade de Booz",
+    body: "Booz protege Rute, uma mulher estrangeira e vulnerável, e permite que ela recolha espigas com segurança. Sua atitude dá rosto concreto às normas da Lei que reservavam parte da colheita aos pobres e aos estrangeiros. Rute, por sua vez, responde com humildade e fidelidade. A narrativa mostra que a justiça da aliança não se limita a palavras religiosas: ela aparece no modo como o trabalhador, o proprietário e a comunidade tratam quem está em situação frágil.",
+    sources: "Rt 2,8-13; Lv 19,9-10; Dt 24,19-22; CIC 1939-1942"
+  ),
+  BiblicalCommentary(
+    bookId: "1sa",
+    chapter: 16,
+    startVerse: 1,
+    endVerse: 13,
+    title: "Deus olha o coração e unge Davi",
+    body: "Samuel aprende que a escolha de Deus não segue os critérios humanos de aparência, idade ou posição. Davi, o mais novo dos filhos de Jessé, é ungido para uma missão que não nasce de sua própria importância, mas da iniciativa divina. A passagem não transforma o episódio numa promessa de sucesso político para qualquer pessoa: ela revela a liberdade de Deus e convida a comunidade a não confundir prestígio exterior com fidelidade.",
+    sources: "1Sm 16,1-13; 1Cor 1,26-29; Sl 78,70-72"
+  ),
+  BiblicalCommentary(
+    bookId: "1ki",
+    chapter: 19,
+    startVerse: 9,
+    endVerse: 18,
+    title: "Elias encontra o Senhor no Horeb",
+    body: "Elias chega ao Horeb exausto e desanimado. Deus não o abandona: escuta sua queixa, manifesta-se de modo inesperado e o envia novamente à missão. O relato não ensina que Deus só fala por meio de experiências silenciosas, mas mostra que sua presença não pode ser reduzida a fenômenos espetaculares. O profeta também descobre que não está sozinho: há um resto fiel que permanece no meio do povo.",
+    sources: "1Rs 19,9-18; CIC 2583"
+  ),
+  BiblicalCommentary(
+    bookId: "tob",
+    chapter: 12,
+    startVerse: 6,
+    endVerse: 15,
+    title: "A ação de graças e o ministério dos anjos",
+    body: "Rafael convida Tobias e sua família a bendizer a Deus e revela que a oração e a esmola devem brotar de uma vida voltada para o Senhor. O anjo não recebe culto: sua missão é servir ao desígnio divino e conduzir os seres humanos à ação de graças. A passagem apresenta a providência de Deus agindo de modo discreto e recorda que a caridade não é moeda para comprar favores, mas expressão de uma fé viva.",
+    sources: "Tb 12,6-15; CIC 328-336; 2447"
+  ),
+  BiblicalCommentary(
+    bookId: "1ma",
+    chapter: 4,
+    startVerse: 36,
+    endVerse: 59,
+    title: "A dedicação do Templo e a memória da fidelidade",
+    body: "Depois da profanação do santuário, Judas Macabeu e seus companheiros purificam o altar e restauram o culto. A celebração anual da dedicação preserva a memória da resistência religiosa e da alegria de voltar a adorar a Deus segundo a aliança. O Evangelho de João ainda menciona a festa da Dedicação, mostrando que essa memória fazia parte do ambiente religioso em que Jesus ensinou.",
+    sources: "1Mc 4,36-59; Jo 10,22-23"
+  ),
+  BiblicalCommentary(
+    bookId: "bar",
+    chapter: 4,
+    startVerse: 1,
+    endVerse: 4,
+    title: "A Sabedoria identificada com a Lei",
+    body: "Baruc identifica a Sabedoria com o livro dos mandamentos de Deus. A passagem não reduz a sabedoria a uma coleção de regras: apresenta a Lei como caminho de vida, recebido de Deus para orientar o povo. A verdadeira sabedoria exige escuta e prática; não basta admirar a revelação ou possuir o texto sagrado. Na leitura cristã, a pedagogia da Lei prepara o povo para a plenitude que se manifesta em Cristo.",
+    sources: "Br 4,1-4; Dt 4,5-8; Gl 3,23-25; CIC 1961-1964"
+  ),
+  BiblicalCommentary(
+    bookId: "psa",
+    chapter: 42,
+    startVerse: 2,
+    endVerse: 12,
+    title: "A sede de Deus no meio da aflição",
+    body: "O salmista expressa sua sede de Deus com a imagem da corça que procura água. A oração não esconde a tristeza nem finge que a esperança já está plenamente realizada: o fiel recorda a comunhão vivida, reconhece a dor presente e volta a interrogar a própria alma. O refrão convida a esperar em Deus mesmo quando os sentimentos ainda não acompanham a confiança. A oração bíblica acolhe a verdade da aflição sem entregar a última palavra ao desespero.",
+    sources: "Sl 42,2-12; CIC 2560-2561; 2585-2589"
+  ),
+  BiblicalCommentary(
+    bookId: "isa",
+    chapter: 53,
+    startVerse: 1,
+    endVerse: 12,
+    title: "O Servo sofredor e a entrega de Cristo",
+    body: "O cântico descreve um servo desprezado que carrega as dores de muitos e permanece fiel em meio à violência. A identidade do servo no contexto de Isaías é objeto de estudo e não deve ser simplificada sem atenção ao livro. A tradição cristã, porém, lê esta passagem à luz da Paixão: os Evangelhos e os escritos apostólicos reconhecem em Jesus aquele que entrega a própria vida pela salvação. O sofrimento não é celebrado por si mesmo; o centro é a fidelidade e a entrega redentora do Servo.",
+    sources: "Is 52,13–53,12; Mt 8,17; At 8,32-35; 1Pe 2,22-25; CIC 601; 608; 713"
+  ),
+  BiblicalCommentary(
+    bookId: "mic",
+    chapter: 7,
+    startVerse: 18,
+    endVerse: 20,
+    title: "O Deus que perdoa e permanece fiel",
+    body: "Miqueias encerra sua mensagem contemplando um Deus cuja misericórdia é maior que o pecado do povo. O perdão não declara o mal irrelevante nem elimina a responsabilidade pela conversão; manifesta a fidelidade de Deus à aliança e abre um futuro para quem retorna ao Senhor. A imagem de lançar os pecados nas profundezas do mar proclama que a culpa não precisa definir para sempre a história de quem recebe a misericórdia.",
+    sources: "Mq 7,18-20; Ex 34,6-7; CIC 210-211; 1846-1848"
+  ),
+  BiblicalCommentary(
+    bookId: "mat",
+    chapter: 6,
+    startVerse: 25,
+    endVerse: 34,
+    title: "A providência e a liberdade diante da ansiedade",
+    body: "Jesus ensina os discípulos a confiar no cuidado do Pai, usando as aves e os lírios como sinais da providência. Ele não condena o trabalho, o planejamento ou a responsabilidade pela família; combate a preocupação que transforma os bens e o futuro em senhores da vida. Buscar primeiro o Reino significa ordenar as escolhas à justiça de Deus e trabalhar sem fazer da segurança material o fundamento último da existência.",
+    sources: "Mt 6,25-34; Lc 12,22-31; CIC 302-314; 305"
+  ),
+  BiblicalCommentary(
+    bookId: "mrk",
+    chapter: 12,
+    startVerse: 28,
+    endVerse: 34,
+    title: "O amor a Deus e ao próximo como centro da Lei",
+    body: "Jesus une o mandamento do amor a Deus, retirado do Shemá de Israel, ao amor ao próximo. Não são dois caminhos concorrentes: a entrega a Deus precisa tornar-se caridade concreta, e a caridade encontra sua fonte na relação com Ele. O escriba percebe que esse amor vale mais do que sacrifícios isolados, e Jesus reconhece que ele está perto do Reino. A passagem não despreza o culto, mas exige que ele seja expressão de uma vida unificada pelo amor.",
+    sources: "Mc 12,28-34; Dt 6,4-5; Lv 19,18; CIC 2055; 1822-1829"
+  ),
+  BiblicalCommentary(
+    bookId: "luk",
+    chapter: 18,
+    startVerse: 9,
+    endVerse: 14,
+    title: "O fariseu e o publicano: a oração humilde",
+    body: "Na parábola, o fariseu transforma a oração numa comparação que o coloca acima dos outros; o publicano reconhece sua necessidade de misericórdia. Jesus não condena a prática da Lei nem a gratidão, mas a autossuficiência que usa a religião para desprezar o próximo. O publicano volta para casa justificado porque se apresenta diante de Deus sem reivindicar méritos. A humildade não compra a graça: dispõe o coração para recebê-la.",
+    sources: "Lc 18,9-14; CIC 2559; 2613"
+  ),
+  BiblicalCommentary(
+    bookId: "jhn",
+    chapter: 14,
+    startVerse: 1,
+    endVerse: 11,
+    title: "Cristo, o caminho para o Pai",
+    body: "Jesus dirige palavras de confiança aos discípulos diante da proximidade de sua paixão. A promessa de preparar lugar não deve ser reduzida a uma descrição física do céu: anuncia a comunhão definitiva com Deus. Quando afirma ser o caminho, a verdade e a vida, Jesus não oferece apenas um ensinamento entre outros; revela que o acesso ao Pai acontece nele. Conhecer o Filho é entrar na relação com o Pai que ele veio manifestar.",
+    sources: "Jo 14,1-11; Jo 1,18; CIC 459; 1698"
+  ),
+  BiblicalCommentary(
+    bookId: "act",
+    chapter: 10,
+    startVerse: 34,
+    endVerse: 48,
+    title: "Cornélio e a abertura do Evangelho aos povos",
+    body: "Ao entrar na casa de Cornélio, Pedro reconhece que Deus não faz acepção de pessoas e que o Evangelho é destinado a todos os povos. O dom do Espírito confirma a iniciativa divina antes mesmo de os presentes serem batizados com água. A Igreja compreende que a entrada dos gentios não exige que eles primeiro se tornem judeus; todos são chamados a acolher Cristo e a integrar-se no único povo reunido por Deus.",
+    sources: "At 10,34-48; At 15,7-11; CIC 761-762; 1226"
+  ),
+  BiblicalCommentary(
+    bookId: "rom",
+    chapter: 6,
+    startVerse: 3,
+    endVerse: 11,
+    title: "Batizados na morte e na vida de Cristo",
+    body: "Paulo apresenta o Batismo como participação real no mistério pascal: o cristão é unido à morte de Cristo para viver uma vida nova com Ele. A imagem de morrer para o pecado não significa que a pessoa batizada se torne incapaz de pecar; significa que o pecado já não deve exercer o domínio que tinha antes. A graça inaugura uma existência nova, que precisa ser vivida diariamente em comunhão com o Ressuscitado.",
+    sources: "Rm 6,3-11; Cl 2,12; CIC 537; 1227; 1262-1266"
+  ),
+  BiblicalCommentary(
+    bookId: "1co",
+    chapter: 15,
+    startVerse: 12,
+    endVerse: 28,
+    title: "A Ressurreição de Cristo e a esperança dos mortos",
+    body: "Paulo afirma que a fé cristã perde seu fundamento se os mortos não ressuscitam, pois a Ressurreição de Jesus é o início da vitória definitiva sobre a morte. Cristo é chamado primícias: sua vida ressuscitada inaugura aquilo que Deus realizará também nos que lhe pertencem. A esperança não se limita à sobrevivência de uma ideia ou de uma memória; inclui a redenção da pessoa inteira e a renovação da criação sob o senhorio de Cristo.",
+    sources: "1Cor 15,12-28; CIC 638-655; 988-1004"
+  ),
+  BiblicalCommentary(
+    bookId: "2co",
+    chapter: 8,
+    startVerse: 1,
+    endVerse: 15,
+    title: "A generosidade que nasce da comunhão",
+    body: "Paulo apresenta a generosidade das comunidades da Macedônia e recorda a entrega de Cristo como fundamento da partilha. A contribuição não deve nascer de coerção nem servir para exibir superioridade espiritual: é resposta livre à graça e busca de uma justa atenção às necessidades. A igualdade evocada pelo apóstolo não é imposição abstrata, mas solidariedade concreta, na qual a abundância de uns pode socorrer a necessidade de outros.",
+    sources: "2Cor 8,1-15; Ex 16,18; CIC 1939-1942; 2447"
+  ),
+  BiblicalCommentary(
+    bookId: "eph",
+    chapter: 5,
+    startVerse: 21,
+    endVerse: 33,
+    title: "O matrimônio à luz da entrega de Cristo",
+    body: "A passagem começa com o chamado à submissão recíproca no temor de Cristo e apresenta o matrimônio como sinal da união entre Cristo e a Igreja. A comparação não legitima domínio, violência ou superioridade de um cônjuge: o critério dado aos maridos é o amor de Cristo, que se entrega para servir e santificar. A leitura cristã do texto precisa manter unido o contexto antigo, a dignidade igual dos esposos e a novidade do amor sacrificial anunciado pelo Evangelho.",
+    sources: "Ef 5,21-33; CIC 1602; 1616-1617; 1642"
+  ),
+  BiblicalCommentary(
+    bookId: "heb",
+    chapter: 11,
+    startVerse: 1,
+    endVerse: 16,
+    title: "A fé como confiança na promessa",
+    body: "A carta recorda Abel, Noé, Abraão e Sara como testemunhas de uma fé que orienta a vida para a promessa de Deus. Eles não controlam o futuro nem recebem tudo o que esperavam durante a peregrinação terrena; caminham sustentados pela fidelidade daquele que chamou. A fé bíblica não é simples otimismo nem abandono da razão: é adesão a Deus, que dá fundamento à esperança e conduz o povo para a pátria definitiva.",
+    sources: "Hb 11,1-16; Gn 12; 15; 22; CIC 146-149; 1814-1816"
+  ),
+  BiblicalCommentary(
+    bookId: "jas",
+    chapter: 1,
+    startVerse: 2,
+    endVerse: 18,
+    title: "A provação, a sabedoria e o dom de Deus",
+    body: "Tiago convida os cristãos a perseverar nas provações, porque a fé amadurecida produz constância. Isso não significa chamar o mal de bem ou afirmar que Deus seduz alguém ao pecado: o próprio texto distingue a provação da tentação que nasce do desejo desordenado. Quem precisa de sabedoria deve pedi-la a Deus, fonte de todo dom bom, sem atribuir a Ele a origem do mal.",
+    sources: "Tg 1,2-18; CIC 2847"
+  ),
+  BiblicalCommentary(
+    bookId: "1pe",
+    chapter: 3,
+    startVerse: 8,
+    endVerse: 17,
+    title: "Dar razão da esperança com mansidão",
+    body: "Pedro pede que a comunidade não responda ao mal com vingança, mas procure a paz e conserve uma consciência reta. O cristão deve estar preparado para explicar a esperança que o sustenta, porém com mansidão e respeito. O testemunho não é licença para humilhar quem pensa diferente: a verdade do Evangelho deve aparecer também no modo como é anunciada, especialmente em situações de sofrimento.",
+    sources: "1Pe 3,8-17; CIC 2471-2474; 1822-1829"
+  ),
+  BiblicalCommentary(
+    bookId: "php",
+    chapter: 4,
+    startVerse: 4,
+    endVerse: 9,
+    title: "A oração, a gratidão e a paz de Deus",
+    body: "Paulo convida a comunidade à alegria no Senhor e a apresentar suas necessidades a Deus com oração e ação de graças. A paz prometida não significa ausência automática de sofrimento nem substitui o cuidado necessário diante das dificuldades; é a guarda interior que nasce da confiança em Deus. O apóstolo une oração e vida moral ao recomendar que os fiéis alimentem a mente com o que é verdadeiro, justo e digno de louvor.",
+    sources: "Fl 4,4-9; CIC 2637-2638; 2644"
+  ),
+  BiblicalCommentary(
+    bookId: "rev",
+    chapter: 5,
+    startVerse: 1,
+    endVerse: 14,
+    title: "O Cordeiro imolado é digno de abrir o livro",
+    body: "A visão apresenta o Cordeiro que foi imolado como aquele que pode abrir o livro e conduzir a história ao seu cumprimento. O poder de Cristo não se manifesta pela violência, mas pela entrega de sua vida. Os cânticos celestes descrevem a adoração da criação e dos redimidos; suas imagens pertencem à linguagem simbólica do Apocalipse e convidam a Igreja a reconhecer que sua liturgia participa da adoração do céu.",
+    sources: "Ap 5,1-14; CIC 1137-1139; 2642"
+  ),
+
 ];
 
 /// Retorna notas que intersectam o intervalo efetivamente aberto.

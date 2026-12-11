@@ -55,9 +55,16 @@
 - [x] Relacionar as notas com passagens bíblicas e referências ao Catecismo, a Dei Verbum e a outros textos da Igreja.
 - [x] Testar a cobertura dos 73 livros e a filtragem por intervalo de versículos.
 
+## v1.4.5 — Expansão das perícopes bíblicas (implementado)
+
+- [x] Acrescentar 26 novas notas catequéticas em perícopes distintas do Antigo e do Novo Testamento.
+- [x] Aprofundar temas de aliança, profecia, misericórdia, providência, Batismo, Ressurreição, caridade, matrimônio e liturgia celeste.
+- [x] Relacionar cada nova nota às passagens bíblicas e a referências doutrinais pertinentes, sem apresentar sínteses como citações literais.
+- [x] Validar 170 notas locais, manter a cobertura dos 73 livros e testar a busca pelos novos intervalos.
+
 ## Próximas etapas de conteúdo
 
-1. **Comentários bíblicos** — ampliar as notas por livro e por perícope, aproximando a organização de uma cobertura mais contínua. As 144 notas atuais são pontos iniciais, não comentários integrais. Cada nota deve indicar os versículos comentados e referências seguras; paráfrases não devem ser atribuídas como citações literais.
+1. **Comentários bíblicos** — ampliar as notas por livro e por perícope, aproximando a organização de uma cobertura mais contínua. As 170 notas atuais são pontos iniciais, não comentários integrais. Cada nota deve indicar os versículos comentados e referências seguras; paráfrases não devem ser atribuídas como citações literais.
 2. **Lecionário local** — incorporar referências e textos litúrgicos diários somente quando houver fonte e licença adequadas para armazenamento e redistribuição. Até lá, não simular uma liturgia completa nem abrir serviço externo.
 3. **Documentos da Igreja** — ampliar as sínteses e os excertos internos. Textos integrais protegidos por direitos autorais só entram com autorização.
 4. **Santos do dia** — ampliar o catálogo local e validar as celebrações próprias do calendário brasileiro.

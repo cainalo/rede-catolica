@@ -79,7 +79,7 @@ void main() {
         reason: 'Falta uma nota inicial para um dos livros do cânone.',
       );
     }
-    expect(biblicalCommentaries, hasLength(144));
+    expect(biblicalCommentaries, hasLength(170));
   });
 
   test('novas notas do Antigo Testamento respeitam os intervalos selecionados', () {
@@ -122,6 +122,65 @@ void main() {
         reason: 'Um livro que antes estava sem nota agora deve ter cobertura.',
       );
     }
+  });
+
+
+  test('a expansão acrescenta 26 novas perícopes com filtro funcional', () {
+    final expectedPericopes = [
+      ('gen', 9, 8, 17),
+      ('exo', 19, 3, 8),
+      ('deu', 18, 15, 22),
+      ('rut', 2, 8, 13),
+      ('1sa', 16, 1, 13),
+      ('1ki', 19, 9, 18),
+      ('tob', 12, 6, 15),
+      ('1ma', 4, 36, 59),
+      ('bar', 4, 1, 4),
+      ('psa', 42, 2, 12),
+      ('isa', 53, 1, 12),
+      ('mic', 7, 18, 20),
+      ('mat', 6, 25, 34),
+      ('mrk', 12, 28, 34),
+      ('luk', 18, 9, 14),
+      ('jhn', 14, 1, 11),
+      ('act', 10, 34, 48),
+      ('rom', 6, 3, 11),
+      ('1co', 15, 12, 28),
+      ('2co', 8, 1, 15),
+      ('eph', 5, 21, 33),
+      ('heb', 11, 1, 16),
+      ('jas', 1, 2, 18),
+      ('1pe', 3, 8, 17),
+      ('php', 4, 4, 9),
+      ('rev', 5, 1, 14),
+    ];
+
+    for (final (bookId, chapter, startVerse, endVerse) in expectedPericopes) {
+      final exactNotes = biblicalCommentaries.where((note) =>
+          note.bookId == bookId &&
+          note.chapter == chapter &&
+          note.startVerse == startVerse &&
+          note.endVerse == endVerse);
+      expect(
+        exactNotes,
+        hasLength(1),
+        reason: 'A perícope $bookId $chapter,$startVerse-$endVerse deve ter uma nota.',
+      );
+
+      final selected = biblicalCommentariesFor(
+        bookId,
+        chapter,
+        startVerse: startVerse,
+        endVerse: startVerse,
+      );
+      expect(
+        selected,
+        contains(exactNotes.single),
+        reason: 'A busca deve encontrar a nota de $bookId $chapter,$startVerse.',
+      );
+    }
+
+    expect(biblicalCommentaries, hasLength(170));
   });
 
 }
