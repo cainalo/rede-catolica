@@ -118,19 +118,22 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                       borderRadius: const BorderRadius.vertical(
                         bottom: Radius.circular(26),
                       ),
-                      child: Image.asset(
-                        saint.image,
-                        width: double.infinity,
-                        fit: BoxFit.fitWidth,
-                        alignment: Alignment.topCenter,
-                        errorBuilder: (context, error, stackTrace) =>
-                            const SizedBox(
-                          height: 220,
-                          child: Center(
-                            child: Icon(
-                              Icons.image_not_supported_outlined,
-                              color: AppTheme.muted,
-                              size: 42,
+                      child: ColoredBox(
+                        color: AppTheme.cream,
+                        child: SizedBox(
+                          width: double.infinity,
+                          height: MediaQuery.sizeOf(context).height * 0.62,
+                          child: Image.asset(
+                            saint.image,
+                            fit: BoxFit.contain,
+                            alignment: Alignment.center,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const Center(
+                              child: Icon(
+                                Icons.image_not_supported_outlined,
+                                color: AppTheme.muted,
+                                size: 42,
+                              ),
                             ),
                           ),
                         ),
