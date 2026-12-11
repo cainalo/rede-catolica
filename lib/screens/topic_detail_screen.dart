@@ -10,16 +10,17 @@ import 'bible_reader_screen.dart';
 
 /// Leitura catequética de um tema com referências bíblicas navegáveis.
 class TopicDetailScreen extends StatelessWidget {
-  const TopicDetailScreen({super.key, required this.topic});
+  const TopicDetailScreen({super.key, required this.topic, required this.store});
 
   final StudyTopic topic;
+  final LocalStore store;
 
   void _openBible(BuildContext context, TopicBibleReference reference) {
     final book = bibleCanon.firstWhere((item) => item.id == reference.bookId);
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => BibleReaderScreen(
-          store: LocalStore.current,
+          store: store,
           book: book,
           chapter: reference.chapter,
           startVerse: reference.startVerse,
