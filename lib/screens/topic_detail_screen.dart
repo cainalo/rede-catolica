@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../data/bible_canon.dart';
 import '../data/store.dart';
 import '../data/study_topics.dart';
-import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/floating_header.dart';
 import 'bible_reader_screen.dart';
