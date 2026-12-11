@@ -193,6 +193,196 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     );
   }
 
+  void _openAllianceStudy() {
+    final track = studyModules.firstWhere(
+      (item) => item.id == 'm-mandamentos',
+    );
+    final lesson = track.lessons.firstWhere(
+      (item) => item.id == 'm-mandamentos-l1',
+    );
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => LessonReaderScreen(
+          store: widget.store,
+          track: track,
+          lesson: lesson,
+          onProgressChanged: () {},
+        ),
+      ),
+    );
+  }
+
+  void _toggleVerseSelection(int verseNumber) {
+    setState(() {
+      if (!_selectedVerses.add(verseNumber)) {
+        _selectedVerses.remove(verseNumber);
+      }
+    });
+  }
+
+  void _showSelectedCommentaries() {
+    if (_selectedVerses.isEmpty) return;
+    final selected = _selectedVerses.toList()..sort();
+    final notes = gospelCommentariesFor(
+      widget.book.id,
+      widget.chapter,
+      startVerse: selected.first,
+      endVerse: selected.last,
+    );
+    final passage = _chapter?.verses
+            .where((verse) => _selectedVerses.contains(verse.number))
+            .map((verse) => '${verse.label} ${verse.text}')
+            .join(' ') ??
+        '';
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppTheme.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height * 0.78,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: Container(
+                    width: 38,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppTheme.border,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  'Comentário do trecho selecionado',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${widget.book.name} ${widget.chapter},${selected.first}–${selected.last}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: AppTheme.crimson,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Expanded(
+                  child: ListView(
+                    children: [
+                      if (passage.isNotEmpty)
+                        Container(
+                          padding: const EdgeInsets.all(15),
+                          decoration: BoxDecoration(
+                            color: AppTheme.cream,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Text(
+                            passage,
+                            textAlign: TextAlign.justify,
+                            style: const TextStyle(
+                              fontFamily: 'Georgia',
+                              fontSize: 15,
+                              height: 1.55,
+                              color: AppTheme.ink,
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 14),
+                      if (notes.isEmpty)
+                        const Padding(
+                          padding: EdgeInsets.all(18),
+                          child: Text(
+                            'Ainda não há comentário cadastrado que corresponda a estes versículos. A seleção ficou disponível, mas não será exibida uma explicação inventada.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(height: 1.55),
+                          ),
+                        )
+                      else
+                        for (final note in notes)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: AppTheme.paper,
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(
+                                  color: AppTheme.gold.withValues(alpha: 0.38),
+                                ),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    note.author == null
+                                        ? 'COMENTÁRIO BÍBLICO'
+                                        : 'TRADIÇÃO PATRÍSTICA · ${note.author!.toUpperCase()}',
+                                    style: const TextStyle(
+                                      color: AppTheme.goldDeep,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 1,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    note.title,
+                                    style: Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    note.body,
+                                    textAlign: TextAlign.justify,
+                                    style: const TextStyle(height: 1.6),
+                                  ),
+                                  const SizedBox(height: 9),
+                                  Text(
+                                    note.sourceReference == null
+                                        ? 'Referências: ${note.sources}'
+                                        : note.sourceReference!,
+                                    style: const TextStyle(
+                                      color: AppTheme.muted,
+                                      fontSize: 11.5,
+                                      height: 1.4,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      setState(() => _selectedVerses.clear());
+                    },
+                    child: const Text('Fechar e limpar seleção'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _goToChapter(int chapter) {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
@@ -208,6 +398,18 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
   @override
   Widget build(BuildContext context) {
     final chapter = _chapter;
+    final displayedVerses = chapter?.verses.where((verse) {
+          if (widget.startVerse != null &&
+              verse.number < widget.startVerse!) {
+            return false;
+          }
+          if (widget.endVerse != null &&
+              verse.number > widget.endVerse!) {
+            return false;
+          }
+          return true;
+        }).toList() ??
+        <BibleVerse>[];
     final included = _includedChapters;
     final index = included.indexOf(widget.chapter);
     final prev = index > 0 ? included[index - 1] : null;
