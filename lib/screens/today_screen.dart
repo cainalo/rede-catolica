@@ -396,7 +396,7 @@ class _TodayScreenState extends State<TodayScreen> {
                           ),
                           SizedBox(height: 4),
                           Text(
-                            'Um versículo é sorteado como ponto de entrada; o aplicativo abre a seção bíblica para a leitura orante.',
+                            'Um versículo serve de ponto de entrada; o aplicativo abre a unidade indicada pelos títulos e parágrafos da Bíblia, preservando o contexto do texto.',
                             style: TextStyle(
                               color: Color(0xFFE0E9E0),
                               fontSize: 12,
