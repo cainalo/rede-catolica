@@ -73,7 +73,7 @@ class _SaintPortraitPainter extends CustomPainter {
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         const Rect.fromLTWH(170, 285, 60, 82),
-        const Radius.circular(16),
+        Radius.circular(16),
       ),
       neck,
     );
