@@ -490,6 +490,215 @@ const List<StudyTopic> studyTopics = [
     ],
     churchReferences: ['Dei Verbum, 2–13', 'Catecismo da Igreja Católica, 50–141'],
   ),
+
+  StudyTopic(
+    id: 'justificacao',
+    term: 'Justificação',
+    summary: 'A ação gratuita de Deus que perdoa o pecado e renova interiormente o ser humano em Cristo.',
+    keywords: ['justificação', 'justificar', 'justificado', 'justificada'],
+    sections: [
+      TopicSection(title: 'Iniciativa da graça', paragraphs: [
+        'A justificação é obra da graça de Deus. Não é simples declaração exterior que deixe a pessoa no mesmo estado, nem conquista humana obtida por esforço moral. Em Cristo, Deus perdoa os pecados e comunica uma vida nova, reconciliando o ser humano consigo.',
+        'Paulo ensina que ninguém pode gloriar-se diante de Deus como se tivesse comprado a salvação. A fé acolhe a promessa e une a pessoa a Cristo. A graça precede a resposta humana, sustenta-a e torna possível a conversão.',
+      ]),
+      TopicSection(title: 'Fé, obras e transformação', paragraphs: [
+        'A Igreja afirma a prioridade absoluta da graça e também a cooperação livre que a graça suscita. As boas obras não são pagamento pela salvação, mas frutos da fé viva e da caridade. Paulo combate a confiança na observância da Lei como título de mérito; Tiago combate uma profissão de fé sem obras de misericórdia. Os dois testemunhos convergem na necessidade de uma fé que transforma a vida.',
+        'A justificação inicia uma existência nova, mas a pessoa continua chamada a crescer na santidade e a perseverar. A graça recebida nos sacramentos, especialmente no Batismo e na Reconciliação, restaura a comunhão e fortalece a resposta cristã.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Rm 3,21-31', bookId: 'rom', chapter: 3, startVerse: 21, endVerse: 31),
+      TopicBibleReference(label: 'Rm 5,1-11', bookId: 'rom', chapter: 5, startVerse: 1, endVerse: 11),
+      TopicBibleReference(label: 'Gl 2,15-21', bookId: 'gal', chapter: 2, startVerse: 15, endVerse: 21),
+      TopicBibleReference(label: 'Tg 2,14-26', bookId: 'jas', chapter: 2, startVerse: 14, endVerse: 26),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1987–2029', 'Concílio de Trento, Decreto sobre a Justificação (1547)'],
+  ),
+  StudyTopic(
+    id: 'liturgia',
+    term: 'Liturgia',
+    summary: 'A celebração do mistério pascal de Cristo, na qual a Igreja participa de sua obra sacerdotal e é santificada.',
+    keywords: ['liturgia', 'litúrgico', 'litúrgica', 'celebração'],
+    sections: [
+      TopicSection(title: 'A obra de Cristo na celebração', paragraphs: [
+        'A liturgia é obra de Cristo sacerdote e de seu Corpo, que é a Igreja. Não é apenas reunião, lembrança ou expressão cultural: é ação sagrada na qual o Senhor associa a comunidade à sua Páscoa e comunica a graça. A celebração torna presente sacramentalmente o mistério de Cristo, sobretudo na Eucaristia.',
+        'A liturgia possui sinais, palavras, gestos, tempos e espaços. Esses elementos não são decoração dispensável; expressam e realizam, segundo a natureza sacramental, a ação de Deus e a resposta da Igreja. A Palavra proclamada, a oração e os sacramentos formam uma unidade.',
+      ]),
+      TopicSection(title: 'Participação e vida espiritual', paragraphs: [
+        'A participação ativa dos fiéis não significa que todos devam exercer todas as funções, mas que cada pessoa participe com fé, atenção, oração e consciência do próprio lugar na assembleia. A liturgia é fonte e ápice da vida da Igreja, mas não esgota toda a sua atividade: conduz à missão e à caridade.',
+        'O ano litúrgico permite percorrer os mistérios de Cristo e santifica o tempo. A Liturgia das Horas une a Igreja à oração de Cristo e santifica as diversas horas do dia por meio dos Salmos, leituras e intercessões.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Lc 22,14-20', bookId: 'luk', chapter: 22, startVerse: 14, endVerse: 20),
+      TopicBibleReference(label: 'At 2,42-47', bookId: 'act', chapter: 2, startVerse: 42, endVerse: 47),
+      TopicBibleReference(label: '1Cor 11,23-29', bookId: '1co', chapter: 11, startVerse: 23, endVerse: 29),
+      TopicBibleReference(label: 'Cl 3,16-17', bookId: 'col', chapter: 3, startVerse: 16, endVerse: 17),
+    ],
+    churchReferences: ['Sacrosanctum Concilium, 5–14; 47–48; 83–101', 'Catecismo da Igreja Católica, 1066–1209'],
+  ),
+  StudyTopic(
+    id: 'mandamentos',
+    term: 'Mandamentos',
+    summary: 'Os ensinamentos de Deus que orientam a liberdade para amar a Ele e ao próximo e conduzem à vida.',
+    keywords: ['mandamento', 'mandamentos', 'decálogo', 'dez mandamentos', 'lei de deus'],
+    sections: [
+      TopicSection(title: 'A Lei como caminho de liberdade', paragraphs: [
+        'Os mandamentos são dados a Israel depois da libertação do Egito. Deus liberta primeiro e, em seguida, ensina o povo a viver como povo da aliança. Por isso, a Lei não é instrumento para comprar o amor de Deus; é resposta à graça e caminho de liberdade, justiça e comunhão.',
+        'Jesus não revoga a Lei, mas a leva à plenitude. O Sermão da Montanha revela que os mandamentos alcançam as intenções do coração: não basta evitar o homicídio se se alimenta o ódio, nem evitar o adultério se o outro é tratado como objeto.',
+      ]),
+      TopicSection(title: 'O duplo mandamento do amor', paragraphs: [
+        'Jesus resume a Lei no amor a Deus de todo o coração e ao próximo como a si mesmo. Os Dez Mandamentos permanecem uma referência fundamental para a formação da consciência. Eles protegem bens essenciais: o culto verdadeiro, a vida, a família, a verdade, a justiça, a fidelidade e os bens alheios.',
+        'O cumprimento cristão não é legalismo. A graça do Espírito Santo capacita a liberdade para o bem. A obediência amadurece quando nasce da caridade e se torna expressão de uma relação filial com Deus.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Ex 20,1-17', bookId: 'exo', chapter: 20, startVerse: 1, endVerse: 17),
+      TopicBibleReference(label: 'Dt 6,4-9', bookId: 'deu', chapter: 6, startVerse: 4, endVerse: 9),
+      TopicBibleReference(label: 'Mt 5,17-48', bookId: 'mat', chapter: 5, startVerse: 17, endVerse: 48),
+      TopicBibleReference(label: 'Mt 22,34-40', bookId: 'mat', chapter: 22, startVerse: 34, endVerse: 40),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 2052–2557', 'Veritatis Splendor, 12–21'],
+  ),
+  StudyTopic(
+    id: 'maria',
+    term: 'Maria',
+    summary: 'A Mãe de Jesus, verdadeira Mãe de Deus, discípula fiel e figura da Igreja.',
+    keywords: ['maria', 'virgem maria', 'mãe de deus', 'mãe de jesus', 'mariologia'],
+    sections: [
+      TopicSection(title: 'Maria na história da salvação', paragraphs: [
+        'Maria é uma mulher real de Israel, chamada por Deus a ser a mãe do Messias. Sua resposta livre na Anunciação abre espaço para a Encarnação do Filho. A Igreja a chama Mãe de Deus porque aquele que ela concebeu e deu à luz segundo a humanidade é a Pessoa divina do Filho eterno.',
+        'Os Evangelhos mostram Maria na Anunciação, na visita a Isabel, no nascimento de Jesus, em Caná, junto à cruz e em oração com os discípulos. Ela não ocupa o lugar de Cristo: toda a sua missão está ligada a Ele e conduz à obediência à sua Palavra.',
+      ]),
+      TopicSection(title: 'Doutrina e culto', paragraphs: [
+        'A Igreja confessa a Imaculada Conceição, a virgindade perpétua, a maternidade divina e a Assunção de Maria. Esses privilégios são entendidos como dons da graça de Cristo e sinais daquilo que Deus realiza na Igreja. A veneração mariana é diferente da adoração, que pertence somente a Deus.',
+        'Maria é modelo de fé, esperança e caridade. Sua grandeza aparece na disponibilidade à vontade de Deus, na humildade e na perseverança. A devoção autêntica não termina em Maria, mas aprofunda a união com Jesus e a vida eclesial.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Lc 1,26-38', bookId: 'luk', chapter: 1, startVerse: 26, endVerse: 38),
+      TopicBibleReference(label: 'Lc 1,39-56', bookId: 'luk', chapter: 1, startVerse: 39, endVerse: 56),
+      TopicBibleReference(label: 'Jo 2,1-11', bookId: 'jhn', chapter: 2, startVerse: 1, endVerse: 11),
+      TopicBibleReference(label: 'Jo 19,25-27', bookId: 'jhn', chapter: 19, startVerse: 25, endVerse: 27),
+      TopicBibleReference(label: 'At 1,12-14', bookId: 'act', chapter: 1, startVerse: 12, endVerse: 14),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 484–511; 963–975', 'Lumen Gentium, 52–69'],
+  ),
+  StudyTopic(
+    id: 'purgatorio',
+    term: 'Purgatório',
+    summary: 'A purificação final dos que morrem na graça de Deus, ainda necessitados de purificação, antes da visão de Deus.',
+    keywords: ['purgatório', 'purificação final', 'sufrágio pelos mortos'],
+    sections: [
+      TopicSection(title: 'A comunhão dos santos e a purificação', paragraphs: [
+        'A doutrina do purgatório afirma que aqueles que morrem na graça e amizade de Deus, mas ainda imperfeitamente purificados, passam por uma purificação final. Não é uma segunda oportunidade de conversão depois da morte, nem uma condenação eterna. Os que se encontram nessa condição já pertencem a Cristo e estão destinados à comunhão plena com Deus.',
+        'A purificação não deve ser imaginada como um lugar físico descrito em detalhes pela Escritura. A Igreja ensina a realidade da purificação final e deixa de lado especulações sobre sua duração ou seus mecanismos. O fundamento está na santidade de Deus e na necessidade de a pessoa ser plenamente curada para entrar na visão beatífica.',
+      ]),
+      TopicSection(title: 'Oração pelos falecidos', paragraphs: [
+        'A Igreja reza pelos mortos desde a antiguidade, oferecendo sufrágios, especialmente o sacrifício eucarístico, esmolas e orações. A prática expressa a comunhão em Cristo que não termina com a morte. Não se compra o perdão: a Igreja intercede, confiando tudo à misericórdia e à justiça de Deus.',
+        'A doutrina não diminui a suficiência da cruz de Cristo; é inteiramente dependente de sua obra redentora. A purificação é aplicação da graça de Cristo àqueles que morreram unidos a Ele.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: '2Mc 12,38-46', bookId: '2ma', chapter: 12, startVerse: 38, endVerse: 46),
+      TopicBibleReference(label: '1Cor 3,10-15', bookId: '1co', chapter: 3, startVerse: 10, endVerse: 15),
+      TopicBibleReference(label: 'Mt 12,31-32', bookId: 'mat', chapter: 12, startVerse: 31, endVerse: 32),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1030–1032; 958', 'Concílio de Florença; Concílio de Trento, Decreto sobre o Purgatório'],
+  ),
+  StudyTopic(
+    id: 'reino-de-deus',
+    term: 'Reino de Deus',
+    summary: 'O reinado salvador de Deus, inaugurado por Jesus, presente na Igreja e aguardando sua consumação.',
+    keywords: ['reino de deus', 'reino dos céus', 'reino'],
+    sections: [
+      TopicSection(title: 'Jesus anuncia o Reino', paragraphs: [
+        'O Reino de Deus não é apenas um território, um regime político ou uma realidade exclusivamente futura. É o reinado de Deus que se aproxima em Jesus: os pecadores são chamados à conversão, os pobres recebem a boa notícia, os enfermos são curados e o poder do mal é confrontado.',
+        'As parábolas mostram o Reino como dom que cresce de modo discreto e exige acolhida. O grão de mostarda, o fermento e a semente revelam que a ação de Deus não se mede pelas aparências imediatas. O Reino pertence a Deus, mas transforma as escolhas e relações humanas.',
+      ]),
+      TopicSection(title: 'Já presente, ainda esperado', paragraphs: [
+        'O Reino está presente onde Cristo age e onde sua Palavra é acolhida, mas ainda não chegou à plenitude. A Igreja é sinal e instrumento do Reino, não sua realização perfeita nem um projeto de poder político. A comunidade cristã anuncia, celebra e serve, aguardando a vinda gloriosa do Senhor.',
+        'A esperança no Reino não justifica passividade. Quem espera a justiça definitiva trabalha desde agora pela dignidade humana, pela paz, pela verdade e pela caridade, sem identificar qualquer programa histórico com a plenitude do Reino.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mc 1,14-15', bookId: 'mrk', chapter: 1, startVerse: 14, endVerse: 15),
+      TopicBibleReference(label: 'Mt 13,1-52', bookId: 'mat', chapter: 13, startVerse: 1, endVerse: 52),
+      TopicBibleReference(label: 'Lc 17,20-21', bookId: 'luk', chapter: 17, startVerse: 20, endVerse: 21),
+      TopicBibleReference(label: 'Ap 21,1-7', bookId: 'rev', chapter: 21, startVerse: 1, endVerse: 7),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 541–550; 763–769', 'Lumen Gentium, 5'],
+  ),
+  StudyTopic(
+    id: 'sacramentos',
+    term: 'Sacramentos',
+    summary: 'Sinais eficazes da graça, instituídos por Cristo e confiados à Igreja, pelos quais a vida divina é comunicada.',
+    keywords: ['sacramento', 'sacramentos', 'sacramental'],
+    sections: [
+      TopicSection(title: 'Sinais eficazes da graça', paragraphs: [
+        'Os sacramentos não são apenas símbolos que recordam a fé da comunidade. São sinais eficazes da graça, instituídos por Cristo e confiados à Igreja, pelos quais a vida divina é comunicada. Neles, a ação de Cristo e do Espírito Santo opera por meio de sinais sensíveis e palavras.',
+        'A Igreja celebra sete sacramentos: Batismo, Confirmação, Eucaristia, Penitência, Unção dos Enfermos, Ordem e Matrimônio. Eles acompanham os momentos fundamentais da vida cristã e não se reduzem a ritos sociais de passagem.',
+      ]),
+      TopicSection(title: 'Iniciação, cura e serviço', paragraphs: [
+        'Batismo, Confirmação e Eucaristia formam a iniciação cristã. Penitência e Unção dos Enfermos são sacramentos de cura. Ordem e Matrimônio estão ordenados à salvação dos outros e à edificação da comunhão eclesial. Essa organização mostra a unidade da vida sacramental.',
+        'A eficácia dos sacramentos não depende da santidade pessoal do ministro, pois é Cristo quem age. Contudo, a disposição de quem os recebe é importante para que os frutos da graça sejam acolhidos e amadureçam na vida.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mt 28,18-20', bookId: 'mat', chapter: 28, startVerse: 18, endVerse: 20),
+      TopicBibleReference(label: 'Jo 3,1-8', bookId: 'jhn', chapter: 3, startVerse: 1, endVerse: 8),
+      TopicBibleReference(label: 'Lc 22,14-20', bookId: 'luk', chapter: 22, startVerse: 14, endVerse: 20),
+      TopicBibleReference(label: 'Jo 20,19-23', bookId: 'jhn', chapter: 20, startVerse: 19, endVerse: 23),
+      TopicBibleReference(label: 'Tg 5,13-16', bookId: 'jas', chapter: 5, startVerse: 13, endVerse: 16),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1113–1134; 1210–1666', 'Sacrosanctum Concilium, 59'],
+  ),
+  StudyTopic(
+    id: 'santidade',
+    term: 'Santidade',
+    summary: 'A vocação universal de todos os batizados a viver em comunhão com Deus e a ser configurados a Cristo.',
+    keywords: ['santidade', 'santo', 'santa', 'santificar', 'santificação'],
+    sections: [
+      TopicSection(title: 'Chamados por Deus', paragraphs: [
+        'A santidade não é privilégio de um pequeno grupo nem ausência de fragilidade humana. É a vocação de todos os batizados a viver em comunhão com Deus e deixar-se transformar pela graça. Cristo é a fonte da santidade e o Espírito Santo configura os fiéis a Ele.',
+        'A santidade pode amadurecer em vocações diferentes: matrimônio, vida consagrada, ministério ordenado, trabalho, cuidado da família e serviço aos pobres. Não existe uma única forma exterior de vida santa; existe uma mesma caridade que assume expressões concretas segundo a vocação.',
+      ]),
+      TopicSection(title: 'Virtudes, cruz e caridade', paragraphs: [
+        'A santidade cresce pela fé, esperança, caridade, oração, sacramentos e exercício das virtudes. Não significa triunfalismo nem busca de experiências extraordinárias. A união com Cristo inclui a cruz, o perdão, a perseverança e o amor concreto ao próximo.',
+        'A Igreja reconhece oficialmente alguns fiéis como santos, propondo-os como exemplos e intercessores. A canonização não cria a santidade, mas declara que uma pessoa viveu em comunhão com Deus e pode ser venerada publicamente. A adoração, porém, pertence somente ao Senhor.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Lv 19,1-2', bookId: 'lev', chapter: 19, startVerse: 1, endVerse: 2),
+      TopicBibleReference(label: 'Mt 5,1-12', bookId: 'mat', chapter: 5, startVerse: 1, endVerse: 12),
+      TopicBibleReference(label: '1Ts 4,1-8', bookId: '1th', chapter: 4, startVerse: 1, endVerse: 8),
+      TopicBibleReference(label: '1Pd 1,13-16', bookId: '1pe', chapter: 1, startVerse: 13, endVerse: 16),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 2012–2016; 946–962', 'Lumen Gentium, 39–42'],
+  ),
+  StudyTopic(
+    id: 'vida-eterna',
+    term: 'Vida eterna',
+    summary: 'A comunhão definitiva com Deus, prometida por Cristo e antecipada na vida de graça e nos sacramentos.',
+    keywords: ['vida eterna', 'eternidade', 'céu', 'visão beatífica'],
+    sections: [
+      TopicSection(title: 'Conhecer a Deus em Cristo', paragraphs: [
+        'Jesus define a vida eterna como conhecer o Pai e aquele que Ele enviou. Não se trata apenas de duração sem fim, mas de comunhão pessoal com Deus. Essa vida começa já na graça, embora sua plenitude só seja alcançada depois da morte e na consumação final.',
+        'A esperança cristã inclui a visão beatífica, na qual os santos contemplam Deus face a face. Nenhuma imagem humana consegue descrever plenamente essa realidade, porque Deus ultrapassa tudo o que a inteligência criada pode compreender.',
+      ]),
+      TopicSection(title: 'A esperança da ressurreição', paragraphs: [
+        'A vida eterna não é desprezo pelo corpo nem fuga da criação. A fé católica confessa a ressurreição da carne e a renovação de todas as coisas. A pessoa humana é salva integralmente e sua história é assumida pela misericórdia de Deus.',
+        'A esperança na vida eterna orienta a vida presente. Não conduz ao desprezo do mundo, mas relativiza os poderes e bens passageiros e fortalece o compromisso com a justiça e a caridade.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Jo 17,1-5', bookId: 'jhn', chapter: 17, startVerse: 1, endVerse: 5),
+      TopicBibleReference(label: 'Jo 6,37-40', bookId: 'jhn', chapter: 6, startVerse: 37, endVerse: 40),
+      TopicBibleReference(label: '1Cor 15,35-58', bookId: '1co', chapter: 15, startVerse: 35, endVerse: 58),
+      TopicBibleReference(label: 'Ap 21,1-7', bookId: 'rev', chapter: 21, startVerse: 1, endVerse: 7),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1023–1060', 'Lumen Gentium, 48–51'],
+  ),
 ];
 
 StudyTopic studyTopicById(String id) =>
