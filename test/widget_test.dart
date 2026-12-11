@@ -140,10 +140,13 @@ void main() {
     expect(find.text(todayMysteries.title), findsOneWidget);
     expect(find.text('PASSO 1 DE 78'), findsOneWidget);
     expect(find.text('Sinal da Cruz'), findsOneWidget);
-    expect(find.text('Mistérios Gozosos'), findsNothing);
-    expect(find.text('Mistérios Luminosos'), findsNothing);
-    expect(find.text('Mistérios Dolorosos'), findsNothing);
-    expect(find.text('Mistérios Gloriosos'), findsNothing);
+    for (final mysterySet in rosarySets) {
+      if (mysterySet.id == todayMysteries.id) {
+        expect(find.text(mysterySet.title), findsOneWidget);
+      } else {
+        expect(find.text(mysterySet.title), findsNothing);
+      }
+    }
   });
 
   testWidgets('navega para a aba de Estudo', (tester) async {
