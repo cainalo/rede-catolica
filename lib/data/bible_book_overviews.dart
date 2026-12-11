@@ -281,7 +281,7 @@ const Map<String, BibleBookOverview> bibleBookOverviews = {
     overview: 'Isaías denuncia a infidelidade de Jerusalém, enfrenta crises políticas envolvendo Assíria e Babilônia e anuncia consolo aos exilados. O livro contém imagens centrais da esperança messiânica: o Emanuel, o servo do Senhor, o anúncio de boas-novas aos pobres e a nova criação.',
     structure: '1–12: Jerusalém e a crise assíria. 13–39: oráculos contra as nações e narrativas de Ezequias. 40–55: consolação do exílio. 56–66: justiça, culto e nova criação.',
     catholicReading: 'Isaías é fundamental para a liturgia do Advento e da Páscoa. A Igreja lê as profecias à luz de Cristo, reconhecendo seu sentido histórico para Israel e seu cumprimento na missão do Messias.',
-    keyReferences: ['Is 6,1-8','Is 7,10-14','Is 9,1-6','Is 11,1-10','Is 40,1-11','Is 52,13–53,12','Is 61,1-3'],
+    keyReferences: ['Is 6,1-8','Is 7,10-14','Is 9,1-6','Is 11,1-10','Is 40,1-11','Is 52,13-15; Is 53,1-12','Is 61,1-3'],
   ),
   'jer': BibleBookOverview(
     periodAndSetting: 'Jeremias atuou no fim do reino de Judá e durante a queda de Jerusalém, entre os séculos VII e VI a.C. O livro reúne palavras do profeta, relatos biográficos e tradições editoriais.',
