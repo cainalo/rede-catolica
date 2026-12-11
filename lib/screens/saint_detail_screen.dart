@@ -125,8 +125,10 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                           height: MediaQuery.sizeOf(context).height * 0.62,
                           child: Image.asset(
                             saint.image,
-                            fit: BoxFit.contain,
-                            alignment: Alignment.center,
+                            fit: BoxFit.cover,
+                            // Preenche o mesmo quadro em todos os perfis,
+                            // priorizando a região superior onde fica o rosto.
+                            alignment: const Alignment(0, -0.14),
                             errorBuilder: (context, error, stackTrace) =>
                                 const Center(
                               child: Icon(
