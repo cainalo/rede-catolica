@@ -11,6 +11,7 @@ import '../widgets/animated_entrance.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'bible_reader_screen.dart';
+import 'bible_book_overview_screen.dart';
 
 /// Tela da Bíblia: o cânone católico completo (73 livros).
 ///
@@ -245,6 +246,17 @@ class _BibleScreenState extends State<BibleScreen> {
     );
   }
 
+  void _openBookOverview(BibleBook book) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => BibleBookOverviewScreen(
+          book: book,
+          store: widget.store,
+        ),
+      ),
+    );
+  }
+
   void _openChapterPicker(BibleBook book) {
     final included = <int>[];
     for (var i = 1; i <= book.chapters; i++) {
@@ -273,7 +285,16 @@ class _BibleScreenState extends State<BibleScreen> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: AppTheme.muted),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    _openBookOverview(book);
+                  },
+                  icon: const Icon(Icons.auto_stories_outlined, size: 18),
+                  label: const Text('Conhecer este livro'),
+                ),
+                const SizedBox(height: 12),
                 if (included.isEmpty)
                   const Text(
                     'Este livro ainda não tem texto integral incluído. O texto completo depende de fonte pública verificável — estamos ampliando a cobertura a cada fase.',
