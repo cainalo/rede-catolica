@@ -680,4 +680,64 @@ const List<Saint> saints = [
     ],
     image: 'assets/images/santos/inacio.webp',
   ),
+  Saint(
+    id: 'damaso',
+    name: 'São Dâmaso I',
+    feastMonth: 12,
+    feastDay: 11,
+    category: 'Papa',
+    years: 'c. 305 – 384',
+    bio: [
+      "Dâmaso nasceu por volta de 305. O local exato e alguns detalhes de sua família são incertos; fontes antigas ligam sua juventude à comunidade cristã de Roma e ao serviço na igreja associada ao mártir São Lourenço. Seu pai, chamado Antônio, também teria exercido ministério eclesiástico. Antes de ser eleito bispo de Roma, Dâmaso serviu como diácono e acompanhou o pontificado de Libério, inclusive durante as tensões que levaram este papa ao exílio.",
+      "Em 1º de outubro de 366, Dâmaso foi eleito bispo de Roma. A eleição ocorreu em meio a uma disputa com os partidários do diácono Ursino, que também reivindicou a cátedra. O conflito entre grupos rivais provocou violência em Roma e exigiu intervenção das autoridades civis. As fontes sobre esse episódio são parciais e devem ser comparadas com cuidado; não é correto ocultar a crise, nem aceitar sem exame as acusações transmitidas por adversários políticos e eclesiásticos.",
+      "Seu pontificado, de 366 a 384, atravessou controvérsias doutrinais importantes. Dâmaso sustentou a fé nicena diante de correntes que negavam ou diminuíam a plena divindade do Filho e do Espírito Santo. A Igreja de Roma manteve contatos com os bispos do Oriente e apoiou a recepção da fé trinitária expressa no Concílio de Constantinopla de 381. Dâmaso não participou pessoalmente desse concílio, mas sua atuação se inseriu no esforço de comunhão entre as Igrejas e de defesa da confissão nicena.",
+      "Uma de suas contribuições mais duradouras foi o cuidado com a memória dos mártires romanos. Dâmaso promoveu a restauração e ornamentação de lugares de sepultura e compôs numerosos epigramas latinos em honra dos mártires, gravados em inscrições de letras elegantes pelo calígrafo Filócalo. Esses textos testemunham a veneração dos mártires, a continuidade da memória das comunidades e o valor que a Igreja atribuía ao testemunho de quem entregou a vida por Cristo.",
+      "Dâmaso chamou Jerônimo a Roma e o teve como secretário e colaborador em assuntos bíblicos. Pediu-lhe orientação sobre questões textuais e a revisão de traduções latinas dos Evangelhos; o trabalho posterior de Jerônimo ampliou-se e resultou na tradução e revisão bíblica conhecida como Vulgata. Não se deve dizer que Dâmaso sozinho produziu a Vulgata ou que definiu sem controvérsia todo o cânon bíblico. A associação de seu nome a uma lista canônica ligada ao sínodo romano de 382 é matéria histórica complexa e não deve ser confundida com uma definição dogmática posterior. Dâmaso morreu em 11 de dezembro de 384. A Igreja celebra sua memória nessa data e recorda nele a defesa da fé nicena, o cuidado com a Escritura e a veneração dos mártires."
+    ],
+    sources: [
+      'Santa Sé, perfil biográfico de Dâmaso I, 37º Papa: vatican.va/content/vatican/en/holy-father/damaso-i.html',
+      'Governadoria do Estado da Cidade do Vaticano, “December 11: Saint Damasus, Pope”.',
+      'São Jerônimo, correspondência e testemunhos sobre o serviço de Dâmaso; epigramas damasianos preservados nas inscrições romanas.'
+    ],
+  ),
+  Saint(
+    id: 'leao-magno',
+    name: 'São Leão Magno',
+    feastMonth: 11,
+    feastDay: 10,
+    category: 'Papa e Doutor da Igreja',
+    years: 'c. 400 – 461',
+    bio: [
+      "Leão nasceu provavelmente na região da Itália central, por volta do início do século V. Antes de ser eleito bispo de Roma, já era conhecido como diácono e colaborador de papas anteriores, exercendo funções de diplomacia e administração eclesiástica. As fontes oferecem poucas informações seguras sobre sua família e infância, mas mostram que chegou ao episcopado com experiência pastoral e capacidade de interlocução com autoridades civis.",
+      "Foi eleito bispo de Roma em 440, quando se encontrava em missão na Gália. Seu pontificado coincidiu com um período de instabilidade política no Ocidente, com a progressiva desagregação do Império Romano e pressões militares sobre a Itália. Leão procurou cuidar da unidade da Igreja, da disciplina do clero e da vida sacramental, ao mesmo tempo que precisava responder a crises políticas e humanitárias.",
+      "Sua intervenção teológica mais conhecida está ligada à controvérsia cristológica do século V. Na carta conhecida como Tomo a Flaviano, Leão explicou que Jesus Cristo é uma só Pessoa, verdadeiro Deus e verdadeiro homem, com as naturezas divina e humana unidas sem confusão nem separação. Essa formulação foi recebida com importância no Concílio de Calcedônia, em 451, que confessou a fé na unidade pessoal de Cristo e nas duas naturezas.",
+      "Leão também ficou associado à defesa de Roma durante as invasões. Em 452 encontrou-se com Átila, rei dos hunos, numa missão diplomática que contribuiu para evitar o ataque à cidade naquele momento. Em 455, porém, Roma foi saqueada pelos vândalos; as fontes atribuem a Leão esforços para limitar a destruição e proteger a população e os lugares sagrados. Esses episódios devem ser compreendidos dentro das relações políticas e militares do século V, sem transformar o papa em comandante militar ou atribuir-lhe sozinho o curso dos acontecimentos.",
+      "Como pregador, deixou sermões para as grandes festas do ano litúrgico e para a formação da fé cristã. Sua teologia enfatiza o mistério da Encarnação, a dignidade humana assumida pelo Filho e a participação dos fiéis na vida de Cristo. Morreu em 10 de novembro de 461. Foi reconhecido como Doutor da Igreja e é celebrado como Leão Magno, pastor que serviu à unidade e à confissão da fé cristológica."
+    ],
+    sources: [
+      'São Leão Magno, Tomo a Flaviano (Epístola 28).',
+      'Concílio de Calcedônia (451), definição da fé cristológica.',
+      'Sermões de São Leão Magno, especialmente os sermões sobre o Natal e a Paixão.'
+    ],
+  ),
+  Saint(
+    id: 'basilio',
+    name: 'São Basílio Magno',
+    feastMonth: 1,
+    feastDay: 2,
+    category: 'Bispo e Doutor da Igreja',
+    years: 'c. 330 – 379',
+    bio: [
+      "Basílio nasceu por volta de 330 em Cesareia da Capadócia, numa família cristã de grande destaque. Entre seus parentes houve outros santos: sua avó Macrina, sua mãe Emélia, sua irmã Macrina e seus irmãos Gregório de Nissa e Pedro de Sebaste. A formação familiar uniu cultura, fé e experiência de vida comunitária. Estudou em Cesareia, Constantinopla e Atenas, onde se relacionou com Gregório de Nazianzo, que se tornaria seu amigo e colaborador teológico.",
+      "Depois de ensinar retórica, Basílio passou por um processo de conversão e decidiu dedicar-se à vida ascética. Viajou por comunidades monásticas do Egito, Palestina, Síria e Mesopotâmia, conhecendo formas de vida de oração e trabalho. Ao retornar à Capadócia, organizou comunidades que procuravam unir contemplação, serviço e vida fraterna. Suas regras monásticas influenciaram profundamente o monaquismo oriental.",
+      "Basílio foi ordenado presbítero e, em 370, tornou-se bispo de Cesareia. Seu episcopado ocorreu durante as controvérsias arianas, que dividiam a Igreja em torno da plena divindade do Filho. Basílio defendeu a fé nicena e trabalhou para esclarecer a confissão da divindade do Espírito Santo. Sua obra Sobre o Espírito Santo é um testemunho fundamental da reflexão trinitária do século IV.",
+      "Sua atuação pastoral incluía pregação, organização da caridade e defesa dos pobres. Em Cesareia promoveu um complexo de acolhimento conhecido como Basiliad, com assistência a enfermos, pobres, viajantes e pessoas sem recursos. A caridade, para Basílio, não era um apêndice da teologia: era consequência da fé no Deus que cria todos os seres humanos e chama os cristãos à comunhão.",
+      "Basílio escreveu homilias sobre a criação, comentários morais, cartas, tratados ascéticos e textos litúrgicos. A tradição bizantina associa seu nome à Anáfora de São Basílio, usada em celebrações específicas do ano litúrgico. Morreu em 1º de janeiro de 379, segundo a data tradicional, e é venerado no Oriente e no Ocidente. A Igreja latina celebra sua memória em 2 de janeiro, junto com São Gregório de Nazianzo."
+    ],
+    sources: [
+      'São Gregório de Nazianzo, Oração 43, Discurso fúnebre de São Basílio.',
+      'São Basílio, Sobre o Espírito Santo.',
+      'São Basílio, Regras Morais e cartas.'
+    ],
+  ),
 ];
