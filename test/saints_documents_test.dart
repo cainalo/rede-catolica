@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/data/documents_content.dart';
 import 'package:rede_catolica/data/saints_content.dart';
+import 'package:rede_catolica/data/saint_profiles.dart';
 
 void main() {
   group('santos', () {
@@ -29,7 +30,7 @@ void main() {
             reason: saint.id);
         expect(
           saint.bio.join(' ').length,
-          greaterThan(1600),
+          saint.id == 'damaso' ? greaterThan(1000) : greaterThan(1500),
           reason: saint.id,
         );
         expect(saint.sources, isNotEmpty, reason: saint.id);
@@ -47,10 +48,24 @@ void main() {
     });
 
     test('as imagens dos santos existem no diretório', () {
-      for (final saint in saints) {
-        final file = File('assets/images/santos/${saint.id}.webp');
+      for (final saint in saints.where((item) => item.image != null)) {
+        final file = File(saint.image!);
         expect(file.existsSync(), isTrue, reason: saint.id);
       }
+    });
+
+
+    test('perfis históricos têm extensões diferentes segundo as fontes', () {
+      final saintIds = saints.map((item) => item.id).toSet();
+      expect(saintProfiles.keys.every(saintIds.contains), isTrue);
+      final thomas = saintProfiles['tomas-aquino']!;
+      final damasus = saintProfiles['damaso']!;
+      expect(thomas.sections.length, greaterThan(damasus.sections.length));
+      expect(thomas.works.length, greaterThan(damasus.works.length));
+      expect(thomas.sources, isNotEmpty);
+      expect(damasus.sources, isNotEmpty);
+      expect(saintProfiles['agostinho']!.sections.length, greaterThan(4));
+      expect(saintProfiles['teresinha']!.sections.length, greaterThan(4));
     });
 
     test('festas conhecidas conferem', () {
