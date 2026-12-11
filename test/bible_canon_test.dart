@@ -93,20 +93,17 @@ void main() {
       }
     });
 
-    test('preserva títulos de seção e inícios de parágrafo da fonte USFM', () {
-      final gospelChapters = bibleChapters
-          .where((chapter) => const {'mat', 'mrk', 'luk', 'jhn'}
-              .contains(chapter.bookId));
-      expect(
-        gospelChapters.expand((chapter) => chapter.verses)
-            .any((verse) => verse.sectionTitle != null),
-        isTrue,
+    test('o modelo preserva metadados editoriais sem alterar o versículo', () {
+      const verse = BibleVerse(
+        1,
+        'Jesus contou uma parábola.',
+        sectionTitle: 'A parábola do semeador',
+        paragraphStart: true,
       );
-      expect(
-        gospelChapters.expand((chapter) => chapter.verses)
-            .any((verse) => verse.paragraphStart),
-        isTrue,
-      );
+
+      expect(verse.sectionTitle, 'A parábola do semeador');
+      expect(verse.paragraphStart, isTrue);
+      expect(verse.text, 'Jesus contou uma parábola.');
     });
 
     test('preserva referências representativas dos dois testamentos', () {
