@@ -215,7 +215,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
   void _showSelectedCommentaries() {
     if (_selectedVerses.isEmpty) return;
     final selected = _selectedVerses.toList()..sort();
-    final notes = gospelCommentariesFor(
+    final notes = biblicalCommentariesFor(
       widget.book.id,
       widget.chapter,
       startVerse: selected.first,
