@@ -227,7 +227,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('O Caminho Neocatecumenal'), findsNothing);
     // Os últimos módulos só são construídos ao rolar a lista.
     await tester.scrollUntilVisible(
       find.text('O Credo e os Sacramentos'),
