@@ -103,12 +103,16 @@ class ClassicPrayer {
     required this.id,
     required this.title,
     required this.body,
+    this.category = 'Orações fundamentais',
     this.reference,
     this.latin,
   });
 
   final String id;
   final String title;
+
+  /// Grupo temático para organizar a biblioteca de orações.
+  final String category;
 
   /// Texto integral da oração, em português.
   final String body;
