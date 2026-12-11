@@ -14,6 +14,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'pai-nosso',
     title: 'Pai Nosso',
+    category: 'Orações fundamentais',
     reference: 'Mt 6,9-13',
     latin:
         'Pater noster, qui es in caelis, sanctificetur nomen tuum. Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo et in terra. Panem nostrum quotidianum da nobis hodie, et dimitte nobis debita nostra sicut et nos dimittimus debitoribus nostris. Et ne nos inducas in tentationem, sed libera nos a malo. Amen.',
@@ -23,6 +24,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'ave-maria',
     title: 'Ave Maria',
+    category: 'Orações marianas',
     reference: 'Lc 1,28.42',
     latin:
         'Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.',
@@ -32,6 +34,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'gloria',
     title: 'Glória ao Pai',
+    category: 'Louvor e adoração',
     reference: 'Tradição da Igreja',
     latin:
         'Gloria Patri, et Filio, et Spiritui Sancto. Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen.',
@@ -41,6 +44,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'credo',
     title: 'Credo — Símbolo dos Apóstolos',
+    category: 'Profissão de fé',
     reference: 'Símbolo batismal da Igreja antiga',
     latin:
         'Credo in Deum Patrem omnipotentem, Creatorem caeli et terrae. Et in Iesum Christum, Filium eius unicum, Dominum nostrum, qui conceptus est de Spiritu Sancto, natus ex Maria Virgine, passus sub Pontio Pilato, crucifixus, mortuus, et sepultus, descendit ad inferos, tertia die resurrexit a mortuis, ascendit ad caelos, sedet ad dexteram Dei Patris omnipotentis, inde venturus est iudicare vivos et mortuos. Credo in Spiritum Sanctum, sanctam Ecclesiam catholicam, sanctorum communionem, remissionem peccatorum, carnis resurrectionem, vitam aeternam. Amen.',
@@ -50,6 +54,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'credo-niceno',
     title: 'Credo Niceno-Constantinopolitano',
+    category: 'Profissão de fé',
     reference: 'Concílios de Niceia (325) e Constantinopla (381)',
     latin:
         'Credo in unum Deum, Patrem omnipotentem, factorem caeli et terrae, visibilium omnium et invisibilium. Et in unum Dominum Iesum Christum, Filium Dei unigenitum, et ex Patre natum ante omnia saecula. Deum de Deo, Lumen de Lumine, Deum verum de Deo vero, genitum, non factum, consubstantialem Patri: per quem omnia facta sunt. Qui propter nos homines et propter nostram salutem descendit de caelis. Et incarnatus est de Spiritu Sancto ex Maria Virgine, et homo factus est. Crucifixus etiam pro nobis sub Pontio Pilato; passus et sepultus est, et resurrexit tertia die, secundum Scripturas, et ascendit in caelum, sedet ad dexteram Patris. Et iterum venturus est cum gloria, iudicare vivos et mortuos, cuius regni non erit finis. Et in Spiritum Sanctum, Dominum et vivificantem: qui ex Patre Filioque procedit. Qui cum Patre et Filio simul adoratur et conglorificatur: qui locutus est per prophetas. Et unam, sanctam, catholicam et apostolicam Ecclesiam. Confiteor unum baptisma in remissionem peccatorum. Et exspecto resurrectionem mortuorum, et vitam venturi saeculi. Amen.',
@@ -59,6 +64,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'salve-rainha',
     title: 'Salve Rainha',
+    category: 'Orações marianas',
     reference: 'Tradição da Igreja',
     latin:
         'Salve, Regina, Mater misericordiae, vita, dulcedo, et spes nostra, salve. Ad te clamamus, exsules filii Evae. Ad te suspiramus, gementes et flentes in hac lacrimarum valle. Eia ergo, Advocata nostra, illos tuos misericordes oculos ad nos converte. Et Iesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende. O clemens, O pia, O dulcis Virgo Maria. Ora pro nobis, sancta Dei Genetrix. Ut digni efficiamur promissionibus Christi. Amen.',
@@ -68,6 +74,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'ato-contricao',
     title: 'Ato de Contrição',
+    category: 'Conversão e confiança',
     reference: 'Tradição da Igreja',
     latin:
         'Deus meus, ex toto corde paenitet me omnium meorum peccatorum, eaque detestor, quia peccando, non solum poenas a te iuste statutas promeritus sum, sed praesertim quia offendi te, summum bonum, ac dignum qui super omnia diligaris. Ideo firmiter propono, adiuvante gratia tua, de cetero me non peccaturum peccandique occasiones proximas fugiturum. Amen.',
@@ -77,6 +84,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'anjo-guarda',
     title: 'Anjo da Guarda',
+    category: 'Conversão e confiança',
     reference: 'Tradição da Igreja',
     latin:
         'Angele Dei, qui custos es mei, me tibi commissum pietate superna, illumina, custodi, rege et guberna. Amen.',
@@ -86,6 +94,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'vinde-espirito',
     title: 'Vinde, Espírito Santo',
+    category: 'Espírito Santo',
     reference: 'Tradição da Igreja',
     latin:
         'Veni, Sancte Spiritus, reple tuorum corda fidelium et tui amoris in eis ignem accende. Emitte Spiritum tuum et creabuntur, et renovabis faciem terrae.',
@@ -95,6 +104,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'angelus',
     title: 'Angelus',
+    category: 'Orações marianas',
     reference: 'Tradição da Igreja (reza-se às 6h, 12h e 18h)',
     latin:
         'Angelus Domini nuntiavit Mariae. Et concepit de Spiritu Sancto. Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen. Ecce ancilla Domini. Fiat mihi secundum verbum tuum. Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen. Et Verbum caro factum est. Et habitavit in nobis. Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen. Ora pro nobis, sancta Dei Genetrix. Ut digni efficiamur promissionibus Christi. Oremus. Gratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem eius et crucem, ad resurrectionis gloriam perducamur. Per eundem Christum Dominum nostrum. Amen.',
@@ -104,6 +114,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'magnificat',
     title: 'Magnificat',
+    category: 'Orações marianas',
     reference: 'Lc 1,46-55',
     latin:
         'Magnificat anima mea Dominum, et exsultavit spiritus meus in Deo salutari meo, quia respexit humilitatem ancillae suae. Ecce enim ex hoc beatam me dicent omnes generationes, quia fecit mihi magna, qui potens est, et sanctum nomen eius, et misericordia eius in progenies et progenies timentibus eum. Fecit potentiam in brachio suo, dispersit superbos mente cordis sui; deposuit potentes de sede et exaltavit humiles; esurientes implevit bonis et divites dimisit inanes. Suscepit Israel puerum suum, recordatus misericordiae suae, sicut locutus est ad patres nostros, Abraham et semini eius in saecula.',
@@ -113,6 +124,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'benedictus',
     title: 'Benedictus',
+    category: 'Louvor e adoração',
     reference: 'Lc 1,68-79',
     latin:
         'Benedictus Dominus Deus Israel, quia visitavit et fecit redemptionem plebis suae: et erexit cornu salutis nobis in domo David pueri sui, sicut locutus est per os sanctorum, qui a saeculo sunt, prophetarum eius: salutem ex inimicis nostris et de manu omnium qui oderunt nos: ad faciendam misericordiam cum patribus nostris, et memorari testamenti sui sancti: iusiurandum, quod iuravit ad Abraham patrem nostrum, daturum se nobis: ut sine timore, de manu inimicorum nostrorum liberati, serviamus illi in sanctitate et iustitia coram ipso, omnibus diebus nostris. Et tu, puer, propheta Altissimi vocaberis: praeibis enim ante faciem Domini parare vias eius: ad dandam scientiam salutis plebi eius: in remissionem peccatorum eorum: per viscera misericordiae Dei nostri: in quibus visitavit nos, oriens ex alto: illuminare his qui in tenebris et in umbra mortis sedent: ad dirigendos pedes nostros in viam pacis.',
@@ -122,6 +134,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'nunc-dimittis',
     title: 'Nunc Dimittis',
+    category: 'Louvor e adoração',
     reference: 'Lc 2,29-32',
     latin:
         'Nunc dimittis servum tuum, Domine, secundum verbum tuum in pace: quia viderunt oculi mei salutare tuum, quod parasti ante faciem omnium populorum: lumen ad revelationem gentium, et gloriam plebis tuae Israel.',
@@ -131,6 +144,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'veni-creator',
     title: 'Veni Creator Spiritus',
+    category: 'Espírito Santo',
     reference: 'Hino ao Espírito Santo (séc. IX)',
     latin:
         'Veni, Creator Spiritus, mentes tuorum visita, imple superna gratia quae tu creasti pectora. Qui diceris Paraclitus, altissimi donum Dei, fons vivus, ignis, caritas, et spiritalis unctio. Tu septiformis munere, digitus paternae dexterae, tu rite promissum Patris, sermone ditans guttura. Accende lumen sensibus, infunde amorem cordibus, infirma nostri corporis virtute firmans perpeti. Hostem repellas longius, pacemque dones protinus; ductore sic te praevio, vitemus omne noxium. Per te sciamus da Patrem, noscamus atque Filium, teque utriusque Spiritum credamus omni tempore. Deo Patri sit gloria, et Filio, qui a mortuis surrexit, ac Paraclito, in saeculorum saecula. Amen.',
@@ -140,6 +154,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'anima-christi',
     title: 'Anima Christi',
+    category: 'Conversão e confiança',
     reference: 'Tradição da Igreja (séc. XIV)',
     latin:
         'Anima Christi, sanctifica me. Corpus Christi, salva me. Sanguis Christi, inebria me. Aqua lateris Christi, lava me. Passio Christi, conforta me. O bone Iesu, exaudi me. Intra tua vulnera absconde me. Ne permittas me separari a te. Ab hoste maligno defende me. In hora mortis meae voca me. Et iube me venire ad te, ut cum Sanctis tuis laudem te in saecula saeculorum. Amen.',
@@ -149,6 +164,7 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'memorare',
     title: 'Memorare',
+    category: 'Orações marianas',
     reference: 'Tradição da Igreja',
     latin:
         'Memorare, o piissima Virgo Maria, non esse auditum a saeculo, quemquam ad tua currentem praesidia, tua implorantem auxilia, tua petentem suffragia, esse derelictum. Ego tali animatus confidentia, ad te, Virgo Virginum, Mater, curro, ad te venio, coram te gemens peccator assisto. Noli, Mater Verbi, verba mea despicere; sed audi propitia et exaudi. Amen.',
@@ -158,11 +174,29 @@ const List<ClassicPrayer> classicPrayers = [
   ClassicPrayer(
     id: 'oracao-fatima',
     title: 'Oração de Fátima — Ó meu Jesus',
+    category: 'Orações marianas',
     body:
         'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno; levai as almas todas para o Céu e socorrei principalmente as que mais precisarem.',
     reference: 'Oração tradicional de Fátima — memória da aparição de 13 de julho de 1917',
   ),
 
+
+  ClassicPrayer(
+    id: 'sub-tuum-praesidium',
+    title: 'À vossa proteção (Sub tuum praesidium)',
+    category: 'Orações marianas',
+    reference: 'Antiga oração mariana; testemunho citado por João Paulo II em 5 nov. 1997 e pela Santa Sé em 29 set. 2018',
+    latin: 'Sub tuum praesidium confugimus, sancta Dei Genetrix; nostras deprecationes ne despicias in necessitatibus, sed a periculis cunctis libera nos semper, Virgo gloriosa et benedicta.',
+    body: 'À vossa proteção recorremos, Santa Mãe de Deus; não desprezeis as nossas súplicas nas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita.',
+  ),
+  ClassicPrayer(
+    id: 'regina-caeli',
+    title: 'Rainha do Céu (Regina Caeli)',
+    category: 'Orações marianas',
+    reference: 'Antífona mariana do Tempo Pascal',
+    latin: 'Regina caeli, laetare, alleluia. Quia quem meruisti portare, alleluia. Resurrexit, sicut dixit, alleluia. Ora pro nobis Deum, alleluia.',
+    body: 'Rainha do Céu, alegrai-vos, aleluia! Porque Aquele que merecestes trazer em vosso seio, aleluia, ressuscitou como disse, aleluia. Rogai a Deus por nós, aleluia.\n\nOremos: Ó Deus, que vos dignastes alegrar o mundo com a Ressurreição do vosso Filho, nosso Senhor Jesus Cristo, concedei-nos, vos rogamos, que por sua Mãe, a Virgem Maria, alcancemos as alegrias da vida eterna. Por Cristo, nosso Senhor. Amém.',
+  ),
 ];
 
 /// O terço completo: os quatro conjuntos de mistérios.
