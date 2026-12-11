@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../data/bible_book_overviews.dart';
-import '../data/bible_canon.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
