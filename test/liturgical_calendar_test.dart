@@ -62,6 +62,13 @@ void main() {
           contains('Assunção'));
     });
 
+    test('o domingo do Tempo Comum prevalece sobre memória de santo', () {
+      expect(
+        liturgicalDayFor(DateTime(2026, 10, 4)).title,
+        'Domingo do Tempo Comum',
+      );
+    });
+
     test('Advento começa em 29 de novembro', () {
       final firstAdvent = liturgicalDayFor(DateTime(2026, 11, 29));
       expect(firstAdvent.season, 'Advento');

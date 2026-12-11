@@ -467,21 +467,52 @@ String _seasonColor(String season) {
 LiturgicalDay liturgicalDayFor(DateTime date) {
   final d = DateTime(date.year, date.month, date.day);
   final season = seasonFor(d);
-  final all = [..._movableFeastsFor(d.year), ..._fixedFeastsFor(d.year)];
-  for (final feast in all) {
+  final movable = _movableFeastsFor(d.year);
+  final fixed = _fixedFeastsFor(d.year);
+
+  // As celebrações dominicais próprias são definidas na lista móvel.
+  for (final feast in movable) {
     if (feast.month == d.month && feast.day == d.day) {
       return LiturgicalDay(
-        date: d, season: season, title: feast.title, rank: feast.rank,
-        color: feast.color, readings: feast.readings, fasting: fastingFor(d),
+        date: d,
+        season: season,
+        title: feast.title,
+        rank: feast.rank,
+        color: feast.color,
+        readings: feast.readings,
+        fasting: fastingFor(d),
       );
     }
   }
+
+  for (final feast in fixed) {
+    if (feast.month != d.month || feast.day != d.day) continue;
+
+    // Um domingo do Tempo Comum ou do Natal prevalece sobre festas e
+    // memórias de santos. As solenidades continuam tendo precedência.
+    if (d.weekday == DateTime.sunday && feast.rank != 'Solenidade') {
+      continue;
+    }
+
+    return LiturgicalDay(
+      date: d,
+      season: season,
+      title: feast.title,
+      rank: feast.rank,
+      color: feast.color,
+      readings: feast.readings,
+      fasting: fastingFor(d),
+    );
+  }
+
   final isSunday = d.weekday == DateTime.sunday;
   return LiturgicalDay(
-    date: d, season: season,
+    date: d,
+    season: season,
     title: isSunday ? 'Domingo do $season' : season,
     rank: isSunday ? 'Domingo' : '',
-    color: _seasonColor(season), fasting: fastingFor(d),
+    color: _seasonColor(season),
+    fasting: fastingFor(d),
   );
 }
 
