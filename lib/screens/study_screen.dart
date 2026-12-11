@@ -9,6 +9,7 @@ import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'documents_screen.dart';
 import 'lesson_reader_screen.dart';
+import 'topics_screen.dart';
 
 /// Tela de Estudo: os quatro módulos de formação, com progresso local.
 ///
@@ -82,7 +83,7 @@ class _StudyScreenState extends State<StudyScreen> {
         const Padding(
           padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
           child: Text(
-            'CREDO  ·  MANDAMENTOS  ·  MARIA  ·  CAMINHO',
+            'CREDO  ·  SACRAMENTOS  ·  MANDAMENTOS  ·  MARIA  ·  HISTÓRIA',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 10.5,
@@ -151,6 +152,68 @@ class _StudyScreenState extends State<StudyScreen> {
           ),
         ),
         const SizedBox(height: 8),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Card(
+            margin: EdgeInsets.zero,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => TopicsScreen(store: widget.store),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 46,
+                      height: 46,
+                      decoration: BoxDecoration(
+                        color: AppTheme.cream,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Icon(
+                        Icons.abc_rounded,
+                        color: AppTheme.crimson,
+                        size: 28,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Temas e vocabulário da fé',
+                            style: TextStyle(
+                              fontFamily: 'Georgia',
+                              fontSize: 17,
+                              fontWeight: FontWeight.w600,
+                              color: AppTheme.ink,
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'Aliança, fé, graça, Igreja, Eucaristia e outros temas em ordem alfabética.',
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 1.4,
+                              color: AppTheme.muted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right, color: AppTheme.muted),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+
         for (var mi = 0; mi < studyModules.length; mi++)
           AnimatedEntrance(
             index: mi,
