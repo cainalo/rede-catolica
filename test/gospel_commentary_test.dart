@@ -29,11 +29,23 @@ void main() {
     );
   });
 
-  test('não retorna comentário para livros sem notas', () {
-    expect(gospelCommentariesFor('gen', 1), isEmpty);
+  test('tem comentários para livros históricos, poéticos, proféticos e cartas', () {
+    for (final bookId in [
+      'gen', 'exo', 'tob', 'jdt', 'psa', 'isa', 'dan', '2ma',
+      'rom', '1co', 'act', 'jas', 'heb', 'rev',
+    ]) {
+      expect(
+        biblicalCommentaries.any((note) => note.bookId == bookId),
+        isTrue,
+        reason: 'Falta comentário local para $bookId',
+      );
+    }
+    expect(biblicalCommentariesFor('gen', 1), isNotEmpty);
+    expect(biblicalCommentariesFor('jdt', 8), isNotEmpty);
+    expect(biblicalCommentariesFor('rev', 21), isNotEmpty);
   });
   test('notas patrísticas identificam autor e obra de origem', () {
-    final patristic = gospelCommentaries.where((note) => note.author != null);
+    final patristic = biblicalCommentaries.where((note) => note.author != null);
     expect(patristic.length, greaterThanOrEqualTo(4));
     for (final note in patristic) {
       expect(note.sourceReference, isNotEmpty, reason: note.title);
