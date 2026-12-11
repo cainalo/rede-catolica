@@ -27,11 +27,13 @@ class SaintWork {
 class SaintProfile {
   const SaintProfile({
     required this.sections,
+    this.sources = const <String>[],
     this.works = const <SaintWork>[],
     this.legacy = const <String>[],
   });
 
   final List<SaintProfileSection> sections;
+  final List<String> sources;
   final List<SaintWork> works;
   final List<String> legacy;
 }
@@ -90,6 +92,11 @@ const Map<String, SaintProfile> saintProfiles = {
       'Analogia: podemos falar verdadeiramente de Deus, embora nenhuma palavra criada esgote o mistério divino.',
       'Eucaristia: Cristo está presente verdadeira, real e substancialmente sob as espécies sacramentais.'
     ],
+    sources: [
+      'Bento XVI, Audiência Geral de 2 de junho de 2010: São Tomás de Aquino (Vaticano).',
+      'Bento XVI, Audiência Geral de 16 de junho de 2010: São Tomás de Aquino (Vaticano).',
+      'Tomás de Aquino, Suma Teológica; Suma contra os Gentios; testemunhos biográficos antigos.',
+    ],
   ),
   'agostinho': SaintProfile(
     sections: [
@@ -132,6 +139,11 @@ const Map<String, SaintProfile> saintProfiles = {
       'A graça precede e cura a liberdade humana, capacitando-a para o bem.',
       'A interpretação bíblica exige atenção ao texto, à caridade e à unidade da fé.'
     ],
+    sources: [
+      'Bento XVI, ciclo de Audiências Gerais sobre Santo Agostinho, de 9 de janeiro a 27 de fevereiro de 2008 (Vaticano).',
+      'Santo Agostinho, Confissões; Retratações; A Cidade de Deus.',
+      'Possídio, Vida de Santo Agostinho.',
+    ],
   ),
   'francisco-assis': SaintProfile(
     sections: [
@@ -170,6 +182,11 @@ const Map<String, SaintProfile> saintProfiles = {
       'A fraternidade como forma concreta de seguir Cristo.',
       'A reverência pela Eucaristia, pela Palavra e pelos sacerdotes.',
       'A criação como dom que conduz ao louvor do Criador.'
+    ],
+    sources: [
+      'Bento XVI, Audiência Geral de 27 de janeiro de 2010: São Francisco de Assis (Vaticano).',
+      'São Francisco de Assis, Testamento e Cântico das Criaturas.',
+      'Tomás de Celano, Vida de São Francisco; Legenda dos Três Companheiros.',
     ],
   ),
   'teresa-avila': SaintProfile(
@@ -212,6 +229,10 @@ const Map<String, SaintProfile> saintProfiles = {
       'A caridade fraterna como critério de autenticidade espiritual.',
       'A contemplação cristã como caminho que conduz ao serviço.'
     ],
+    sources: [
+      'Bento XVI, Audiência Geral de 2 de fevereiro de 2011: Santa Teresa de Ávila (Vaticano).',
+      'Santa Teresa de Jesus, Livro da Vida; Caminho de Perfeição; Castelo Interior; Fundações.',
+    ],
   ),
   'teresinha': SaintProfile(
     sections: [
@@ -250,6 +271,11 @@ const Map<String, SaintProfile> saintProfiles = {
       'Santidade como resposta à graça, não como conquista autossuficiente.',
       'Amor como vocação que sustenta todos os ministérios da Igreja.',
       'Esperança que permanece mesmo na provação e na aridez.'
+    ],
+    sources: [
+      'Santa Teresa do Menino Jesus, Manuscritos autobiográficos (História de uma Alma).',
+      'Santa Teresa do Menino Jesus, Cartas e poesias.',
+      'João Paulo II, Divini Amoris Scientia (1997), proclamação de Santa Teresinha como Doutora da Igreja.',
     ],
   ),
   'joao-paulo-ii': SaintProfile(
@@ -292,5 +318,126 @@ const Map<String, SaintProfile> saintProfiles = {
       'A vocação ao amor e a dimensão pessoal do corpo.',
       'A missão evangelizadora e o diálogo com os povos.'
     ],
+    sources: [
+      'Santa Sé, Perfil biográfico de João Paulo II (Vaticano).',
+      'João Paulo II, Redemptor Hominis; Veritatis Splendor; Fides et Ratio; Evangelium Vitae.',
+      'Documentos oficiais do Concílio Vaticano II e do pontificado.',
+    ],
   ),
+  'damaso': SaintProfile(
+    sections: [
+      SaintProfileSection(id: 'origens', title: 'Origens e serviço em Roma', paragraphs: [
+        'As fontes sobre a juventude de Dâmaso são limitadas. Nasceu por volta de 305 e esteve ligado desde cedo à comunidade cristã de Roma. Seu pai, Antônio, teria servido como presbítero; Dâmaso exerceu funções de diácono e trabalhou na igreja ligada à memória de São Lourenço. A falta de dados biográficos mais completos é comum para cristãos do século IV e deve ser reconhecida, não preenchida com episódios inventados.',
+        'Durante o pontificado de Libério, Dâmaso acompanhou as tensões que afetavam a Igreja romana no contexto das controvérsias arianas e das pressões imperiais. Sua experiência pastoral e administrativa o tornou uma figura conhecida na comunidade antes de sua eleição.'
+      ]),
+      SaintProfileSection(id: 'pontificado', title: 'Eleição e desafios do pontificado', paragraphs: [
+        'Eleito bispo de Roma em 1º de outubro de 366, Dâmaso enfrentou uma disputa com os partidários de Ursino, que também reivindicou a cátedra. A rivalidade entre grupos provocou violência em Roma e envolveu as autoridades civis. As fontes sobre os confrontos são parciais: algumas provêm de adversários do papa, por isso os historiadores comparam os relatos antes de estabelecer conclusões.',
+        'Ao longo de seu pontificado, até 384, Dâmaso procurou afirmar a fé nicena contra correntes que negavam a plena divindade do Filho e do Espírito Santo. Manteve contatos com bispos do Oriente e apoiou a recepção da fé trinitária professada em Constantinopla em 381. Não participou pessoalmente desse concílio, mas sua atuação se insere na defesa da comunhão doutrinal da Igreja.'
+      ]),
+      SaintProfileSection(id: 'martires', title: 'A memória dos mártires', paragraphs: [
+        'Dâmaso promoveu a restauração e ornamentação de sepulturas de mártires romanos e compôs epigramas latinos em sua homenagem. Esses poemas foram gravados em placas de mármore com caracteres elegantes associados ao calígrafo Filócalo. Os textos recordam o testemunho dos mártires e ajudam a reconstruir a memória litúrgica e comunitária da Igreja romana do século IV.',
+        'Essa iniciativa não foi apenas decorativa. Ao visitar os túmulos e ler as inscrições, os cristãos eram convidados a recordar a fidelidade dos que deram a vida por Cristo e a compreender a própria identidade como comunidade que recebeu a fé dos apóstolos e dos mártires.'
+      ]),
+      SaintProfileSection(id: 'jeronimo', title: 'Jerônimo e o trabalho bíblico', paragraphs: [
+        'Dâmaso chamou Jerônimo a Roma e o teve como secretário e colaborador. Pediu-lhe aconselhamento sobre questões textuais e revisão de traduções latinas dos Evangelhos. O trabalho de Jerônimo prosseguiu depois, sobretudo na Terra Santa, e deu origem à tradução e revisão bíblica conhecida como Vulgata. É correto reconhecer o apoio de Dâmaso, mas não atribuir a ele a autoria da Vulgata.',
+        'O chamado Decreto de Dâmaso e a atribuição de uma lista canônica ao sínodo romano de 382 são questões de história textual complexas. Não devem ser apresentadas como se o papa tivesse promulgado sozinho, naquele ano, uma definição dogmática definitiva do cânon. A história da recepção dos livros bíblicos é mais ampla e atravessa diferentes sínodos e concílios.'
+      ]),
+      SaintProfileSection(id: 'morte', title: 'Morte e legado', paragraphs: [
+        'Dâmaso morreu em 11 de dezembro de 384. A Igreja celebra sua memória nessa data. Seu legado está ligado à defesa da fé nicena, ao cuidado com as sepulturas dos mártires e ao apoio ao trabalho bíblico de Jerônimo. A documentação é menos extensa do que a de grandes autores posteriores; por isso, uma biografia responsável precisa ser mais breve e explicitar o que permanece incerto.'
+      ]),
+    ],
+    sources: [
+      'Santa Sé, perfil biográfico de Dâmaso I, 37º Papa.',
+      'Governadoria do Estado da Cidade do Vaticano, “11 de dezembro: São Dâmaso, Papa”.',
+      'Inscrições damasianas; testemunhos de São Jerônimo.',
+    ],
+    works: [
+      SaintWork(title: 'Epigramas damasianos', kind: 'Inscrições e poesia', description: 'Poemas latinos compostos em honra de mártires e ligados à restauração de seus lugares de sepultura.'),
+      SaintWork(title: 'Apoio à revisão dos Evangelhos latinos', kind: 'Patrocínio eclesiástico', description: 'Dâmaso pediu a Jerônimo orientação e revisão textual; a Vulgata foi trabalho posterior e mais amplo do próprio Jerônimo.'),
+      SaintWork(title: 'Cartas e decisões sinodais', kind: 'Governo pastoral', description: 'Testemunhos de sua atuação doutrinal e da comunhão entre as Igrejas no século IV.'),
+    ],
+    legacy: [
+      'Defesa da fé nicena em meio às controvérsias trinitárias do século IV.',
+      'Memória litúrgica dos mártires e preservação de suas sepulturas.',
+      'Apoio ao estudo cuidadoso das Escrituras por meio de Jerônimo.',
+    ],
+  ),
+  'leao-magno': SaintProfile(
+    sections: [
+      SaintProfileSection(id: 'origens', title: 'Formação e serviço antes do pontificado', paragraphs: [
+        'Leão nasceu provavelmente na Itália central, por volta do início do século V. As fontes dizem pouco sobre sua infância e família. Antes de ser eleito bispo de Roma, era diácono e colaborador de papas anteriores, exercendo funções de administração e diplomacia. A experiência o preparou para um ministério que exigiria tanto discernimento doutrinal quanto habilidade pastoral.',
+        'Em 440, enquanto se encontrava em missão na Gália, foi eleito bispo de Roma. Seu pontificado se estendeu até 461 e atravessou a crise política do Ocidente romano, com instabilidade imperial, invasões e dificuldades sociais. Leão procurou manter a unidade da Igreja, corrigir abusos e orientar os fiéis por meio da pregação.'
+      ]),
+      SaintProfileSection(id: 'calcedonia', title: 'O Tomo a Flaviano e a fé em Cristo', paragraphs: [
+        'A controvérsia cristológica do século V envolvia a maneira de expressar a unidade de Jesus Cristo e a distinção entre sua divindade e sua humanidade. Leão escreveu a carta conhecida como Tomo a Flaviano, na qual afirma que o mesmo Cristo é verdadeiro Deus e verdadeiro homem. Suas duas naturezas permanecem distintas sem dividir a única Pessoa do Filho.',
+        'A carta foi recebida com grande importância no Concílio de Calcedônia, em 451. A definição conciliar confessou Cristo em duas naturezas, sem confusão, mudança, divisão ou separação. A contribuição de Leão não deve ser isolada do trabalho dos bispos reunidos no concílio, mas mostra sua influência teológica e sua atenção à unidade da fé apostólica.'
+      ]),
+      SaintProfileSection(id: 'pastor', title: 'Governo pastoral e vida litúrgica', paragraphs: [
+        'Leão escreveu numerosas cartas a bispos, presbíteros e autoridades, tratando de disciplina eclesiástica, ordenações, controvérsias doutrinais, penitência e organização pastoral. Sua correspondência revela um papa que compreendia a função de Roma como serviço à unidade, mas também precisava resolver problemas concretos em comunidades distantes.',
+        'Seus sermões para o Natal, a Epifania, a Quaresma e a Páscoa contribuíram para a formação da teologia e da liturgia ocidentais. Leão contempla o mistério da Encarnação como fundamento da dignidade humana: o Filho assume a nossa natureza para nos reconciliar com o Pai e nos tornar participantes de sua vida.'
+      ]),
+      SaintProfileSection(id: 'roma', title: 'A diplomacia diante das invasões', paragraphs: [
+        'Em 452, Leão encontrou-se com Átila, líder dos hunos, numa missão diplomática que contribuiu para evitar naquele momento um ataque a Roma. A tradição atribui grande importância ao encontro, mas o resultado também dependeu de fatores militares, políticos e logísticos. Em 455, Roma foi saqueada pelos vândalos; as fontes registram esforços de Leão para limitar a violência e proteger pessoas e lugares sagrados.',
+        'Esses episódios mostram que o ministério do papa também tinha consequências públicas num tempo em que a autoridade imperial estava enfraquecida. Leão não foi um comandante militar; foi um pastor e diplomata que procurou proteger a população e preservar a vida eclesial em circunstâncias extremas.'
+      ]),
+      SaintProfileSection(id: 'legado', title: 'Morte e legado', paragraphs: [
+        'Leão morreu em 10 de novembro de 461. Foi reconhecido como Doutor da Igreja e é celebrado como Leão Magno. Sua memória permanece ligada à confissão de Cristo verdadeiro Deus e verdadeiro homem, ao serviço da unidade e à pregação sobre a Encarnação. Seus sermões e cartas continuam sendo fontes importantes para conhecer a Igreja do século V.'
+      ]),
+    ],
+    sources: [
+      'São Leão Magno, Tomo a Flaviano (Epístola 28).',
+      'Concílio de Calcedônia (451), definição da fé cristológica.',
+      'São Leão Magno, Sermões e cartas.',
+    ],
+    works: [
+      SaintWork(title: 'Tomo a Flaviano', kind: 'Cristologia', description: 'Carta que explica a unidade da Pessoa de Cristo e a permanência das naturezas divina e humana.'),
+      SaintWork(title: 'Sermões litúrgicos', kind: 'Pregação', description: 'Homilias sobre Natal, Epifania, Quaresma, Paixão e Páscoa, com forte ênfase no mistério da Encarnação.'),
+      SaintWork(title: 'Cartas pastorais', kind: 'Magistério e governo', description: 'Correspondência sobre doutrina, disciplina, sacramentos e unidade da Igreja.'),
+    ],
+    legacy: [
+      'A formulação cristológica recebida em Calcedônia.',
+      'O ministério de Roma entendido como serviço à unidade da Igreja.',
+      'A dignidade humana iluminada pela Encarnação do Filho de Deus.',
+    ],
+  ),
+  'basilio': SaintProfile(
+    sections: [
+      SaintProfileSection(id: 'origens', title: 'Família e formação em Cesareia', paragraphs: [
+        'Basílio nasceu por volta de 330 em Cesareia da Capadócia, numa família cristã. Entre seus parentes estiveram Macrina, sua avó, Emélia, sua mãe, sua irmã Macrina e seus irmãos Gregório de Nissa e Pedro de Sebaste. A formação familiar reuniu cultura, fé e vida comunitária. Estudou em Cesareia, Constantinopla e Atenas, onde se tornou amigo de Gregório de Nazianzo.',
+        'Depois de ensinar retórica, Basílio passou por um processo de conversão e decidiu dedicar-se à vida ascética. Visitou comunidades monásticas do Egito, Palestina, Síria e Mesopotâmia. Conheceu diversas experiências de oração e vida comum e procurou organizar uma forma de monaquismo que unisse contemplação, trabalho, obediência e serviço fraterno.'
+      ]),
+      SaintProfileSection(id: 'monasticismo', title: 'Vida ascética e regras monásticas', paragraphs: [
+        'Ao retornar à Capadócia, Basílio reuniu discípulos e organizou comunidades de vida comum. Suas orientações, conhecidas como Regras, não apresentam a vida monástica como fuga individual do mundo: insistem na caridade, na oração, na leitura da Escritura e na ajuda mútua. O monge deve viver em comunidade para que a humildade e o amor sejam exercidos concretamente.',
+        'A tradição monástica oriental recebeu profundamente sua orientação. Basílio é por isso lembrado como um dos grandes legisladores do monaquismo, embora a vida monástica posterior tenha sido formada também por muitas outras experiências, mosteiros e autores.'
+      ]),
+      SaintProfileSection(id: 'bispo', title: 'Bispo de Cesareia e defesa da fé', paragraphs: [
+        'Basílio foi ordenado presbítero e, em 370, tornou-se bispo de Cesareia. Seu episcopado ocorreu durante as controvérsias arianas, que colocavam em questão a plena divindade do Filho. Basílio sustentou a fé nicena e trabalhou em comunhão com outros bispos para esclarecer a linguagem da fé trinitária.',
+        'Em Sobre o Espírito Santo, defendeu que o Espírito Santo pertence à mesma glória e adoração do Pai e do Filho. Sua reflexão contribuiu para a recepção e a precisão da doutrina trinitária no século IV. Não escreveu sozinho a formulação que a Igreja viria a professar: atuou dentro de um amplo processo conciliar e teológico.'
+      ]),
+      SaintProfileSection(id: 'caridade', title: 'A Basiliad e a caridade organizada', paragraphs: [
+        'Basílio organizou em Cesareia um complexo de assistência conhecido como Basiliad, que acolhia doentes, pobres, viajantes e pessoas sem recursos. A iniciativa expressava sua convicção de que a fé deve tornar-se cuidado concreto. A caridade não era um acessório da vida espiritual, mas uma consequência da confissão de que todos os seres humanos são criados por Deus.',
+        'Suas homilias sobre a riqueza e a justiça criticam a acumulação indiferente às necessidades do próximo. Basílio pedia que os bens fossem usados em benefício dos necessitados e que a comunidade cristã não tratasse a pobreza como destino inevitável de quem sofre.'
+      ]),
+      SaintProfileSection(id: 'escritos', title: 'Obras, liturgia e últimos anos', paragraphs: [
+        'Basílio deixou tratados teológicos, homilias sobre a criação, cartas, textos ascéticos e orientações pastorais. A tradição bizantina associa seu nome à Anáfora de São Basílio, utilizada em celebrações específicas do ano litúrgico. Seu trabalho uniu o estudo, a oração, a defesa da fé e a organização da vida da Igreja.',
+        'Morreu em 1º de janeiro de 379, segundo a data tradicional. A Igreja latina celebra sua memória em 2 de janeiro, junto com São Gregório de Nazianzo. É reconhecido como Doutor da Igreja e venerado no Oriente e no Ocidente como um dos grandes Padres capadócios.'
+      ]),
+    ],
+    sources: [
+      'São Gregório de Nazianzo, Oração 43, Discurso fúnebre de São Basílio.',
+      'São Basílio, Sobre o Espírito Santo; Regras Morais; homilias e cartas.',
+    ],
+    works: [
+      SaintWork(title: 'Sobre o Espírito Santo', kind: 'Teologia trinitária', description: 'Defesa da divindade do Espírito Santo e de sua dignidade na adoração da Igreja.'),
+      SaintWork(title: 'Hexaêmeron', kind: 'Homilias bíblicas', description: 'Homilias sobre os seis dias da criação, interpretando Gênesis e a bondade do mundo criado.'),
+      SaintWork(title: 'Regras monásticas', kind: 'Vida consagrada', description: 'Orientações para a vida comunitária, a oração, a caridade e a obediência.'),
+      SaintWork(title: 'Cartas', kind: 'Pastoral e teologia', description: 'Correspondência sobre a unidade da Igreja, a disciplina, a doutrina e a vida cristã.'),
+    ],
+    legacy: [
+      'A fé na divindade do Espírito Santo.',
+      'A vida monástica como caridade vivida em comunidade.',
+      'A assistência organizada aos pobres e doentes como dever cristão.',
+    ],
+  ),
+
 };
