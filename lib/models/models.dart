@@ -305,7 +305,7 @@ class Saint {
     required this.years,
     required this.bio,
     this.sources = const <String>[],
-    required this.image,
+    this.image,
   });
 
   /// Id curto (ex.: 'pedro', 'dulce').
@@ -329,7 +329,7 @@ class Saint {
   final List<String> sources;
 
   /// Caminho do asset da imagem (ex.: 'assets/images/santos/pedro.webp').
-  final String image;
+  final String? image;
 
   /// Data da festa, para ordenação e filtro.
   DateTime feastDate(int year) => DateTime(year, feastMonth, feastDay);
