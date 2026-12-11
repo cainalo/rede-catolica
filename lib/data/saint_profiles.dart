@@ -24,15 +24,29 @@ class SaintWork {
   final String kind;
 }
 
+class SaintProfileQuote {
+  const SaintProfileQuote({
+    required this.text,
+    required this.source,
+    this.note,
+  });
+
+  final String text;
+  final String source;
+  final String? note;
+}
+
 class SaintProfile {
   const SaintProfile({
     required this.sections,
+    this.quotes = const <SaintProfileQuote>[],
     this.sources = const <String>[],
     this.works = const <SaintWork>[],
     this.legacy = const <String>[],
   });
 
   final List<SaintProfileSection> sections;
+  final List<SaintProfileQuote> quotes;
   final List<String> sources;
   final List<SaintWork> works;
   final List<String> legacy;
@@ -97,6 +111,11 @@ const Map<String, SaintProfile> saintProfiles = {
       'Bento XVI, Audiência Geral de 16 de junho de 2010: São Tomás de Aquino (Vaticano).',
       'Tomás de Aquino, Suma Teológica; Suma contra os Gentios; testemunhos biográficos antigos.',
     ],
+    quotes: [
+      SaintProfileQuote(text: 'A graça não destrói a natureza, mas a aperfeiçoa.', source: 'Suma Teológica, I, q. 1, a. 8, ad 2.', note: 'Tradução de uma formulação latina de Tomás.'),
+      SaintProfileQuote(text: 'É necessário que, além das disciplinas filosóficas, haja uma ciência sagrada recebida pela Revelação.', source: 'Suma Teológica, I, q. 1, a. 1.', note: 'Síntese de sua argumentação, não citação literal.'),
+      SaintProfileQuote(text: 'A contemplação da verdade é o maior dos bens da vida humana.', source: 'Suma contra os Gentios, III, cap. 37.', note: 'Tradução livre do argumento do autor.'),
+    ],
   ),
   'agostinho': SaintProfile(
     sections: [
@@ -144,6 +163,10 @@ const Map<String, SaintProfile> saintProfiles = {
       'Santo Agostinho, Confissões; Retratações; A Cidade de Deus.',
       'Possídio, Vida de Santo Agostinho.',
     ],
+    quotes: [
+      SaintProfileQuote(text: 'Tarde te amei, beleza tão antiga e tão nova, tarde te amei!', source: 'Confissões, X, 27, 38.', note: 'Tradução tradicional do texto latino.'),
+      SaintProfileQuote(text: 'Fizeste-nos para ti, e inquieto está o nosso coração enquanto não repousa em ti.', source: 'Confissões, I, 1, 1.', note: 'Tradução tradicional do texto latino.'),
+    ],
   ),
   'francisco-assis': SaintProfile(
     sections: [
@@ -187,6 +210,10 @@ const Map<String, SaintProfile> saintProfiles = {
       'Bento XVI, Audiência Geral de 27 de janeiro de 2010: São Francisco de Assis (Vaticano).',
       'São Francisco de Assis, Testamento e Cântico das Criaturas.',
       'Tomás de Celano, Vida de São Francisco; Legenda dos Três Companheiros.',
+    ],
+    quotes: [
+      SaintProfileQuote(text: 'Louvado sejas, meu Senhor, por nossa irmã a morte corporal, da qual nenhum homem vivente pode escapar.', source: 'Cântico das Criaturas, estrofe final.', note: 'Tradução do texto do Cântico.'),
+      SaintProfileQuote(text: 'Altíssimo, onipotente, bom Senhor, teus são o louvor, a glória, a honra e toda bênção.', source: 'Cântico das Criaturas, abertura.', note: 'Tradução do texto do Cântico.'),
     ],
   ),
   'teresa-avila': SaintProfile(
@@ -233,6 +260,10 @@ const Map<String, SaintProfile> saintProfiles = {
       'Bento XVI, Audiência Geral de 2 de fevereiro de 2011: Santa Teresa de Ávila (Vaticano).',
       'Santa Teresa de Jesus, Livro da Vida; Caminho de Perfeição; Castelo Interior; Fundações.',
     ],
+    quotes: [
+      SaintProfileQuote(text: 'Nada te perturbe, nada te espante; tudo passa, Deus não muda.', source: 'Poema “Nada te turbe”, tradicionalmente atribuído a Teresa.', note: 'A atribuição é tradicional; não é usada como prova biográfica.'),
+      SaintProfileQuote(text: 'Só Deus basta.', source: 'Poema “Nada te turbe”, tradicionalmente atribuído a Teresa.', note: 'A atribuição é tradicional.'),
+    ],
   ),
   'teresinha': SaintProfile(
     sections: [
@@ -276,6 +307,10 @@ const Map<String, SaintProfile> saintProfiles = {
       'Santa Teresa do Menino Jesus, Manuscritos autobiográficos (História de uma Alma).',
       'Santa Teresa do Menino Jesus, Cartas e poesias.',
       'João Paulo II, Divini Amoris Scientia (1997), proclamação de Santa Teresinha como Doutora da Igreja.',
+    ],
+    quotes: [
+      SaintProfileQuote(text: 'No coração da Igreja, minha Mãe, serei o amor.', source: 'Manuscrito autobiográfico B, 3v.', note: 'Tradução do texto autobiográfico.'),
+      SaintProfileQuote(text: 'A minha vocação é o amor!', source: 'Manuscrito autobiográfico B, 3v.', note: 'Tradução do texto autobiográfico.'),
     ],
   ),
   'joao-paulo-ii': SaintProfile(
@@ -322,6 +357,10 @@ const Map<String, SaintProfile> saintProfiles = {
       'Santa Sé, Perfil biográfico de João Paulo II (Vaticano).',
       'João Paulo II, Redemptor Hominis; Veritatis Splendor; Fides et Ratio; Evangelium Vitae.',
       'Documentos oficiais do Concílio Vaticano II e do pontificado.',
+    ],
+    quotes: [
+      SaintProfileQuote(text: 'Não tenhais medo! Abri, antes, escancarai as portas a Cristo!', source: 'Homilia na inauguração do pontificado, 22 de outubro de 1978.', note: 'Tradução da homilia oficial.'),
+      SaintProfileQuote(text: 'O homem não pode viver sem amor.', source: 'Redemptor Hominis, 10.', note: 'Tradução do texto da encíclica.'),
     ],
   ),
   'damaso': SaintProfile(
