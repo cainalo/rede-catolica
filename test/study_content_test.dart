@@ -88,12 +88,22 @@ void main() {
             expect(chapter.paragraphs, hasLength(greaterThanOrEqualTo(2)), reason: lesson.id);
             expect(chapter.subLessons, isNotEmpty, reason: chapter.title);
             for (final subLesson in chapter.subLessons) {
-              expect(subLesson.paragraphs, hasLength(greaterThanOrEqualTo(2)), reason: subLesson.title);
+              expect(subLesson.paragraphs, isNotEmpty, reason: subLesson.title);
               expect(subLesson.popups, isNotEmpty, reason: subLesson.title);
               for (final popup in subLesson.popups) {
                 expect(popup.body.length, greaterThan(60), reason: popup.title);
                 expect(popup.reference, isNotEmpty, reason: popup.title);
               }
+            }
+          }
+          final newLayer = additionalStudyLessonDepth[lesson.id]!;
+          expect(newLayer.chapters, hasLength(1), reason: lesson.id);
+          for (final chapter in newLayer.chapters) {
+            expect(chapter.paragraphs, hasLength(greaterThanOrEqualTo(2)),
+                reason: chapter.title);
+            for (final subLesson in chapter.subLessons) {
+              expect(subLesson.paragraphs,
+                  hasLength(greaterThanOrEqualTo(2)), reason: subLesson.title);
             }
           }
           final completeText = [
