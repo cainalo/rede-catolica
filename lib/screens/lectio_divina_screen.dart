@@ -270,7 +270,8 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                             kind: 'word',
                             sourceId: '${passage.book.id}:${passage.chapter.chapter}:${passage.startVerse}-${passage.endVerse}',
                           );
-                          if (mounted) Navigator.of(context).pop();
+                          if (!mounted) return;
+                          Navigator.of(this.context).pop();
                         }
                       },
                       child: Text(
