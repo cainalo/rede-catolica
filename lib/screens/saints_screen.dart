@@ -82,7 +82,6 @@ class _SaintsScreenState extends State<SaintsScreen> {
           image: 'assets/images/capa-comunidade.webp',
           eyebrow: 'Testemunhas da fé',
           title: 'A vida dos santos',
-          subtitle: 'Conheça histórias, espiritualidade, obras e testemunhos de homens e mulheres que seguiram Cristo.',
           footer: 'BIOGRAFIAS · ESPIRITUALIDADE · FONTES', height: 204,
         ),
         const SizedBox(height: 8),
