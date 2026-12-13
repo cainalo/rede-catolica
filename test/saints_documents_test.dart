@@ -89,6 +89,16 @@ void main() {
       }
     });
 
+    test('todos os santos possuem dossiê navegável com capítulos e fontes', () {
+      for (final saint in saints) {
+        final profile = saintProfileFor(saint);
+        expect(profile.sections, isNotEmpty, reason: saint.id);
+        expect(profile.sections.every((section) => section.paragraphs.isNotEmpty), isTrue, reason: saint.id);
+        expect(profile.sources, isNotEmpty, reason: saint.id);
+      }
+      expect(saints.map(saintProfileFor).length, 35);
+    });
+
     test('festas conhecidas conferem', () {
       final byId = {for (final s in saints) s.id: s};
       expect(byId['pedro']!.feastDay, 29);
