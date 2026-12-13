@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/prayer_content.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 
 /// Guia da Liturgia das Horas: a oração oficial da Igreja ao longo
@@ -15,6 +16,7 @@ class HoursScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               16,

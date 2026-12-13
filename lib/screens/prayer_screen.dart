@@ -273,6 +273,7 @@ class _PrayerScreenState extends State<PrayerScreen>
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           content,
           FloatingHeader(
             leading: FloatingHeaderButton(

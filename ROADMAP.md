@@ -1,5 +1,14 @@
 # Roadmap — Rede Católica
 
+## v1.12.0 — Fundos de página, galeria e leitura bíblica
+
+- [x] Reforçar a textura de papel e a traceria dourada nas páginas, mantendo o centro limpo para leitura.
+- [x] Aplicar o fundo ornamental também às rotas de confissão, documentos, horas, jornada, Lectio Divina, aulas, novenas, oração e temas.
+- [x] Manter o fundo ornamental na Bíblia em modo claro, sem interferir no modo noturno.
+- [x] Reduzir o marcador de comentário a um pequeno ícone inline junto ao número do versículo, sem coluna lateral.
+- [x] Expandir a galeria dos santos além das margens do conteúdo e desativar o recorte do viewport interno.
+
+
 ## v1.11.0 — Retratos, comentários e fundos editoriais (implementado)
 
 - [x] Reduzir escala e opacidade dos arabescos nos cartões fotográficos, preservando a área dos rostos.

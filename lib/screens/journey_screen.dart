@@ -5,6 +5,7 @@ import '../data/store.dart';
 import '../data/study_content.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import 'lectio_divina_screen.dart';
 import 'lesson_reader_screen.dart';
@@ -95,6 +96,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
+        const CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.fromLTRB(16, FloatingHeader.topPadding + 14, 16, 40),
           children: [

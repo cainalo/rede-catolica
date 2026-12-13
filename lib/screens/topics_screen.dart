@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/study_topics.dart';
 import '../data/store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import 'topic_detail_screen.dart';
 
@@ -33,6 +34,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               16,

@@ -15,7 +15,7 @@ class _CathedralBackdropPainter extends CustomPainter {
   const _CathedralBackdropPainter();
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.038)..style = PaintingStyle.stroke..strokeWidth = 0.9;
+    final paint = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.065)..style = PaintingStyle.stroke..strokeWidth = 1.0;
     for (final side in [0, 1]) {
       canvas.save();
       if (side == 1) { canvas.translate(size.width, 0); canvas.scale(-1, 1); }
@@ -29,7 +29,7 @@ class _CathedralBackdropPainter extends CustomPainter {
       }
       canvas.restore();
     }
-    final rosette = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.026)..style = PaintingStyle.stroke..strokeWidth = 0.85;
+    final rosette = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.048)..style = PaintingStyle.stroke..strokeWidth = 0.9;
     canvas.save();
     canvas.translate(size.width - 34, size.height * 0.56);
     for (var i = 0; i < 8; i++) {
@@ -43,7 +43,7 @@ class _CathedralBackdropPainter extends CustomPainter {
     // Ramos de canto quase imperceptíveis enriquecem o papel sem disputar
     // atenção com títulos, retratos ou texto corrido.
     final corner = Paint()
-      ..color = AppTheme.goldDeep.withValues(alpha: 0.032)
+      ..color = AppTheme.goldDeep.withValues(alpha: 0.055)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.85
       ..strokeCap = StrokeCap.round;
@@ -61,6 +61,80 @@ class _CathedralBackdropPainter extends CustomPainter {
         ..moveTo(18, -32)
         ..cubicTo(28, -36, 37, -33, 41, -25);
       canvas.drawPath(vine, corner);
+      canvas.restore();
+    }
+
+    // Traceria lateral: pequenos arcos ogivais e rosáceas ao longo da página.
+    // A decoração permanece junto às margens para não competir com a leitura.
+    final tracery = Paint()
+      ..color = AppTheme.goldDeep.withValues(alpha: 0.052)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.85
+      ..strokeCap = StrokeCap.round;
+    final nodes = <double>[
+      size.height * 0.18,
+      size.height * 0.50,
+      size.height * 0.82,
+    ];
+    for (final side in [0, 1]) {
+      final x = side == 0 ? 21.0 : size.width - 21.0;
+      canvas.save();
+      canvas.translate(x, 0);
+      for (final y in nodes) {
+        canvas.save();
+        canvas.translate(0, y);
+        final arch = Path()
+          ..moveTo(-13, 30)
+          ..lineTo(-13, 0)
+          ..cubicTo(-13, -19, -5, -31, 0, -37)
+          ..cubicTo(5, -31, 13, -19, 13, 0)
+          ..lineTo(13, 30)
+          ..moveTo(-7, 22)
+          ..lineTo(-7, 2)
+          ..cubicTo(-7, -10, -2, -19, 0, -22)
+          ..cubicTo(2, -19, 7, -10, 7, 2)
+          ..lineTo(7, 22);
+        canvas.drawPath(arch, tracery);
+        for (var petal = 0; petal < 4; petal++) {
+          canvas.save();
+          canvas.rotate(petal * math.pi / 2);
+          canvas.drawOval(
+            Rect.fromCenter(center: const Offset(0, -4), width: 5, height: 9),
+            tracery,
+          );
+          canvas.restore();
+        }
+        canvas.drawCircle(Offset.zero, 2.2, tracery);
+        canvas.restore();
+      }
+      final rail = Path()
+        ..moveTo(0, size.height * 0.10)
+        ..lineTo(0, size.height * 0.90)
+        ..moveTo(-4, size.height * 0.10)
+        ..lineTo(-4, size.height * 0.90)
+        ..moveTo(4, size.height * 0.10)
+        ..lineTo(4, size.height * 0.90);
+      canvas.drawPath(rail, tracery);
+      canvas.restore();
+    }
+
+    final rose = Paint()
+      ..color = AppTheme.goldDeep.withValues(alpha: 0.034)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.85;
+    for (final side in [0, 1]) {
+      canvas.save();
+      canvas.translate(side == 0 ? 13 : size.width - 13, size.height * 0.69);
+      for (var i = 0; i < 8; i++) {
+        canvas.save();
+        canvas.rotate(i * math.pi / 4);
+        canvas.drawOval(
+          Rect.fromCenter(center: const Offset(0, -13), width: 12, height: 26),
+          rose,
+        );
+        canvas.restore();
+      }
+      canvas.drawCircle(Offset.zero, 4.2, rose);
       canvas.restore();
     }
   }

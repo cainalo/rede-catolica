@@ -790,33 +790,22 @@ class _VerseTile extends StatelessWidget {
               ),
                   ),
                 ),
-                if (hasCommentary)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 7, top: 4),
-                    child: Tooltip(
-                      message: 'Este versículo possui comentário bíblico',
-                      child: Container(
-                        key: ValueKey('commentary-marker-${verse.number}'),
-                        width: 22,
-                        height: 22,
-                        decoration: BoxDecoration(
-                          color: (nightMode ? AppTheme.goldSoft : AppTheme.gold)
-                              .withValues(alpha: nightMode ? 0.16 : 0.13),
-                          borderRadius: BorderRadius.circular(7),
-                          border: Border.all(
-                            color: (nightMode ? AppTheme.goldSoft : AppTheme.goldDeep)
-                                .withValues(alpha: 0.42),
-                            width: 0.7,
+                  if (hasCommentary)
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Tooltip(
+                        message: 'Comentário bíblico disponível',
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 1, right: 3),
+                          child: Icon(
+                            Icons.chat_bubble_outline_rounded,
+                            key: ValueKey('commentary-marker-${verse.number}'),
+                            size: 9,
+                            color: nightMode ? AppTheme.goldSoft : AppTheme.goldDeep,
                           ),
-                        ),
-                        child: Icon(
-                          Icons.chat_bubble_outline_rounded,
-                          size: 12,
-                          color: nightMode ? AppTheme.goldSoft : AppTheme.goldDeep,
                         ),
                       ),
                     ),
-                  ),
               ],
             ),
             if (note != null && note!.isNotEmpty)
