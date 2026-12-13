@@ -128,23 +128,23 @@ class _JourneyScreenState extends State<JourneyScreen> {
                     backgroundColor: Colors.white.withValues(alpha: 0.14), color: AppTheme.gold)),
                 const SizedBox(height: 7),
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('\${store.journeyLevelProgress}/120 XP neste nível', style: const TextStyle(color: Colors.white70, fontSize: 11)),
-                  Text('Nível \${level + 1}', style: const TextStyle(color: AppTheme.goldSoft, fontSize: 11, fontWeight: FontWeight.w700)),
+                  Text('${store.journeyLevelProgress}/120 XP neste nível', style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                  Text('Nível ${level + 1}', style: const TextStyle(color: AppTheme.goldSoft, fontSize: 11, fontWeight: FontWeight.w700)),
                 ]),
                 const SizedBox(height: 18),
                 Row(children: [
-                  Expanded(child: _DarkStat(value: '\${store.journeyActiveDays}', label: 'dias ativos')),
+                  Expanded(child: _DarkStat(value: '${store.journeyActiveDays}', label: 'dias ativos')),
                   Container(width: 1, height: 35, color: Colors.white24),
-                  Expanded(child: _DarkStat(value: '\${store.journeyBestStreak}', label: 'recorde seguido')),
+                  Expanded(child: _DarkStat(value: '${store.journeyBestStreak}', label: 'recorde seguido')),
                   Container(width: 1, height: 35, color: Colors.white24),
-                  Expanded(child: _DarkStat(value: '\${store.journeyDaysWithAllPaths}', label: 'dias completos')),
+                  Expanded(child: _DarkStat(value: '${store.journeyDaysWithAllPaths}', label: 'dias completos')),
                 ]),
               ]),
             ),
             const SizedBox(height: 22),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('Missões de hoje', style: Theme.of(context).textTheme.titleLarge),
-              Text('\${todayKinds.length}/3', style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800)),
+              Text('${todayKinds.length}/3', style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800)),
             ]),
             const SizedBox(height: 5),
             const Text('Três caminhos possíveis para alimentar sua caminhada.', style: TextStyle(color: AppTheme.muted, fontSize: 12.5)),
@@ -160,7 +160,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
             const SizedBox(height: 22),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('Seu ritmo nesta semana', style: Theme.of(context).textTheme.titleLarge),
-              Text('\${store.journeyDaysInLastWeek()}/7 dias', style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800)),
+              Text('${store.journeyDaysInLastWeek()}/7 dias', style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800)),
             ]),
             const SizedBox(height: 10),
             Container(
@@ -293,7 +293,7 @@ class _AchievementCard extends StatelessWidget {
             backgroundColor: AppTheme.cream, color: item.unlocked ? AppTheme.goldDeep : AppTheme.crimson)),
         ])),
         const SizedBox(width: 10),
-        Text('\${min(item.progress, item.target)}/\${item.target}',
+        Text('${min(item.progress, item.target)}/${item.target}',
           style: const TextStyle(color: AppTheme.muted, fontSize: 11, fontWeight: FontWeight.w800)),
       ]),
     );
