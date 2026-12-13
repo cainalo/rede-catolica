@@ -84,6 +84,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
   Future<void> _finish() async {
     if (!_registered) {
       await widget.store.incrementRosary();
+      await widget.store.recordJourneyActivity(kind: 'prayer', sourceId: 'rosary');
       _registered = true;
     }
     setState(() => _completed = true);
