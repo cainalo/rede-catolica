@@ -135,6 +135,10 @@ void main() {
         expect(curriculum.units, isNotEmpty);
         expect(curriculum.assessment, hasLength(5));
         expect(curriculum.sources, isNotEmpty);
+        expect(curriculum.prerequisites, isNotEmpty, reason: track.id);
+        expect(curriculum.studyMethod, hasLength(greaterThanOrEqualTo(3)), reason: track.id);
+        expect(curriculum.finalActivity, isNotEmpty, reason: track.id);
+        expect(curriculum.completionCriteria, isNotEmpty, reason: track.id);
         final assigned = curriculum.units.expand((unit) => unit.lessonIds).toList();
         expect(assigned.toSet().length, assigned.length);
         expect(assigned.toSet(), track.lessons.map((lesson) => lesson.id).toSet());

@@ -1,5 +1,8 @@
-/// Perfis biográficos estruturados para santos cuja documentação permite
-/// aprofundamento temático. O tamanho varia conforme a vida e as fontes.
+import '../models/models.dart';
+
+/// Perfis biográficos estruturados. Dossiês especializados preservam capítulos,
+/// obras e citações documentadas; os demais organizam biografia e fontes sem
+/// inventar citações, escritos ou episódios.
 class SaintProfileSection {
   const SaintProfileSection({
     required this.id,
@@ -704,3 +707,24 @@ const Map<String, SaintProfile> saintProfiles = {
   ),
 
 };
+
+/// Garante uma estrutura navegável para todos os santos do catálogo.
+/// Quando não existe dossiê especializado, distribui a biografia documentada
+/// em capítulos editoriais, sem criar fatos adicionais.
+SaintProfile saintProfileFor(Saint saint) {
+  final existing = saintProfiles[saint.id];
+  if (existing != null) return existing;
+  final biography = saint.bio;
+  final firstEnd = biography.length >= 5 ? 2 : 1;
+  final lastStart = biography.length >= 5 ? biography.length - 2 : biography.length - 1;
+  final middle = biography.skip(firstEnd).take(lastStart - firstEnd).toList();
+  return SaintProfile(
+    sections: [
+      SaintProfileSection(id: 'contexto', title: 'Origens e contexto histórico', paragraphs: biography.take(firstEnd).toList()),
+      if (middle.isNotEmpty) SaintProfileSection(id: 'missao', title: 'Vocação, missão e testemunho', paragraphs: middle),
+      SaintProfileSection(id: 'memoria', title: 'Memória e legado', paragraphs: biography.skip(lastStart).toList()),
+    ],
+    sources: saint.sources,
+  );
+}
+

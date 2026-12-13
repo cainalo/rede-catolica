@@ -120,6 +120,41 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
               ),
             ),
             Padding(
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
+              child: Container(
+                padding: const EdgeInsets.all(17),
+                decoration: BoxDecoration(color: AppTheme.cream, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppTheme.border)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    const Icon(Icons.school_rounded, color: AppTheme.goldDeep, size: 20),
+                    const SizedBox(width: 8),
+                    Text('GUIA DE ESTUDO', style: Theme.of(context).textTheme.titleMedium),
+                  ]),
+                  const SizedBox(height: 10),
+                  if (curriculum.prerequisites.isNotEmpty) ...[
+                    const Text('ANTES DE COMEÇAR', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                    const SizedBox(height: 5),
+                    for (final item in curriculum.prerequisites) _GuideLine(text: item),
+                    const SizedBox(height: 10),
+                  ],
+                  const Text('MÉTODO RECOMENDADO', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                  const SizedBox(height: 5),
+                  for (var i = 0; i < curriculum.studyMethod.length; i++)
+                    _GuideLine(text: curriculum.studyMethod[i], number: i + 1),
+                  const SizedBox(height: 12),
+                  const Divider(height: 1),
+                  const SizedBox(height: 10),
+                  const Text('ATIVIDADE DE SÍNTESE', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                  const SizedBox(height: 5),
+                  Text(curriculum.finalActivity, style: const TextStyle(fontSize: 12.5, height: 1.5, color: AppTheme.ink)),
+                  const SizedBox(height: 10),
+                  const Text('CRITÉRIO DE CONCLUSÃO', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                  const SizedBox(height: 5),
+                  Text(curriculum.completionCriteria, style: const TextStyle(fontSize: 12, height: 1.45, color: AppTheme.muted)),
+                ]),
+              ),
+            ),
+            Padding(
               padding: const EdgeInsets.fromLTRB(18, 22, 18, 0),
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('Percurso didático', style: Theme.of(context).textTheme.titleLarge),
@@ -192,6 +227,23 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
   }
 }
 
+class _GuideLine extends StatelessWidget {
+  const _GuideLine({required this.text, this.number});
+  final String text;
+  final int? number;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (number != null)
+        Container(width: 18, height: 18, alignment: Alignment.center, decoration: const BoxDecoration(color: AppTheme.wine, shape: BoxShape.circle), child: Text('$number', style: const TextStyle(color: AppTheme.goldSoft, fontSize: 9, fontWeight: FontWeight.w800)))
+      else
+        const Icon(Icons.check_rounded, color: AppTheme.goldDeep, size: 17),
+      const SizedBox(width: 7),
+      Expanded(child: Text(text, style: const TextStyle(color: AppTheme.ink, fontSize: 12, height: 1.45))),
+    ]),
+  );
+}
 class _Metric extends StatelessWidget {
   const _Metric({required this.value, required this.label});
   final String value, label;
@@ -242,6 +294,8 @@ class _CourseUnitCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text('$completed/${lessons.length} aulas',
                   style: const TextStyle(color: AppTheme.muted, fontSize: 10.5)),
+                const SizedBox(height: 5),
+                SizedBox(width: 112, child: ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: lessons.isEmpty ? 0 : completed / lessons.length, minHeight: 4, backgroundColor: AppTheme.border, color: AppTheme.goldDeep))),
               ])),
               if (lessons.isNotEmpty && completed == lessons.length)
                 const Icon(Icons.check_circle_rounded, color: AppTheme.forest),

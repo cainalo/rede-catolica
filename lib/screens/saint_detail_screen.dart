@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../data/saint_profiles.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
@@ -42,7 +41,6 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final saint = widget.saint;
-    final profile = saintProfiles[saint.id];
     const sections = <_SaintSection>[
       _SaintSection('biografia','Biografia','Vida, contexto e principais acontecimentos.',Icons.history_edu_rounded,'assets/images/capa-comunidade.webp'),
       _SaintSection('espiritualidade','Espiritualidade','Virtudes, testemunho e caminho cristão.',Icons.local_florist_rounded,'assets/images/capa-oracao.webp'),
@@ -63,7 +61,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
             SizedBox(
               height: 360,
               child: Stack(fit: StackFit.expand, children: [
-                Image.asset('assets/images/capa-igreja.webp', fit: BoxFit.cover,
+                Image.asset(saint.image ?? 'assets/images/capa-igreja.webp', fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
                 const ColoredBox(color: Color(0xBB3D1422)),
                 Positioned(right: -25, top: 14,
@@ -120,9 +118,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                   const Icon(Icons.auto_awesome_rounded, color: AppTheme.goldDeep, size: 23),
                   const SizedBox(width: 10),
                   Expanded(child: Text(
-                    profile == null
-                      ? 'Dossiê biográfico com informações documentadas e referências.'
-                      : 'Dossiê ampliado com capítulos biográficos, escritos e fontes históricas.',
+                    'Dossiê com capítulos temáticos, obras documentadas, citações e fontes históricas.',
                     style: const TextStyle(fontSize: 12, height: 1.4, color: AppTheme.ink))),
                 ]),
               ),

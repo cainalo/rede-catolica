@@ -34,6 +34,10 @@ class CourseCurriculum {
     required this.units,
     required this.sources,
     required this.assessment,
+    this.prerequisites = const <String>[],
+    this.studyMethod = const <String>[],
+    this.finalActivity = '',
+    this.completionCriteria = 'Concluir todas as aulas e obter aprovação na avaliação final.',
   });
   final String id;
   final String level;
@@ -42,6 +46,10 @@ class CourseCurriculum {
   final List<CourseUnit> units;
   final List<String> sources;
   final List<CourseQuestion> assessment;
+  final List<String> prerequisites;
+  final List<String> studyMethod;
+  final String finalActivity;
+  final String completionCriteria;
 }
 
 const Map<String, CourseCurriculum> courseCurricula = {
@@ -49,6 +57,10 @@ const Map<String, CourseCurriculum> courseCurricula = {
     id: 'm-credo',
     level: 'Formação fundamental · profissão de fé',
     audience: 'Iniciantes e pessoas que desejam revisar os fundamentos da fé católica.',
+    prerequisites: ['Não exige formação prévia; recomenda-se acompanhar o Credo Niceno-Constantinopolitano.'],
+    studyMethod: ['Leia cada aula com o Catecismo aberto nas referências indicadas.', 'Anote como cada artigo do Credo se relaciona com a vida de oração e os sacramentos.', 'Retome as perguntas de reflexão antes de avançar.'],
+    finalActivity: 'Redija uma síntese do Credo em três partes: o que creio sobre Deus, sobre Cristo e sobre a Igreja e a vida sacramental.',
+    completionCriteria: 'Concluir as quatro unidades, rever as fontes do Catecismo e alcançar ao menos quatro respostas corretas na avaliação.',
     objectives: [
       'Compreender o Credo como síntese da fé apostólica e da Revelação.',
       'Reconhecer a unidade dos sete sacramentos e sua relação com Cristo.',
@@ -79,6 +91,10 @@ const Map<String, CourseCurriculum> courseCurricula = {
     id: 'm-mandamentos',
     level: 'Formação fundamental · vida moral',
     audience: 'Quem deseja compreender a moral cristã e formar a consciência.',
+    prerequisites: ['Conhecimento básico do Credo e da vida cristã.'],
+    studyMethod: ['Leia os mandamentos à luz do amor a Deus e ao próximo.', 'Compare os temas com o Sermão da Montanha e as referências do Catecismo.', 'Use as perguntas para examinar situações concretas sem reduzir a moral a uma lista de proibições.'],
+    finalActivity: 'Escolha uma situação moral concreta e apresente uma análise com princípios, virtudes, responsabilidade e busca do bem.',
+    completionCriteria: 'Concluir as quatro unidades, estudar as referências bíblicas e alcançar ao menos quatro respostas corretas na avaliação.',
     objectives: [
       'Ler os Dez Mandamentos dentro da aliança e da libertação realizada por Deus.',
       'Entender o mandamento do amor como centro e plenitude da vida moral.',
@@ -109,6 +125,10 @@ const Map<String, CourseCurriculum> courseCurricula = {
     id: 'm-maria',
     level: 'Formação fundamental · mariologia',
     audience: 'Quem deseja compreender a missão de Maria na história da salvação e a devoção católica.',
+    prerequisites: ['Leitura introdutória dos Evangelhos; não exige conhecimento teológico especializado.'],
+    studyMethod: ['Comece pelas passagens evangélicas indicadas em cada aula.', 'Relacione os títulos marianos com a cristologia e a doutrina da Igreja.', 'Diferencie dogma, devoção legítima e costumes locais.'],
+    finalActivity: 'Prepare uma síntese que relacione Maria, Cristo, a Igreja e a esperança cristã usando ao menos três referências do curso.',
+    completionCriteria: 'Concluir as quatro unidades, consultar as fontes conciliares e alcançar ao menos quatro respostas corretas na avaliação.',
     objectives: [
       'Identificar os principais textos bíblicos sobre Maria e sua relação com Cristo.',
       'Compreender os quatro dogmas marianos em seu fundamento cristológico.',
@@ -139,6 +159,10 @@ const Map<String, CourseCurriculum> courseCurricula = {
     id: 'm-sacramentos',
     level: 'Formação aprofundada · teologia sacramental',
     audience: 'Catequistas, agentes pastorais e fiéis que desejam estudar os sete sacramentos.',
+    prerequisites: ['Conhecimento introdutório do Credo e da vida litúrgica da Igreja.'],
+    studyMethod: ['Estude os sacramentos em sua relação com o mistério pascal de Cristo.', 'Para cada sacramento, identifique sinal, ministro, efeitos e disposição do fiel.', 'Consulte os números do Catecismo e os documentos litúrgicos citados.'],
+    finalActivity: 'Construa um quadro comparativo dos sete sacramentos, agrupando-os em iniciação cristã, cura e serviço da comunhão.',
+    completionCriteria: 'Concluir as sete aulas, revisar a síntese dos sete sacramentos e alcançar ao menos quatro respostas corretas na avaliação.',
     objectives: [
       'Explicar o fundamento cristológico e eclesial da economia sacramental.',
       'Distinguir iniciação cristã, sacramentos de cura e serviço da comunhão.',
@@ -169,6 +193,10 @@ const Map<String, CourseCurriculum> courseCurricula = {
     id: 'm-historia',
     level: 'Formação aprofundada · história eclesiástica',
     audience: 'Leitores que desejam compreender o desenvolvimento histórico da Igreja sem simplificações.',
+    prerequisites: ['Interesse pela história e familiaridade básica com os Evangelhos e Atos dos Apóstolos.'],
+    studyMethod: ['Localize cada período em sua cronologia e contexto político-cultural.', 'Diferencie fontes contemporâneas, testemunhos posteriores e interpretações historiográficas.', 'Leia os documentos conciliares em seu texto e contexto, evitando anacronismos.'],
+    finalActivity: 'Elabore uma linha do tempo comentada com cinco períodos e três documentos ou testemunhos primários estudados no curso.',
+    completionCriteria: 'Concluir as sete aulas, revisar os períodos históricos e alcançar ao menos quatro respostas corretas na avaliação.',
     objectives: [
       'Situar os principais períodos da história da Igreja em seus contextos.',
       'Reconhecer a importância dos mártires, Padres, monges, concílios e movimentos de reforma.',

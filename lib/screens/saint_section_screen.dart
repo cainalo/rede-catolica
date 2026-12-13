@@ -54,10 +54,10 @@ class SaintSectionScreen extends StatelessWidget {
   };
 
   List<_ScriptureReference> get _scriptureReferences {
-    final profile = saintProfiles[saint.id];
+    final profile = saintProfileFor(saint);
     final text = [
       ...saint.bio,
-      ...?profile?.sections.expand((section) => section.paragraphs),
+      ...profile.sections.expand((section) => section.paragraphs),
     ].join(' ');
     final pattern = RegExp(
       r'\b(1Cor|2Cor|1Co|2Co|1Sm|2Sm|1Rs|2Rs|1Cr|2Cr|1Mc|2Mc|1Ts|2Ts|1Tm|2Tm|1Pd|2Pd|1Jo|2Jo|3Jo|Gn|Ex|Lv|Nm|Dt|Js|Jz|Rt|Esd|Ne|Tb|Jt|Est|Jó|Sl|Pr|Eclo|Ecl|Ct|Sb|Is|Jr|Lm|Br|Ez|Dn|Os|Jl|Am|Ab|Jn|Mq|Na|Hab|Sf|Ag|Zc|Ml|Mt|Mc|Lc|Jo|At|Rm|Gl|Ef|Fl|Cl|Tt|Fm|Hb|Tg|Jd|Ap)\s+(\d+),(\d+)(?:[-–](\d+))?',
@@ -88,13 +88,13 @@ class SaintSectionScreen extends StatelessWidget {
   }
 
   List<String> get _sources {
-    final profile = saintProfiles[saint.id];
-    return <String>{...saint.sources, ...?profile?.sources}.toList();
+    final profile = saintProfileFor(saint);
+    return <String>{...saint.sources, ...profile.sources}.toList();
   }
 
   @override
   Widget build(BuildContext context) {
-    final profile = saintProfiles[saint.id];
+    final profile = saintProfileFor(saint);
     final refs = _scriptureReferences;
     final content = switch (sectionId) {
       'biografia' => _biography(profile),
@@ -143,13 +143,12 @@ class SaintSectionScreen extends StatelessWidget {
   List<Widget> _biography(SaintProfile? profile) => [
     _IntroBox(title: 'Trajetória biográfica',
       text: 'Uma leitura da vida de ${saint.name}, situada no contexto histórico e eclesial.'),
-    for (var i = 0; i < saint.bio.length; i++)
-      _TimelineParagraph(number: i + 1, text: saint.bio[i]),
-    if (profile != null && profile.sections.isNotEmpty) ...[
-      const _SectionHeading('Aprofundamento biográfico'),
+    if (profile != null && profile.sections.isNotEmpty)
       for (final section in profile.sections)
         _EditorialText(title: section.title, paragraphs: section.paragraphs),
-    ],
+    if (profile == null)
+      for (var i = 0; i < saint.bio.length; i++)
+        _TimelineParagraph(number: i + 1, text: saint.bio[i]),
     const _NoteBox('As informações históricas e os pontos de incerteza devem ser lidos à luz das referências listadas em Fontes.'),
   ];
 
