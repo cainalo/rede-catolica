@@ -54,7 +54,7 @@ void main() {
         ],
       ].join(' ');
       final wordCount = completeText
-          .split(RegExp(r'\\s+'))
+          .split(RegExp(r'\s+'))
           .where((word) => word.isNotEmpty)
           .length;
       expect(wordCount, greaterThanOrEqualTo(500),
