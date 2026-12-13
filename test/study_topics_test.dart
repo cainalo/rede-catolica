@@ -26,16 +26,39 @@ void main() {
   test('todos os temas têm subaulas de aprofundamento e notas explicativas', () {
     expect(topicDeepening.length, studyTopics.length);
     expect(supplementalTopicDeepening.length, studyTopics.length);
+    expect(additionalTopicDeepening.length, studyTopics.length);
     expect(studyTopics.length, 27);
     for (final topic in studyTopics) {
       final depth = topicDeepeningFor(topic.id);
       expect(depth, isNotNull, reason: topic.term);
-      expect(depth!.subLessons, hasLength(greaterThanOrEqualTo(3)), reason: topic.term);
+      expect(depth!.subLessons, hasLength(greaterThanOrEqualTo(4)), reason: topic.term);
+      expect(additionalTopicDeepening.containsKey(topic.id), isTrue,
+          reason: 'camada aprofundada ausente: ${topic.term}');
       for (final subLesson in depth.subLessons) {
-        expect(subLesson.paragraphs, isNotEmpty, reason: subLesson.title);
+        expect(subLesson.paragraphs, hasLength(greaterThanOrEqualTo(2)), reason: subLesson.title);
         expect(subLesson.note.body.length, greaterThan(60), reason: subLesson.title);
         expect(subLesson.note.reference, isNotEmpty, reason: subLesson.title);
       }
+      final completeText = [
+        topic.term,
+        topic.summary,
+        for (final section in topic.sections) ...[
+          section.title,
+          ...section.paragraphs,
+        ],
+        for (final subLesson in depth.subLessons) ...[
+          subLesson.title,
+          ...subLesson.paragraphs,
+          subLesson.note.title,
+          subLesson.note.body,
+        ],
+      ].join(' ');
+      final wordCount = completeText
+          .split(RegExp(r'\\s+'))
+          .where((word) => word.isNotEmpty)
+          .length;
+      expect(wordCount, greaterThanOrEqualTo(500),
+          reason: 'tema curto demais: ${topic.term} ($wordCount palavras)');
     }
   });
 
