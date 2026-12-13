@@ -25,8 +25,8 @@ class BiblePassageSelection {
   final List<BibleVerse> verses;
 
   String get reference =>
-      '${book.name} ${chapter.chapter},${startVerse}' +
-      (endVerse == startVerse ? '' : '–$endVerse');
+      '${book.name} ${chapter.chapter},$startVerse'
+      '${endVerse == startVerse ? '' : '–$endVerse'}';
 
   String get title => sectionTitle ?? 'Passagem para leitura orante';
 }
