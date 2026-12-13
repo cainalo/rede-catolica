@@ -289,7 +289,9 @@ void main() {
     await tester.tap(find.text('Batismo: nascer da água e do Espírito').first);
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(find.text('Palavra para guardar'), 260);
     expect(find.text('Palavra para guardar'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Para refletir'), 260);
     expect(find.text('Para refletir'), findsOneWidget);
     final completionButton = find.byKey(
       const ValueKey('lesson-completion-button'),
@@ -358,7 +360,7 @@ void main() {
     await tester.tap(find.text('Citações').first);
     await tester.pumpAndSettle();
     expect(find.text('Citações e ensinamentos'), findsOneWidget);
-    expect(find.textContaining('não dispõe de citações textuais'), findsOneWidget);
+    expect(find.textContaining('Não há citações textuais atribuídas'), findsOneWidget);
   });
 
 
