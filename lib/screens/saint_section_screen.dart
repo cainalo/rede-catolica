@@ -94,7 +94,7 @@ class SaintSectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final profile = saintProfiles[saint.id];
+    final profile = saintProfileFor(saint);
     final refs = _scriptureReferences;
     final content = switch (sectionId) {
       'biografia' => _biography(profile),
