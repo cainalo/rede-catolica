@@ -96,4 +96,22 @@ void main() {
   });
 
 
+
+  group('avaliação dos cursos', () {
+    test('registra aprovação e conserva a melhor nota', () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = await LocalStore.load();
+      expect(store.courseBestScore('m-credo'), 0);
+      expect(store.courseCompleted('m-credo'), isFalse);
+      expect(await store.recordCourseAssessment('m-credo', 3, totalQuestions: 5), isFalse);
+      expect(store.courseCompleted('m-credo'), isFalse);
+      expect(await store.recordCourseAssessment('m-credo', 4, totalQuestions: 5), isTrue);
+      expect(store.courseCompleted('m-credo'), isTrue);
+      expect(store.courseBestScore('m-credo'), 4);
+      await store.recordCourseAssessment('m-credo', 2, totalQuestions: 5);
+      expect(store.courseBestScore('m-credo'), 4);
+    });
+  });
+
+
 }
