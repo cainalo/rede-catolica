@@ -2,7 +2,7 @@
 
 Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, estudar a fé, rezar e conhecer os santos. O aplicativo é desenvolvido em Flutter para Android e Web, com conteúdo e imagens armazenados localmente.
 
-> **Versão 1.15.0** — três capítulos desenvolvidos por aula, três capítulos por tema, subaulas e explicações em modal; revisão das páginas para retirar notas técnicas sobre o aplicativo.
+> **Versão 1.16.0** — quatro capítulos por aula, quatro subaulas por tema, explicações em modais com referências e ampliação integral do percurso de História da Igreja; remoção de apresentações genéricas das páginas.
 
 ## Funcionalidades
 
@@ -17,7 +17,7 @@ Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, es
 
 ## Identidade visual
 
-A versão 1.15.0 amplia o conteúdo em camadas: cada uma das 35 aulas possui três capítulos desenvolvidos, subaulas e explicações contextuais em modais; os 27 temas possuem três capítulos complementares cada; as 16 aulas de História da Igreja recebem o mesmo tratamento. As páginas não exibem notas técnicas sobre armazenamento, versão ou funcionamento interno do aplicativo. A versão 1.11.0 refinou a linguagem arquitetônica: ornamentos mais discretos preservam os retratos, os versículos comentados recebem um pequeno marcador dourado e as páginas internas compartilham o fundo ornamental de papel. A base visual da versão 1.9.0 inclui rosáceas e arabescos vetoriais, molduras douradas, banners fotográficos com perspectiva sutil, superfícies translúcidas, galeria horizontal de santos e carrossel visual dos Evangelhos.
+A versão 1.16.0 amplia o conteúdo em camadas: cada uma das 35 aulas possui quatro capítulos desenvolvidos, subaulas recolhíveis e explicações contextuais em modais; os 27 temas possuem quatro subaulas complementares com notas referenciadas; as 16 aulas de História da Igreja recebem aprofundamento específico de cronologia, fontes, controvérsias, recepção e desenvolvimento doutrinal. As telas não exibem apresentações genéricas sobre a finalidade da própria página; as explicações doutrinais e históricas permanecem como conteúdo de estudo. As páginas não exibem notas técnicas sobre armazenamento, versão ou funcionamento interno do aplicativo. A versão 1.11.0 refinou a linguagem arquitetônica: ornamentos mais discretos preservam os retratos, os versículos comentados recebem um pequeno marcador dourado e as páginas internas compartilham o fundo ornamental de papel. A base visual da versão 1.9.0 inclui rosáceas e arabescos vetoriais, molduras douradas, banners fotográficos com perspectiva sutil, superfícies translúcidas, galeria horizontal de santos e carrossel visual dos Evangelhos.
 
 
 A identidade combina bordô, ouro antigo, marfim e acentos verdes, azuis e terracota. Títulos serifados, cartões editoriais, imagens locais, cores chapadas e superfícies arredondadas organizam a leitura.
