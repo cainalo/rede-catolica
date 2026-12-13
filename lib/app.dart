@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'data/app_update_service.dart';
 import 'data/store.dart';
 import 'immersive_mode.dart';
 import 'screens/bible_screen.dart';
@@ -70,9 +72,11 @@ class HomeShell extends StatefulWidget {
   State<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends State<HomeShell> {
+class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   int _index = 0;
   bool _chromeVisible = true;
+  bool _checkingForUpdates = false;
+  int? _promptedUpdateBuild;
 
   late final List<Widget> _screens = [
     TodayScreen(store: widget.store),
@@ -81,6 +85,35 @@ class _HomeShellState extends State<HomeShell> {
     PrayerScreen(store: widget.store),
     SaintsScreen(store: widget.store),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+
+    // A checagem automática começa depois que a primeira tela aparece.
+    // Em builds de desenvolvimento e nos testes não há consulta externa.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future<void>.delayed(const Duration(seconds: 2), () {
+        if (mounted && !kDebugMode) {
+          _checkForUpdates();
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && !kDebugMode) {
+      _checkForUpdates();
+    }
+  }
 
   void _openSearch() {
     Navigator.of(context).push(
@@ -96,8 +129,148 @@ class _HomeShellState extends State<HomeShell> {
         builder: (_) => ProfileScreen(
           store: widget.store,
           showBackButton: true,
+          onCheckForUpdates: () {
+            _checkForUpdates(force: true, showStatus: true);
+          },
         ),
       ),
+    );
+  }
+
+  Future<void> _checkForUpdates({
+    bool force = false,
+    bool showStatus = false,
+  }) async {
+    if (_checkingForUpdates) return;
+    _checkingForUpdates = true;
+
+    try {
+      final update = await AppUpdateService.checkForUpdate(force: force);
+      if (!mounted) return;
+
+      if (update == null) {
+        if (showStatus) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Você já está usando a versão mais recente.'),
+            ),
+          );
+        }
+        return;
+      }
+
+      if (force || _promptedUpdateBuild != update.buildNumber) {
+        _promptedUpdateBuild = update.buildNumber;
+        await _showUpdateDialog(update);
+      }
+    } catch (_) {
+      if (mounted && showStatus) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Não foi possível verificar atualizações. Confira sua conexão e tente novamente.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      _checkingForUpdates = false;
+    }
+  }
+
+  Future<void> _showUpdateDialog(AppUpdate update) async {
+    if (!mounted) return;
+
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (dialogContext) {
+        var installing = false;
+        var statusMessage = '';
+
+        return StatefulBuilder(
+          builder: (dialogContext, setDialogState) {
+            return AlertDialog(
+              title: const Text('Atualização disponível'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'A versão build ${update.buildNumber} da Rede Católica está disponível.',
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'O aplicativo baixará o APK oficial e verificará sua integridade antes de abrir o instalador do Android. Seus dados permanecem no aparelho.',
+                  ),
+                  if (statusMessage.isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    Text(
+                      statusMessage,
+                      style: const TextStyle(
+                        color: AppTheme.muted,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                  if (installing) ...[
+                    const SizedBox(height: 14),
+                    const LinearProgressIndicator(),
+                    const SizedBox(height: 6),
+                    const Text(
+                      'Baixando e verificando o pacote…',
+                      style: TextStyle(fontSize: 12, color: AppTheme.muted),
+                    ),
+                  ],
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: installing
+                      ? null
+                      : () => Navigator.of(dialogContext).pop(),
+                  child: const Text('Mais tarde'),
+                ),
+                FilledButton.icon(
+                  onPressed: installing
+                      ? null
+                      : () async {
+                          setDialogState(() {
+                            installing = true;
+                            statusMessage = '';
+                          });
+
+                          try {
+                            final result =
+                                await AppUpdateService.downloadAndInstall(
+                              update,
+                            );
+                            if (!dialogContext.mounted) return;
+                            setDialogState(() {
+                              installing = false;
+                              statusMessage = result == 'permission_required'
+                                  ? 'O Android abriu as configurações. Ative “Permitir desta fonte”, volte ao app e toque em instalar novamente.'
+                                  : result == 'installer_opened'
+                                      ? 'O instalador do Android foi aberto. Confirme a instalação para substituir a versão atual.'
+                                      : 'A solicitação foi concluída. Confira a tela do Android.';
+                            });
+                          } catch (_) {
+                            if (!dialogContext.mounted) return;
+                            setDialogState(() {
+                              installing = false;
+                              statusMessage =
+                                  'O download ou a verificação falhou. Confira a conexão e tente novamente.';
+                            });
+                          }
+                        },
+                  icon: const Icon(Icons.system_update_alt),
+                  label: const Text('Instalar atualização'),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 
