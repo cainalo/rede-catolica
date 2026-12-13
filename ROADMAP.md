@@ -1,5 +1,13 @@
 # Roadmap — Rede Católica
 
+## v1.16.0 — Aprofundamento editorial e páginas sem textos de apresentação genéricos
+
+- [x] Ampliar as 35 aulas para quatro capítulos desenvolvidos, com subaulas recolhíveis e explicações em modais referenciados.
+- [x] Garantir quatro capítulos por aula, incluindo tratamento individual para as 16 aulas de História da Igreja.
+- [x] Ampliar os 27 temas para quatro subaulas cada, com explicações complementares e referências.
+- [x] Remover apresentações genéricas sobre a finalidade das páginas, preservando explicações doutrinais e históricas que fazem parte do conteúdo.
+- [x] Reforçar os testes para verificar cobertura, estrutura em camadas e extensão mínima dos textos.
+
 ## v1.15.0 — Conteúdo desenvolvido em camadas e páginas sem notas técnicas
 
 - [x] Acrescentar um terceiro capítulo desenvolvido às 35 aulas, com subaula e explicações contextuais em modal.
