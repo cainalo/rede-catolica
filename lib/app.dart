@@ -94,11 +94,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     // A checagem automática começa depois que a primeira tela aparece.
     // Em builds de desenvolvimento e nos testes não há consulta externa.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future<void>.delayed(const Duration(seconds: 2), () {
-        if (mounted && !kDebugMode) {
-          _checkForUpdates();
-        }
-      });
+      if (mounted && !kDebugMode) {
+        _checkForUpdates();
+      }
     });
   }
 
