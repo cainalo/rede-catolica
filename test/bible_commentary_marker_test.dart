@@ -26,10 +26,11 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(
-      find.byTooltip('Este versículo possui comentário bíblico'),
-      findsWidgets,
-    );
+    final commentIcons = tester.widgetList<Icon>(
+      find.byIcon(Icons.chat_bubble_outline_rounded),
+    ).length;
+    // A legenda contém um ícone; versículos comentados acrescentam outros.
+    expect(commentIcons, greaterThan(1));
   });
 
   testWidgets('não marca capítulos sem comentários cadastrados', (tester) async {
@@ -47,9 +48,10 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(
-      find.byTooltip('Este versículo possui comentário bíblico'),
-      findsNothing,
-    );
+    final commentIcons = tester.widgetList<Icon>(
+      find.byIcon(Icons.chat_bubble_outline_rounded),
+    ).length;
+    // Sem notas neste capítulo, resta somente o ícone da legenda.
+    expect(commentIcons, 1);
   });
 }

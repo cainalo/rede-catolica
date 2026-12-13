@@ -489,7 +489,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   Icon(Icons.chat_bubble_outline_rounded,
                     size: 12, color: _nightMode ? AppTheme.goldSoft : AppTheme.goldDeep),
                   const SizedBox(width: 5),
-                  Text('Marca dourada: comentário bíblico disponível',
+                  Text('Comentário disponível',
                     style: TextStyle(fontSize: 10, color: mutedColor)),
                 ],
               ),
