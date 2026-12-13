@@ -261,11 +261,16 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () {
+                      onPressed: () async {
                         if (_stage < _stages.length - 1) {
                           setState(() => _stage++);
                         } else {
-                          Navigator.of(context).pop();
+                          final passage = widget.passage;
+                          await widget.store.recordJourneyActivity(
+                            kind: 'word',
+                            sourceId: '${passage.book.id}:${passage.chapter.chapter}:${passage.startVerse}-${passage.endVerse}',
+                          );
+                          if (mounted) Navigator.of(context).pop();
                         }
                       },
                       child: Text(
