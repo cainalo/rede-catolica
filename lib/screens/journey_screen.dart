@@ -21,7 +21,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
   LocalStore get store => widget.store;
 
   Future<void> _openWord() async {
-    final passage = pickRandomBiblePassage(random: Random());
+    final passage = pickRandomBiblePassage(gospelOnly: false, random: Random());
     if (passage == null) return;
     await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => LectioDivinaScreen(store: store, passage: passage),
