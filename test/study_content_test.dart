@@ -81,9 +81,9 @@ void main() {
           lessonCount++;
           final depth = studyDepthForLesson(lesson.id);
           expect(depth, isNotNull, reason: lesson.id);
-          expect(depth!.chapters.length, greaterThanOrEqualTo(2), reason: lesson.id);
+          expect(depth!.chapters.length, greaterThanOrEqualTo(3), reason: lesson.id);
           for (final chapter in depth.chapters) {
-            expect(chapter.paragraphs, isNotEmpty, reason: lesson.id);
+            expect(chapter.paragraphs, hasLength(greaterThanOrEqualTo(2)), reason: lesson.id);
             expect(chapter.subLessons, isNotEmpty, reason: chapter.title);
             for (final subLesson in chapter.subLessons) {
               expect(subLesson.paragraphs, isNotEmpty, reason: subLesson.title);
