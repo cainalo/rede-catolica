@@ -358,4 +358,19 @@ void main() {
   });
 
 
+  testWidgets('galeria dos santos ultrapassa a coluna sem cortar os cards', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final store = await _testStore();
+    await tester.pumpWidget(MaterialApp(home: HomeShell(store: store)));
+    await tester.pumpAndSettle();
+
+    final rail = find.byKey(const PageStorageKey<String>('saints-gallery-rail'));
+    expect(rail, findsOneWidget);
+    expect(tester.widget<ListView>(rail).clipBehavior, Clip.none);
+    expect(tester.getSize(rail).width, greaterThan(390));
+  });
+
 }

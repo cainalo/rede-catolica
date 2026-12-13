@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/course_curriculum.dart';
 import '../data/store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 
 class CourseAssessmentScreen extends StatefulWidget {
@@ -68,6 +69,7 @@ class _CourseAssessmentScreenState extends State<CourseAssessmentScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
+        const CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.fromLTRB(16, FloatingHeader.topPadding + 18, 16, 40),
           children: [

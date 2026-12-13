@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'prayer_reader_screen.dart';
@@ -93,6 +94,7 @@ class ConfessionScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.only(
               top: FloatingHeader.topPadding,

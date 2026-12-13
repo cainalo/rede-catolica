@@ -193,40 +193,67 @@ class _TodayScreenState extends State<TodayScreen> {
 
   Widget _saintPortraitRail() {
     final featured = saints.take(10).toList();
+    final screenWidth = MediaQuery.sizeOf(context).width;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 22, 0, 0),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Padding(
-          padding: const EdgeInsets.only(right: 16),
-          child: Row(children: [
-            const Expanded(child: SectionLabel('GALERIA DOS SANTOS')),
-            Text('${saints.length} retratos', style: const TextStyle(
-              color: AppTheme.goldDeep, fontSize: 10, fontWeight: FontWeight.w700,
-            )),
-          ]),
-        ),
-        const SizedBox(height: 11),
-        SizedBox(height: 184, child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.only(right: 16, bottom: 7),
-          itemCount: featured.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 10),
-          itemBuilder: (context, index) {
-            final saint = featured[index];
-            return Hero(
-              tag: 'saint-${saint.id}',
-              child: CathedralImageTile(
-                image: saint.image ?? 'assets/images/capa-igreja.webp',
-                title: saint.name, kicker: saint.category,
-                width: 136, height: 176,
-                alignment: const Alignment(0, -0.34),
-                subtleOrnaments: true,
-                onTap: () => _openSaint(saint),
+      padding: const EdgeInsets.only(top: 22),
+      child: SizedBox(
+        width: screenWidth,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(children: [
+                const Expanded(child: SectionLabel('GALERIA DOS SANTOS')),
+                Text('${saints.length} retratos', style: const TextStyle(
+                  color: AppTheme.goldDeep, fontSize: 10, fontWeight: FontWeight.w700,
+                )),
+              ]),
+            ),
+            const SizedBox(height: 11),
+            SizedBox(
+              height: 184,
+              child: OverflowBox(
+                alignment: Alignment.centerLeft,
+                minWidth: 0,
+                maxWidth: screenWidth + 32,
+                child: Transform.translate(
+                  offset: const Offset(-16, 0),
+                  child: SizedBox(
+                    width: screenWidth + 32,
+                    height: 184,
+                    child: ListView.separated(
+                      key: const PageStorageKey<String>('saints-gallery-rail'),
+                      clipBehavior: Clip.none,
+                      scrollDirection: Axis.horizontal,
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(32, 0, 32, 7),
+                      itemCount: featured.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 10),
+                      itemBuilder: (context, index) {
+                        final saint = featured[index];
+                        return Hero(
+                          tag: 'saint-${saint.id}',
+                          child: CathedralImageTile(
+                            image: saint.image ?? 'assets/images/capa-igreja.webp',
+                            title: saint.name,
+                            kicker: saint.category,
+                            width: 136,
+                            height: 176,
+                            alignment: const Alignment(0, -0.34),
+                            subtleOrnaments: true,
+                            onTap: () => _openSaint(saint),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
               ),
-            );
-          },
-        )),
-      ]),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/prayer_content.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 
 /// Tela da Novena ao Espírito Santo: nove dias de preparação para
@@ -16,6 +17,7 @@ class NovenaScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               16,
