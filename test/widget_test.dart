@@ -234,7 +234,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Escola da Fé'), findsOneWidget);
+    expect(find.text('ESCOLA DA FÉ'), findsOneWidget);
     expect(find.text('Biblioteca de cursos'), findsOneWidget);
     expect(find.text('O Credo e os Sacramentos'), findsOneWidget);
 
