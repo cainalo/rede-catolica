@@ -30,11 +30,13 @@ class PrayerReaderScreen extends StatefulWidget {
 class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
   late bool _favorite;
   bool _showLatin = false;
+  bool _journeyPrayerDone = false;
 
   @override
   void initState() {
     super.initState();
     _favorite = widget.store.favoritePrayers.contains(widget.prayerId);
+    _journeyPrayerDone = widget.store.journeyKindCompletedToday('prayer');
   }
 
   List<Widget> _angelusCards() {
@@ -120,6 +122,12 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
   Future<void> _toggleFavorite() async {
     await widget.store.toggleFavoritePrayer(widget.prayerId);
     setState(() => _favorite = !_favorite);
+  }
+
+
+  Future<void> _recordPrayer() async {
+    await widget.store.recordJourneyActivity(kind: 'prayer', sourceId: widget.prayerId);
+    if (mounted) setState(() => _journeyPrayerDone = true);
   }
 
   @override
@@ -264,6 +272,17 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                   ),
                 ),
               ),
+              const SizedBox(height: 18),
+              OutlinedButton.icon(
+                onPressed: _journeyPrayerDone ? null : _recordPrayer,
+                icon: Icon(_journeyPrayerDone
+                    ? Icons.check_circle_rounded
+                    : Icons.volunteer_activism_rounded),
+                label: Text(_journeyPrayerDone
+                    ? 'Trilha de Oração concluída hoje'
+                    : 'Marcar como rezada'),
+              ),
+              const SizedBox(height: 22),
             ],
           ),
           FloatingHeader(
