@@ -54,7 +54,7 @@ class SaintSectionScreen extends StatelessWidget {
   };
 
   List<_ScriptureReference> get _scriptureReferences {
-    final profile = saintProfiles[saint.id];
+    final profile = saintProfileFor(saint);
     final text = [
       ...saint.bio,
       ...?profile?.sections.expand((section) => section.paragraphs),
@@ -143,13 +143,12 @@ class SaintSectionScreen extends StatelessWidget {
   List<Widget> _biography(SaintProfile? profile) => [
     _IntroBox(title: 'Trajetória biográfica',
       text: 'Uma leitura da vida de ${saint.name}, situada no contexto histórico e eclesial.'),
-    for (var i = 0; i < saint.bio.length; i++)
-      _TimelineParagraph(number: i + 1, text: saint.bio[i]),
-    if (profile != null && profile.sections.isNotEmpty) ...[
-      const _SectionHeading('Aprofundamento biográfico'),
+    if (profile != null && profile.sections.isNotEmpty)
       for (final section in profile.sections)
         _EditorialText(title: section.title, paragraphs: section.paragraphs),
-    ],
+    if (profile == null)
+      for (var i = 0; i < saint.bio.length; i++)
+        _TimelineParagraph(number: i + 1, text: saint.bio[i]),
     const _NoteBox('As informações históricas e os pontos de incerteza devem ser lidos à luz das referências listadas em Fontes.'),
   ];
 
