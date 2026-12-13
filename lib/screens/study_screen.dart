@@ -1,444 +1,261 @@
 import 'package:flutter/material.dart';
 
+import '../data/course_curriculum.dart';
 import '../data/store.dart';
 import '../data/study_content.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_entrance.dart';
 import '../widgets/floating_header.dart';
-import '../widgets/motion.dart';
+import 'course_detail_screen.dart';
 import 'documents_screen.dart';
-import 'lesson_reader_screen.dart';
 import 'topics_screen.dart';
 
-/// Tela de Estudo: os quatro módulos de formação, com progresso local.
-///
-/// Visual minimalista e simétrico: títulos centralizados em serifada,
-/// filete dourado, textos justificados e cartões claros com borda fina.
-/// Sem fotos de capa e sem cores por módulo — o destaque é o dourado.
-/// Os Documentos da Igreja ficam nesta seção, como material de
-/// aprofundamento das lições.
 class StudyScreen extends StatefulWidget {
   const StudyScreen({super.key, required this.store});
-
   final LocalStore store;
-
   @override
   State<StudyScreen> createState() => _StudyScreenState();
 }
 
 class _StudyScreenState extends State<StudyScreen> {
-  late Set<String> _done;
-  late Set<String> _favorites;
-
-  @override
-  void initState() {
-    super.initState();
-    _refresh();
+  Future<void> _openCourse(StudyTrack track) async {
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => CourseDetailScreen(store: widget.store, track: track),
+    ));
+    if (mounted) setState(() {});
   }
 
-  void _refresh() {
-    _done = widget.store.doneLessons;
-    _favorites = widget.store.favoriteLessons;
-  }
+  void _openTopics() => Navigator.of(context).push(MaterialPageRoute(
+    builder: (_) => TopicsScreen(store: widget.store),
+  ));
 
-  Future<void> _toggleLesson(String id) async {
-    await widget.store.toggleLesson(id);
-    setState(_refresh);
-  }
-
-  void _openLesson(StudyTrack track, Lesson lesson) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => LessonReaderScreen(
-          store: widget.store,
-          track: track,
-          lesson: lesson,
-          onProgressChanged: () => setState(_refresh),
-        ),
-      ),
-    );
-  }
+  void _openDocuments() => Navigator.of(context).push(MaterialPageRoute(
+    builder: (_) => DocumentsScreen(store: widget.store),
+  ));
 
   @override
   Widget build(BuildContext context) {
-    final totalLessons =
-        studyModules.fold<int>(0, (sum, t) => sum + t.lessons.length);
-    final totalDone = studyModules.fold<int>(
-      0,
-      (sum, t) => sum + t.lessons.where((l) => _done.contains(l.id)).length,
-    );
-    final totalMinutes =
-        studyModules.fold<int>(0, (sum, t) => sum + t.totalMinutes);
-    final overall =
-        totalLessons == 0 ? 0.0 : totalDone / totalLessons;
+    final done = widget.store.doneLessons;
+    final totalLessons = studyModules.fold<int>(0, (sum, track) => sum + track.lessons.length);
+    final completedCount = studyModules.fold<int>(0,
+      (sum, track) => sum + track.lessons.where((lesson) => done.contains(lesson.id)).length);
+    final totalMinutes = studyModules.fold<int>(0, (sum, track) => sum + track.totalMinutes);
+    final passed = studyModules.where((track) => widget.store.courseCompleted(track.id)).length;
+    final overall = totalLessons == 0 ? 0.0 : completedCount / totalLessons;
 
     return ListView(
-      padding: const EdgeInsets.only(
-        top: FloatingHeader.topPadding,
-        bottom: 120,
-      ),
+      padding: const EdgeInsets.only(top: FloatingHeader.topPadding, bottom: 120),
       children: [
-        const _SectionTitle(title: 'Estudo'),
+        const SizedBox(height: 10),
+        const Text('ESCOLA DA FÉ', textAlign: TextAlign.center,
+          style: TextStyle(color: AppTheme.goldDeep, fontSize: 10,
+            fontWeight: FontWeight.w800, letterSpacing: 2.0)),
+        const SizedBox(height: 7),
+        Text('Estudo e formação', textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: 7),
         const Padding(
-          padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
-          child: Text(
-            'CREDO  ·  SACRAMENTOS  ·  MANDAMENTOS  ·  MARIA  ·  HISTÓRIA',
+          padding: EdgeInsets.symmetric(horizontal: 34),
+          child: Text('Cursos organizados em unidades, aulas, fontes e avaliações.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 10.5,
-              height: 1.2,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.8,
-              color: AppTheme.goldDeep,
-            ),
-          ),
+            style: TextStyle(color: AppTheme.muted, fontSize: 12.5, height: 1.45)),
         ),
-        const SizedBox(height: 12),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
           child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: AppTheme.wine,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: AppTheme.gold.withValues(alpha: 0.34),
-                width: 0.9,
+            height: 182,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(color: AppTheme.wine, borderRadius: BorderRadius.circular(24)),
+            child: Stack(fit: StackFit.expand, children: [
+              Image.asset('assets/images/capa-palavra.webp', fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
+              const ColoredBox(color: Color(0xB84F1828)),
+              Positioned(right: -8, top: 4,
+                child: Icon(Icons.auto_stories_rounded, size: 132,
+                  color: AppTheme.goldSoft.withValues(alpha: 0.16))),
+              Padding(
+                padding: const EdgeInsets.all(19),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end, children: [
+                    const Text('FORMAÇÃO CATÓLICA',
+                      style: TextStyle(color: AppTheme.goldSoft, fontSize: 9.5,
+                        fontWeight: FontWeight.w800, letterSpacing: 1.5)),
+                    const SizedBox(height: 7),
+                    Text('$completedCount de $totalLessons aulas concluídas',
+                      style: const TextStyle(color: Colors.white, fontFamily: 'Georgia',
+                        fontSize: 22, fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 10),
+                    ClipRRect(borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(value: overall, minHeight: 7,
+                        backgroundColor: Colors.white24, color: AppTheme.gold)),
+                    const SizedBox(height: 7),
+                    Text('${(overall * 100).round()}% do percurso · $passed de ${studyModules.length} cursos aprovados · $totalMinutes min',
+                      style: const TextStyle(color: Colors.white70, fontSize: 10.5)),
+                  ]),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppTheme.wine.withValues(alpha: 0.14),
-                  blurRadius: 18,
-                  offset: const Offset(0, 7),
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                const Text(
-                  'SEU PROGRESSO',
-                  style: TextStyle(
-                    color: AppTheme.goldSoft,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 2,
-                    fontSize: 11,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  '$totalDone de $totalLessons lições',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontFamily: 'Georgia',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                AnimatedProgressBar(value: overall),
-                const SizedBox(height: 10),
-                Text(
-                  '${(overall * 100).round()}% concluído · cerca de $totalMinutes min de leitura · ${_favorites.length} favorita(s)',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 13,
-                  ),
-                ),
-              ],
-            ),
+            ]),
           ),
         ),
-        const SizedBox(height: 8),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Card(
-            margin: EdgeInsets.zero,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(16),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => TopicsScreen(store: widget.store),
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 46,
-                      height: 46,
-                      decoration: BoxDecoration(
-                        color: AppTheme.cream,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: const Icon(
-                        Icons.abc_rounded,
-                        color: AppTheme.crimson,
-                        size: 28,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Temas e vocabulário da fé',
-                            style: TextStyle(
-                              fontFamily: 'Georgia',
-                              fontSize: 17,
-                              fontWeight: FontWeight.w600,
-                              color: AppTheme.ink,
-                            ),
-                          ),
-                          SizedBox(height: 4),
-                          Text(
-                            'Aliança, fé, graça, Igreja, Eucaristia e outros temas em ordem alfabética.',
-                            style: TextStyle(
-                              fontSize: 12,
-                              height: 1.4,
-                              color: AppTheme.muted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Icon(Icons.chevron_right, color: AppTheme.muted),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          padding: const EdgeInsets.fromLTRB(18, 24, 18, 10),
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('Biblioteca de cursos', style: Theme.of(context).textTheme.titleLarge),
+            Text('${studyModules.length} cursos',
+              style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800, fontSize: 11)),
+          ]),
         ),
-
-        for (var mi = 0; mi < studyModules.length; mi++)
+        for (var i = 0; i < studyModules.length; i++)
           AnimatedEntrance(
-            index: mi,
-            child: _ModuleCard(
-              track: studyModules[mi],
-              done: _done,
-              favorites: _favorites,
-              onToggleLesson: _toggleLesson,
-              onOpenLesson: _openLesson,
+            index: i,
+            child: _CourseCard(
+              track: studyModules[i],
+              done: done,
+              passed: widget.store.courseCompleted(studyModules[i].id),
+              bestScore: widget.store.courseBestScore(studyModules[i].id),
+              onTap: () => _openCourse(studyModules[i]),
             ),
           ),
-        const SizedBox(height: 16),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Card(
-            margin: EdgeInsets.zero,
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                children: [
-                  const Text(
-                    'Documentos da Igreja',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'Georgia',
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Catecismo, documentos do Concílio Vaticano II e encíclicas — resumos fiéis e trechos com referência exata, para aprofundar o que as lições ensinam.',
-                    textAlign: TextAlign.justify,
-                    style: TextStyle(height: 1.6),
-                  ),
-                  const SizedBox(height: 12),
-                  OutlinedButton(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              DocumentsScreen(store: widget.store),
-                        ),
-                      );
-                    },
-                    child: const Text('Abrir os documentos'),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          padding: const EdgeInsets.fromLTRB(16, 22, 16, 0),
+          child: Text('Biblioteca de apoio',
+            style: Theme.of(context).textTheme.titleLarge,
+            textAlign: TextAlign.center),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+          child: Row(children: [
+            _LibraryCard(icon: Icons.auto_awesome_mosaic_rounded,
+              title: 'Temas da fé', subtitle: 'Conceitos e vocabulário', onTap: _openTopics),
+            const SizedBox(width: 10),
+            _LibraryCard(icon: Icons.account_balance_rounded,
+              title: 'Documentos', subtitle: 'Fontes do Magistério', onTap: _openDocuments),
+          ]),
+        ),
+        const SizedBox(height: 20),
       ],
     );
   }
 }
 
-/// Título de seção centralizado, com filete dourado abaixo.
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-      child: Column(
-        children: [
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 8),
-          Container(
-            height: 2,
-            width: 48,
-            decoration: const BoxDecoration(
-              gradient: AppTheme.goldGradient,
-              borderRadius: BorderRadius.all(Radius.circular(1)),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ModuleCard extends StatelessWidget {
-  const _ModuleCard({
-    required this.track,
-    required this.done,
-    required this.favorites,
-    required this.onToggleLesson,
-    required this.onOpenLesson,
-  });
-
+class _CourseCard extends StatelessWidget {
+  const _CourseCard({required this.track, required this.done, required this.passed,
+    required this.bestScore, required this.onTap});
   final StudyTrack track;
   final Set<String> done;
-  final Set<String> favorites;
-  final ValueChanged<String> onToggleLesson;
-  final void Function(StudyTrack, Lesson) onOpenLesson;
+  final bool passed;
+  final int bestScore;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final completed = track.lessons.where((lesson) => done.contains(lesson.id)).length;
     final progress = track.progress(done);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-        child: Column(
-          children: [
-            Text(
-              track.title,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleLarge,
+    final curriculum = courseCurriculumFor(track.id);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(
+              height: 142,
+              width: double.infinity,
+              child: Stack(fit: StackFit.expand, children: [
+                Image.asset(track.cover ?? 'assets/images/capa-igreja.webp',
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
+                const ColoredBox(color: Color(0x743D1522)),
+                Positioned(left: 15, top: 13,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(color: AppTheme.wine.withValues(alpha: 0.9),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(color: AppTheme.gold.withValues(alpha: 0.6))),
+                    child: Text(curriculum.level.split(' · ').first.toUpperCase(),
+                      style: const TextStyle(color: AppTheme.goldSoft, fontSize: 8.5,
+                        fontWeight: FontWeight.w800, letterSpacing: 1.0)),
+                  )),
+                Positioned(right: 14, bottom: 12,
+                  child: Icon(passed ? Icons.workspace_premium_rounded : Icons.auto_stories_rounded,
+                    size: 30, color: AppTheme.goldSoft)),
+              ]),
             ),
-            const SizedBox(height: 4),
-            Text(
-              '${track.lessons.length} lições · ${track.totalMinutes} min',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(track.title, style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 5),
+                Text(track.description,
+                  style: const TextStyle(color: AppTheme.muted, fontSize: 12.5, height: 1.45)),
+                const SizedBox(height: 11),
+                Row(children: [
+                  _MiniMeta(icon: Icons.play_lesson_outlined, label: '${track.lessons.length} aulas'),
+                  const SizedBox(width: 13),
+                  _MiniMeta(icon: Icons.schedule_rounded, label: '${track.totalMinutes} min'),
+                  const SizedBox(width: 13),
+                  _MiniMeta(icon: Icons.layers_outlined, label: '${curriculum.units.length} unidades'),
+                ]),
+                const SizedBox(height: 12),
+                ClipRRect(borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(value: progress, minHeight: 6,
+                    backgroundColor: AppTheme.cream, color: passed ? AppTheme.forest : AppTheme.crimson)),
+                const SizedBox(height: 7),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text('$completed/${track.lessons.length} aulas · ${(progress * 100).round()}%',
+                    style: const TextStyle(color: AppTheme.muted, fontSize: 10.5)),
+                  Text(
+                    passed ? 'Aprovado · $bestScore/5' : progress == 1 ? 'Avaliação liberada' : 'Abrir curso',
+                    style: TextStyle(color: passed ? AppTheme.forest : AppTheme.crimson,
+                      fontSize: 10.5, fontWeight: FontWeight.w800)),
+                ]),
+              ]),
             ),
-            const SizedBox(height: 12),
-            Text(
-              track.description,
-              textAlign: TextAlign.justify,
-            ),
-            const SizedBox(height: 14),
-            AnimatedProgressBar(value: progress),
-            const SizedBox(height: 6),
-            Text(
-              '${(progress * 100).round()}% concluído',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const Divider(height: 24),
-            for (final lesson in track.lessons)
-              _LessonRow(
-                lesson: lesson,
-                done: done.contains(lesson.id),
-                favorite: favorites.contains(lesson.id),
-                onToggle: () => onToggleLesson(lesson.id),
-                onOpen: () => onOpenLesson(track, lesson),
-              ),
-          ],
+          ]),
         ),
       ),
     );
   }
 }
 
-class _LessonRow extends StatelessWidget {
-  const _LessonRow({
-    required this.lesson,
-    required this.done,
-    required this.favorite,
-    required this.onToggle,
-    required this.onOpen,
-  });
-
-  final Lesson lesson;
-  final bool done;
-  final bool favorite;
-  final VoidCallback onToggle;
-  final VoidCallback onOpen;
-
+class _MiniMeta extends StatelessWidget {
+  const _MiniMeta({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
   @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onOpen,
-      borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          children: [
-            InkWell(
-              onTap: onToggle,
-              borderRadius: BorderRadius.circular(20),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                width: 26,
-                height: 26,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: done ? AppTheme.crimson : Colors.transparent,
-                  border: Border.all(
-                    color: done ? AppTheme.crimson : AppTheme.muted,
-                    width: 2,
-                  ),
-                ),
-                child: done
-                    ? const Icon(Icons.check, size: 16, color: Colors.white)
-                    : null,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    lesson.title,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      decoration:
-                          done ? TextDecoration.lineThrough : null,
-                    ),
-                  ),
-                  Text(
-                    '${lesson.minutes} min · toque para ler',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-              ),
-            ),
-            if (favorite)
-              const Icon(Icons.bookmark, size: 18, color: AppTheme.gold),
-            const Icon(
-              Icons.chevron_right,
-              color: AppTheme.muted,
-            ),
-          ],
+  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+    Icon(icon, size: 13, color: AppTheme.goldDeep),
+    const SizedBox(width: 4),
+    Text(label, style: const TextStyle(fontSize: 10, color: AppTheme.muted)),
+  ]);
+}
+
+class _LibraryCard extends StatelessWidget {
+  const _LibraryCard({required this.icon, required this.title, required this.subtitle, required this.onTap});
+  final IconData icon;
+  final String title, subtitle;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Card(
+      margin: EdgeInsets.zero,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(22),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 16),
+          child: Column(children: [
+            Icon(icon, size: 27, color: AppTheme.crimson),
+            const SizedBox(height: 8),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+            const SizedBox(height: 3),
+            Text(subtitle, textAlign: TextAlign.center,
+              style: const TextStyle(color: AppTheme.muted, fontSize: 10.5)),
+          ]),
         ),
       ),
-    );
-  }
+    ),
+  );
 }
