@@ -1,5 +1,16 @@
 # Roadmap — Rede Católica
 
+## v1.7.0 — Cursos completos e dossiês dos santos (implementado)
+
+- [x] Acrescentar pré-requisitos, método recomendado, atividade de síntese e critérios de conclusão aos cinco cursos.
+- [x] Exibir guia pedagógico próprio em cada curso, além dos objetivos, unidades, aulas, fontes e avaliação final.
+- [x] Mostrar progresso visual individual em cada unidade didática.
+- [x] Garantir oito páginas temáticas navegáveis para todos os 35 santos.
+- [x] Organizar a biografia dos santos sem dossiê especializado em capítulos editoriais derivados exclusivamente do conteúdo documentado já existente.
+- [x] Valorizar o retrato individual do santo no cabeçalho do dossiê.
+- [x] Preservar a transparência: não inventar citações, obras ou fontes quando não há registro confiável.
+- [x] Adicionar testes de cobertura dos 35 dossiês e dos guias dos cinco cursos.
+
 ## v1.4.0 — Conteúdo local e renovação visual (entregue)
 
 - [x] Remover consultas HTTP e abertura de páginas externas durante o uso.
