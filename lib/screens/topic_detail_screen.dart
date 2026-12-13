@@ -96,7 +96,7 @@ class TopicDetailScreen extends StatelessWidget {
               if (deepDive != null) ...[
                 const Divider(color: AppTheme.border, height: 34),
                 const Text(
-                  'DESDOBRAMENTOS DO TEMA',
+                  'CAPÍTULOS COMPLEMENTARES',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppTheme.goldDeep,
@@ -268,7 +268,7 @@ void _showTopicPopup(BuildContext context, TopicPopupNote note) {
             const Center(child: CathedralRule(width: 72)),
             const SizedBox(height: 20),
             const Text(
-              'NOTA DE APROFUNDAMENTO',
+              'EXPLICAÇÃO COMPLEMENTAR',
               style: TextStyle(
                 color: AppTheme.goldDeep,
                 fontSize: 10,
