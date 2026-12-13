@@ -79,7 +79,7 @@ void main() {
         reason: 'Falta uma nota inicial para um dos livros do cânone.',
       );
     }
-    expect(biblicalCommentaries, hasLength(170));
+    expect(biblicalCommentaries, hasLength(200));
   });
 
   test('novas notas do Antigo Testamento respeitam os intervalos selecionados', () {
@@ -180,7 +180,60 @@ void main() {
       );
     }
 
-    expect(biblicalCommentaries, hasLength(170));
+    expect(biblicalCommentaries, hasLength(200));
+  });
+
+
+  test('a versão 1.8.0 acrescenta 30 novas perícopes com referências', () {
+    final expectedPericopes = [
+      ('gen', 18, 16, 33),
+      ('exo', 33, 12, 23),
+      ('deu', 10, 12, 22),
+      ('job', 38, 1, 18),
+      ('psa', 27, 1, 14),
+      ('pro', 4, 20, 27),
+      ('sir', 15, 14, 20),
+      ('wis', 11, 21, 12),
+      ('tob', 8, 4, 9),
+      ('2ma', 7, 1, 42),
+      ('isa', 6, 1, 8),
+      ('jer', 20, 7, 13),
+      ('eze', 34, 1, 16),
+      ('dan', 3, 24, 90),
+      ('jon', 3, 1, 10),
+      ('mic', 4, 1, 5),
+      ('zec', 4, 1, 10),
+      ('mal', 1, 6, 14),
+      ('act', 9, 1, 19),
+      ('rom', 12, 1, 21),
+      ('1co', 12, 12, 27),
+      ('2co', 12, 7, 10),
+      ('gal', 3, 23, 29),
+      ('eph', 4, 1, 16),
+      ('php', 3, 7, 16),
+      ('col', 3, 1, 17),
+      ('heb', 12, 1, 13),
+      ('jas', 5, 7, 20),
+      ('1pe', 5, 6, 11),
+      ('rev', 12, 1, 17),
+    ];
+    for (final (bookId, chapter, startVerse, endVerse) in expectedPericopes) {
+      final exactNotes = biblicalCommentaries.where((note) =>
+          note.bookId == bookId &&
+          note.chapter == chapter &&
+          note.startVerse == startVerse &&
+          note.endVerse == endVerse);
+      expect(exactNotes, hasLength(1),
+          reason: 'Falta a nota de $bookId $chapter,$startVerse-$endVerse.');
+      expect(exactNotes.single.body, isNotEmpty);
+      expect(exactNotes.single.sources, isNotEmpty);
+      expect(
+        biblicalCommentariesFor(bookId, chapter,
+          startVerse: startVerse, endVerse: endVerse),
+        contains(exactNotes.single),
+      );
+    }
+    expect(biblicalCommentaries, hasLength(200));
   });
 
 }
