@@ -81,12 +81,14 @@ void main() {
           lessonCount++;
           final depth = studyDepthForLesson(lesson.id);
           expect(depth, isNotNull, reason: lesson.id);
-          expect(depth!.chapters.length, greaterThanOrEqualTo(3), reason: lesson.id);
+          expect(additionalStudyLessonDepth.containsKey(lesson.id), isTrue,
+              reason: 'camada aprofundada ausente: ${lesson.id}');
+          expect(depth!.chapters.length, greaterThanOrEqualTo(4), reason: lesson.id);
           for (final chapter in depth.chapters) {
             expect(chapter.paragraphs, hasLength(greaterThanOrEqualTo(2)), reason: lesson.id);
             expect(chapter.subLessons, isNotEmpty, reason: chapter.title);
             for (final subLesson in chapter.subLessons) {
-              expect(subLesson.paragraphs, isNotEmpty, reason: subLesson.title);
+              expect(subLesson.paragraphs, hasLength(greaterThanOrEqualTo(2)), reason: subLesson.title);
               expect(subLesson.popups, isNotEmpty, reason: subLesson.title);
               for (final popup in subLesson.popups) {
                 expect(popup.body.length, greaterThan(60), reason: popup.title);
@@ -94,6 +96,28 @@ void main() {
               }
             }
           }
+          final completeText = [
+            ...lesson.body,
+            for (final chapter in depth.chapters) ...[
+              chapter.title,
+              ...chapter.paragraphs,
+              for (final subLesson in chapter.subLessons) ...[
+                subLesson.title,
+                ...subLesson.paragraphs,
+                for (final popup in subLesson.popups) ...[
+                  popup.title,
+                  popup.body,
+                  popup.reference,
+                ],
+              ],
+            ],
+          ].join(' ');
+          final wordCount = completeText
+              .split(RegExp(r'\\s+'))
+              .where((word) => word.isNotEmpty)
+              .length;
+          expect(wordCount, greaterThanOrEqualTo(700),
+              reason: 'aula curta demais: ${lesson.id} ($wordCount palavras)');
         }
       }
       expect(lessonCount, 35);
