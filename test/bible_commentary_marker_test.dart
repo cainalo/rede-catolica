@@ -39,10 +39,15 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(
-      find.byKey(ValueKey('commentary-marker-${commentedVerse.number}')),
-      findsOneWidget,
+    final marker = find.byKey(
+      ValueKey('commentary-marker-${commentedVerse.number}'),
     );
+    await tester.scrollUntilVisible(
+      marker,
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(marker, findsOneWidget);
   });
 
   testWidgets('não marca capítulos sem comentários cadastrados', (tester) async {
