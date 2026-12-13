@@ -42,7 +42,6 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final saint = widget.saint;
-    final profile = saintProfileFor(saint);
     const sections = <_SaintSection>[
       _SaintSection('biografia','Biografia','Vida, contexto e principais acontecimentos.',Icons.history_edu_rounded,'assets/images/capa-comunidade.webp'),
       _SaintSection('espiritualidade','Espiritualidade','Virtudes, testemunho e caminho cristão.',Icons.local_florist_rounded,'assets/images/capa-oracao.webp'),
