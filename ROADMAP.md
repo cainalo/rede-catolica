@@ -195,3 +195,13 @@
 - [ ] Testes de integração, acessibilidade e usabilidade em diferentes telas.
 - [ ] Publicação na Google Play e na App Store.
 - [ ] Sincronização opcional do progresso entre aparelhos, mediante backend seguro.
+
+
+## v1.16.1 — Atualizações Android pelo aplicativo (implementação)
+
+- [x] Consultar o lançamento mais recente da Rede Católica no GitHub ao abrir o app e ao retornar a ele.
+- [x] Exibir um aviso quando houver uma versão superior à instalada.
+- [x] Disponibilizar verificação manual em Perfil → Aplicativo → Atualizações.
+- [x] Baixar o APK oficial e conferir o SHA-256 antes de iniciar a instalação.
+- [x] Abrir o instalador do Android com os dados atuais preservados; solicitar a permissão de instalação de fontes externas quando necessária.
+- [ ] Validar compilação Android, testes automatizados e instalação de atualização sobre o build anterior.
