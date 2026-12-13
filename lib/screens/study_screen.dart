@@ -64,7 +64,7 @@ class _StudyScreenState extends State<StudyScreen> {
         ),
         CathedralHero(
           image: 'assets/images/capa-palavra.webp',
-          eyebrow: 'Escola da fé', title: 'Estudo e formação',
+          eyebrow: 'Formação e doutrina', title: 'Estudo e formação',
           subtitle: '$completedCount de $totalLessons aulas concluídas · $passed de ${studyModules.length} cursos aprovados.',
           footer: '${(overall * 100).round()}% DO PERCURSO · $totalMinutes MIN',
           height: 206,
