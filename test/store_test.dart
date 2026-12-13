@@ -55,4 +55,45 @@ void main() {
       expect(store.nightMode, isTrue);
     });
   });
+
+  group('Jornada pessoal', () {
+    test('registra as três trilhas, pontos e bônus diário', () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = await LocalStore.load();
+      final day = DateTime(2026, 12, 12);
+      expect(await store.recordJourneyActivity(kind: 'word', sourceId: 'lectio-1', at: day), isTrue);
+      expect(await store.recordJourneyActivity(kind: 'prayer', sourceId: 'rosary', at: day), isTrue);
+      expect(await store.recordJourneyActivity(kind: 'study', sourceId: 'lesson-1', at: day), isTrue);
+      expect(store.journeyKindsForDay(day), containsAll(['word', 'prayer', 'study']));
+      expect(store.journeyXpAt(day), 45);
+      expect(store.journeyXp, 45);
+      expect(store.journeyLevel, 1);
+      expect(store.journeyDaysWithAllPaths, 1);
+    });
+
+    test('não permite repetir pontos da mesma trilha no mesmo dia', () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = await LocalStore.load();
+      final day = DateTime(2026, 12, 12);
+      expect(await store.recordJourneyActivity(kind: 'word', sourceId: 'lectio-1', at: day), isTrue);
+      expect(await store.recordJourneyActivity(kind: 'word', sourceId: 'lectio-2', at: day), isFalse);
+      expect(store.journeyXpAt(day), 10);
+      expect(store.journeyDaysForKind('word'), 1);
+    });
+
+    test('mantém o histórico e calcula o recorde de dias consecutivos', () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = await LocalStore.load();
+      for (var offset = 0; offset < 4; offset++) {
+        final day = DateTime(2026, 12, 8 + offset);
+        await store.recordJourneyActivity(kind: 'study', sourceId: 'lesson-$offset', at: day);
+      }
+      expect(store.journeyActiveDays, 4);
+      expect(store.journeyBestStreak, 4);
+      expect(store.journeyDaysForKind('study'), 4);
+      expect(store.journeyDaysInLastWeek(DateTime(2026, 12, 11)), 4);
+    });
+  });
+
+
 }
