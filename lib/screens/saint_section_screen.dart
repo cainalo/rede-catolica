@@ -180,7 +180,7 @@ class SaintSectionScreen extends StatelessWidget {
           ]),
         )
     else
-      const _NoteBox('Esta ficha ainda não dispõe de citações textuais atribuídas com segurança documental. Para evitar frases apócrifas ou atribuições duvidosas, não inventamos citações. Consulte a biografia e as fontes registradas.'),
+      const _NoteBox('Não há citações textuais atribuídas a este santo com segurança documental.'),
     if (refs.isNotEmpty) ...[
       const _SectionHeading('Passagens bíblicas relacionadas'),
       for (final ref in refs)
@@ -192,7 +192,7 @@ class SaintSectionScreen extends StatelessWidget {
 
   List<Widget> _works(BuildContext context, SaintProfile? profile) => [
     const _IntroBox(title: 'Obras, escritos e missão',
-      text: 'Nem todo santo deixou livros ou tratados. Quando há escritos conhecidos, eles são identificados; nos demais casos, esta seção apresenta a missão e o testemunho documentados.'),
+      text: 'Nem todo santo deixou livros ou tratados. Quando há escritos conhecidos, eles são identificados; em outros casos, o testemunho é conhecido por fontes biográficas e históricas.'),
     if (profile != null && profile.works.isNotEmpty)
       for (final work in profile.works)
         Card(
@@ -210,7 +210,7 @@ class SaintSectionScreen extends StatelessWidget {
           ),
         )
     else ...[
-      const _NoteBox('O catálogo ainda não registra um conjunto de obras escritas atribuídas a este santo. A ausência de livros conhecidos não diminui o valor de sua vida, missão ou testemunho.'),
+      const _NoteBox('Não há obras escritas atribuídas a este santo com segurança documental. A ausência de livros conhecidos não diminui o valor de sua vida, missão ou testemunho.'),
       _EditorialText(title: 'A vida como testemunho', paragraphs: saint.bio.take(3).toList()),
     ],
     if (profile != null && profile.sections.isNotEmpty) ...[
@@ -240,7 +240,7 @@ class SaintSectionScreen extends StatelessWidget {
 
   List<Widget> _devotion() => [
     const _IntroBox(title: 'Memória litúrgica',
-      text: 'A data indicada é a memória ou festa associada a esta ficha no catálogo local. A precedência concreta pode variar conforme o calendário universal, nacional ou próprio.'),
+      text: 'A memória litúrgica pode ser celebrada de modo diferente conforme o calendário universal, nacional ou próprio de cada diocese.'),
     Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: AppTheme.wine, borderRadius: BorderRadius.circular(20)),
@@ -257,7 +257,7 @@ class SaintSectionScreen extends StatelessWidget {
     ),
     const SizedBox(height: 14),
     _EditorialText(title: 'Memória e testemunho', paragraphs: [saint.bio.last]),
-    const _NoteBox('Patrocínios, invocações locais e costumes populares só devem ser acrescentados quando houver fonte histórica ou aprovação eclesiástica identificável. Esta ficha não presume esses dados.'),
+    const _NoteBox('Patrocínios e invocações locais exigem fonte histórica ou reconhecimento eclesiástico verificável.'),
     const _SectionHeading('Fontes da memória'),
     for (final source in _sources) _SourceLine(text: source),
   ];
@@ -284,7 +284,7 @@ class SaintSectionScreen extends StatelessWidget {
     const _IntroBox(title: 'A vida do santo à luz da Escritura',
       text: 'As referências abaixo aparecem na biografia ou nos capítulos ampliados. São atalhos para o texto bíblico, não afirmações de que cada passagem narra diretamente a vida do santo.'),
     if (refs.isEmpty)
-      const _NoteBox('Nenhuma referência bíblica com capítulo e versículos foi identificada automaticamente nesta ficha.'),
+      const _NoteBox('Não foram localizadas referências bíblicas específicas, com capítulo e versículo, para esta biografia.'),
     for (final ref in refs)
       _ReferenceButton(label: ref.label, onTap: () => _openScripture(context, ref)),
   ];
