@@ -57,7 +57,7 @@ class SaintSectionScreen extends StatelessWidget {
     final profile = saintProfileFor(saint);
     final text = [
       ...saint.bio,
-      ...?profile?.sections.expand((section) => section.paragraphs),
+      ...?profile.sections.expand((section) => section.paragraphs),
     ].join(' ');
     final pattern = RegExp(
       r'\b(1Cor|2Cor|1Co|2Co|1Sm|2Sm|1Rs|2Rs|1Cr|2Cr|1Mc|2Mc|1Ts|2Ts|1Tm|2Tm|1Pd|2Pd|1Jo|2Jo|3Jo|Gn|Ex|Lv|Nm|Dt|Js|Jz|Rt|Esd|Ne|Tb|Jt|Est|Jó|Sl|Pr|Eclo|Ecl|Ct|Sb|Is|Jr|Lm|Br|Ez|Dn|Os|Jl|Am|Ab|Jn|Mq|Na|Hab|Sf|Ag|Zc|Ml|Mt|Mc|Lc|Jo|At|Rm|Gl|Ef|Fl|Cl|Tt|Fm|Hb|Tg|Jd|Ap)\s+(\d+),(\d+)(?:[-–](\d+))?',
