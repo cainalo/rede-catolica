@@ -2,7 +2,7 @@
 
 Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, estudar a fé, rezar e conhecer os santos. O aplicativo é desenvolvido em Flutter para Android e Web, com conteúdo e imagens armazenados localmente.
 
-> **Versão 1.5.0** — nova identidade visual, navegação flutuante refinada, comentários bíblicos internos e remoção das consultas externas durante o uso.
+> **Versão 1.6.0** — nova identidade visual, navegação flutuante refinada, comentários bíblicos internos e remoção das consultas externas durante o uso.
 
 ## Funcionalidades
 
@@ -10,9 +10,9 @@ Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, es
 - **Jornada da fé** — três trilhas diárias (Palavra, Oração e Formação), pontos de progresso, níveis, visão semanal e conquistas persistentes. As trilhas são registradas ao concluir atividades; os pontos não medem a vida espiritual e não são retirados em dias de pausa.
 - **Bíblia** — os 73 livros do cânone católico, incluindo os sete deuterocanônicos, com texto local da Bíblia Portuguesa Mundial (BPM), leitura por livro/capítulo/intervalo, seleção de vários versículos, comentários sob demanda, busca, favoritos, destaques, anotações, ajuste de fonte, modo noturno e sorteio de versículos.
 - **Comentários bíblicos** — 170 notas locais de síntese catequética em perícopes selecionadas dos 73 livros do cânone. A cobertura inclui o Antigo Testamento, os deuterocanônicos e o Novo Testamento; algumas notas patrísticas identificam autor, obra e passagem. As sínteses não são apresentadas como citações literais.
-- **Estudo e documentos** — módulos catequéticos locais. A biblioteca de documentos está temporariamente vazia: resumos e excertos foram retirados e só voltarão quando houver o texto integral e a permissão de reprodução correspondente.
+- **Estudo e documentos** — cinco cursos estruturados em 26 aulas, unidades didáticas, objetivos de aprendizagem, fontes e avaliações finais de cinco questões. A aprovação exige pelo menos 80% de acertos; notas e aprovação ficam salvas localmente. A biblioteca de documentos permanece sem reproduções integrais cuja licença não esteja confirmada.
 - **Oração** — orações bíblicas e fórmulas tradicionais da Igreja, Angelus dividido em etapas, terço guiado com mistérios automáticos conforme o dia da semana, exame de consciência e intenções pessoais. Os atalhos para Laudes, Vésperas, Completas e novena foram retirados enquanto não houver textos integrais revisados.
-- **Santos** — catálogo local de 35 santos, com biografias cronológicas ampliadas, referências de origem ao fim de cada biografia, retratos sem recorte e referências bíblicas que abrem a passagem correspondente.
+- **Santos** — catálogo local de 35 santos com retratos e dossiês separados em biografia, espiritualidade, citações, obras e missão, festa e devoção, legado, passagens bíblicas e fontes. Quando não há citação textual autenticada na ficha, o aplicativo sinaliza a ausência em vez de fabricar uma atribuição.
 - **Busca global e perfil** — pesquisa no conteúdo local, progresso, estatísticas e favoritos.
 
 ## Identidade visual
