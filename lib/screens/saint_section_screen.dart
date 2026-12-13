@@ -99,11 +99,11 @@ class SaintSectionScreen extends StatelessWidget {
     final content = switch (sectionId) {
       'biografia' => _biography(profile),
       'espiritualidade' => _spirituality(profile),
-      'citacoes' => _quotes(profile, refs),
-      'obras' => _works(profile),
+      'citacoes' => _quotes(context, profile, refs),
+      'obras' => _works(context, profile),
       'devocao' => _devotion(),
       'legado' => _legacy(profile),
-      'escritura' => _scripture(refs),
+      'escritura' => _scripture(context, refs),
       'fontes' => _bibliography(profile),
       _ => <Widget>[_NoteBox('Seção não encontrada.')],
     };
@@ -153,7 +153,7 @@ class SaintSectionScreen extends StatelessWidget {
     const _NoteBox('As informações históricas e os pontos de incerteza devem ser lidos à luz das referências listadas em Fontes.'),
   ];
 
-  List<Widget> _quotes(SaintProfile? profile, List<_ScriptureReference> refs) => [
+  List<Widget> _quotes(BuildContext context, SaintProfile? profile, List<_ScriptureReference> refs) => [
     const _IntroBox(title: 'Palavras preservadas',
       text: 'Os trechos aparecem acompanhados de sua origem. Textos bíblicos, escritos próprios e testemunhos históricos não são tratados como se fossem a mesma coisa.'),
     if (profile != null && profile.quotes.isNotEmpty)
@@ -189,7 +189,7 @@ class SaintSectionScreen extends StatelessWidget {
     for (final source in _sources.take(6)) _SourceLine(text: source),
   ];
 
-  List<Widget> _works(SaintProfile? profile) => [
+  List<Widget> _works(BuildContext context, SaintProfile? profile) => [
     const _IntroBox(title: 'Obras, escritos e missão',
       text: 'Nem todo santo deixou livros ou tratados. Quando há escritos conhecidos, eles são identificados; nos demais casos, esta seção apresenta a missão e o testemunho documentados.'),
     if (profile != null && profile.works.isNotEmpty)
@@ -279,7 +279,7 @@ class SaintSectionScreen extends StatelessWidget {
     for (final source in _sources) _SourceLine(text: source),
   ];
 
-  List<Widget> _scripture(List<_ScriptureReference> refs) => [
+  List<Widget> _scripture(BuildContext context, List<_ScriptureReference> refs) => [
     const _IntroBox(title: 'A vida do santo à luz da Escritura',
       text: 'As referências abaixo aparecem na biografia ou nos capítulos ampliados. São atalhos para o texto bíblico, não afirmações de que cada passagem narra diretamente a vida do santo.'),
     if (refs.isEmpty)
