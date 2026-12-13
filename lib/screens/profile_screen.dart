@@ -6,6 +6,7 @@ import '../data/store.dart';
 import '../data/study_content.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/logo.dart';
 import '../widgets/motion.dart';
@@ -317,6 +318,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           content,
           FloatingHeader(
             leading: FloatingHeaderButton(

@@ -7,6 +7,7 @@ import '../data/store.dart';
 import '../data/study_content.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'document_reader_screen.dart';
@@ -92,6 +93,7 @@ class _SearchScreenState extends State<SearchScreen> {
     return Scaffold(
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.only(
               top: FloatingHeader.topPadding,

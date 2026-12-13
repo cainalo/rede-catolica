@@ -1,5 +1,14 @@
 # Roadmap — Rede Católica
 
+## v1.11.0 — Retratos, comentários e fundos editoriais (implementado)
+
+- [x] Reduzir escala e opacidade dos arabescos nos cartões fotográficos, preservando a área dos rostos.
+- [x] Centralizar melhor os retratos da galeria e suavizar a camada escura sobre as imagens.
+- [x] Exibir uma marca dourada nos versículos cobertos por comentários bíblicos, respeitando intervalos e versículos agrupados.
+- [x] Aplicar o fundo ornamental discreto às páginas internas de leitura, santos, oração, estudo e busca.
+- [x] Adicionar testes para a presença e ausência dos marcadores de comentário.
+
+
 ## v1.10.0 — Ampliação dos comentários bíblicos (implementado)
 
 - [x] Acrescentar 20 novas sínteses catequéticas em perícopes do Antigo e do Novo Testamento.

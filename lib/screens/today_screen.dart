@@ -206,7 +206,7 @@ class _TodayScreenState extends State<TodayScreen> {
           ]),
         ),
         const SizedBox(height: 11),
-        SizedBox(height: 176, child: ListView.separated(
+        SizedBox(height: 184, child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.only(right: 16, bottom: 7),
           itemCount: featured.length,
@@ -218,8 +218,9 @@ class _TodayScreenState extends State<TodayScreen> {
               child: CathedralImageTile(
                 image: saint.image ?? 'assets/images/capa-igreja.webp',
                 title: saint.name, kicker: saint.category,
-                width: 128, height: 168,
-                alignment: const Alignment(0, -0.22),
+                width: 136, height: 176,
+                alignment: const Alignment(0, -0.34),
+                subtleOrnaments: true,
                 onTap: () => _openSaint(saint),
               ),
             );

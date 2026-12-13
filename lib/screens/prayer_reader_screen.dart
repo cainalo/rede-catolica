@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/prayer_content.dart';
 import '../data/store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
 
@@ -138,6 +139,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
     return Scaffold(
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,

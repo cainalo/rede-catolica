@@ -5,6 +5,7 @@ import '../data/saint_profiles.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import 'bible_reader_screen.dart';
 
@@ -111,6 +112,7 @@ class SaintSectionScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
+        const CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.fromLTRB(18, FloatingHeader.topPadding + 12, 18, 40),
           children: [

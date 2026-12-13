@@ -9,6 +9,7 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/cathedral_decor.dart';
 import 'topic_detail_screen.dart';
 import 'bible_book_overview_screen.dart';
 
@@ -390,6 +391,10 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
   @override
   Widget build(BuildContext context) {
     final chapter = _chapter;
+    final chapterCommentaries = biblicalCommentariesFor(
+      widget.book.id,
+      widget.chapter,
+    );
     final displayedVerses = chapter?.verses.where((verse) {
           if (widget.startVerse != null &&
               verse.number < widget.startVerse!) {
@@ -414,6 +419,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
       backgroundColor: bg,
       body: Stack(
         children: [
+          if (!_nightMode) const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,
@@ -476,6 +482,17 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, height: 1.4, color: mutedColor),
               ),
+              const SizedBox(height: 7),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.chat_bubble_outline_rounded,
+                    size: 12, color: _nightMode ? AppTheme.goldSoft : AppTheme.goldDeep),
+                  const SizedBox(width: 5),
+                  Text('Comentário disponível',
+                    style: TextStyle(fontSize: 10, color: mutedColor)),
+                ],
+              ),
               const SizedBox(height: 18),
               if (chapter == null)
                 const Text(
@@ -510,6 +527,9 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                       constraints: const BoxConstraints(maxWidth: 760),
                       child: _VerseTile(
                         verse: verse,
+                        hasCommentary: chapterCommentaries.any((note) =>
+                            note.startVerse <= (verse.endNumber ?? verse.number) &&
+                            note.endVerse >= verse.number),
                         fontScale: _fontScale,
                         nightMode: _nightMode,
                         bookmarked:
@@ -687,6 +707,7 @@ List<InlineSpan> _keywordSpans(
 class _VerseTile extends StatelessWidget {
   const _VerseTile({
     required this.verse,
+    required this.hasCommentary,
     required this.fontScale,
     required this.nightMode,
     required this.bookmarked,
@@ -699,6 +720,7 @@ class _VerseTile extends StatelessWidget {
   });
 
   final BibleVerse verse;
+  final bool hasCommentary;
   final double fontScale;
   final bool nightMode;
   final bool bookmarked;
@@ -729,8 +751,12 @@ class _VerseTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            RichText(
-              textAlign: TextAlign.justify,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: RichText(
+                    textAlign: TextAlign.justify,
               text: TextSpan(
                 style: TextStyle(
                   fontFamily: 'Georgia',
@@ -762,6 +788,36 @@ class _VerseTile extends StatelessWidget {
                     ),
                 ],
               ),
+                  ),
+                ),
+                if (hasCommentary)
+                  Padding(
+                    padding: const EdgeInsets.only(left: 7, top: 4),
+                    child: Tooltip(
+                      message: 'Este versículo possui comentário bíblico',
+                      child: Container(
+                        key: ValueKey('commentary-marker-${verse.number}'),
+                        width: 22,
+                        height: 22,
+                        decoration: BoxDecoration(
+                          color: (nightMode ? AppTheme.goldSoft : AppTheme.gold)
+                              .withValues(alpha: nightMode ? 0.16 : 0.13),
+                          borderRadius: BorderRadius.circular(7),
+                          border: Border.all(
+                            color: (nightMode ? AppTheme.goldSoft : AppTheme.goldDeep)
+                                .withValues(alpha: 0.42),
+                            width: 0.7,
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.chat_bubble_outline_rounded,
+                          size: 12,
+                          color: nightMode ? AppTheme.goldSoft : AppTheme.goldDeep,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
             if (note != null && note!.isNotEmpty)
               Padding(
