@@ -2,7 +2,7 @@
 
 Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, estudar a fé, rezar e conhecer os santos. O aplicativo é desenvolvido em Flutter para Android e Web, com conteúdo e imagens armazenados localmente.
 
-> **Versão 1.16.0** — quatro capítulos por aula, quatro subaulas por tema, explicações em modais com referências e ampliação integral do percurso de História da Igreja; remoção de apresentações genéricas das páginas.
+> **Versão 1.16.1** — atualizações Android verificadas pelo próprio app, com download do APK oficial, conferência SHA-256 e instalação pelo instalador do sistema. Também inclui o aprofundamento das aulas e dos temas da versão 1.16.0.
 
 ## Funcionalidades
 
