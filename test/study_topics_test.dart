@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/data/study_topics.dart';
+import 'package:rede_catolica/data/topic_deepening.dart';
 
 void main() {
   test('temas possuem IDs únicos e verbetes completos', () {
@@ -17,6 +18,21 @@ void main() {
         expect(reference.chapter, greaterThan(0));
         expect(reference.startVerse, greaterThan(0));
         expect(reference.endVerse, greaterThanOrEqualTo(reference.startVerse));
+      }
+    }
+  });
+
+
+  test('todos os 27 temas têm subaulas de aprofundamento e notas explicativas', () {
+    expect(topicDeepening.length, studyTopics.length);
+    for (final topic in studyTopics) {
+      final depth = topicDeepeningFor(topic.id);
+      expect(depth, isNotNull, reason: topic.term);
+      expect(depth!.subLessons, hasLength(greaterThanOrEqualTo(2)), reason: topic.term);
+      for (final subLesson in depth.subLessons) {
+        expect(subLesson.paragraphs, isNotEmpty, reason: subLesson.title);
+        expect(subLesson.note.body.length, greaterThan(60), reason: subLesson.title);
+        expect(subLesson.note.reference, isNotEmpty, reason: subLesson.title);
       }
     }
   });
