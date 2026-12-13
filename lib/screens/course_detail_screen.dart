@@ -254,15 +254,29 @@ class _CourseUnitCard extends StatelessWidget {
           ),
           const Divider(height: 1),
           for (final lesson in lessons)
-            ListTile(
-              dense: true,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-              leading: Icon(done.contains(lesson.id) ? Icons.check_circle_rounded : Icons.play_circle_outline_rounded,
-                color: done.contains(lesson.id) ? AppTheme.forest : AppTheme.crimson),
-              title: Text(lesson.title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-              subtitle: Text('${lesson.minutes} min · ${lesson.questions.length} questões para reflexão'),
-              trailing: const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
-              onTap: () => onOpen(lesson),
+            Material(
+              color: AppTheme.card,
+              child: ListTile(
+                dense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                leading: Icon(
+                  done.contains(lesson.id)
+                      ? Icons.check_circle_rounded
+                      : Icons.play_circle_outline_rounded,
+                  color: done.contains(lesson.id)
+                      ? AppTheme.forest
+                      : AppTheme.crimson,
+                ),
+                title: Text(
+                  lesson.title,
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                ),
+                subtitle: Text(
+                  '${lesson.minutes} min · ${lesson.questions.length} questões para reflexão',
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+                onTap: () => onOpen(lesson),
+              ),
             ),
         ]),
       ),
