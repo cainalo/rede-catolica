@@ -83,7 +83,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
               const Center(child: CathedralRule(width: 72)),
               const SizedBox(height: 20),
               const Text(
-                'NOTA DE APROFUNDAMENTO',
+                'EXPLICAÇÃO COMPLEMENTAR',
                 style: TextStyle(
                   color: AppTheme.goldDeep,
                   fontSize: 10,
@@ -220,7 +220,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                 const SizedBox(height: 14),
                 const Center(
                   child: Text(
-                    'CAPÍTULOS DE APROFUNDAMENTO',
+                    'CAPÍTULOS DA AULA',
                     style: TextStyle(
                       color: AppTheme.goldDeep,
                       fontSize: 10,
