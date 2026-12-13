@@ -8,6 +8,7 @@ import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_entrance.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'bible_reader_screen.dart';
@@ -357,57 +358,30 @@ class _BibleScreenState extends State<BibleScreen> {
             style: TextStyle(fontSize: 13, height: 1.55, color: AppTheme.muted),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppTheme.wine,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'OS QUATRO EVANGELHOS',
-                  style: TextStyle(
-                    color: AppTheme.goldSoft,
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.3,
-                  ),
-                ),
-                const SizedBox(height: 7),
-                const Text(
-                  'Quatro testemunhos, um só Cristo.',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontFamily: 'Georgia',
-                    fontSize: 19,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 7,
-                  runSpacing: 7,
-                  children: [
-                    for (final id in ['mat', 'mrk', 'luk', 'jhn'])
-                      ActionChip(
-                        label: Text(bibleBookById(id).name),
-                        backgroundColor: AppTheme.card,
-                        labelStyle: const TextStyle(
-                          color: AppTheme.wine,
-                          fontWeight: FontWeight.w700,
-                        ),
-                        onPressed: () => _openChapterPicker(bibleBookById(id)),
-                      ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+        const CathedralHero(
+          image: 'assets/images/capa-palavra.webp',
+          eyebrow: 'A Palavra revelada',
+          title: 'Uma história de salvação',
+          subtitle: 'Leia, guarde e medite a Palavra de Deus nos 73 livros do cânone católico.',
+          footer: 'BÍBLIA · LEITURA · MEDITAÇÃO', height: 190,
         ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(20, 22, 20, 9),
+          child: SectionLabel('OS QUATRO EVANGELHOS'),
+        ),
+        SizedBox(height: 158, child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          children: [
+            CathedralImageTile(image: 'assets/images/capa-palavra.webp', title: bibleBookById('mat').name, kicker: 'EVANGELHO · 01', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('mat'))),
+            const SizedBox(width: 10),
+            CathedralImageTile(image: 'assets/images/capa-igreja.webp', title: bibleBookById('mrk').name, kicker: 'EVANGELHO · 02', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('mrk'))),
+            const SizedBox(width: 10),
+            CathedralImageTile(image: 'assets/images/capa-amanhecer.webp', title: bibleBookById('luk').name, kicker: 'EVANGELHO · 03', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('luk'))),
+            const SizedBox(width: 10),
+            CathedralImageTile(image: 'assets/images/capa-velas.webp', title: bibleBookById('jhn').name, kicker: 'EVANGELHO · 04', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('jhn'))),
+          ],
+        )),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Card(

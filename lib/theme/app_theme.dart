@@ -13,6 +13,9 @@ class AppTheme {
   static const Color goldLight = Color(0xFFDDBB6A);
   static const Color goldSoft = Color(0xFFE8D7AE);
   static const Color goldDeep = Color(0xFF9B7632);
+  static const Color goldPatina = Color(0xFFB48A3B);
+  static const Color stone = Color(0xFFE5D8C2);
+  static const Color glass = Color(0xDFFFFCF6);
 
   static const Color paper = Color(0xFFF7F3EA);
   static const Color cream = Color(0xFFEFE6D5);
@@ -72,7 +75,7 @@ class AppTheme {
         shadowColor: wine.withValues(alpha: 0.07),
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(23),
+          borderRadius: BorderRadius.circular(26),
           side: const BorderSide(color: border, width: 0.7),
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:ui';
 
 import '../theme/app_theme.dart';
 import 'logo.dart';
@@ -49,35 +50,22 @@ class FloatingHeader extends StatelessWidget {
             alignment: Alignment.center,
             children: [
               if (showWordmark)
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: visible ? 17 : 19,
-                    vertical: visible ? 10 : 9,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppTheme.card.withValues(
-                      alpha: visible ? 0.96 : 0.90,
-                    ),
-                    borderRadius: BorderRadius.circular(40),
-                    border: Border.all(
-                      color: AppTheme.gold.withValues(alpha: 0.30),
-                      width: 0.8,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppTheme.wine.withValues(alpha: 0.10),
-                        blurRadius: 18,
-                        offset: const Offset(0, 5),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(40),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOutCubic,
+                      padding: EdgeInsets.symmetric(horizontal: visible ? 18 : 20, vertical: visible ? 10 : 9),
+                      decoration: BoxDecoration(
+                        color: AppTheme.card.withValues(alpha: visible ? 0.82 : 0.72),
+                        borderRadius: BorderRadius.circular(40),
+                        border: Border.all(color: AppTheme.gold.withValues(alpha: 0.56), width: 1),
+                        boxShadow: [BoxShadow(color: AppTheme.wine.withValues(alpha: 0.13), blurRadius: 22, offset: const Offset(0, 7))],
                       ),
-                    ],
-                  ),
-                  child: const RedeCatolicaWordmark(
-                    fontSize: 18,
-                    color: AppTheme.wine,
-                    accent: AppTheme.goldDeep,
-                    showRule: false,
+                      child: const RedeCatolicaWordmark(fontSize: 18, color: AppTheme.wine, accent: AppTheme.goldDeep, showRule: false),
+                    ),
                   ),
                 ),
               if (leading != null)
@@ -117,9 +105,9 @@ class FloatingHeaderButton extends StatelessWidget {
         minimumSize: const Size(40, 40),
         maximumSize: const Size(40, 40),
         padding: EdgeInsets.zero,
-        backgroundColor: AppTheme.card.withValues(alpha: 0.96),
+        backgroundColor: AppTheme.card.withValues(alpha: 0.88),
         side: BorderSide(
-          color: AppTheme.gold.withValues(alpha: 0.32),
+          color: AppTheme.gold.withValues(alpha: 0.56),
           width: 0.8,
         ),
         shape: const CircleBorder(),

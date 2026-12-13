@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'cathedral_decor.dart';
 
 /// Tokens de movimento do aplicativo.
 ///
@@ -193,14 +194,7 @@ class SectionTitle extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 8),
-          Container(
-            height: 2,
-            width: 42,
-            decoration: BoxDecoration(
-              color: AppTheme.gold,
-              borderRadius: BorderRadius.circular(1),
-            ),
-          ),
+          const CathedralRule(width: 78),
         ],
       ),
     );

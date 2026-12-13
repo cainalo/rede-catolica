@@ -6,6 +6,7 @@ import '../data/study_content.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_entrance.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import 'course_detail_screen.dart';
 import 'documents_screen.dart';
@@ -61,41 +62,16 @@ class _StudyScreenState extends State<StudyScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(color: AppTheme.muted, fontSize: 12.5, height: 1.45)),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
-          child: Container(
-            height: 182,
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(color: AppTheme.wine, borderRadius: BorderRadius.circular(24)),
-            child: Stack(fit: StackFit.expand, children: [
-              Image.asset('assets/images/capa-palavra.webp', fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
-              const ColoredBox(color: Color(0xB84F1828)),
-              Positioned(right: -8, top: 4,
-                child: Icon(Icons.auto_stories_rounded, size: 132,
-                  color: AppTheme.goldSoft.withValues(alpha: 0.16))),
-              Padding(
-                padding: const EdgeInsets.all(19),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.end, children: [
-                    const Text('FORMAÇÃO CATÓLICA',
-                      style: TextStyle(color: AppTheme.goldSoft, fontSize: 9.5,
-                        fontWeight: FontWeight.w800, letterSpacing: 1.5)),
-                    const SizedBox(height: 7),
-                    Text('$completedCount de $totalLessons aulas concluídas',
-                      style: const TextStyle(color: Colors.white, fontFamily: 'Georgia',
-                        fontSize: 22, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 10),
-                    ClipRRect(borderRadius: BorderRadius.circular(8),
-                      child: LinearProgressIndicator(value: overall, minHeight: 7,
-                        backgroundColor: Colors.white24, color: AppTheme.gold)),
-                    const SizedBox(height: 7),
-                    Text('${(overall * 100).round()}% do percurso · $passed de ${studyModules.length} cursos aprovados · $totalMinutes min',
-                      style: const TextStyle(color: Colors.white70, fontSize: 10.5)),
-                  ]),
-              ),
-            ]),
-          ),
+        CathedralHero(
+          image: 'assets/images/capa-palavra.webp',
+          eyebrow: 'Escola da fé', title: 'Estudo e formação',
+          subtitle: '$completedCount de $totalLessons aulas concluídas · $passed de ${studyModules.length} cursos aprovados.',
+          footer: '${(overall * 100).round()}% DO PERCURSO · $totalMinutes MIN',
+          height: 206,
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(20, 22, 20, 6),
+          child: CathedralRule(width: 110),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(18, 24, 18, 10),

@@ -4,6 +4,7 @@ import '../data/prayer_content.dart';
 import '../data/store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_icons.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import 'confession_screen.dart';
 import 'prayer_reader_screen.dart';
@@ -97,47 +98,35 @@ class _PrayerScreenState extends State<PrayerScreen>
         ),
         children: [
         const _SectionTitle(title: 'Oração'),
-        // Círculo de respiração: um convite sereno a parar e rezar.
-        Center(
-          child: AnimatedBuilder(
-            animation: _breath,
-            builder: (context, child) {
-              final t = _breath.value;
-              return Container(
-                width: 110 + 18 * t,
-                height: 110 + 18 * t,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AppTheme.gold.withValues(alpha: 0.5),
-                    width: 1,
-                  ),
-                  color: AppTheme.gold.withValues(alpha: 0.08),
-                ),
-                child: const Center(
-                  child: AppTabIconWidget(
-                    icon: AppTabIcon.prayer,
-                    color: AppTheme.goldDeep,
-                    size: 36,
-                  ),
-                ),
-              );
-            },
-          ),
+        const CathedralHero(
+          image: 'assets/images/capa-oracao.webp',
+          eyebrow: 'A tradição de oração',
+          title: 'Permanecer na presença de Deus',
+          subtitle: 'Orações da Igreja, terço guiado e caminhos de contemplação para o cotidiano.',
+          footer: 'ORAÇÃO · SILÊNCIO · COMUNHÃO', height: 218,
         ),
         const SizedBox(height: 10),
-        const Center(
-          child: Text(
-            'Escolha uma oração da tradição da Igreja.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: 'Georgia',
-              fontSize: 17,
-              fontStyle: FontStyle.italic,
-              color: AppTheme.crimson,
-            ),
-          ),
-        ),
+        Center(child: AnimatedBuilder(
+          animation: _breath,
+          builder: (context, child) {
+            final t = _breath.value;
+            return Transform.scale(
+              scale: 0.96 + 0.08 * t,
+              child: Container(
+                width: 58, height: 58,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppTheme.cream.withValues(alpha: 0.76),
+                  border: Border.all(color: AppTheme.gold.withValues(alpha: 0.55)),
+                  boxShadow: [BoxShadow(color: AppTheme.gold.withValues(alpha: 0.14), blurRadius: 14)],
+                ),
+                child: const Center(child: AppTabIconWidget(icon: AppTabIcon.prayer, color: AppTheme.goldDeep, size: 26)),
+              ),
+            );
+          },
+        )),
+        const SizedBox(height: 8),
+        const CathedralRule(width: 100),
         const SizedBox(height: 24),
         const _SectionLabel('TERÇO'),
         const SizedBox(height: 8),
@@ -316,14 +305,7 @@ class _SectionTitle extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 8),
-          Container(
-            height: 2,
-            width: 48,
-            decoration: const BoxDecoration(
-              gradient: AppTheme.goldGradient,
-              borderRadius: BorderRadius.all(Radius.circular(1)),
-            ),
-          ),
+          const CathedralRule(width: 78),
         ],
       ),
     );

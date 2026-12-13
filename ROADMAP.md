@@ -1,5 +1,15 @@
 # Roadmap — Rede Católica
 
+## v1.9.0 — Linguagem visual inspirada na arquitetura sacra (implementado)
+
+- [x] Criar molduras góticas, rosáceas e arabescos vetoriais reutilizáveis.
+- [x] Adicionar banners fotográficos com movimento de entrada e perspectiva sutil nas cinco áreas principais.
+- [x] Aplicar fundo ornamental discreto, filetes dourados e superfícies translúcidas.
+- [x] Introduzir galerias horizontais de retratos e cartões fotográficos dos Evangelhos.
+- [x] Refinar cabeçalho, navegação inferior e cartões para uma identidade visual coerente.
+- [x] Preservar as listas, filtros e fluxos existentes.
+
+
 ## v1.8.0 — Expansão dos comentários bíblicos (implementado)
 
 - [x] Ampliar a biblioteca local de 170 para 200 notas catequéticas originais.

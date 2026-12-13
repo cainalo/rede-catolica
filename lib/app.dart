@@ -12,6 +12,7 @@ import 'screens/today_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/floating_header.dart';
 import 'widgets/floating_nav.dart';
+import 'widgets/cathedral_decor.dart';
 
 /// Aplicativo Rede Católica (fase 3: app católico geral).
 ///
@@ -144,6 +145,7 @@ class _HomeShellState extends State<HomeShell> {
         onNotification: _handleScroll,
         child: Stack(
           children: [
+            const CathedralBackdrop(),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 280),
               transitionBuilder: (child, animation) => FadeTransition(

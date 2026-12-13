@@ -6,6 +6,7 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/saint_portrait_placeholder.dart';
 import '../widgets/animated_entrance.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'saint_detail_screen.dart';
@@ -77,6 +78,14 @@ class _SaintsScreenState extends State<SaintsScreen> {
       ),
       children: [
         const SectionTitle(title: 'Santos'),
+        const CathedralHero(
+          image: 'assets/images/capa-comunidade.webp',
+          eyebrow: 'Testemunhas da fé',
+          title: 'A vida dos santos',
+          subtitle: 'Conheça histórias, espiritualidade, obras e testemunhos de homens e mulheres que seguiram Cristo.',
+          footer: 'BIOGRAFIAS · ESPIRITUALIDADE · FONTES', height: 204,
+        ),
+        const SizedBox(height: 8),
         Padding(
           padding: const EdgeInsets.fromLTRB(32, 0, 32, 8),
           child: Text(
@@ -107,6 +116,8 @@ class _SaintsScreenState extends State<SaintsScreen> {
             onChanged: (value) => setState(() => _query = value),
           ),
         ),
+        const SizedBox(height: 12),
+        const CathedralRule(width: 108),
         const SizedBox(height: 12),
         SizedBox(
           height: 40,

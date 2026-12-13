@@ -15,6 +15,7 @@ import 'package:rede_catolica/screens/journey_screen.dart';
 import 'package:rede_catolica/theme/app_theme.dart';
 import 'package:rede_catolica/widgets/floating_header.dart';
 import 'package:rede_catolica/widgets/floating_nav.dart';
+import 'package:rede_catolica/widgets/cathedral_decor.dart';
 import 'package:rede_catolica/widgets/logo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -24,6 +25,19 @@ Future<LocalStore> _testStore() async {
 }
 
 void main() {
+  testWidgets('tela inicial aplica a linguagem ornamental de catedral', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final store = await _testStore();
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
+    await tester.pumpAndSettle();
+    expect(find.byType(CathedralBackdrop), findsOneWidget);
+    expect(find.byType(CathedralHero), findsOneWidget);
+    expect(find.text('GALERIA DOS SANTOS'), findsOneWidget);
+    expect(find.byType(CathedralImageTile), findsWidgets);
+  });
+
   testWidgets('mostra as 5 abas da navegação flutuante', (tester) async {
     final store = await _testStore();
     await tester.pumpWidget(RedeCatolicaApp(store: store));

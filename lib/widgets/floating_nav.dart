@@ -39,10 +39,10 @@ class FloatingNavBar extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 7),
               decoration: BoxDecoration(
-                color: AppTheme.wine.withValues(alpha: 0.94),
+                color: AppTheme.wine.withValues(alpha: 0.9),
                 borderRadius: BorderRadius.circular(42),
                 border: Border.all(
-                  color: AppTheme.gold.withValues(alpha: 0.36),
+                  color: AppTheme.gold.withValues(alpha: 0.58),
                   width: 0.85,
                 ),
                 boxShadow: [
@@ -141,11 +141,11 @@ class _NavItem extends StatelessWidget {
               const SizedBox(height: 3),
               AnimatedContainer(
                 duration: const Duration(milliseconds: 210),
-                width: selected ? 16 : 0,
-                height: 2,
+                width: selected ? 7 : 0,
+                height: 5,
                 decoration: BoxDecoration(
                   color: AppTheme.gold,
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: BorderRadius.circular(5),
                 ),
               ),
             ],
