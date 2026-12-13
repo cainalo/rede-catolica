@@ -35,6 +35,7 @@ class MainActivity : FlutterActivity() {
         ).setMethodCallHandler { call, result ->
             when (call.method) {
                 "checkForUpdate" -> checkForUpdate(result)
+                "getInstalledBuildNumber" -> result.success(installedBuildNumber())
                 "downloadAndInstall" -> {
                     val apkUrl = call.argument<String>("apkUrl")
                     val checksumUrl = call.argument<String>("checksumUrl")
@@ -86,14 +87,7 @@ class MainActivity : FlutterActivity() {
 
                 // O workflow define BUILD_NUMBER = GITHUB_RUN_NUMBER + 1.
                 val availableBuild = tagMatch.groupValues[1].toInt() + 1
-                val packageInfo = packageManager.getPackageInfo(packageName, 0)
-                @Suppress("DEPRECATION")
-                val legacyVersionCode = packageInfo.versionCode
-                val installedBuild = if (Build.VERSION.SDK_INT >= 28) {
-                    packageInfo.longVersionCode.toInt()
-                } else {
-                    legacyVersionCode
-                }
+                val installedBuild = installedBuildNumber()
 
                 if (availableBuild <= installedBuild) {
                     runOnUiThread { result.success(null) }
@@ -285,6 +279,17 @@ class MainActivity : FlutterActivity() {
                     )
                 }
             }
+        }
+    }
+
+    private fun installedBuildNumber(): Int {
+        val packageInfo = packageManager.getPackageInfo(packageName, 0)
+        @Suppress("DEPRECATION")
+        val legacyVersionCode = packageInfo.versionCode
+        return if (Build.VERSION.SDK_INT >= 28) {
+            packageInfo.longVersionCode.toInt()
+        } else {
+            legacyVersionCode
         }
     }
 
