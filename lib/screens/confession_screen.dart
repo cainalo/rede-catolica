@@ -102,18 +102,6 @@ class ConfessionScreen extends StatelessWidget {
             ),
             children: [
               const SectionTitle(title: 'Confissão'),
-              const Padding(
-                padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
-                child: Text(
-                  'O sacramento da Penitência devolve a paz ao coração. Prepare-se com este exame de consciência e confesse-se com um sacerdote.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 1.6,
-                    color: AppTheme.muted,
-                  ),
-                ),
-              ),
               const SizedBox(height: 12),
               const Padding(
                 padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
