@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,15 +20,13 @@ class AppUpdate {
 }
 
 /// Verificação e instalação de atualizações Android assinadas pelo projeto.
-///
-/// O Android consulta o lançamento mais recente no GitHub e instala o APK
-/// apenas depois da confirmação explícita do usuário no instalador do sistema.
 class AppUpdateService {
   AppUpdateService._();
 
   static const MethodChannel _channel =
       MethodChannel('br.com.redecatolica/app_update');
   static const String _lastCheckKey = 'app_update_last_check_ms';
+  static const String _cachedUpdateKey = 'app_update_cached_release';
   static const Duration _checkInterval = Duration(hours: 6);
 
   static bool get isSupported =>
@@ -42,7 +42,12 @@ class AppUpdateService {
       final elapsed = now.difference(
         DateTime.fromMillisecondsSinceEpoch(lastCheck),
       );
-      if (elapsed < _checkInterval) return null;
+      if (elapsed < _checkInterval) {
+        final cached = preferences.getString(_cachedUpdateKey);
+        if (cached == null) return null;
+        final decoded = jsonDecode(cached) as Map<String, dynamic>;
+        return _parsePayload(decoded);
+      }
     }
 
     final payload = await _channel.invokeMapMethod<String, dynamic>(
@@ -50,8 +55,17 @@ class AppUpdateService {
     );
     await preferences.setInt(_lastCheckKey, now.millisecondsSinceEpoch);
 
-    if (payload == null) return null;
+    if (payload == null) {
+      await preferences.remove(_cachedUpdateKey);
+      return null;
+    }
 
+    final update = _parsePayload(payload);
+    await preferences.setString(_cachedUpdateKey, jsonEncode(payload));
+    return update;
+  }
+
+  static AppUpdate _parsePayload(Map<String, dynamic> payload) {
     final buildNumber = payload['buildNumber'] as int?;
     final apkUrl = payload['apkUrl'] as String?;
     final checksumUrl = payload['checksumUrl'] as String?;
@@ -83,7 +97,7 @@ class AppUpdateService {
 
   /// Baixa, confere o SHA-256 e abre o instalador oficial do Android.
   ///
-  /// O retorno pode ser 'permission_required' ou 'installer_opened'.
+  /// O Android pode solicitar a autorização para instalar apps desta fonte.
   static Future<String> downloadAndInstall(AppUpdate update) async {
     if (!isSupported) {
       throw UnsupportedError(
