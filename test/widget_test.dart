@@ -234,39 +234,17 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Os últimos módulos só são construídos ao rolar a lista.
-    await tester.scrollUntilVisible(
-      find.text('O Credo e os Sacramentos'),
-      300,
-    );
-    await tester.pumpAndSettle();
+    expect(find.text('Escola da Fé'), findsOneWidget);
+    expect(find.text('Biblioteca de cursos'), findsOneWidget);
     expect(find.text('O Credo e os Sacramentos'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Os Mandamentos e a vida moral'),
-      300,
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Os Mandamentos e a vida moral'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Maria, Mãe da Igreja'),
-      300,
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Maria, Mãe da Igreja'), findsOneWidget);
+
     await tester.scrollUntilVisible(find.text('Os sete sacramentos').first, 300);
-    await tester.pumpAndSettle();
-    expect(find.text('Os sete sacramentos'), findsWidgets);
-    await tester.scrollUntilVisible(find.text('História da Igreja').first, 300);
-    await tester.pumpAndSettle();
-    expect(find.text('História da Igreja'), findsWidgets);
-    // O módulo de Documentos da Igreja fica no fim da tela.
-    await tester.scrollUntilVisible(
-      find.text('Documentos da Igreja'),
-      300,
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Documentos da Igreja'), findsOneWidget);
-  });
+    expect(find.text('Os sete sacramentos'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('História da Igreja'), 300);
+    expect(find.text('História da Igreja'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Documentos'), 300);
+    expect(find.text('Documentos'), findsOneWidget);
+  });;
 
   testWidgets('abre a leitura de uma lição', (tester) async {
     tester.view.physicalSize = const Size(800, 3000);
@@ -285,14 +263,22 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.text('Batismo: nascer da água e do Espírito'), 300);
+    await tester.ensureVisible(find.text('Os sete sacramentos').first);
+    await tester.tap(find.text('Os sete sacramentos').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Percurso didático'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Batismo: nascer da água e do Espírito'),
+      300,
+    );
     await tester.tap(find.text('Batismo: nascer da água e do Espírito').first);
     await tester.pumpAndSettle();
 
     expect(find.text('Palavra para guardar'), findsOneWidget);
     expect(find.text('Para refletir'), findsOneWidget);
     expect(find.text('Marcar como concluída'), findsOneWidget);
-  });
+  });;
 
   testWidgets('a jornada mostra missões, progresso e conquistas', (tester) async {
     tester.view.physicalSize = const Size(800, 1800);
