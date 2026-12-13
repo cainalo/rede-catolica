@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/data/bible_canon.dart';
+import 'package:rede_catolica/data/bible_text.dart';
+import 'package:rede_catolica/data/gospel_commentary.dart';
 import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/screens/bible_reader_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +19,17 @@ void main() {
     addTearDown(tester.view.reset);
 
     final store = await _testStore();
+    final notes = biblicalCommentariesFor('mat', 1);
+    expect(notes, isNotEmpty);
+    final chapter = bibleChapters.firstWhere(
+      (item) => item.bookId == 'mat' && item.chapter == 1,
+    );
+    final commentedVerse = chapter.verses.firstWhere((verse) => notes.any(
+      (note) =>
+          note.startVerse <= (verse.endNumber ?? verse.number) &&
+          note.endVerse >= verse.number,
+    ));
+
     await tester.pumpWidget(MaterialApp(
       home: BibleReaderScreen(
         store: store,
@@ -26,11 +39,10 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    final commentIcons = tester.widgetList<Icon>(
-      find.byIcon(Icons.chat_bubble_outline_rounded),
-    ).length;
-    // A legenda contém um ícone; versículos comentados acrescentam outros.
-    expect(commentIcons, greaterThan(1));
+    expect(
+      find.byKey(ValueKey('commentary-marker-${commentedVerse.number}')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('não marca capítulos sem comentários cadastrados', (tester) async {
@@ -39,6 +51,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     final store = await _testStore();
+    expect(biblicalCommentariesFor('mat', 3), isEmpty);
+
     await tester.pumpWidget(MaterialApp(
       home: BibleReaderScreen(
         store: store,
@@ -48,10 +62,11 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    final commentIcons = tester.widgetList<Icon>(
-      find.byIcon(Icons.chat_bubble_outline_rounded),
-    ).length;
-    // Sem notas neste capítulo, resta somente o ícone da legenda.
-    expect(commentIcons, 1);
+    expect(
+      find.byWidgetPredicate((widget) =>
+          widget.key is ValueKey<String> &&
+          (widget.key as ValueKey<String>).value.startsWith('commentary-marker-')),
+      findsNothing,
+    );
   });
 }
