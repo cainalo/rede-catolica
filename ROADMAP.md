@@ -1,5 +1,14 @@
 # Roadmap — Rede Católica
 
+## v1.15.0 — Conteúdo desenvolvido em camadas e páginas sem notas técnicas
+
+- [x] Acrescentar um terceiro capítulo desenvolvido às 35 aulas, com subaula e explicações contextuais em modal.
+- [x] Ampliar os 27 temas com um terceiro capítulo próprio, texto explicativo e nota modal referenciada.
+- [x] Aplicar a ampliação às 16 aulas de História da Igreja, cobrindo cronologia, controvérsias, fontes e desenvolvimento doutrinal.
+- [x] Retirar das páginas a identificação técnica da tradução bíblica, informações sobre armazenamento e mensagens de bastidores.
+- [x] Retirar do Perfil a apresentação técnica e a versão antiga do aplicativo.
+- [x] Reforçar os testes para exigir ao menos três capítulos por aula e três subaulas por tema.
+
 ## v1.14.0 — Formação aprofundada e leitura em camadas
 
 - [x] Dar às 35 aulas capítulos adicionais, subaulas expansíveis e notas explicativas com referências abertas em modal.
