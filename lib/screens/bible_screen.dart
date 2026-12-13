@@ -298,7 +298,7 @@ class _BibleScreenState extends State<BibleScreen> {
                 const SizedBox(height: 12),
                 if (included.isEmpty)
                   const Text(
-                    'Este livro ainda não tem texto integral incluído. O texto completo depende de fonte pública verificável — estamos ampliando a cobertura a cada fase.',
+                    'Leitura indisponível.',
                     textAlign: TextAlign.center,
                     style: TextStyle(height: 1.6),
                   )
@@ -516,11 +516,11 @@ class _BookTile extends StatelessWidget {
                 : '${book.name} ${chapter!}',
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
-          subtitle: Text(
-            chapter == null
-                ? '${book.group} · ${book.chapters} capítulos${book.deuterocanonical ? ' · deuterocanônico' : ''}'
-                : 'Bíblia Portuguesa Mundial · texto integral',
-          ),
+          subtitle: chapter == null
+              ? Text(
+                  '${book.group} · ${book.chapters} capítulos${book.deuterocanonical ? ' · deuterocanônico' : ''}',
+                )
+              : null,
           trailing: chapter == null
               ? (includedCount > 0
                   ? Container(
