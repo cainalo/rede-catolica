@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/bible_canon.dart';
 import '../data/store.dart';
+import '../data/topic_deepening.dart';
 import '../data/study_topics.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
@@ -32,6 +33,7 @@ class TopicDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final deepDive = topicDeepeningFor(topic.id);
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(
@@ -90,6 +92,90 @@ class TopicDetailScreen extends StatelessWidget {
                   ),
                 const SizedBox(height: 8),
               ],
+
+              if (deepDive != null) ...[
+                const Divider(color: AppTheme.border, height: 34),
+                const Text(
+                  'DESDOBRAMENTOS DO TEMA',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: AppTheme.goldDeep,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 11),
+                for (var index = 0; index < deepDive.subLessons.length; index++)
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    decoration: BoxDecoration(
+                      color: AppTheme.card.withValues(alpha: 0.95),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: AppTheme.gold.withValues(alpha: 0.4)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.wine.withValues(alpha: 0.055),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Theme(
+                      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                      child: ExpansionTile(
+                        tilePadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
+                        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        leading: Container(
+                          width: 28,
+                          height: 28,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppTheme.wine,
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: Text(
+                            '${index + 1}',
+                            style: const TextStyle(color: AppTheme.goldSoft, fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                        title: Text(
+                          deepDive.subLessons[index].title,
+                          style: const TextStyle(
+                            fontFamily: 'Georgia',
+                            fontSize: 16,
+                            color: AppTheme.ink,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        children: [
+                          for (final paragraph in deepDive.subLessons[index].paragraphs)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Text(
+                                paragraph,
+                                textAlign: TextAlign.justify,
+                                style: const TextStyle(fontSize: 14.5, height: 1.72, color: AppTheme.ink),
+                              ),
+                            ),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: OutlinedButton.icon(
+                              onPressed: () => _showTopicPopup(context, deepDive.subLessons[index].note),
+                              icon: const Icon(Icons.auto_stories_rounded, size: 16),
+                              label: Text('Aprofundar: ${deepDive.subLessons[index].note.title}'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: AppTheme.crimson,
+                                side: BorderSide(color: AppTheme.gold.withValues(alpha: 0.7)),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+
               if (topic.bibleReferences.isNotEmpty) ...[
                 const Divider(color: AppTheme.border, height: 28),
                 const Text(
@@ -158,4 +244,74 @@ class TopicDetailScreen extends StatelessWidget {
       ),
     );
   }
+
+}
+
+void _showTopicPopup(BuildContext context, TopicPopupNote note) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppTheme.card,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+    ),
+    builder: (context) => SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 26, 24, 30),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Center(child: CathedralRule(width: 72)),
+            const SizedBox(height: 20),
+            const Text(
+              'NOTA DE APROFUNDAMENTO',
+              style: TextStyle(
+                color: AppTheme.goldDeep,
+                fontSize: 10,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.4,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              note.title,
+              style: const TextStyle(
+                fontFamily: 'Georgia',
+                fontWeight: FontWeight.w700,
+                fontSize: 24,
+                color: AppTheme.ink,
+                height: 1.2,
+              ),
+            ),
+            const SizedBox(height: 15),
+            Text(
+              note.body,
+              textAlign: TextAlign.justify,
+              style: const TextStyle(fontSize: 15, height: 1.75, color: AppTheme.ink),
+            ),
+            const SizedBox(height: 18),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(13),
+              decoration: BoxDecoration(
+                color: AppTheme.cream,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppTheme.border),
+              ),
+              child: Text(
+                note.reference,
+                style: const TextStyle(
+                  fontSize: 12,
+                  height: 1.5,
+                  color: AppTheme.muted,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
