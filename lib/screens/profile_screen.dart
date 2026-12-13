@@ -292,25 +292,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         ],
-        const SizedBox(height: 24),
-        const _SectionLabel('SOBRE O APLICATIVO'),
-        const SizedBox(height: 8),
-        const Card(
-          margin: EdgeInsets.zero,
-          child: Padding(
-            padding: EdgeInsets.all(20),
-            child: Text(
-              'A Rede Católica é um aplicativo católico: calendário '
-              'litúrgico, Bíblia, estudo, oração e santos.\n\n'
-              'Versão 1.2.0 — tudo funciona localmente, sem conta e sem '
-              'servidor. O seu progresso, os favoritos, as intenções, o '
-              'contador do terço e as anotações da Bíblia ficam guardados '
-              'no aparelho.',
-              textAlign: TextAlign.justify,
-              style: TextStyle(height: 1.6),
-            ),
-          ),
-        ),
+
       ],
     );
 
