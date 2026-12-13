@@ -13,131 +13,172 @@ class CathedralBackdrop extends StatelessWidget {
 
 class _CathedralBackdropPainter extends CustomPainter {
   const _CathedralBackdropPainter();
+
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.065)..style = PaintingStyle.stroke..strokeWidth = 1.0;
-    for (final side in [0, 1]) {
-      canvas.save();
-      if (side == 1) { canvas.translate(size.width, 0); canvas.scale(-1, 1); }
-      for (var i = 0; i < 3; i++) {
-        final x = 8.0 + i * 14;
-        final path = Path()..moveTo(x, 255)..lineTo(x, 115)
-          ..cubicTo(x, 62, x + 18, 28, x + 45, 9)
-          ..cubicTo(x + 72, 28, x + 90, 62, x + 90, 115)
-          ..lineTo(x + 90, 255);
-        canvas.drawPath(path, paint);
-      }
-      canvas.restore();
-    }
-    final rosette = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.048)..style = PaintingStyle.stroke..strokeWidth = 0.9;
-    canvas.save();
-    canvas.translate(size.width - 34, size.height * 0.56);
-    for (var i = 0; i < 8; i++) {
-      canvas.save(); canvas.rotate(i * math.pi / 4);
-      canvas.drawOval(Rect.fromCenter(center: const Offset(0, -18), width: 17, height: 34), rosette);
-      canvas.restore();
-    }
-    canvas.drawCircle(Offset.zero, 8, rosette);
-    canvas.restore();
-
-    // Ramos de canto quase imperceptíveis enriquecem o papel sem disputar
-    // atenção com títulos, retratos ou texto corrido.
-    final corner = Paint()
-      ..color = AppTheme.goldDeep.withValues(alpha: 0.055)
+    // Estampa damascena repetida por toda a página: medalhões, pétalas,
+    // losangos, folhas e volutas. A tinta ganha um pouco mais de presença
+    // nas bordas e permanece ligeiramente mais leve atrás do texto.
+    final outline = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.85
-      ..strokeCap = StrokeCap.round;
-    for (final side in [0, 1]) {
-      canvas.save();
-      canvas.translate(side == 0 ? 12 : size.width - 12, size.height - 16);
-      canvas.scale(side == 0 ? 1 : -1, 1);
-      final vine = Path()
-        ..moveTo(0, 0)
-        ..cubicTo(18, -12, 27, -27, 23, -43)
-        ..cubicTo(20, -56, 7, -59, 3, -49)
-        ..cubicTo(0, -41, 9, -38, 14, -45)
-        ..moveTo(7, -19)
-        ..cubicTo(20, -22, 30, -14, 33, -4)
-        ..moveTo(18, -32)
-        ..cubicTo(28, -36, 37, -33, 41, -25);
-      canvas.drawPath(vine, corner);
-      canvas.restore();
-    }
-
-    // Traceria lateral: pequenos arcos ogivais e rosáceas ao longo da página.
-    // A decoração permanece junto às margens para não competir com a leitura.
-    final tracery = Paint()
-      ..color = AppTheme.goldDeep.withValues(alpha: 0.052)
+      ..strokeWidth = 0.9
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..isAntiAlias = true;
+    final fill = Paint()
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+    final fine = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.85
-      ..strokeCap = StrokeCap.round;
-    final nodes = <double>[
-      size.height * 0.18,
-      size.height * 0.50,
-      size.height * 0.82,
-    ];
-    for (final side in [0, 1]) {
-      final x = side == 0 ? 21.0 : size.width - 21.0;
+      ..strokeWidth = 0.7
+      ..strokeCap = StrokeCap.round
+      ..isAntiAlias = true;
+
+    void drawMedallion(double x, double y, double edgeStrength, bool alternate) {
+      outline.color = AppTheme.goldDeep.withValues(
+        alpha: 0.105 + edgeStrength * 0.045,
+      );
+      fill.color = AppTheme.goldDeep.withValues(
+        alpha: 0.035 + edgeStrength * 0.022,
+      );
+      fine.color = AppTheme.goldDeep.withValues(
+        alpha: 0.075 + edgeStrength * 0.04,
+      );
+
       canvas.save();
-      canvas.translate(x, 0);
-      for (final y in nodes) {
+      canvas.translate(x, y);
+      if (alternate) canvas.rotate(math.pi / 8);
+
+      final outer = Path()
+        ..moveTo(0, -29)
+        ..cubicTo(11, -28, 24, -13, 27, 0)
+        ..cubicTo(24, 13, 11, 28, 0, 29)
+        ..cubicTo(-11, 28, -24, 13, -27, 0)
+        ..cubicTo(-24, -13, -11, -28, 0, -29)
+        ..close();
+      final inner = Path()
+        ..moveTo(0, -20)
+        ..lineTo(18, 0)
+        ..lineTo(0, 20)
+        ..lineTo(-18, 0)
+        ..close();
+      canvas.drawPath(outer, outline);
+      canvas.drawPath(inner, fine);
+
+      // Oito pétalas formam uma pequena rosácea central.
+      for (var petal = 0; petal < 8; petal++) {
         canvas.save();
-        canvas.translate(0, y);
-        final arch = Path()
-          ..moveTo(-13, 30)
-          ..lineTo(-13, 0)
-          ..cubicTo(-13, -19, -5, -31, 0, -37)
-          ..cubicTo(5, -31, 13, -19, 13, 0)
-          ..lineTo(13, 30)
-          ..moveTo(-7, 22)
-          ..lineTo(-7, 2)
-          ..cubicTo(-7, -10, -2, -19, 0, -22)
-          ..cubicTo(2, -19, 7, -10, 7, 2)
-          ..lineTo(7, 22);
-        canvas.drawPath(arch, tracery);
-        for (var petal = 0; petal < 4; petal++) {
-          canvas.save();
-          canvas.rotate(petal * math.pi / 2);
-          canvas.drawOval(
-            Rect.fromCenter(center: const Offset(0, -4), width: 5, height: 9),
-            tracery,
-          );
-          canvas.restore();
-        }
-        canvas.drawCircle(Offset.zero, 2.2, tracery);
-        canvas.restore();
-      }
-      final rail = Path()
-        ..moveTo(0, size.height * 0.10)
-        ..lineTo(0, size.height * 0.90)
-        ..moveTo(-4, size.height * 0.10)
-        ..lineTo(-4, size.height * 0.90)
-        ..moveTo(4, size.height * 0.10)
-        ..lineTo(4, size.height * 0.90);
-      canvas.drawPath(rail, tracery);
-      canvas.restore();
-    }
-
-    final rose = Paint()
-      ..color = AppTheme.goldDeep.withValues(alpha: 0.034)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.85;
-    for (final side in [0, 1]) {
-      canvas.save();
-      canvas.translate(side == 0 ? 13 : size.width - 13, size.height * 0.69);
-      for (var i = 0; i < 8; i++) {
-        canvas.save();
-        canvas.rotate(i * math.pi / 4);
-        canvas.drawOval(
-          Rect.fromCenter(center: const Offset(0, -13), width: 12, height: 26),
-          rose,
+        canvas.rotate(petal * math.pi / 4);
+        final petalRect = Rect.fromCenter(
+          center: const Offset(0, -13),
+          width: 8,
+          height: 16,
         );
+        canvas.drawOval(petalRect, fill);
+        canvas.drawOval(petalRect, outline);
         canvas.restore();
       }
-      canvas.drawCircle(Offset.zero, 4.2, rose);
+
+      canvas.drawCircle(Offset.zero, 4.2, fill);
+      canvas.drawCircle(Offset.zero, 4.2, outline);
+      canvas.drawCircle(Offset.zero, 1.4, outline);
+
+      // Volutas em quatro direções, como folhas de uma estampa antiga.
+      final scroll = Path()
+        ..moveTo(0, 3)
+        ..cubicTo(-9, 7, -18, 2, -19, -7)
+        ..cubicTo(-20, -16, -11, -21, -6, -15)
+        ..cubicTo(-2, -10, -8, -6, -11, -10)
+        ..moveTo(-2, 12)
+        ..cubicTo(-12, 17, -17, 25, -14, 28);
+      for (var arm = 0; arm < 4; arm++) {
+        canvas.save();
+        canvas.rotate(arm * math.pi / 2);
+        canvas.drawPath(scroll, fine);
+        canvas.restore();
+      }
+
+      // Pequenas folhas preenchidas dão densidade sem formar uma mancha.
+      for (var leaf = 0; leaf < 4; leaf++) {
+        canvas.save();
+        canvas.rotate(leaf * math.pi / 2 + math.pi / 4);
+        final leafPath = Path()
+          ..moveTo(0, -23)
+          ..cubicTo(-7, -31, -5, -37, 0, -39)
+          ..cubicTo(5, -37, 7, -31, 0, -23)
+          ..close();
+        canvas.drawPath(leafPath, fill);
+        canvas.drawPath(leafPath, outline);
+        canvas.restore();
+      }
+
+      // Pérolas nas pontas dos losangos reforçam o ritmo da malha.
+      for (final point in const [
+        Offset(0, -25),
+        Offset(25, 0),
+        Offset(0, 25),
+        Offset(-25, 0),
+      ]) {
+        canvas.drawCircle(point, 1.35, fill);
+        canvas.drawCircle(point, 1.35, outline);
+      }
       canvas.restore();
+    }
+
+    // Malha alternada e contínua: cobre a folha inteira, não apenas os cantos.
+    const stepX = 66.0;
+    const stepY = 78.0;
+    final rows = (size.height / stepY).ceil() + 2;
+    final columns = (size.width / stepX).ceil() + 2;
+    for (var row = -1; row < rows; row++) {
+      final y = -8.0 + row * stepY;
+      final stagger = row.isOdd ? stepX / 2 : 0.0;
+      for (var column = -1; column < columns; column++) {
+        final x = -16.0 + column * stepX + stagger;
+        final double distanceToEdge = math
+            .max(0.0, math.min(x, size.width - x))
+            .toDouble();
+        final double edgeStrength = (1.0 -
+                math.min(1.0, distanceToEdge / (size.width * 0.42)))
+            .toDouble();
+        drawMedallion(x, y, edgeStrength, (row + column).isOdd);
+      }
+    }
+
+    // Filetes duplos e pequenas ogivas enquadram a estampa como papel de
+    // guarda de um manuscrito, mantendo a mesma linguagem em todas as telas.
+    final border = Paint()
+      ..color = AppTheme.goldDeep.withValues(alpha: 0.13)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.8;
+    canvas.drawLine(const Offset(5, 0), Offset(5, size.height), border);
+    canvas.drawLine(Offset(size.width - 5, 0), Offset(size.width - 5, size.height), border);
+    canvas.drawLine(const Offset(9, 0), Offset(9, size.height), border);
+    canvas.drawLine(Offset(size.width - 9, 0), Offset(size.width - 9, size.height), border);
+
+    final archPaint = Paint()
+      ..color = AppTheme.goldDeep.withValues(alpha: 0.13)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.85
+      ..strokeCap = StrokeCap.round;
+    for (final side in [0, 1]) {
+      final x = side == 0 ? 17.0 : size.width - 17.0;
+      for (var y = 38.0; y < size.height + 100; y += 156) {
+        canvas.save();
+        canvas.translate(x, y);
+        final arch = Path()
+          ..moveTo(-8, 29)
+          ..lineTo(-8, 0)
+          ..cubicTo(-8, -14, -3, -24, 0, -29)
+          ..cubicTo(3, -24, 8, -14, 8, 0)
+          ..lineTo(8, 29);
+        canvas.drawPath(arch, archPaint);
+        canvas.drawCircle(Offset.zero, 2.2, archPaint);
+        canvas.restore();
+      }
     }
   }
+
   @override
   bool shouldRepaint(covariant _CathedralBackdropPainter oldDelegate) => false;
 }

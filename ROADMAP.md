@@ -1,5 +1,13 @@
 # Roadmap — Rede Católica
 
+## v1.13.0 — Estampa ornamental densa para todas as páginas
+
+- [x] Substituir ornamentos isolados por uma estampa damascena repetida em toda a superfície do fundo.
+- [x] Combinar medalhões, rosáceas de oito pétalas, losangos, folhas preenchidas e volutas em malha alternada.
+- [x] Reforçar a presença da tinta dourada nas laterais e manter opacidade ligeiramente menor no centro para preservar leitura.
+- [x] Aplicar a mesma linguagem pelo componente global de fundo, incluindo páginas internas e leitura bíblica em modo claro.
+
+
 ## v1.12.0 — Fundos de página, galeria e leitura bíblica
 
 - [x] Reforçar a textura de papel e a traceria dourada nas páginas, mantendo o centro limpo para leitura.
