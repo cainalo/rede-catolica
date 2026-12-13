@@ -15,16 +15,17 @@ import 'prayer_reader_screen.dart';
 import 'saint_detail_screen.dart';
 
 /// Tela de Perfil: nome, progresso de estudo, estatísticas e favoritos.
-///
-/// Visual minimalista e simétrico: logo e wordmark centralizadas,
-/// estatísticas em linha e listas de favoritos (lições, orações e
-/// santos) que abrem a leitura ao tocar. Quando aberta pelo botão do
-/// cabeçalho ([showBackButton]), mostra o botão de voltar.
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key, required this.store, this.showBackButton = false});
+  const ProfileScreen({
+    super.key,
+    required this.store,
+    this.showBackButton = false,
+    this.onCheckForUpdates,
+  });
 
   final LocalStore store;
   final bool showBackButton;
+  final VoidCallback? onCheckForUpdates;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -100,8 +101,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final totalLessons =
         studyModules.fold<int>(0, (sum, t) => sum + t.lessons.length);
     final favoritesCount = widget.store.favoriteLessons.length;
-    final progress =
-        totalLessons == 0 ? 0.0 : doneCount / totalLessons;
+    final progress = totalLessons == 0 ? 0.0 : doneCount / totalLessons;
     final favoriteLessons = widget.store.favoriteLessons
         .map(_findLesson)
         .whereType<Lesson>()
@@ -136,9 +136,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
-                decoration: const BoxDecoration(
-                  color: AppTheme.crimson,
-                ),
+                decoration: const BoxDecoration(color: AppTheme.crimson),
                 child: const Column(
                   children: [
                     RedeCatolicaLogo(size: 72),
@@ -182,14 +180,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _Stat(
-                          value: '$doneCount/$totalLessons',
-                          label: 'Lições',
-                        ),
-                        _Stat(
-                          value: '$favoritesCount',
-                          label: 'Favoritas',
-                        ),
+                        _Stat(value: '$doneCount/$totalLessons', label: 'Lições'),
+                        _Stat(value: '$favoritesCount', label: 'Favoritas'),
                         _Stat(
                           value: '${widget.store.rosaryCount}',
                           label: 'Terços hoje',
@@ -241,6 +233,57 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         ),
+        if (widget.onCheckForUpdates != null) ...[
+          const SizedBox(height: 24),
+          const _SectionLabel('APLICATIVO'),
+          const SizedBox(height: 8),
+          Card(
+            margin: EdgeInsets.zero,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.system_update_alt,
+                    color: AppTheme.crimson,
+                    size: 26,
+                  ),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Atualizações',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.ink,
+                          ),
+                        ),
+                        SizedBox(height: 3),
+                        Text(
+                          'Verifique e instale novas versões da Rede Católica.',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppTheme.muted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Verificar atualizações',
+                    onPressed: widget.onCheckForUpdates,
+                    icon: const Icon(
+                      Icons.refresh,
+                      color: AppTheme.crimson,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
         if (favoriteLessons.isNotEmpty) ...[
           const SizedBox(height: 24),
           const _SectionLabel('LIÇÕES FAVORITAS'),
@@ -292,7 +335,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         ],
-
       ],
     );
 
