@@ -28,6 +28,7 @@ class LocalStore {
   static const _bibleNotesKey = 'bible_notes_v1';
   static const _fontScaleKey = 'font_scale_v1';
   static const _nightModeKey = 'night_mode_v1';
+  static const _journeyEventsKey = 'journey_events_v1';
 
   final SharedPreferences prefs;
 
@@ -204,4 +205,108 @@ class LocalStore {
 
   Future<void> setNightMode(bool value) =>
       prefs.setBool(_nightModeKey, value);
+
+  /// Histórico local das três trilhas da Jornada.
+  List<Map<String, String>> get journeyEvents {
+    final raw = prefs.getString(_journeyEventsKey);
+    if (raw == null || raw.isEmpty) return [];
+    final decoded = jsonDecode(raw) as List<dynamic>;
+    return decoded.map((item) => Map<String, String>.from(item as Map)).toList();
+  }
+
+  static const Set<String> journeyKinds = {'word', 'prayer', 'study'};
+
+  String _journeyDateKey(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
+
+  Set<String> journeyKindsForDay(DateTime date) {
+    final key = _journeyDateKey(date);
+    return journeyEvents.where((event) => event['day'] == key)
+        .map((event) => event['kind']!).toSet();
+  }
+
+  bool journeyKindCompletedToday(String kind) =>
+      journeyKindsForDay(DateTime.now()).contains(kind);
+
+  /// Cada trilha concede pontos no máximo uma vez por dia.
+  Future<bool> recordJourneyActivity({
+    required String kind,
+    required String sourceId,
+    DateTime? at,
+  }) async {
+    if (!journeyKinds.contains(kind)) {
+      throw ArgumentError.value(kind, 'kind', 'Trilha desconhecida.');
+    }
+    final day = _journeyDateKey(at ?? DateTime.now());
+    final events = journeyEvents;
+    if (events.any((event) => event['day'] == day && event['kind'] == kind)) {
+      return false;
+    }
+    events.add({'kind': kind, 'sourceId': sourceId, 'day': day});
+    await prefs.setString(_journeyEventsKey, jsonEncode(events));
+    return true;
+  }
+
+  int journeyDaysForKind(String kind) => journeyEvents
+      .where((event) => event['kind'] == kind)
+      .map((event) => event['day'])
+      .toSet()
+      .length;
+
+  int get journeyDaysWithAllPaths {
+    final byDay = <String, Set<String>>{};
+    for (final event in journeyEvents) {
+      byDay.putIfAbsent(event['day']!, () => <String>{}).add(event['kind']!);
+    }
+    return byDay.values.where((kinds) => kinds.containsAll(journeyKinds)).length;
+  }
+
+  int get journeyActiveDays =>
+      journeyEvents.map((event) => event['day']).toSet().length;
+
+  int journeyXpAt(DateTime date) {
+    final kinds = journeyKindsForDay(date);
+    if (kinds.isEmpty) return 0;
+    return kinds.length * 10 + (kinds.containsAll(journeyKinds) ? 15 : 0);
+  }
+
+  int get journeyXp {
+    final days = journeyEvents.map((event) => event['day']!).toSet();
+    return days.fold<int>(
+      0,
+      (total, day) => total + journeyXpAt(DateTime.parse('${day}T12:00:00')),
+    );
+  }
+
+  int get journeyLevel => journeyXp ~/ 120 + 1;
+  int get journeyLevelProgress => journeyXp % 120;
+
+  int get journeyBestStreak {
+    final days = journeyEvents.map((event) => event['day']!).toSet().toList()..sort();
+    if (days.isEmpty) return 0;
+    var best = 1;
+    var current = 1;
+    var previous = DateTime.parse('${days.first}T00:00:00Z');
+    for (final key in days.skip(1)) {
+      final date = DateTime.parse('${key}T00:00:00Z');
+      current = date.difference(previous).inDays == 1 ? current + 1 : 1;
+      if (current > best) best = current;
+      previous = date;
+    }
+    return best;
+  }
+
+  int journeyDaysInLastWeek([DateTime? reference]) {
+    final now = reference ?? DateTime.now();
+    final today = DateTime.utc(now.year, now.month, now.day);
+    var count = 0;
+    for (var offset = 0; offset < 7; offset++) {
+      if (journeyKindsForDay(today.subtract(Duration(days: offset))).isNotEmpty) count++;
+    }
+    return count;
+  }
+
+
 }
