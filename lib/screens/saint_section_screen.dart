@@ -88,7 +88,7 @@ class SaintSectionScreen extends StatelessWidget {
   }
 
   List<String> get _sources {
-    final profile = saintProfiles[saint.id];
+    final profile = saintProfileFor(saint);
     return <String>{...saint.sources, ...?profile?.sources}.toList();
   }
 
