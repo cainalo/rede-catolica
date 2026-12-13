@@ -613,6 +613,206 @@ const Map<String, StudyLessonDepth> studyLessonDepth = {
       ]),
     ]),
   ]),
+
+  'm-historia-imperio': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Diocleciano, Galério e o fim das perseguições imperiais', paragraphs: [
+      "A Grande Perseguição de 303 ocorreu numa fase de forte reorganização do Império Romano. Diocleciano buscava estabilidade política e religiosa e associou a unidade imperial aos cultos tradicionais. Os editos contra os cristãos variaram na aplicação, mas atingiram lugares de reunião, livros litúrgicos, ministros e a possibilidade de recusar sacrifícios públicos. A experiência foi especialmente dura em certas províncias, enquanto outras regiões conheceram aplicações menos constantes.",
+      "A memória dos que cederam sob pressão gerou uma questão pastoral: como acolher os lapsi depois da crise? A Igreja precisava preservar a verdade sobre a apostasia e, ao mesmo tempo, reconhecer a possibilidade de penitência e reconciliação. O período mostra que a perseguição não foi apenas uma disputa entre Estado e religião, mas também uma prova de unidade, autoridade pastoral e discernimento comunitário.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'O acordo de 311 e a liberdade de culto', paragraphs: [
+        "A medida de Galério, em 311, reconheceu a existência dos cristãos e permitiu que se reunissem novamente sob condições. Em 313, o acordo de Constantino e Licínio ampliou a política de liberdade religiosa e restituição dos bens confiscados. Esses atos não transformaram imediatamente o cristianismo na religião oficial, mas mudaram sua condição jurídica e pública.",
+      ], popups: [
+        StudyDepthPopup(title: 'Édito de Milão', body: "Nome tradicional dado ao acordo de 313 entre Constantino e Licínio, conhecido por meio de Lactâncio e Eusébio. Seu conteúdo estabeleceu uma política de liberdade religiosa e restituição de bens, não a oficialização imediata do cristianismo.", reference: 'Lactâncio, De mortibus persecutorum, 48; Eusébio, História Eclesiástica, X, 5'),
+      ]),
+    ]),
+    StudyDepthChapter(title: 'Constantino, Teodósio e a nova relação com o poder', paragraphs: [
+      "Constantino favoreceu a Igreja, apoiou a construção de basílicas e convocou o Concílio de Niceia em 325 para enfrentar a controvérsia ariana. O patrocínio imperial ofereceu condições novas de organização e presença pública, mas abriu também a possibilidade de interferência política nos debates eclesiais. A relação entre imperador e bispos não foi simplesmente de submissão nem de independência absoluta.",
+      "Em 380, o edito de Tessalônica, sob Teodósio I, favoreceu o cristianismo niceno como religião oficial do Império. A mudança alterou o estatuto das comunidades cristãs e dos cultos tradicionais. É importante distinguir a liberdade religiosa, o favorecimento imperial e a oficialização de uma confissão: são etapas diferentes, com consequências jurídicas e pastorais próprias.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'O risco de confundir Igreja e Império', paragraphs: [
+        "A liberdade pública é um bem, mas a Igreja não pode identificar o Reino de Deus com um regime político. A proximidade do poder pode favorecer obras e organização, mas também criar dependência, privilégios e coerções. A história do século IV ajuda a compreender por que a missão da Igreja deve permanecer livre para anunciar o Evangelho, inclusive diante dos governantes.",
+      ], popups: [
+        StudyDepthPopup(title: 'César e o culto cristão', body: "A distinção evangélica entre o que pertence a César e o que pertence a Deus impede que o poder político reivindique a consciência religiosa. A Igreja pode cooperar com a autoridade civil no bem comum, sem entregar a ela a sua missão espiritual.", reference: 'Mt 22,15-22; Jo 18,36; Dignitatis Humanae 1-3'),
+      ]),
+    ]),
+  ]),
+  'm-historia-primado': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Pedro, os apóstolos e a Igreja de Roma', paragraphs: [
+      "O Novo Testamento atribui a Pedro um papel particular entre os apóstolos: ele confessa a fé em Cristo, recebe a missão de confirmar os irmãos e é chamado a apascentar o rebanho. A tradição antiga associa seu testemunho final a Roma, onde também Paulo é venerado como apóstolo das nações. Essa memória deu à comunidade romana uma importância singular na vida da Igreja.",
+      "A carta de Clemente de Roma aos coríntios, escrita no final do século I, é uma das primeiras manifestações documentadas de intervenção de uma comunidade em favor da ordem eclesial de outra. Inácio de Antioquia e Irineu de Lião também testemunham a relevância de Roma. Esses textos precisam ser lidos com atenção ao vocabulário antigo e às formas de comunhão entre as Igrejas locais.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Sucessão apostólica e episcopado', paragraphs: [
+        "A sucessão apostólica não é apenas uma lista de nomes. Expressa a continuidade do ministério, da fé e da comunhão recebidos dos apóstolos. Os bispos são chamados a guardar o Evangelho, celebrar os sacramentos e cuidar pastoralmente do povo, em comunhão com os demais bispos e com a Igreja universal.",
+      ], popups: [
+        StudyDepthPopup(title: 'Sucessão apostólica', body: "É a transmissão do ministério apostólico aos bispos por meio da ordenação e da comunhão eclesial. Sua finalidade é conservar a fé recebida e assegurar a continuidade da missão.", reference: 'CIC 857-862; Lumen Gentium 18-23'),
+      ]),
+    ]),
+    StudyDepthChapter(title: 'Desenvolvimento histórico do primado romano', paragraphs: [
+      "A consciência do papel de Roma desenvolveu-se em diálogo com a estrutura das Igrejas antigas, os concílios, as disputas doutrinais e as circunstâncias do Império. A posição da antiga capital, a memória de Pedro e Paulo, a tradição litúrgica e a função de referência doutrinal contribuíram para o reconhecimento de uma responsabilidade especial do bispo de Roma.",
+      "A formulação do primado e as formas de seu exercício não foram idênticas em todos os séculos. A história registra apelos à autoridade romana, resistências, concílios, conflitos políticos e desenvolvimentos teológicos. O estudo católico precisa distinguir a convicção doutrinal sobre o sucessor de Pedro das circunstâncias históricas em que essa autoridade foi exercida.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Primado e colegialidade episcopal', paragraphs: [
+        "A doutrina católica apresenta o primado do bispo de Roma e a colegialidade dos bispos como realidades que não se anulam. O colégio episcopal, unido ao seu chefe, exerce responsabilidade sobre a Igreja universal. O primado deve servir à unidade, à fé e à comunhão, não à afirmação de interesses particulares.",
+      ], popups: [
+        StudyDepthPopup(title: 'Colegialidade', body: "É a comunhão e responsabilidade conjunta dos bispos pela Igreja universal, sempre em união com o bispo de Roma, sucessor de Pedro e cabeça do colégio episcopal.", reference: 'Lumen Gentium 22-23; CIC 880-887'),
+      ]),
+    ]),
+  ]),
+  'm-historia-oriente': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'As antigas sedes e a diversidade das tradições orientais', paragraphs: [
+      "Jerusalém, Antioquia, Alexandria e Constantinopla foram centros fundamentais da vida cristã oriental. Desenvolveram liturgias, línguas, calendários, escolas teológicas e formas de organização próprias. A unidade da Igreja antiga não significava uniformidade ritual ou administrativa: existia comunhão entre tradições diferentes, sustentada pela mesma fé apostólica e pela participação nos sacramentos.",
+      "As controvérsias dos séculos V e VI sobre a unidade de Cristo provocaram separações entre comunidades que receberam de modo diverso as fórmulas conciliares. A linguagem filosófica, as diferenças entre grego, siríaco e outras línguas e os conflitos políticos tornaram a recepção dos concílios complexa. O estudo precisa distinguir divergência terminológica, desacordo teológico e ruptura de comunhão.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Calcedônia e as Igrejas orientais antigas', paragraphs: [
+        "O Concílio de Calcedônia, em 451, confessou o único Cristo em duas naturezas, divina e humana, sem confusão nem separação. Algumas Igrejas não receberam a definição nos mesmos termos e passaram a desenvolver tradições próprias. Os diálogos ecumênicos recentes identificaram importantes convergências cristológicas e procuraram superar mal-entendidos históricos.",
+      ], popups: [
+        StudyDepthPopup(title: 'Concílio de Calcedônia', body: "Reuniu-se em 451 e formulou a fé no único Cristo, perfeito em divindade e perfeito em humanidade, reconhecido em duas naturezas sem confusão, mudança, divisão ou separação.", reference: 'Definição de Calcedônia (451); CIC 467'),
+      ]),
+    ]),
+    StudyDepthChapter(title: '1054, 1204 e a busca da comunhão', paragraphs: [
+      "As tensões entre Roma e Constantinopla acumularam fatores políticos, culturais, litúrgicos e teológicos. O ano de 1054 tornou-se um marco simbólico, mas não representa sozinho o momento em que duas realidades antes perfeitamente separadas passaram a existir. A distância já vinha crescendo e continuou a ser aprofundada por acontecimentos posteriores.",
+      "O saque de Constantinopla em 1204, durante a Quarta Cruzada, agravou profundamente a memória de hostilidade entre cristãos ocidentais e orientais. A restauração da comunhão exige reconhecer as feridas históricas, estudar as diferenças sobre autoridade e formular a fé com precisão e caridade. As Igrejas católicas orientais testemunham a possibilidade de preservar tradições próprias em plena comunhão com Roma.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Igrejas católicas orientais e tradição bizantina', paragraphs: [
+        "As Igrejas católicas orientais estão em plena comunhão com o sucessor de Pedro, mas conservam ritos, disciplinas, espiritualidades e patrimônios teológicos distintos do rito latino. Sua existência recorda que a unidade católica não exige uniformidade e que a tradição oriental é parte viva da Igreja universal.",
+      ], popups: [
+        StudyDepthPopup(title: 'Orientalium Ecclesiarum', body: "Decreto do Concílio Vaticano II sobre as Igrejas católicas orientais. Reconhece a dignidade das tradições orientais e incentiva sua preservação e desenvolvimento.", reference: 'Concílio Vaticano II, Orientalium Ecclesiarum 1-6'),
+      ]),
+    ]),
+  ]),
+  'm-historia-missoes-medievais': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Evangelização e formação das comunidades medievais', paragraphs: [
+      "A evangelização de povos europeus ocorreu por processos longos e variados. Missionários, monges, bispos, famílias e comunidades locais transmitiram a fé em contextos políticos distintos. Em alguns lugares, a conversão de governantes favoreceu a criação de instituições cristãs; em outros, a formação das comunidades foi gradual e ligada à tradução da Escritura, à pregação e ao testemunho cotidiano.",
+      "A missão entre os povos eslavos, associada a Cirilo e Metódio no século IX, é importante para a história da inculturação. A tradução da liturgia e de textos cristãos para uma língua compreendida pelo povo mostrou que a unidade da fé podia conviver com a diversidade linguística. A experiência enfrentou disputas jurisdicionais e debates sobre o uso de línguas locais na liturgia.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Cirilo, Metódio e o uso das línguas locais', paragraphs: [
+        "Os irmãos de Tessalônica prepararam traduções e contribuíram para uma tradição escrita eslava. Sua missão evidencia a importância da formação de clero local, da tradução e do diálogo com as autoridades eclesiais. A inculturação não significa alterar o núcleo da fé, mas permitir que o Evangelho crie raízes em culturas diversas.",
+      ], popups: [
+        StudyDepthPopup(title: 'Inculturação', body: "É o processo pelo qual o Evangelho penetra uma cultura e nela se exprime, purificando o que for incompatível com a fé e assumindo elementos legítimos sem dissolver a identidade cristã.", reference: 'Ad Gentes 22; Redemptoris Missio 52-54'),
+      ]),
+    ]),
+    StudyDepthChapter(title: 'Monaquismo, educação e cultura', paragraphs: [
+      "Mosteiros medievais integraram oração litúrgica, leitura, trabalho e vida comunitária. Muitos conservaram manuscritos, acolheram viajantes, organizaram escolas e ofereceram cuidado aos pobres e enfermos. O trabalho monástico influenciou a agricultura, a música, a arte e a transmissão de textos clássicos e cristãos.",
+      "A contribuição cultural dos mosteiros não deve ser idealizada: suas condições variavam, havia relações com proprietários e governantes e nem todas as comunidades tinham os mesmos recursos. O valor histórico está em compreender como a fé se tornou forma de vida, instituição e serviço, e como essas formas responderam às necessidades de cada época.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'A Regra de São Bento', paragraphs: [
+        "A Regra de São Bento organizou a vida comunitária em torno da oração, da leitura, do trabalho, da obediência e da estabilidade. Seu equilíbrio influenciou profundamente o monaquismo ocidental e oferece uma visão de comunidade em que a disciplina está a serviço da busca de Deus e do bem fraterno.",
+      ], popups: [
+        StudyDepthPopup(title: 'Regra de São Bento', body: "Texto monástico do século VI que regula a vida comunitária, a oração litúrgica, o trabalho, a hospitalidade, a autoridade do abade e a formação dos monges.", reference: 'Regra de São Bento, prólogo e capítulos 4-7; 53'),
+      ]),
+    ]),
+  ]),
+  'm-historia-cruzadas': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Contexto das cruzadas e espiritualidade medieval', paragraphs: [
+      "A chamada à primeira cruzada em 1095 ocorreu em contexto de peregrinações, conflitos no Mediterrâneo e pedidos de apoio vindos do Oriente cristão. A pregação de Urbano II associou a defesa de cristãos orientais e o acesso aos lugares santos à penitência e à promessa de remissão. Os participantes, porém, tinham motivações diferentes: fé, aventura, interesses familiares, busca de terras, devoção e pressões sociais.",
+      "A cruzada foi uma realidade histórica complexa, com participação de nobres, camponeses, clérigos, comerciantes e comunidades locais. A linguagem religiosa conviveu com violência, saques e disputas de poder. A análise precisa reconhecer o ideal espiritual proclamado e confrontá-lo com as ações concretas, sem justificar atrocidades em nome da religião.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Peregrinação e penitência', paragraphs: [
+        "A peregrinação à Terra Santa era uma prática antiga de devoção. Na mentalidade medieval, a viagem podia ser entendida como penitência e expressão pública de fé. Quando essa espiritualidade foi associada a campanhas militares, surgiram questões morais sobre guerra, autoridade, proteção de peregrinos e limites da violência.",
+      ], popups: [
+        StudyDepthPopup(title: 'Urbano II e Clermont', body: "Em 1095, o papa Urbano II pregou uma expedição armada em Clermont. As versões da sua fala foram registradas por cronistas posteriores e devem ser analisadas criticamente como fontes históricas.", reference: 'Concílio de Clermont (1095); cronistas medievais'),
+      ]),
+    ]),
+    StudyDepthChapter(title: 'Consequências e purificação da memória', paragraphs: [
+      "As campanhas provocaram mortes, deslocamentos, mudanças políticas e relações duradouras de desconfiança entre comunidades religiosas. O saque de Constantinopla em 1204 foi particularmente grave, pois atingiu uma cidade cristã e aprofundou a separação entre latinos e bizantinos. Os acontecimentos posteriores demonstram que o objetivo proclamado de proteger cristãos não impediu a prática de injustiças contra outros cristãos.",
+      "A Igreja contemporânea promove uma leitura que reconhece pecados e ambiguidades de seus membros e procura diálogo com judeus e muçulmanos. Purificar a memória não significa negar o contexto medieval, mas julgar atos concretos à luz da dignidade humana, do Evangelho e da responsabilidade histórica.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'A violência e o testemunho cristão', paragraphs: [
+        "A fé cristã não autoriza converter a religião em instrumento de conquista ou humilhação. O estudo das cruzadas deve considerar a diferença entre legítima defesa, guerra, peregrinação e violência indiscriminada. A memória histórica pode contribuir para a paz quando reconhece as vítimas e evita a repetição de justificativas religiosas para a agressão.",
+      ], popups: [
+        StudyDepthPopup(title: 'Purificação da memória', body: "É o exercício eclesial de reconhecer faltas cometidas por membros e instituições ao longo da história, pedir perdão quando necessário e renovar o compromisso com a verdade e a reconciliação.", reference: 'Comissão Teológica Internacional, Memória e Reconciliação (2000)'),
+      ]),
+    ]),
+  ]),
+  'm-historia-trento': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'As controvérsias doutrinais do século XVI', paragraphs: [
+      "O Concílio de Trento reuniu-se em três períodos entre 1545 e 1563, no contexto da Reforma protestante e de pedidos anteriores de renovação da Igreja. Os debates trataram da relação entre Escritura e Tradição, do cânon bíblico, do pecado original, da justificação e dos sacramentos. O objetivo não foi criar uma fé nova, mas formular com precisão a doutrina católica diante de controvérsias.",
+      "O decreto sobre a justificação afirmou a iniciativa da graça e a transformação interior do pecador, rejeitando tanto a autossuficiência das obras quanto uma compreensão que excluísse a cooperação humana movida pela graça. O Concílio também aprofundou a doutrina eucarística e a compreensão do ministério ordenado.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Justificação e graça', paragraphs: [
+        "A Igreja ensina que a justificação é dom gratuito, obtido pelos méritos de Cristo. A fé é o início da salvação, mas a graça também transforma e capacita a liberdade a cooperar. As boas obras não compram a primeira graça; são frutos da vida nova recebida.",
+      ], popups: [
+        StudyDepthPopup(title: 'Sessão VI de Trento', body: "O Decreto sobre a Justificação, promulgado em 1547, apresenta a iniciativa da graça, a fé, a conversão e a cooperação livre do ser humano movida por Deus.", reference: 'Concílio de Trento, Sessão VI (13 de janeiro de 1547)'),
+      ]),
+    ]),
+    StudyDepthChapter(title: 'Reforma disciplinar e renovação pastoral', paragraphs: [
+      "Trento também tratou da vida concreta da Igreja: residência dos bispos, formação dos sacerdotes, criação de seminários, pregação, disciplina dos sacramentos e organização pastoral. Essas medidas procuraram responder a problemas reais, como formação insuficiente do clero e abusos na administração eclesiástica.",
+      "A chamada Reforma Católica foi mais ampla do que o próprio concílio. Envolveu santos, ordens religiosas, catequese, escolas, renovação litúrgica e impulso missionário. A recepção variou entre países e dioceses; por isso, é necessário distinguir decisões conciliares, reformas posteriores e contextos políticos.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Seminários e formação do clero', paragraphs: [
+        "A criação de seminários diocesanos buscou oferecer formação espiritual, intelectual e pastoral estável aos futuros sacerdotes. A medida fortaleceu a responsabilidade dos bispos pela formação e procurou aproximar a vida clerical das exigências do ministério pastoral.",
+      ], popups: [
+        StudyDepthPopup(title: 'Sessão XXIII de Trento', body: "O decreto sobre o sacramento da Ordem incluiu disposições disciplinares para melhorar a formação e a vida do clero, contribuindo para a criação de seminários.", reference: 'Concílio de Trento, Sessão XXIII (1563)'),
+      ]),
+    ]),
+  ]),
+  'm-historia-missoes-modernas': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Evangelização em contextos coloniais', paragraphs: [
+      "A expansão marítima europeia criou novos contatos entre continentes e colocou missionários católicos diante de línguas, culturas e religiões diferentes. A evangelização nas Américas, na África e na Ásia ocorreu em contextos de conquista, comércio e disputa imperial. Houve missionários que defenderam povos e denunciaram abusos; também houve participação de agentes eclesiásticos em estruturas coloniais e situações de coerção.",
+      "A avaliação histórica requer documentos específicos, conhecimento das línguas, legislação colonial e testemunhos das populações envolvidas. Generalizações que idealizam todos os missionários ou condenam todos do mesmo modo impedem compreender a diversidade de experiências e as disputas internas da própria Igreja.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Defesa da dignidade dos povos indígenas', paragraphs: [
+        "A bula Sublimis Deus, de Paulo III, em 1537, afirmou a capacidade dos povos indígenas de receber a fé e sua condição de seres humanos livres, que não deveriam ser privados da liberdade ou dos bens. O documento precisa ser lido junto a outras intervenções e à história da aplicação concreta de suas disposições.",
+      ], popups: [
+        StudyDepthPopup(title: 'Sublimis Deus', body: "Bula de Paulo III (1537) que afirma que os povos indígenas são verdadeiramente humanos, capazes de receber a fé, e não devem ser privados de liberdade e propriedade.", reference: 'Paulo III, Sublimis Deus (1537)'),
+      ]),
+    ]),
+    StudyDepthChapter(title: 'Inculturação e adaptação missionária', paragraphs: [
+      "Na Ásia, missionários enfrentaram culturas filosóficas e religiosas antigas. O trabalho de tradução e diálogo exigiu distinguir elementos culturais legítimos de práticas incompatíveis com a fé cristã. As controvérsias sobre os ritos chineses e malabares revelaram a dificuldade de encontrar um equilíbrio entre respeito às culturas, unidade eclesial e autoridade sobre a liturgia.",
+      "O Concílio Vaticano II aprofundou a compreensão da missão como testemunho, diálogo, serviço e formação de Igrejas locais. A inculturação não é simples adaptação estética nem imposição de costumes europeus: é o encontro entre Evangelho e cultura, no qual a fé transforma a cultura e é expressa por linguagens locais sem perder sua identidade.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Tradução, língua e liturgia', paragraphs: [
+        "A língua local pode tornar a Escritura, a catequese e a liturgia compreensíveis e próximas das comunidades. A tradução exige fidelidade ao conteúdo da fé e atenção às formas de pensamento da cultura receptora. A missão não deve confundir unidade com uniformidade.",
+      ], popups: [
+        StudyDepthPopup(title: 'Ad Gentes', body: "Decreto conciliar sobre a atividade missionária da Igreja. Apresenta a missão como participação na missão do Filho e do Espírito e trata da formação de comunidades e Igrejas locais.", reference: 'Concílio Vaticano II, Ad Gentes 2-6; 19-22'),
+      ]),
+    ]),
+  ]),
+  'm-historia-social': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'A questão operária e o nascimento da doutrina social moderna', paragraphs: [
+      "A industrialização transformou a produção, as cidades e as relações de trabalho. Jornadas exaustivas, trabalho infantil, insegurança, moradias precárias e concentração de riqueza exigiram reflexão moral. Em 1891, Leão XIII publicou Rerum Novarum, defendendo a dignidade do trabalhador, o direito de associação, o salário justo, a propriedade e a responsabilidade do Estado e dos empregadores.",
+      "A doutrina social não é um sistema político fechado. É parte da missão evangelizadora e oferece princípios para avaliar a vida econômica e política à luz da dignidade humana, do bem comum, da solidariedade e da subsidiariedade. O Magistério posterior desenvolveu esses princípios diante de novas condições históricas.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Solidariedade e subsidiariedade', paragraphs: [
+        "A solidariedade reconhece a interdependência humana e exige responsabilidade pelo bem de todos. A subsidiariedade protege a iniciativa das pessoas e comunidades menores, impedindo que instâncias superiores absorvam tarefas que podem ser realizadas localmente; ao mesmo tempo, exige que instâncias maiores apoiem quando necessário.",
+      ], popups: [
+        StudyDepthPopup(title: 'Princípios da doutrina social', body: "A dignidade da pessoa, o bem comum, a solidariedade, a subsidiariedade e a destinação universal dos bens formam princípios fundamentais para o discernimento social católico.", reference: 'CIC 1877-1948; Compêndio da Doutrina Social da Igreja'),
+      ]),
+    ]),
+    StudyDepthChapter(title: 'Guerras, totalitarismos e consciência cristã', paragraphs: [
+      "As duas guerras mundiais, o nazismo, o fascismo, o comunismo estatal e outras formas de totalitarismo desafiaram a Igreja e as sociedades. Cristãos resistiram, protegeram perseguidos e denunciaram injustiças; também houve omissões, ambiguidades e falhas de autoridades e comunidades. A história exige examinar documentos, decisões e contextos, sem apagar complexidade ou justificar crimes.",
+      "Pacem in Terris, Gaudium et Spes e documentos sociais posteriores desenvolveram a reflexão sobre direitos, paz, liberdade, trabalho e participação. O compromisso cristão não termina na denúncia: envolve formação de consciência, defesa da dignidade de cada pessoa e promoção de estruturas mais justas.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Liberdade religiosa e direitos humanos', paragraphs: [
+        "A dignidade da pessoa exige que ninguém seja coagido a agir contra a própria consciência em matéria religiosa, dentro dos limites da justa ordem pública. Essa liberdade não significa que todas as crenças sejam igualmente verdadeiras; significa que a busca religiosa deve respeitar a consciência e a responsabilidade humana.",
+      ], popups: [
+        StudyDepthPopup(title: 'Dignitatis Humanae', body: "Declaração do Vaticano II sobre a liberdade religiosa. Afirma o direito da pessoa e das comunidades à imunidade de coerção em matéria religiosa, fundamentado na dignidade humana.", reference: 'Concílio Vaticano II, Dignitatis Humanae 2-4'),
+      ]),
+    ]),
+  ]),
+  'm-historia-vaticano-documentos': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'As quatro constituições conciliares', paragraphs: [
+      "Sacrosanctum Concilium trata da liturgia e de sua relação com a vida da Igreja; Dei Verbum apresenta a doutrina sobre a Revelação, a Escritura e a Tradição; Lumen Gentium aprofunda o mistério da Igreja e a vocação de todo o Povo de Deus; Gaudium et Spes aborda a relação da Igreja com o mundo contemporâneo. Essas constituições formam o eixo teológico e pastoral do Concílio.",
+      "Ler os textos exige observar a estrutura, os termos usados, as notas e as referências. Uma frase retirada do contexto pode receber sentido que o documento não lhe atribui. A interpretação deve considerar o texto integral, sua relação com outros documentos e a continuidade com a doutrina anterior.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Como estudar um documento conciliar', paragraphs: [
+        "Comece pelo contexto histórico e pelo gênero do documento. Identifique a questão que os padres conciliares procuravam tratar, leia os parágrafos próximos e observe as fontes citadas. Depois compare com o Catecismo e com documentos magisteriais posteriores que explicam sua recepção.",
+      ], popups: [
+        StudyDepthPopup(title: 'Constituição, decreto e declaração', body: "São gêneros documentais diferentes. As constituições apresentam princípios fundamentais e grandes sínteses; os decretos tratam de áreas específicas da vida e missão da Igreja; as declarações abordam temas particulares e sua relação com a doutrina católica.", reference: 'Vaticano II: coleção dos 16 documentos conciliares'),
+      ]),
+    ]),
+    StudyDepthChapter(title: 'Recepção e continuidade', paragraphs: [
+      "A recepção do Concílio ocorreu em contextos nacionais e culturais diversos. Mudanças litúrgicas, catequéticas e disciplinares posteriores não podem ser atribuídas automaticamente a frases isoladas. Algumas foram determinadas pelos próprios documentos e pelas reformas autorizadas; outras resultaram de decisões posteriores, interpretações locais ou abusos que precisam ser avaliados separadamente.",
+      "Uma leitura católica evita dois extremos: apresentar o Vaticano II como ruptura absoluta com a Igreja anterior ou negar que tenha produzido verdadeiro desenvolvimento pastoral e doutrinal. A continuidade não significa imobilidade; o desenvolvimento não significa contradição. O caminho exige leitura integral, fidelidade à Tradição e discernimento eclesial.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'A hermenêutica da reforma', paragraphs: [
+        "A interpretação do Concílio deve considerar a renovação dentro da continuidade do único sujeito Igreja. Isso exige estudar os textos, a história de sua elaboração e a recepção posterior, sem transformar disputas contemporâneas em atalhos para evitar a leitura dos documentos.",
+      ], popups: [
+        StudyDepthPopup(title: 'Recepção conciliar', body: "É o processo pelo qual a Igreja acolhe, interpreta e põe em prática os ensinamentos e orientações do Concílio. É histórico, gradual e sujeito a discernimento.", reference: 'Bento XVI, Discurso à Cúria Romana, 22 de dezembro de 2005'),
+      ]),
+    ]),
+  ]),
+
 };
 
 StudyLessonDepth? studyDepthForLesson(String lessonId) =>
