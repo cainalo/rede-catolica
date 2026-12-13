@@ -121,9 +121,11 @@ class TopicDetailScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: Theme(
-                      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                      child: ExpansionTile(
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: Theme(
+                        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                        child: ExpansionTile(
                         tilePadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 3),
                         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                         leading: Container(
@@ -170,7 +172,8 @@ class TopicDetailScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),

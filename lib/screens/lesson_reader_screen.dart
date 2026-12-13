@@ -310,9 +310,11 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(color: AppTheme.border),
                               ),
-                              child: Theme(
-                                data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                                child: ExpansionTile(
+                              child: Material(
+                                type: MaterialType.transparency,
+                                child: Theme(
+                                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                                  child: ExpansionTile(
                                   tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
                                   childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 15),
                                   leading: const Icon(Icons.menu_book_rounded, color: AppTheme.crimson, size: 20),
@@ -355,7 +357,8 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                                           ),
                                         ),
                                       ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),

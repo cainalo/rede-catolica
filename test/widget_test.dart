@@ -307,7 +307,7 @@ void main() {
     expect(find.text('Oração'), findsOneWidget);
     expect(find.text('Formação'), findsOneWidget);
     expect(find.text('Conquistas'), findsOneWidget);
-    expect(find.textContaining('Não medem santidade'), findsOneWidget);
+    expect(find.textContaining('Não medem santidade'), findsNothing);
   });
 
 

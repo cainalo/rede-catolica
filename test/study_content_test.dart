@@ -32,7 +32,7 @@ void main() {
       final sacraments = studyModules.firstWhere((m) => m.id == 'm-sacramentos');
       expect(sacraments.lessons.length, 7);
       final history = studyModules.firstWhere((m) => m.id == 'm-historia');
-      expect(history.lessons.length, 7);
+      expect(history.lessons.length, 16);
       final maria = studyModules.firstWhere((m) => m.id == 'm-maria');
       expect(maria.lessons.length, 4);
       expect(maria.lessons.map((l) => l.id).toSet(), {
