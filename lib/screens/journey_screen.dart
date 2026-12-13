@@ -186,13 +186,6 @@ class _JourneyScreenState extends State<JourneyScreen> {
               _AchievementCard(item: achievements[i]),
               if (i != achievements.length - 1) const SizedBox(height: 9),
             ],
-            const SizedBox(height: 18),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: AppTheme.cream, borderRadius: BorderRadius.circular(18)),
-              child: const Text('Os pontos e níveis acompanham apenas o uso do aplicativo. Não medem santidade, mérito espiritual nem a graça de Deus.',
-                textAlign: TextAlign.center, style: TextStyle(color: AppTheme.muted, fontSize: 11.5, height: 1.5)),
-            ),
           ],
         ),
         FloatingHeader(leading: FloatingHeaderButton(icon: Icons.arrow_back, tooltip: 'Voltar',

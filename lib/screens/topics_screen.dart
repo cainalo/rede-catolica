@@ -48,13 +48,6 @@ class _TopicsScreenState extends State<TopicsScreen> {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
-              const SizedBox(height: 8),
-              const Text(
-                'Um vocabulário para aprofundar a Bíblia e a doutrina católica.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppTheme.muted, height: 1.5),
-              ),
-              const SizedBox(height: 18),
               TextField(
                 onChanged: (value) => setState(() => _query = value),
                 decoration: InputDecoration(

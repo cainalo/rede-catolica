@@ -122,15 +122,6 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              if (!hasQuery)
-                const Padding(
-                  padding: EdgeInsets.all(32),
-                  child: Text(
-                    'Digite para buscar em todo o aplicativo: orações (em português e em latim), santos, lições do Estudo e documentos da Igreja.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(height: 1.6, color: AppTheme.muted),
-                  ),
-                )
               else if (empty)
                 const Padding(
                   padding: EdgeInsets.all(32),

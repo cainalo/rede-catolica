@@ -290,10 +290,6 @@ class SaintSectionScreen extends StatelessWidget {
   ];
 
   List<Widget> _bibliography(SaintProfile? profile) => [
-    const _IntroBox(title: 'Transparência das fontes',
-      text: 'A biografia procura distinguir dados documentados, tradição antiga e pontos que exigem cautela. As referências permitem conferir a origem das informações.'),
-    if (_sources.isEmpty)
-      const _NoteBox('Ainda não há referências bibliográficas cadastradas para esta ficha.'),
     for (var i = 0; i < _sources.length; i++)
       _SourceLine(number: i + 1, text: _sources[i]),
     if (profile != null && profile.quotes.isNotEmpty) ...[
