@@ -73,6 +73,16 @@
 - [x] Explicar que pontos e níveis medem o uso do aplicativo, não santidade ou mérito espiritual.
 - [x] Adicionar testes de persistência, pontuação, limite diário, sequência e interface.
 
+## v1.6.0 — Cursos completos e dossiês de santos (implementado)
+
+- [x] Transformar os cinco módulos existentes em páginas de curso com objetivos, unidades didáticas, aulas, fontes e progresso.
+- [x] Criar avaliação final de cinco questões por curso, com explicações, referências e aprovação a partir de 80%.
+- [x] Persistir a melhor nota e o estado de aprovação de cada curso.
+- [x] Criar dossiês dos santos com páginas separadas para biografia, espiritualidade, citações, obras e missão, festa e devoção, legado, Escritura e fontes.
+- [x] Reutilizar retratos e capas locais para dar identidade visual às áreas de estudo e aos dossiês.
+- [x] Diferenciar citação textual, síntese editorial e tradição devocional; não atribuir frases sem fonte.
+- [x] Acrescentar testes para ementas, cobertura de aulas, avaliações e rotas dos santos.
+
 ## Próximas etapas de conteúdo
 
 1. **Comentários bíblicos** — ampliar as notas por livro e por perícope, aproximando a organização de uma cobertura mais contínua. As 170 notas atuais são pontos iniciais, não comentários integrais. Cada nota deve indicar os versículos comentados e referências seguras; paráfrases não devem ser atribuídas como citações literais.
