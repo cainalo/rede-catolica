@@ -5,6 +5,7 @@ import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/data/prayer_content.dart';
 import 'package:rede_catolica/screens/prayer_screen.dart';
 import 'package:rede_catolica/screens/lectio_divina_screen.dart';
+import 'package:rede_catolica/screens/journey_screen.dart';
 import 'package:rede_catolica/theme/app_theme.dart';
 import 'package:rede_catolica/widgets/floating_header.dart';
 import 'package:rede_catolica/widgets/floating_nav.dart';
@@ -286,4 +287,22 @@ void main() {
     expect(find.text('Para refletir'), findsOneWidget);
     expect(find.text('Marcar como concluída'), findsOneWidget);
   });
+
+  testWidgets('a jornada mostra missões, progresso e conquistas', (tester) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final store = await _testStore();
+    await tester.pumpWidget(MaterialApp(home: JourneyScreen(store: store)));
+    await tester.pumpAndSettle();
+    expect(find.text('Jornada da fé'), findsOneWidget);
+    expect(find.text('Missões de hoje'), findsOneWidget);
+    expect(find.text('Palavra'), findsOneWidget);
+    expect(find.text('Oração'), findsOneWidget);
+    expect(find.text('Formação'), findsOneWidget);
+    expect(find.text('Conquistas'), findsOneWidget);
+    expect(find.textContaining('Não medem santidade'), findsOneWidget);
+  });
+
+
 }
