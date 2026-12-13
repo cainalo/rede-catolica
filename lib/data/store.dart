@@ -29,6 +29,8 @@ class LocalStore {
   static const _fontScaleKey = 'font_scale_v1';
   static const _nightModeKey = 'night_mode_v1';
   static const _journeyEventsKey = 'journey_events_v1';
+  static const _courseScoresKey = 'course_scores_v1';
+  static const _completedCoursesKey = 'completed_courses_v1';
 
   final SharedPreferences prefs;
 
@@ -306,6 +308,45 @@ class LocalStore {
       if (journeyKindsForDay(today.subtract(Duration(days: offset))).isNotEmpty) count++;
     }
     return count;
+  }
+
+
+
+  /// Melhor nota obtida em cada avaliação final de curso.
+  Map<String, int> get courseBestScores {
+    final raw = prefs.getString(_courseScoresKey);
+    if (raw == null || raw.isEmpty) return {};
+    final decoded = jsonDecode(raw) as Map<String, dynamic>;
+    return decoded.map((key, value) => MapEntry(key, (value as num).toInt()));
+  }
+
+  int courseBestScore(String courseId) => courseBestScores[courseId] ?? 0;
+
+  Set<String> get completedCourses => _stringSet(_completedCoursesKey);
+
+  bool courseCompleted(String courseId) => completedCourses.contains(courseId);
+
+  /// Guarda a melhor nota e registra a aprovação com 80% ou mais.
+  Future<bool> recordCourseAssessment(
+    String courseId,
+    int score, {
+    required int totalQuestions,
+  }) async {
+    if (courseId.trim().isEmpty || totalQuestions <= 0 ||
+        score < 0 || score > totalQuestions) {
+      throw ArgumentError('Resultado de avaliação inválido.');
+    }
+    final scores = courseBestScores;
+    if (score > (scores[courseId] ?? -1)) {
+      scores[courseId] = score;
+      await prefs.setString(_courseScoresKey, jsonEncode(scores));
+    }
+    final passed = score * 5 >= totalQuestions * 4;
+    if (passed) {
+      final completed = completedCourses..add(courseId);
+      await _saveSet(_completedCoursesKey, completed);
+    }
+    return passed;
   }
 
 
