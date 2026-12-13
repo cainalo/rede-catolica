@@ -135,12 +135,12 @@ class _CathedralBackdropPainter extends CustomPainter {
       final stagger = row.isOdd ? stepX / 2 : 0.0;
       for (var column = -1; column < columns; column++) {
         final x = -16.0 + column * stepX + stagger;
-        final distanceToEdge = math.max(
-          0.0,
-          math.min(x, size.width - x),
-        );
-        final edgeStrength = 1 -
-            math.min(1.0, distanceToEdge / (size.width * 0.42));
+        final double distanceToEdge = math
+            .max(0.0, math.min(x, size.width - x))
+            .toDouble();
+        final double edgeStrength = (1.0 -
+                math.min(1.0, distanceToEdge / (size.width * 0.42)))
+            .toDouble();
         drawMedallion(x, y, edgeStrength, (row + column).isOdd);
       }
     }
