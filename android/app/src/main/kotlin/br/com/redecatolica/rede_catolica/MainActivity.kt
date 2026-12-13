@@ -87,11 +87,12 @@ class MainActivity : FlutterActivity() {
                 // O workflow define BUILD_NUMBER = GITHUB_RUN_NUMBER + 1.
                 val availableBuild = tagMatch.groupValues[1].toInt() + 1
                 val packageInfo = packageManager.getPackageInfo(packageName, 0)
+                @Suppress("DEPRECATION")
+                val legacyVersionCode = packageInfo.versionCode
                 val installedBuild = if (Build.VERSION.SDK_INT >= 28) {
                     packageInfo.longVersionCode.toInt()
                 } else {
-                    @Suppress("DEPRECATION")
-                    packageInfo.versionCode
+                    legacyVersionCode
                 }
 
                 if (availableBuild <= installedBuild) {
