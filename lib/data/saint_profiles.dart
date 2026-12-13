@@ -706,6 +706,8 @@ const Map<String, SaintProfile> saintProfiles = {
     ],
   ),
 
+};
+
 /// Garante uma estrutura navegável para todos os santos do catálogo.
 /// Quando não existe dossiê especializado, distribui a biografia documentada
 /// em capítulos editoriais, sem criar fatos adicionais.
@@ -726,4 +728,3 @@ SaintProfile saintProfileFor(Saint saint) {
   );
 }
 
-};
