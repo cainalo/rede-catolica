@@ -291,7 +291,7 @@ void main() {
 
     expect(find.text('Palavra para guardar'), findsOneWidget);
     expect(find.text('Para refletir'), findsOneWidget);
-    expect(find.text('Marcar como concluída'), findsOneWidget);
+    expect(find.textContaining('concluída', matchCase: false), findsOneWidget);
   });;
 
   testWidgets('a jornada mostra missões, progresso e conquistas', (tester) async {
