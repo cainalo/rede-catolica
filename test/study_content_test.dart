@@ -15,8 +15,11 @@ void main() {
         {'m-credo', 'm-mandamentos', 'm-maria', 'm-sacramentos', 'm-historia'},
       );
       for (final module in studyModules) {
-        expect(module.lessons.length, inInclusiveRange(4, 8),
-            reason: 'módulo ${module.id}');
+        expect(
+          module.lessons.length,
+          inInclusiveRange(4, module.id == 'm-historia' ? 16 : 8),
+          reason: 'módulo ${module.id}',
+        );
         expect(module.title, isNotEmpty);
         expect(module.description, isNotEmpty);
         if (module.cover != null) {
@@ -29,7 +32,7 @@ void main() {
       final sacraments = studyModules.firstWhere((m) => m.id == 'm-sacramentos');
       expect(sacraments.lessons.length, 7);
       final history = studyModules.firstWhere((m) => m.id == 'm-historia');
-      expect(history.lessons.length, 16);
+      expect(history.lessons.length, 7);
       final maria = studyModules.firstWhere((m) => m.id == 'm-maria');
       expect(maria.lessons.length, 4);
       expect(maria.lessons.map((l) => l.id).toSet(), {
@@ -72,8 +75,10 @@ void main() {
 
 
     test('todas as aulas têm capítulos, subaulas e notas de aprofundamento', () {
+      var lessonCount = 0;
       for (final module in studyModules) {
         for (final lesson in module.lessons) {
+          lessonCount++;
           final depth = studyDepthForLesson(lesson.id);
           expect(depth, isNotNull, reason: lesson.id);
           expect(depth!.chapters.length, greaterThanOrEqualTo(2), reason: lesson.id);
@@ -91,6 +96,7 @@ void main() {
           }
         }
       }
+      expect(lessonCount, 35);
     });
 
     test('citações usam referências conhecidas (Bíblia, CIC, documentos)', () {

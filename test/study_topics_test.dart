@@ -23,8 +23,9 @@ void main() {
   });
 
 
-  test('todos os 27 temas têm subaulas de aprofundamento e notas explicativas', () {
+  test('todos os temas têm subaulas de aprofundamento e notas explicativas', () {
     expect(topicDeepening.length, studyTopics.length);
+    expect(studyTopics.length, 27);
     for (final topic in studyTopics) {
       final depth = topicDeepeningFor(topic.id);
       expect(depth, isNotNull, reason: topic.term);
