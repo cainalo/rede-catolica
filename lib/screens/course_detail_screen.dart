@@ -100,14 +100,9 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(color: AppTheme.wine, borderRadius: BorderRadius.circular(22)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('SOBRE O CURSO', style: TextStyle(
-                    color: AppTheme.goldSoft, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
-                  const SizedBox(height: 8),
-                  Text(track.description, style: const TextStyle(color: Colors.white, height: 1.55, fontSize: 14)),
-                  const SizedBox(height: 14),
-                  const Text('AO CONCLUIR, VOCÊ SERÁ CAPAZ DE',
-                    style: TextStyle(color: AppTheme.goldSoft, fontSize: 9.5, fontWeight: FontWeight.w800, letterSpacing: 1.0)),
-                  const SizedBox(height: 8),
+                  const Text('OBJETIVOS DE APRENDIZAGEM',
+                    style: TextStyle(color: AppTheme.goldSoft, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.2)),
+                  const SizedBox(height: 10),
                   for (final objective in curriculum.objectives)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 7),
