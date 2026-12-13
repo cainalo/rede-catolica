@@ -122,7 +122,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              else if (empty)
+              if (hasQuery && empty)
                 const Padding(
                   padding: EdgeInsets.all(32),
                   child: Text(
@@ -131,7 +131,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     style: TextStyle(height: 1.6),
                   ),
                 )
-              else ...[
+              else if (hasQuery) ...[
                 if (prayers.isNotEmpty) ...[
                   const Padding(
                     padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
