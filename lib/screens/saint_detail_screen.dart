@@ -120,9 +120,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                   const Icon(Icons.auto_awesome_rounded, color: AppTheme.goldDeep, size: 23),
                   const SizedBox(width: 10),
                   Expanded(child: Text(
-                    profile == null
-                      ? 'Dossiê biográfico organizado em capítulos, com referências para conferência.'
-                      : 'Dossiê com capítulos temáticos, obras documentadas, citações e fontes históricas.',
+                    'Dossiê com capítulos temáticos, obras documentadas, citações e fontes históricas.',
                     style: const TextStyle(fontSize: 12, height: 1.4, color: AppTheme.ink))),
                 ]),
               ),
