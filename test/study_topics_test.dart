@@ -25,11 +25,12 @@ void main() {
 
   test('todos os temas têm subaulas de aprofundamento e notas explicativas', () {
     expect(topicDeepening.length, studyTopics.length);
+    expect(supplementalTopicDeepening.length, studyTopics.length);
     expect(studyTopics.length, 27);
     for (final topic in studyTopics) {
       final depth = topicDeepeningFor(topic.id);
       expect(depth, isNotNull, reason: topic.term);
-      expect(depth!.subLessons, hasLength(greaterThanOrEqualTo(2)), reason: topic.term);
+      expect(depth!.subLessons, hasLength(greaterThanOrEqualTo(3)), reason: topic.term);
       for (final subLesson in depth.subLessons) {
         expect(subLesson.paragraphs, isNotEmpty, reason: subLesson.title);
         expect(subLesson.note.body.length, greaterThan(60), reason: subLesson.title);
