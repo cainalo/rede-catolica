@@ -51,6 +51,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
 
   Future<void> _toggleDone() async {
     await widget.store.toggleLesson(widget.lesson.id);
+    if (!_done) {
+      await widget.store.recordJourneyActivity(kind: 'study', sourceId: widget.lesson.id);
+    }
     setState(() => _done = !_done);
     widget.onProgressChanged();
   }
