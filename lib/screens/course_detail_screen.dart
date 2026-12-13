@@ -1,0 +1,271 @@
+import 'package:flutter/material.dart';
+
+import '../data/course_curriculum.dart';
+import '../data/store.dart';
+import '../models/models.dart';
+import '../theme/app_theme.dart';
+import '../widgets/floating_header.dart';
+import 'course_assessment_screen.dart';
+import 'lesson_reader_screen.dart';
+
+class CourseDetailScreen extends StatefulWidget {
+  const CourseDetailScreen({super.key, required this.store, required this.track});
+  final LocalStore store;
+  final StudyTrack track;
+  @override
+  State<CourseDetailScreen> createState() => _CourseDetailScreenState();
+}
+
+class _CourseDetailScreenState extends State<CourseDetailScreen> {
+  CourseCurriculum get curriculum => courseCurriculumFor(widget.track.id);
+
+  Future<void> _openLesson(Lesson lesson) async {
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => LessonReaderScreen(
+        store: widget.store,
+        track: widget.track,
+        lesson: lesson,
+        onProgressChanged: () { if (mounted) setState(() {}); },
+      ),
+    ));
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _openAssessment() async {
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => CourseAssessmentScreen(store: widget.store, curriculum: curriculum),
+    ));
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final track = widget.track;
+    final done = widget.store.doneLessons;
+    final completed = track.lessons.where((lesson) => done.contains(lesson.id)).length;
+    final progress = track.progress(done);
+    final score = widget.store.courseBestScore(track.id);
+    final passed = widget.store.courseCompleted(track.id);
+
+    return Scaffold(
+      backgroundColor: AppTheme.paper,
+      body: Stack(children: [
+        ListView(
+          padding: const EdgeInsets.only(bottom: 40),
+          children: [
+            SizedBox(
+              height: 258,
+              child: Stack(fit: StackFit.expand, children: [
+                Image.asset(track.cover ?? 'assets/images/capa-igreja.webp',
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
+                const ColoredBox(color: Color(0xB84F1828)),
+                Positioned(right: -18, top: 28,
+                  child: Icon(Icons.auto_stories_rounded, size: 150,
+                    color: AppTheme.goldSoft.withValues(alpha: 0.16))),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 76, 24, 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(curriculum.level.toUpperCase(),
+                        style: const TextStyle(color: AppTheme.goldSoft,
+                          fontWeight: FontWeight.w800, letterSpacing: 1.5, fontSize: 10)),
+                      const SizedBox(height: 8),
+                      Text(track.title, style: const TextStyle(
+                        color: Colors.white, fontFamily: 'Georgia',
+                        fontWeight: FontWeight.w600, fontSize: 29, height: 1.12)),
+                      const SizedBox(height: 8),
+                      Text('${track.lessons.length} aulas · ${track.totalMinutes} min · ${curriculum.units.length} unidades',
+                        style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                    ],
+                  ),
+                ),
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
+              child: Row(children: [
+                Expanded(child: _Metric(value: '$completed/${track.lessons.length}', label: 'Aulas concluídas')),
+                Expanded(child: _Metric(value: '${(progress * 100).round()}%', label: 'Progresso')),
+                Expanded(child: _Metric(value: passed ? '$score/5' : '—', label: 'Avaliação')),
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
+              child: Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(color: AppTheme.wine, borderRadius: BorderRadius.circular(22)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  const Text('SOBRE O CURSO', style: TextStyle(
+                    color: AppTheme.goldSoft, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.4)),
+                  const SizedBox(height: 8),
+                  Text(track.description, style: const TextStyle(color: Colors.white, height: 1.55, fontSize: 14)),
+                  const SizedBox(height: 14),
+                  const Text('AO CONCLUIR, VOCÊ SERÁ CAPAZ DE',
+                    style: TextStyle(color: AppTheme.goldSoft, fontSize: 9.5, fontWeight: FontWeight.w800, letterSpacing: 1.0)),
+                  const SizedBox(height: 8),
+                  for (final objective in curriculum.objectives)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 7),
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        const Icon(Icons.check_rounded, color: AppTheme.gold, size: 17),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(objective,
+                          style: const TextStyle(color: Colors.white, fontSize: 12.5, height: 1.4))),
+                      ]),
+                    ),
+                ]),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 22, 18, 0),
+              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text('Percurso didático', style: Theme.of(context).textTheme.titleLarge),
+                Text('${curriculum.units.length} unidades',
+                  style: const TextStyle(color: AppTheme.goldDeep, fontSize: 11, fontWeight: FontWeight.w800)),
+              ]),
+            ),
+            for (var i = 0; i < curriculum.units.length; i++)
+              _CourseUnitCard(
+                number: i + 1, unit: curriculum.units[i], track: track,
+                done: done, onOpen: _openLesson,
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 22, 18, 0),
+              child: Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: passed ? AppTheme.forestPale : AppTheme.cream,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: passed ? AppTheme.forest.withValues(alpha: 0.35) : AppTheme.border),
+                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    Icon(passed ? Icons.workspace_premium_rounded : Icons.school_rounded,
+                      size: 27, color: passed ? AppTheme.forest : AppTheme.goldDeep),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text('Avaliação final', style: Theme.of(context).textTheme.titleLarge)),
+                    if (passed) const Icon(Icons.check_circle_rounded, color: AppTheme.forest),
+                  ]),
+                  const SizedBox(height: 7),
+                  Text(
+                    passed ? 'Aprovado. Sua melhor nota foi $score de 5.'
+                      : completed == track.lessons.length
+                          ? 'Você concluiu todas as aulas. Agora demonstre o que aprendeu.'
+                          : 'Conclua todas as aulas para liberar a avaliação do curso.',
+                    style: const TextStyle(color: AppTheme.muted, height: 1.45)),
+                  const SizedBox(height: 12),
+                  SizedBox(width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: completed == track.lessons.length ? _openAssessment : null,
+                      icon: const Icon(Icons.quiz_rounded),
+                      label: Text(passed ? 'Refazer avaliação' : 'Iniciar avaliação · 5 questões'))),
+                ]),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 20, 18, 0),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Fontes para aprofundamento', style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 8),
+                for (final source in curriculum.sources)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const Icon(Icons.menu_book_rounded, color: AppTheme.goldDeep, size: 17),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(source,
+                        style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppTheme.muted))),
+                    ]),
+                  ),
+              ]),
+            ),
+            const SizedBox(height: 24),
+          ],
+        ),
+        FloatingHeader(leading: FloatingHeaderButton(icon: Icons.arrow_back,
+          tooltip: 'Voltar', onPressed: () => Navigator.of(context).pop())),
+      ]),
+    );
+  }
+}
+
+class _Metric extends StatelessWidget {
+  const _Metric({required this.value, required this.label});
+  final String value, label;
+  @override
+  Widget build(BuildContext context) => Column(children: [
+    Text(value, style: const TextStyle(fontFamily: 'Georgia', fontSize: 20,
+      fontWeight: FontWeight.w700, color: AppTheme.crimson)),
+    const SizedBox(height: 3),
+    Text(label, textAlign: TextAlign.center,
+      style: const TextStyle(color: AppTheme.muted, fontSize: 10.5)),
+  ]);
+}
+
+class _CourseUnitCard extends StatelessWidget {
+  const _CourseUnitCard({required this.number, required this.unit, required this.track,
+    required this.done, required this.onOpen});
+  final int number;
+  final CourseUnit unit;
+  final StudyTrack track;
+  final Set<String> done;
+  final ValueChanged<Lesson> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final lessons = <Lesson>[];
+    for (final id in unit.lessonIds) {
+      for (final lesson in track.lessons) {
+        if (lesson.id == id) lessons.add(lesson);
+      }
+    }
+    final completed = lessons.where((lesson) => done.contains(lesson.id)).length;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 0),
+      child: Container(
+        decoration: BoxDecoration(color: AppTheme.card,
+          borderRadius: BorderRadius.circular(20), border: Border.all(color: AppTheme.border)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(15, 14, 15, 11),
+            child: Row(children: [
+              Container(width: 34, height: 34,
+                decoration: BoxDecoration(color: AppTheme.cream, borderRadius: BorderRadius.circular(11)),
+                child: Center(child: Text(number.toString().padLeft(2, '0'),
+                  style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w900)))),
+              const SizedBox(width: 10),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(unit.title, style: const TextStyle(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 2),
+                Text('$completed/${lessons.length} aulas',
+                  style: const TextStyle(color: AppTheme.muted, fontSize: 10.5)),
+              ])),
+              if (lessons.isNotEmpty && completed == lessons.length)
+                const Icon(Icons.check_circle_rounded, color: AppTheme.forest),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+            child: Text(unit.description,
+              style: const TextStyle(color: AppTheme.muted, fontSize: 12, height: 1.45)),
+          ),
+          const Divider(height: 1),
+          for (final lesson in lessons)
+            ListTile(
+              dense: true,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+              leading: Icon(done.contains(lesson.id) ? Icons.check_circle_rounded : Icons.play_circle_outline_rounded,
+                color: done.contains(lesson.id) ? AppTheme.forest : AppTheme.crimson),
+              title: Text(lesson.title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+              subtitle: Text('${lesson.minutes} min · ${lesson.questions.length} questões para reflexão'),
+              trailing: const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+              onTap: () => onOpen(lesson),
+            ),
+        ]),
+      ),
+    );
+  }
+}
