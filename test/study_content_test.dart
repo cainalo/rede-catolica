@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/data/study_content.dart';
+import 'package:rede_catolica/data/course_curriculum.dart';
 import 'package:rede_catolica/models/models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -124,4 +125,28 @@ void main() {
       expect(store.doneLessons, contains('m-credo-l2'));
     });
   });
+
+  group('currículo dos cursos', () {
+    test('todos os cinco cursos têm ementa, unidades e avaliação final', () {
+      expect(courseCurricula.length, studyModules.length);
+      for (final track in studyModules) {
+        final curriculum = courseCurriculumFor(track.id);
+        expect(curriculum.objectives, hasLength(greaterThanOrEqualTo(3)));
+        expect(curriculum.units, isNotEmpty);
+        expect(curriculum.assessment, hasLength(5));
+        expect(curriculum.sources, isNotEmpty);
+        final assigned = curriculum.units.expand((unit) => unit.lessonIds).toList();
+        expect(assigned.toSet().length, assigned.length);
+        expect(assigned.toSet(), track.lessons.map((lesson) => lesson.id).toSet());
+        for (final question in curriculum.assessment) {
+          expect(question.options, hasLength(4));
+          expect(question.correctIndex, inInclusiveRange(0, 3));
+          expect(question.explanation, isNotEmpty);
+          expect(question.reference, isNotEmpty);
+        }
+      }
+    });
+  });
+
+
 }
