@@ -2,14 +2,14 @@
 
 Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, estudar a fé, rezar e conhecer os santos. O aplicativo é desenvolvido em Flutter para Android e Web, com conteúdo e imagens armazenados localmente.
 
-> **Versão 1.9.0** — nova identidade visual, navegação flutuante refinada, comentários bíblicos internos e remoção das consultas externas durante o uso.
+> **Versão 1.10.0** — 220 comentários bíblicos locais em perícopes selecionadas, nova identidade visual, navegação flutuante refinada e funcionamento offline.
 
 ## Funcionalidades
 
 - **Hoje** — destaque visual do tempo litúrgico, calendário local, jejum e abstinência quando previstos, santo do dia, rotina de oração, continuidade de leitura e acesso à Jornada da fé.
 - **Jornada da fé** — três trilhas diárias (Palavra, Oração e Formação), pontos de progresso, níveis, visão semanal e conquistas persistentes. As trilhas são registradas ao concluir atividades; os pontos não medem a vida espiritual e não são retirados em dias de pausa.
 - **Bíblia** — os 73 livros do cânone católico, incluindo os sete deuterocanônicos, com texto local da Bíblia Portuguesa Mundial (BPM), leitura por livro/capítulo/intervalo, seleção de vários versículos, comentários sob demanda, busca, favoritos, destaques, anotações, ajuste de fonte, modo noturno e sorteio de versículos.
-- **Comentários bíblicos** — 200 notas locais de síntese catequética em perícopes selecionadas dos 73 livros do cânone. A cobertura inclui o Antigo Testamento, os deuterocanônicos e o Novo Testamento; algumas notas patrísticas identificam autor, obra e passagem. As sínteses não são apresentadas como citações literais.
+- **Comentários bíblicos** — 220 notas locais de síntese catequética em perícopes selecionadas dos 73 livros do cânone. A cobertura inclui o Antigo Testamento, os deuterocanônicos e o Novo Testamento; algumas notas patrísticas identificam autor, obra e passagem. As sínteses não são apresentadas como citações literais.
 - **Estudo e documentos** — cinco cursos estruturados em 26 aulas, unidades didáticas, objetivos de aprendizagem, pré-requisitos, método de estudo, atividade de síntese, critérios de conclusão, fontes e avaliações finais. Cada unidade mostra seu progresso individual; notas e aprovação ficam salvas localmente. A biblioteca de documentos permanece sem reproduções integrais cuja licença não esteja confirmada.
 - **Oração** — orações bíblicas e fórmulas tradicionais da Igreja, Angelus dividido em etapas, terço guiado com mistérios automáticos conforme o dia da semana, exame de consciência e intenções pessoais. Os atalhos para Laudes, Vésperas, Completas e novena foram retirados enquanto não houver textos integrais revisados.
 - **Santos** — catálogo local de 35 santos com retratos e oito páginas temáticas navegáveis: biografia, espiritualidade, citações, obras e missão, festa e devoção, legado, passagens bíblicas e fontes. Os 14 dossiês especializados preservam capítulos, obras e citações documentadas; os demais organizam a biografia já cadastrada em capítulos editoriais e exibem as fontes disponíveis. Quando não há citação textual autenticada, o aplicativo sinaliza a ausência em vez de fabricar uma atribuição.
@@ -33,7 +33,7 @@ O cabeçalho mostra somente a wordmark **Rede Católica**; os botões laterais r
 
 O texto bíblico é gerado a partir de um pacote USFM arquivado no repositório. A edição é a Bíblia Portuguesa Mundial (BPM), de domínio público, mas a própria fonte a identifica como tradução em revisão. Ela não é apresentada como tradução oficial aprovada pela Igreja.
 
-Os comentários bíblicos são textos de síntese próprios, relacionados a passagens específicas e acompanhados de referências doutrinais. Não são apresentados como citações literais dos Padres ou dos Papas, nem como reprodução integral da *Catena Aurea*. A biblioteca atual contém 200 notas em perícopes selecionadas dos 73 livros. Isso garante um ponto inicial de comentário para cada livro, mas não equivale a uma cobertura versículo por versículo nem a um comentário integral de toda a Bíblia.
+Os comentários bíblicos são textos de síntese próprios, relacionados a passagens específicas e acompanhados de referências doutrinais. Não são apresentados como citações literais dos Padres ou dos Papas, nem como reprodução integral da *Catena Aurea*. A biblioteca atual contém 220 notas em perícopes selecionadas dos 73 livros. Isso garante um ponto inicial de comentário para cada livro, mas não equivale a uma cobertura versículo por versículo nem a um comentário integral de toda a Bíblia.
 
 A área de documentos não exibe atualmente nenhum título. Os antigos resumos e excertos foram retirados para cumprir o requisito de texto integral. A presença de um documento no portal do Vaticano não prova, por si só, que uma edição ou tradução possa ser redistribuída dentro do aplicativo.
 

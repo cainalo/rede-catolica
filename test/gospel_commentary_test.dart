@@ -79,7 +79,7 @@ void main() {
         reason: 'Falta uma nota inicial para um dos livros do cânone.',
       );
     }
-    expect(biblicalCommentaries, hasLength(200));
+    expect(biblicalCommentaries, hasLength(220));
   });
 
   test('novas notas do Antigo Testamento respeitam os intervalos selecionados', () {
@@ -180,7 +180,7 @@ void main() {
       );
     }
 
-    expect(biblicalCommentaries, hasLength(200));
+    expect(biblicalCommentaries, hasLength(220));
   });
 
 
@@ -233,7 +233,35 @@ void main() {
         contains(exactNotes.single),
       );
     }
-    expect(biblicalCommentaries, hasLength(200));
+    expect(biblicalCommentaries, hasLength(220));
+  });
+
+
+  test('a versão 1.10.0 acrescenta 20 novas perícopes com fontes e filtro funcional', () {
+    final expectedPericopes = [
+      ('gen', 24, 1, 27), ('exo', 16, 1, 15), ('num', 14, 1, 10),
+      ('deu', 4, 1, 8), ('1sa', 17, 32, 50), ('1ki', 3, 5, 14),
+      ('psa', 46, 1, 12), ('pro', 9, 1, 6), ('isa', 40, 1, 11),
+      ('dan', 6, 11, 24), ('mat', 18, 21, 35), ('mrk', 10, 46, 52),
+      ('luk', 19, 1, 10), ('jhn', 15, 1, 17), ('act', 4, 32, 37),
+      ('rom', 8, 31, 39), ('1co', 11, 17, 22), ('eph', 6, 10, 20),
+      ('heb', 10, 19, 25), ('rev', 7, 9, 17),
+    ];
+    for (final (bookId, chapter, startVerse, endVerse) in expectedPericopes) {
+      final exactNotes = biblicalCommentaries.where((note) =>
+          note.bookId == bookId && note.chapter == chapter &&
+          note.startVerse == startVerse && note.endVerse == endVerse);
+      expect(exactNotes, hasLength(1),
+          reason: 'Falta a nota de $bookId $chapter,$startVerse-$endVerse.');
+      expect(exactNotes.single.body, isNotEmpty);
+      expect(exactNotes.single.sources, isNotEmpty);
+      expect(
+        biblicalCommentariesFor(bookId, chapter,
+          startVerse: startVerse, endVerse: endVerse),
+        contains(exactNotes.single),
+      );
+    }
+    expect(biblicalCommentaries, hasLength(220));
   });
 
 }

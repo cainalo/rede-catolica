@@ -1,5 +1,13 @@
 # Roadmap — Rede Católica
 
+## v1.10.0 — Ampliação dos comentários bíblicos (implementado)
+
+- [x] Acrescentar 20 novas sínteses catequéticas em perícopes do Antigo e do Novo Testamento.
+- [x] Ampliar a biblioteca de 200 para 220 notas locais, preservando a cobertura inicial dos 73 livros.
+- [x] Relacionar cada nota a passagens bíblicas e referências do Catecismo da Igreja Católica.
+- [x] Testar intervalos, unicidade das novas perícopes, fontes e filtro por versículos.
+
+
 ## v1.9.0 — Linguagem visual inspirada na arquitetura sacra (implementado)
 
 - [x] Criar molduras góticas, rosáceas e arabescos vetoriais reutilizáveis.
@@ -115,7 +123,7 @@
 
 ## Próximas etapas de conteúdo
 
-1. **Comentários bíblicos** — ampliar as notas por livro e por perícope, aproximando a organização de uma cobertura mais contínua. As 200 notas atuais são pontos iniciais, não comentários integrais. Cada nota deve indicar os versículos comentados e referências seguras; paráfrases não devem ser atribuídas como citações literais.
+1. **Comentários bíblicos** — ampliar as notas por livro e por perícope, aproximando a organização de uma cobertura mais contínua. As 220 notas atuais são pontos iniciais, não comentários integrais. Cada nota deve indicar os versículos comentados e referências seguras; paráfrases não devem ser atribuídas como citações literais.
 2. **Lecionário local** — incorporar referências e textos litúrgicos diários somente quando houver fonte e licença adequadas para armazenamento e redistribuição. Até lá, não simular uma liturgia completa nem abrir serviço externo.
 3. **Documentos da Igreja** — ampliar as sínteses e os excertos internos. Textos integrais protegidos por direitos autorais só entram com autorização.
 4. **Santos do dia** — ampliar o catálogo local e validar as celebrações próprias do calendário brasileiro.
