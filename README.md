@@ -2,7 +2,7 @@
 
 Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, estudar a fé, rezar e conhecer os santos. O aplicativo é desenvolvido em Flutter para Android e Web, com conteúdo e imagens armazenados localmente.
 
-> **Versão 1.10.0** — 220 comentários bíblicos locais em perícopes selecionadas, nova identidade visual, navegação flutuante refinada e funcionamento offline.
+> **Versão 1.11.0** — retratos com ornamentos discretos, marcação visual dos comentários bíblicos e fundos ornamentais nas páginas internas.
 
 ## Funcionalidades
 
@@ -17,7 +17,7 @@ Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, es
 
 ## Identidade visual
 
-A versão 1.9.0 aprofunda a linguagem arquitetônica: rosáceas e arabescos vetoriais, molduras douradas, banners fotográficos com perspectiva sutil, superfícies translúcidas, galeria horizontal de santos e carrossel visual dos Evangelhos.
+A versão 1.11.0 refina a linguagem arquitetônica: ornamentos mais discretos preservam os retratos, os versículos comentados recebem um pequeno marcador dourado e as páginas internas compartilham o fundo ornamental de papel. A base visual da versão 1.9.0 inclui rosáceas e arabescos vetoriais, molduras douradas, banners fotográficos com perspectiva sutil, superfícies translúcidas, galeria horizontal de santos e carrossel visual dos Evangelhos.
 
 
 A identidade combina bordô, ouro antigo, marfim e acentos verdes, azuis e terracota. Títulos serifados, cartões editoriais, imagens locais, cores chapadas e superfícies arredondadas organizam a leitura.

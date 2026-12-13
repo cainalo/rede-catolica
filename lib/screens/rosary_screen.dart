@@ -5,6 +5,7 @@ import '../data/prayer_content.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import 'bible_reader_screen.dart';
 
@@ -130,6 +131,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
     return Scaffold(
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               18,

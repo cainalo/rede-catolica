@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/saint_portrait_placeholder.dart';
 import 'saint_section_screen.dart';
@@ -55,6 +56,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
+        const CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
@@ -65,8 +67,8 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                   errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
                 const ColoredBox(color: Color(0xBB3D1422)),
                 Positioned(right: -25, top: 14,
-                  child: Icon(Icons.spa_rounded, size: 180,
-                    color: AppTheme.goldSoft.withValues(alpha: 0.14))),
+                  child: Icon(Icons.spa_rounded, size: 136,
+                    color: AppTheme.goldSoft.withValues(alpha: 0.075))),
                 Positioned(top: 72, left: 0, right: 0,
                   child: Center(
                     child: Container(
@@ -84,7 +86,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                           child: saint.image == null
                               ? SaintPortraitPlaceholder(name: saint.name)
                               : Image.asset(saint.image!, fit: BoxFit.cover,
-                                  alignment: const Alignment(0, -0.18),
+                                  alignment: const Alignment(0, -0.28),
                                   errorBuilder: (_, _, _) => SaintPortraitPlaceholder(name: saint.name)),
                         ),
                       ),

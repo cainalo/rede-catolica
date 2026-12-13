@@ -9,6 +9,7 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/cathedral_decor.dart';
 import 'topic_detail_screen.dart';
 import 'bible_book_overview_screen.dart';
 
@@ -390,6 +391,10 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
   @override
   Widget build(BuildContext context) {
     final chapter = _chapter;
+    final chapterCommentaries = biblicalCommentariesFor(
+      widget.book.id,
+      widget.chapter,
+    );
     final displayedVerses = chapter?.verses.where((verse) {
           if (widget.startVerse != null &&
               verse.number < widget.startVerse!) {
@@ -414,6 +419,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
       backgroundColor: bg,
       body: Stack(
         children: [
+          if (!_nightMode) const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,
@@ -476,6 +482,17 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, height: 1.4, color: mutedColor),
               ),
+              const SizedBox(height: 7),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.chat_bubble_outline_rounded,
+                    size: 12, color: _nightMode ? AppTheme.goldSoft : AppTheme.goldDeep),
+                  const SizedBox(width: 5),
+                  Text('Marca dourada: comentário bíblico disponível',
+                    style: TextStyle(fontSize: 10, color: mutedColor)),
+                ],
+              ),
               const SizedBox(height: 18),
               if (chapter == null)
                 const Text(
@@ -510,6 +527,9 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                       constraints: const BoxConstraints(maxWidth: 760),
                       child: _VerseTile(
                         verse: verse,
+                        hasCommentary: chapterCommentaries.any((note) =>
+                            note.startVerse <= (verse.endNumber ?? verse.number) &&
+                            note.endVerse >= verse.number),
                         fontScale: _fontScale,
                         nightMode: _nightMode,
                         bookmarked:
@@ -687,6 +707,7 @@ List<InlineSpan> _keywordSpans(
 class _VerseTile extends StatelessWidget {
   const _VerseTile({
     required this.verse,
+    required this.hasCommentary,
     required this.fontScale,
     required this.nightMode,
     required this.bookmarked,
@@ -699,6 +720,7 @@ class _VerseTile extends StatelessWidget {
   });
 
   final BibleVerse verse;
+  final bool hasCommentary;
   final double fontScale;
   final bool nightMode;
   final bool bookmarked;
@@ -747,6 +769,21 @@ class _VerseTile extends StatelessWidget {
                       fontSize: 13,
                     ),
                   ),
+                  if (hasCommentary)
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 5),
+                        child: Tooltip(
+                          message: 'Este versículo possui comentário bíblico',
+                          child: Icon(
+                            Icons.chat_bubble_outline_rounded,
+                            size: 12,
+                            color: nightMode ? AppTheme.goldSoft : AppTheme.goldDeep,
+                          ),
+                        ),
+                      ),
+                    ),
                   ..._keywordSpans(verse.text, onKeywordTap, fontScale),
                   if (bookmarked)
                     const WidgetSpan(

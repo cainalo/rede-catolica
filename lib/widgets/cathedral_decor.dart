@@ -15,7 +15,7 @@ class _CathedralBackdropPainter extends CustomPainter {
   const _CathedralBackdropPainter();
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.055)..style = PaintingStyle.stroke..strokeWidth = 1.05;
+    final paint = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.038)..style = PaintingStyle.stroke..strokeWidth = 0.9;
     for (final side in [0, 1]) {
       canvas.save();
       if (side == 1) { canvas.translate(size.width, 0); canvas.scale(-1, 1); }
@@ -29,7 +29,7 @@ class _CathedralBackdropPainter extends CustomPainter {
       }
       canvas.restore();
     }
-    final rosette = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.035)..style = PaintingStyle.stroke..strokeWidth = 1;
+    final rosette = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.026)..style = PaintingStyle.stroke..strokeWidth = 0.85;
     canvas.save();
     canvas.translate(size.width - 34, size.height * 0.56);
     for (var i = 0; i < 8; i++) {
@@ -39,6 +39,30 @@ class _CathedralBackdropPainter extends CustomPainter {
     }
     canvas.drawCircle(Offset.zero, 8, rosette);
     canvas.restore();
+
+    // Ramos de canto quase imperceptíveis enriquecem o papel sem disputar
+    // atenção com títulos, retratos ou texto corrido.
+    final corner = Paint()
+      ..color = AppTheme.goldDeep.withValues(alpha: 0.032)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.85
+      ..strokeCap = StrokeCap.round;
+    for (final side in [0, 1]) {
+      canvas.save();
+      canvas.translate(side == 0 ? 12 : size.width - 12, size.height - 16);
+      canvas.scale(side == 0 ? 1 : -1, 1);
+      final vine = Path()
+        ..moveTo(0, 0)
+        ..cubicTo(18, -12, 27, -27, 23, -43)
+        ..cubicTo(20, -56, 7, -59, 3, -49)
+        ..cubicTo(0, -41, 9, -38, 14, -45)
+        ..moveTo(7, -19)
+        ..cubicTo(20, -22, 30, -14, 33, -4)
+        ..moveTo(18, -32)
+        ..cubicTo(28, -36, 37, -33, 41, -25);
+      canvas.drawPath(vine, corner);
+      canvas.restore();
+    }
   }
   @override
   bool shouldRepaint(covariant _CathedralBackdropPainter oldDelegate) => false;
@@ -142,12 +166,14 @@ class CathedralImageTile extends StatelessWidget {
   const CathedralImageTile({
     super.key, required this.image, required this.title, this.kicker,
     this.width = 132, this.height = 166, this.onTap, this.alignment = Alignment.center,
+    this.subtleOrnaments = false,
   });
   final String image, title;
   final String? kicker;
   final double width, height;
   final VoidCallback? onTap;
   final Alignment alignment;
+  final bool subtleOrnaments;
   @override
   Widget build(BuildContext context) => SizedBox(
     width: width, height: height,
@@ -167,7 +193,7 @@ class CathedralImageTile extends StatelessWidget {
             child: Stack(fit: StackFit.expand, children: [
               Image.asset(image, fit: BoxFit.cover, alignment: alignment,
                 errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
-              const ColoredBox(color: Color(0x4A35111C)),
+              ColoredBox(color: subtleOrnaments ? const Color(0x1835111C) : const Color(0x3435111C)),
               const DecoratedBox(decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter, end: Alignment.bottomCenter,
@@ -176,7 +202,13 @@ class CathedralImageTile extends StatelessWidget {
                 ),
               )),
               Positioned.fill(child: IgnorePointer(child: CustomPaint(
-                painter: _FiligreePainter(color: AppTheme.goldSoft.withValues(alpha: 0.9), inset: 8),
+                painter: _FiligreePainter(
+                  color: AppTheme.goldSoft.withValues(alpha: 0.9),
+                  inset: 8,
+                  scale: subtleOrnaments ? 0.38 : 0.66,
+                  opacity: subtleOrnaments ? 0.30 : 0.46,
+                  strokeWidth: subtleOrnaments ? 0.7 : 0.9,
+                ),
               ))),
               Positioned(left: 11, right: 9, bottom: 12, child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,7 +220,8 @@ class CathedralImageTile extends StatelessWidget {
                     style: const TextStyle(color: Colors.white, fontFamily: 'Georgia', fontSize: 15, height: 1.05, fontWeight: FontWeight.w600)),
                 ],
               )),
-              Positioned(top: 9, right: 9, child: Icon(Icons.auto_awesome, color: AppTheme.goldSoft.withValues(alpha: 0.82), size: 14)),
+              if (!subtleOrnaments)
+                Positioned(top: 9, right: 9, child: Icon(Icons.auto_awesome, color: AppTheme.goldSoft.withValues(alpha: 0.72), size: 13)),
             ]),
           ),
         ),
@@ -284,17 +317,27 @@ class _RoseWindowPainter extends CustomPainter {
 }
 
 class _FiligreePainter extends CustomPainter {
-  const _FiligreePainter({required this.color, this.inset = 18});
+  const _FiligreePainter({
+    required this.color,
+    this.inset = 18,
+    this.scale = 1,
+    this.opacity = 0.72,
+    this.strokeWidth = 1,
+  });
   final Color color;
   final double inset;
+  final double scale;
+  final double opacity;
+  final double strokeWidth;
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color.withValues(alpha: 0.72)..style = PaintingStyle.stroke..strokeWidth = 1..strokeCap = StrokeCap.round;
-    final leafPaint = Paint()..color = color.withValues(alpha: 0.23)..style = PaintingStyle.fill;
+    final paint = Paint()..color = color.withValues(alpha: opacity)..style = PaintingStyle.stroke..strokeWidth = strokeWidth..strokeCap = StrokeCap.round;
+    final leafPaint = Paint()..color = color.withValues(alpha: opacity * 0.32)..style = PaintingStyle.fill;
     void corner({required bool right, required bool bottom}) {
       canvas.save();
       canvas.translate(right ? size.width - inset : inset, bottom ? size.height - inset : inset);
       canvas.scale(right ? -1 : 1, bottom ? -1 : 1);
+      canvas.scale(scale);
       final path = Path()
         ..moveTo(0, 43)..cubicTo(0, 17, 10, 3, 31, 0)
         ..cubicTo(48, -2, 57, 11, 48, 22)..cubicTo(42, 30, 29, 25, 32, 17)
@@ -312,5 +355,10 @@ class _FiligreePainter extends CustomPainter {
     corner(right: false, bottom: true); corner(right: true, bottom: true);
   }
   @override
-  bool shouldRepaint(covariant _FiligreePainter oldDelegate) => oldDelegate.color != color || oldDelegate.inset != inset;
+  bool shouldRepaint(covariant _FiligreePainter oldDelegate) =>
+      oldDelegate.color != color ||
+      oldDelegate.inset != inset ||
+      oldDelegate.scale != scale ||
+      oldDelegate.opacity != opacity ||
+      oldDelegate.strokeWidth != strokeWidth;
 }

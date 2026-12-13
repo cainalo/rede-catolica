@@ -348,6 +348,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: SaintDetailScreen(store: store, saint: saint)));
     await tester.pumpAndSettle();
     expect(find.text('Explorar este santo'), findsOneWidget);
+    expect(find.byType(CathedralBackdrop), findsOneWidget);
     expect(find.text('Biografia'), findsOneWidget);
     expect(find.text('Citações'), findsOneWidget);
     await tester.tap(find.text('Citações').first);
