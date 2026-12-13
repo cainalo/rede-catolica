@@ -129,9 +129,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         builder: (_) => ProfileScreen(
           store: widget.store,
           showBackButton: true,
-          onCheckForUpdates: () {
-            _checkForUpdates(force: true, showStatus: true);
-          },
+          onCheckForUpdates: AppUpdateService.isSupported
+              ? () => _checkForUpdates(force: true, showStatus: true)
+              : null,
         ),
       ),
     );
