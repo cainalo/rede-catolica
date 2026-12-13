@@ -756,10 +756,10 @@ const List<BiblicalCommentary> biblicalCommentaries = [
     bookId: "wis",
     chapter: 11,
     startVerse: 21,
-    endVerse: 12,
+    endVerse: 26,
     title: "A misericórdia que sustenta a criação",
     body: "O texto contempla a criação como obra de Deus, que não despreza aquilo que fez. A paciência divina oferece ao pecador tempo para a conversão: o Senhor corrige sem deixar de amar e sustenta a existência de todas as criaturas. A misericórdia não é indiferença diante do mal; é a ação paciente que chama a criatura de volta à vida.",
-    sources: "Sb 11,21–12,2; CIC 295; 299; 311-314",
+    sources: "Sb 11,21-26; CIC 295; 299; 311-314",
   ),
   BiblicalCommentary(
     bookId: "tob",
