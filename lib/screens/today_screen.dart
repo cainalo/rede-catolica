@@ -15,6 +15,7 @@ import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'bible_reader_screen.dart';
 import 'lesson_reader_screen.dart';
+import 'journey_screen.dart';
 import 'lectio_divina_screen.dart';
 import 'prayer_reader_screen.dart';
 import 'prayer_screen.dart';
@@ -617,6 +618,59 @@ class _TodayScreenState extends State<TodayScreen> {
     );
   }
 
+
+  Widget _journeyCard() {
+    final done = widget.store.journeyKindsForDay(DateTime.now()).length;
+    final level = widget.store.journeyLevel;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(23),
+        onTap: () {
+          Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => JourneyScreen(store: widget.store),
+          )).then((_) {
+            if (mounted) setState(() {});
+          });
+        },
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(color: AppTheme.cream,
+            borderRadius: BorderRadius.circular(23),
+            border: Border.all(color: AppTheme.border)),
+          child: Row(children: [
+            Container(width: 48, height: 48,
+              decoration: BoxDecoration(color: AppTheme.wine,
+                borderRadius: BorderRadius.circular(16)),
+              child: const Icon(Icons.route_rounded,
+                color: AppTheme.goldSoft, size: 25)),
+            const SizedBox(width: 13),
+            Expanded(child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('SUA JORNADA', style: TextStyle(
+                  color: AppTheme.goldDeep, fontSize: 9.5,
+                  fontWeight: FontWeight.w800, letterSpacing: 1.3)),
+                const SizedBox(height: 3),
+                Text('Nível $level · $done de 3 trilhas hoje',
+                  style: const TextStyle(color: AppTheme.ink,
+                    fontWeight: FontWeight.w800, fontSize: 13)),
+                const SizedBox(height: 7),
+                ClipRRect(borderRadius: BorderRadius.circular(5),
+                  child: LinearProgressIndicator(value: done / 3,
+                    minHeight: 5, backgroundColor: Colors.white,
+                    color: AppTheme.forest)),
+              ],
+            )),
+            const SizedBox(width: 8),
+            const Icon(Icons.arrow_forward_ios_rounded,
+              color: AppTheme.crimson, size: 16),
+          ]),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final today = liturgicalDayFor(DateTime.now());
@@ -653,6 +707,7 @@ class _TodayScreenState extends State<TodayScreen> {
         // Santo do dia e rotina de oração.
         _saintOfDayCard(DateTime.now()),
         _readingAndPrayerCard(),
+        _journeyCard(),
         // Jejum e abstinência.
         if (today.fasting != null)
           AnimatedEntrance(
