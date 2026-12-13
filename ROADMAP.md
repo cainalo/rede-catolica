@@ -62,6 +62,17 @@
 - [x] Relacionar cada nova nota às passagens bíblicas e a referências doutrinais pertinentes, sem apresentar sínteses como citações literais.
 - [x] Validar 170 notas locais, manter a cobertura dos 73 livros e testar a busca pelos novos intervalos.
 
+## v1.5.0 — Jornada da fé e progresso pessoal (implementado)
+
+- [x] Criar três trilhas diárias: Palavra, Oração e Formação.
+- [x] Registrar a conclusão de Lectio Divina, oração/terço e lições de estudo.
+- [x] Acrescentar pontos de jornada, níveis, progresso por nível e recorde de constância.
+- [x] Exibir visão semanal de atividade sem apagar progresso em dias de pausa.
+- [x] Criar conquistas cumulativas e metas de participação em cada trilha.
+- [x] Persistir histórico localmente e limitar a pontuação de cada trilha a uma vez por dia.
+- [x] Explicar que pontos e níveis medem o uso do aplicativo, não santidade ou mérito espiritual.
+- [x] Adicionar testes de persistência, pontuação, limite diário, sequência e interface.
+
 ## Próximas etapas de conteúdo
 
 1. **Comentários bíblicos** — ampliar as notas por livro e por perícope, aproximando a organização de uma cobertura mais contínua. As 170 notas atuais são pontos iniciais, não comentários integrais. Cada nota deve indicar os versículos comentados e referências seguras; paráfrases não devem ser atribuídas como citações literais.
@@ -70,7 +81,7 @@
 4. **Santos do dia** — ampliar o catálogo local e validar as celebrações próprias do calendário brasileiro.
 5. **Calendário de 2027** — primeira implementação concluída; manter revisão anual e conferir as celebrações próprias da CNBB e das dioceses.
 
-## v1.5 — Rotina espiritual
+## v1.6 — Rotina espiritual ampliada
 
 - [ ] Terço com áudio local (narração das orações e mistérios).
 - [ ] Lembretes configuráveis do Angelus e das horas de oração.
