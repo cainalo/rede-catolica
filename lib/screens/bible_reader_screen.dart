@@ -183,7 +183,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   Navigator.of(context).pop();
                   shareText(
                     context,
-                    '“${verse.text}”\n— ${widget.book.name} ${widget.chapter},${verse.label} (Bíblia Portuguesa Mundial)',
+                    '“${verse.text}”\n— ${widget.book.name} ${widget.chapter},${verse.label}',
                   );
                 },
               ),
@@ -458,12 +458,6 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                'Bíblia Portuguesa Mundial · texto armazenado no aplicativo',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: mutedColor),
-              ),
-              const SizedBox(height: 8),
               TextButton.icon(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(
@@ -496,7 +490,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
               const SizedBox(height: 18),
               if (chapter == null)
                 const Text(
-                  'Este capítulo ainda não tem texto integral incluído.',
+                  'Leitura indisponível.',
                   textAlign: TextAlign.center,
                   style: TextStyle(height: 1.6),
                 )
