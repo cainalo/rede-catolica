@@ -55,13 +55,6 @@ class _StudyScreenState extends State<StudyScreen> {
         const SizedBox(height: 7),
         Text('Estudo e formação', textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 7),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 34),
-          child: Text('Cursos organizados em unidades, aulas, fontes e avaliações.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppTheme.muted, fontSize: 12.5, height: 1.45)),
-        ),
         CathedralHero(
           image: 'assets/images/capa-palavra.webp',
           eyebrow: 'Formação e doutrina', title: 'Estudo e formação',

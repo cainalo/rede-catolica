@@ -1,5 +1,14 @@
 # Roadmap — Rede Católica
 
+## v1.14.0 — Formação aprofundada e leitura em camadas
+
+- [x] Dar às 35 aulas capítulos adicionais, subaulas expansíveis e notas explicativas com referências abertas em modal.
+- [x] Dar aos 27 temas dois desdobramentos próprios, cada um com explicações e nota contextual.
+- [x] Ampliar História da Igreja de 7 para 16 aulas e reorganizar o currículo em unidades cronológicas específicas.
+- [x] Remover textos técnicos, avisos de bastidores e instruções genéricas das páginas visíveis.
+- [x] Testar cobertura integral das aulas e dos temas para impedir conteúdos sem aprofundamento.
+
+
 ## v1.13.0 — Estampa ornamental densa para todas as páginas
 
 - [x] Substituir ornamentos isolados por uma estampa damascena repetida em toda a superfície do fundo.

@@ -345,15 +345,6 @@ class _TodayScreenState extends State<TodayScreen> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: 4),
-                          Text(
-                            'Um versículo serve de ponto de entrada; o aplicativo abre a unidade indicada pelos títulos e parágrafos da Bíblia, preservando o contexto do texto.',
-                            style: TextStyle(
-                              color: Color(0xFFE0E9E0),
-                              fontSize: 12,
-                              height: 1.4,
-                            ),
-                          ),
                         ],
                       ),
                     ),

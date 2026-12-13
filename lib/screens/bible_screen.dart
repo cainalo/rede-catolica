@@ -350,14 +350,6 @@ class _BibleScreenState extends State<BibleScreen> {
       ),
       children: [
         const SectionTitle(title: 'Bíblia'),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(24, 0, 24, 8),
-          child: Text(
-            '73 livros do cânone católico, com texto bíblico armazenado no aplicativo para leitura offline. Edição incluída: Bíblia Portuguesa Mundial (BPM), tradução de domínio público em revisão.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, height: 1.55, color: AppTheme.muted),
-          ),
-        ),
         const CathedralHero(
           image: 'assets/images/capa-palavra.webp',
           eyebrow: 'A Palavra revelada',

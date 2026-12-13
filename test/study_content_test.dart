@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/data/study_content.dart';
+import 'package:rede_catolica/data/study_deep_content.dart';
 import 'package:rede_catolica/data/course_curriculum.dart';
 import 'package:rede_catolica/models/models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,8 +15,11 @@ void main() {
         {'m-credo', 'm-mandamentos', 'm-maria', 'm-sacramentos', 'm-historia'},
       );
       for (final module in studyModules) {
-        expect(module.lessons.length, inInclusiveRange(4, 8),
-            reason: 'módulo ${module.id}');
+        expect(
+          module.lessons.length,
+          inInclusiveRange(4, module.id == 'm-historia' ? 16 : 8),
+          reason: 'módulo ${module.id}',
+        );
         expect(module.title, isNotEmpty);
         expect(module.description, isNotEmpty);
         if (module.cover != null) {
@@ -28,7 +32,7 @@ void main() {
       final sacraments = studyModules.firstWhere((m) => m.id == 'm-sacramentos');
       expect(sacraments.lessons.length, 7);
       final history = studyModules.firstWhere((m) => m.id == 'm-historia');
-      expect(history.lessons.length, 7);
+      expect(history.lessons.length, 16);
       final maria = studyModules.firstWhere((m) => m.id == 'm-maria');
       expect(maria.lessons.length, 4);
       expect(maria.lessons.map((l) => l.id).toSet(), {
@@ -67,6 +71,32 @@ void main() {
               reason: lesson.id);
         }
       }
+    });
+
+
+    test('todas as aulas têm capítulos, subaulas e notas de aprofundamento', () {
+      var lessonCount = 0;
+      for (final module in studyModules) {
+        for (final lesson in module.lessons) {
+          lessonCount++;
+          final depth = studyDepthForLesson(lesson.id);
+          expect(depth, isNotNull, reason: lesson.id);
+          expect(depth!.chapters.length, greaterThanOrEqualTo(2), reason: lesson.id);
+          for (final chapter in depth.chapters) {
+            expect(chapter.paragraphs, isNotEmpty, reason: lesson.id);
+            expect(chapter.subLessons, isNotEmpty, reason: chapter.title);
+            for (final subLesson in chapter.subLessons) {
+              expect(subLesson.paragraphs, isNotEmpty, reason: subLesson.title);
+              expect(subLesson.popups, isNotEmpty, reason: subLesson.title);
+              for (final popup in subLesson.popups) {
+                expect(popup.body.length, greaterThan(60), reason: popup.title);
+                expect(popup.reference, isNotEmpty, reason: popup.title);
+              }
+            }
+          }
+        }
+      }
+      expect(lessonCount, 35);
     });
 
     test('citações usam referências conhecidas (Bíblia, CIC, documentos)', () {

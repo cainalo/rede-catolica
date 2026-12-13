@@ -291,7 +291,11 @@ void main() {
 
     expect(find.text('Palavra para guardar'), findsOneWidget);
     expect(find.text('Para refletir'), findsOneWidget);
-    expect(find.text('Marcar como concluída'), findsOneWidget);
+    final completionButton = find.byKey(
+      const ValueKey('lesson-completion-button'),
+    );
+    await tester.scrollUntilVisible(completionButton, 240);
+    expect(completionButton, findsOneWidget);
   });;
 
   testWidgets('a jornada mostra missões, progresso e conquistas', (tester) async {
@@ -307,7 +311,7 @@ void main() {
     expect(find.text('Oração'), findsOneWidget);
     expect(find.text('Formação'), findsOneWidget);
     expect(find.text('Conquistas'), findsOneWidget);
-    expect(find.textContaining('Não medem santidade'), findsOneWidget);
+    expect(find.textContaining('Não medem santidade'), findsNothing);
   });
 
 

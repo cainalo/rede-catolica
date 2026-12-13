@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/store.dart';
+import '../data/study_deep_content.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
@@ -64,6 +65,75 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     setState(() => _favorite = !_favorite);
   }
 
+  void _showDepthPopup(StudyDepthPopup popup) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppTheme.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
+      builder: (context) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 26, 24, 30),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Center(child: CathedralRule(width: 72)),
+              const SizedBox(height: 20),
+              const Text(
+                'NOTA DE APROFUNDAMENTO',
+                style: TextStyle(
+                  color: AppTheme.goldDeep,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.4,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                popup.title,
+                style: const TextStyle(
+                  fontFamily: 'Georgia',
+                  fontWeight: FontWeight.w700,
+                  fontSize: 24,
+                  color: AppTheme.ink,
+                  height: 1.2,
+                ),
+              ),
+              const SizedBox(height: 15),
+              Text(
+                popup.body,
+                textAlign: TextAlign.justify,
+                style: const TextStyle(fontSize: 15, height: 1.75, color: AppTheme.ink),
+              ),
+              const SizedBox(height: 18),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(13),
+                decoration: BoxDecoration(
+                  color: AppTheme.cream,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppTheme.border),
+                ),
+                child: Text(
+                  popup.reference,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    height: 1.5,
+                    color: AppTheme.muted,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   void _openLesson(Lesson lesson) {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
@@ -81,6 +151,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
     final next = _nextLesson;
+    final deepDive = studyDepthForLesson(lesson.id);
     return Scaffold(
       body: Stack(
         children: [
@@ -145,6 +216,157 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                     ),
                   ),
                 ),
+              if (deepDive != null) ...[
+                const SizedBox(height: 14),
+                const Center(
+                  child: Text(
+                    'CAPÍTULOS DE APROFUNDAMENTO',
+                    style: TextStyle(
+                      color: AppTheme.goldDeep,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.4,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                for (var chapterIndex = 0;
+                    chapterIndex < deepDive.chapters.length;
+                    chapterIndex++)
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    decoration: BoxDecoration(
+                      color: AppTheme.card.withValues(alpha: 0.94),
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(color: AppTheme.gold.withValues(alpha: 0.45)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.wine.withValues(alpha: 0.07),
+                          blurRadius: 16,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(17, 17, 17, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 30,
+                                height: 30,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: AppTheme.wine,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: AppTheme.gold.withValues(alpha: 0.6)),
+                                ),
+                                child: Text(
+                                  '${chapterIndex + 1}',
+                                  style: const TextStyle(
+                                    color: AppTheme.goldSoft,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 11),
+                              Expanded(
+                                child: Text(
+                                  deepDive.chapters[chapterIndex].title,
+                                  style: const TextStyle(
+                                    fontFamily: 'Georgia',
+                                    fontSize: 19,
+                                    height: 1.25,
+                                    color: AppTheme.ink,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 15),
+                          for (final paragraph in deepDive.chapters[chapterIndex].paragraphs)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 13),
+                              child: Text(
+                                paragraph,
+                                textAlign: TextAlign.justify,
+                                style: const TextStyle(
+                                  fontFamily: 'Georgia',
+                                  fontSize: 15,
+                                  height: 1.75,
+                                  color: AppTheme.ink,
+                                ),
+                              ),
+                            ),
+                          for (final subLesson in deepDive.chapters[chapterIndex].subLessons)
+                            Container(
+                              margin: const EdgeInsets.only(bottom: 8),
+                              decoration: BoxDecoration(
+                                color: AppTheme.cream.withValues(alpha: 0.76),
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: AppTheme.border),
+                              ),
+                              child: Material(
+                                type: MaterialType.transparency,
+                                child: Theme(
+                                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                                  child: ExpansionTile(
+                                  tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                                  childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 15),
+                                  leading: const Icon(Icons.menu_book_rounded, color: AppTheme.crimson, size: 20),
+                                  title: Text(
+                                    subLesson.title,
+                                    style: const TextStyle(
+                                      fontFamily: 'Georgia',
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppTheme.ink,
+                                    ),
+                                  ),
+                                  children: [
+                                    for (final paragraph in subLesson.paragraphs)
+                                      Padding(
+                                        padding: const EdgeInsets.only(bottom: 11),
+                                        child: Text(
+                                          paragraph,
+                                          textAlign: TextAlign.justify,
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            height: 1.7,
+                                            color: AppTheme.ink,
+                                          ),
+                                        ),
+                                      ),
+                                    for (final popup in subLesson.popups)
+                                      Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(top: 2),
+                                          child: OutlinedButton.icon(
+                                            onPressed: () => _showDepthPopup(popup),
+                                            icon: const Icon(Icons.auto_stories_rounded, size: 16),
+                                            label: Text(popup.title),
+                                            style: OutlinedButton.styleFrom(
+                                              foregroundColor: AppTheme.crimson,
+                                              side: BorderSide(color: AppTheme.gold.withValues(alpha: 0.7)),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
               if (lesson.quotes.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Text(
@@ -225,6 +447,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
+                  key: const ValueKey('lesson-completion-button'),
                   onPressed: _toggleDone,
                   icon: Icon(
                     _done ? Icons.check_circle : Icons.check_circle_outline,

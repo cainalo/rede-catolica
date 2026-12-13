@@ -45,47 +45,6 @@ class DocumentsScreen extends StatelessWidget {
             ),
             children: [
               const SectionTitle(title: 'Documentos da Igreja'),
-              const Padding(
-                padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
-                child: Text(
-                  'A biblioteca foi revisada: resumos e excertos que não correspondiam ao texto integral foram retirados. Só serão incluídos documentos completos com permissão de reprodução confirmada.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 1.6,
-                    color: AppTheme.muted,
-                  ),
-                ),
-              ),
-              if (churchDocuments.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
-                  child: Container(
-                    padding: const EdgeInsets.all(22),
-                    decoration: BoxDecoration(
-                      color: AppTheme.card,
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: AppTheme.border),
-                    ),
-                    child: Column(
-                      children: [
-                        const Icon(Icons.menu_book_rounded, color: AppTheme.goldDeep, size: 34),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Textos integrais em revisão',
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: 8),
-                        const Text(
-                          'Os textos anteriores eram resumos e trechos, não documentos completos. Foram retirados para que a biblioteca não apresente conteúdo parcial como se fosse integral.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(height: 1.55),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
               if (churchDocuments.isNotEmpty)
                 for (final kind in kinds) ...[
                 Padding(
@@ -179,33 +138,6 @@ class DocumentsScreen extends StatelessWidget {
                       ),
                     ),
               ],
-              const SizedBox(height: 22),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Container(
-                  padding: const EdgeInsets.all(15),
-                  decoration: BoxDecoration(
-                    color: AppTheme.lilacPale,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Row(
-                    children: [
-                      Icon(Icons.menu_book_rounded, color: AppTheme.indigo),
-                      SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          'Sínteses e trechos selecionados estão disponíveis para leitura offline.',
-                          style: TextStyle(
-                            color: AppTheme.ink,
-                            fontSize: 12.5,
-                            height: 1.45,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
             ],
           ),
           FloatingHeader(

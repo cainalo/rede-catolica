@@ -96,15 +96,6 @@ class HoursScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-              const SizedBox(height: 8),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  'Para rezar as horas com os textos completos, use o breviário ou um aplicativo da Liturgia das Horas aprovado pela Igreja.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppTheme.muted, height: 1.6),
-                ),
-              ),
             ],
           ),
           FloatingHeader(
