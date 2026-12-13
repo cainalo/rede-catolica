@@ -300,4 +300,176 @@ const Map<String, TopicDeepening> topicDeepening = {
   ]),
 };
 
-TopicDeepening? topicDeepeningFor(String topicId) => topicDeepening[topicId];
+
+const Map<String, TopicDeepening> supplementalTopicDeepening = {
+  'alianca': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A fidelidade de Deus e a resposta do povo', paragraphs: [
+      "A aliança bíblica revela que Deus não se relaciona com a humanidade por contratos comerciais entre iguais. Ele toma a iniciativa, promete, chama e permanece fiel mesmo quando o povo falha. A resposta humana é necessária, mas vem depois do dom: Israel recebe a libertação antes de escutar os mandamentos, e os discípulos recebem a vida nova antes de serem enviados em missão.",
+      "Essa lógica atravessa toda a história da salvação. A infidelidade de Israel não faz Deus abandonar sua promessa; os profetas anunciam juízo, mas também conversão e restauração. Em Cristo, a nova aliança não apaga a história anterior: leva a promessa à sua plenitude e abre a bênção a todos os povos.",
+    ], note: TopicPopupNote(title: 'Aliança e eleição', body: "A eleição bíblica é sempre vocação e responsabilidade. Deus escolhe pessoas e um povo para que sejam sinal de sua bênção, e não para justificar orgulho ou desprezo pelas nações.", reference: 'Gn 12,1–3; Ex 19,4–6; Jr 31,31–34; CIC 60–64')),
+  ]),
+  'batismo': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A identidade batismal e a missão dos fiéis', paragraphs: [
+      "O Batismo não concede apenas uma pertença nominal à comunidade. Ele configura o cristão a Cristo, torna-o filho adotivo do Pai e o incorpora ao povo sacerdotal. Dessa identidade nasce uma missão: anunciar o Evangelho, santificar as realidades cotidianas e oferecer a própria vida em louvor a Deus. A dignidade batismal é comum a todos, embora as vocações e os ministérios sejam diversos.",
+      "A graça recebida precisa ser cultivada. A pessoa batizada é chamada a crescer na fé, participar da Eucaristia, aprender a oração da Igreja, praticar as obras de misericórdia e renovar continuamente a renúncia ao pecado. Quando alguém se afasta da vida cristã, a comunidade não deve tratá-lo como alguém sem história: deve recordar a promessa recebida e acompanhar o caminho de retorno.",
+    ], note: TopicPopupNote(title: 'Sacerdócio comum dos fiéis', body: "Pelo Batismo, todos os fiéis participam do sacerdócio de Cristo e são chamados a oferecer a própria vida como sacrifício espiritual. Esse sacerdócio é distinto do ministério ordenado.", reference: '1Pd 2,4–10; Lumen Gentium, 10–11')),
+  ]),
+  'caridade': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A caridade transforma as relações e a sociedade', paragraphs: [
+      "A caridade cristã não se limita a gestos individuais de generosidade. Ela deve transformar a maneira como a pessoa trabalha, utiliza os bens, participa da vida pública e trata quem não pode retribuir. A parábola do bom samaritano mostra que o próximo não é definido por afinidade ou pertencimento: é aquele cuja necessidade se torna um chamado à responsabilidade.",
+      "A caridade também precisa caminhar com a justiça. Dar esmola não substitui o dever de pagar um salário justo, reparar uma injustiça ou defender a dignidade de quem sofre. As obras de misericórdia tornam visível o amor, enquanto a doutrina social da Igreja ajuda a examinar estruturas e práticas que impedem pessoas e comunidades de viver com dignidade.",
+    ], note: TopicPopupNote(title: 'Obras de misericórdia', body: "A tradição reúne obras corporais, como alimentar quem tem fome e visitar enfermos, e espirituais, como ensinar, aconselhar, consolar e perdoar. São expressões concretas da caridade.", reference: 'Mt 25,31–46; CIC 2447')),
+  ]),
+  'criacao': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A responsabilidade humana pelo mundo criado', paragraphs: [
+      "A criação é dom de Deus e não propriedade absoluta do ser humano. A missão de cultivar e guardar a terra indica uma responsabilidade: desenvolver seus recursos sem destruir as condições de vida, respeitar os animais, proteger a água e o solo e considerar as consequências das decisões para os pobres e para as gerações futuras.",
+      "A fé na criação também evita dois extremos. O primeiro transforma a natureza em objeto de exploração sem limites; o segundo atribui à criação uma autonomia divina, como se o mundo fosse Deus. A visão cristã reconhece a bondade das criaturas, sua dependência do Criador e a vocação humana de cuidar delas com inteligência, gratidão e prudência.",
+    ], note: TopicPopupNote(title: 'Mordomia da criação', body: "A expressão indica que o ser humano administra os bens recebidos de Deus e deve prestar contas do uso que faz deles. A autoridade humana sobre a terra é serviço responsável, não domínio arbitrário.", reference: 'Gn 1,26–31; 2,15; Laudato Si’, 67–69')),
+  ]),
+  'eucaristia': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A Eucaristia edifica a unidade do Corpo de Cristo', paragraphs: [
+      "A Comunhão une cada fiel a Cristo e, por isso mesmo, une os fiéis entre si. Não é uma experiência puramente individual: quem recebe o mesmo Senhor é chamado a reconhecer os outros como membros do mesmo Corpo. São Paulo critica as divisões de Corinto justamente porque a celebração eucarística contradizia a desigualdade e o desprezo presentes na assembleia.",
+      "A participação na Missa não termina quando o rito acaba. A despedida litúrgica envia os fiéis à vida cotidiana para testemunhar o que celebraram. A partilha com os necessitados, a reconciliação, o serviço e o compromisso com a comunidade tornam visível a comunhão recebida no altar. A adoração eucarística prolonga essa relação com Cristo e deve conduzir de volta à vida sacramental e fraterna.",
+    ], note: TopicPopupNote(title: 'Comunhão eclesial', body: "A Eucaristia significa e realiza a unidade da Igreja em Cristo. Por isso, sua celebração exige comunhão na fé, nos sacramentos e na vida eclesial.", reference: '1Cor 10,16–17; Ecclesia de Eucharistia, 34–39; CIC 1396')),
+  ]),
+  'encarnacao': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A verdadeira humanidade de Jesus', paragraphs: [
+      "O Filho de Deus assumiu uma humanidade completa: corpo, inteligência, vontade, afetos e uma história concreta. Os Evangelhos mostram Jesus nascendo, crescendo, aprendendo, trabalhando, sentindo compaixão, sofrendo e morrendo. Essas realidades não são aparência ou encenação. O Salvador entra verdadeiramente na condição humana para curá-la e conduzi-la à comunhão com Deus.",
+      "A humanidade de Cristo ilumina também a dignidade de cada pessoa. O corpo não é um obstáculo à vida espiritual, o trabalho pode ser santificado e os sofrimentos humanos podem ser apresentados a Deus. A Encarnação não diviniza automaticamente cada escolha humana, mas revela que a natureza humana é digna de ser assumida e redimida pelo Filho.",
+    ], note: TopicPopupNote(title: 'União hipostática', body: "É a união da natureza divina e da natureza humana na única Pessoa do Filho. Jesus Cristo é verdadeiro Deus e verdadeiro homem, sem divisão de pessoa nem confusão das naturezas.", reference: 'Concílio de Calcedônia (451); CIC 464–469')),
+  ]),
+  'esperanca': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A esperança cristã diante da provação', paragraphs: [
+      "A esperança não elimina o sofrimento nem exige que o cristão finja estar sempre bem. Ela sustenta a pessoa quando os resultados desejados não chegam, quando a injustiça persiste ou quando a morte parece encerrar toda possibilidade. O fundamento da esperança não é a previsão de um futuro confortável, mas a fidelidade de Deus manifestada na Ressurreição de Cristo.",
+      "A esperança também educa a ação. Quem espera a vida eterna não abandona as responsabilidades presentes; trabalha pela justiça, acompanha os frágeis e persevera no bem sem transformar o sucesso imediato em medida de verdade. Ela protege tanto do desespero, que considera tudo perdido, quanto da presunção, que dispensa conversão e confiança na graça.",
+    ], note: TopicPopupNote(title: 'Virtude teologal da esperança', body: "É a virtude pela qual desejamos e esperamos de Deus a vida eterna e as graças necessárias para alcançá-la, confiando nas promessas de Cristo.", reference: 'Rm 5,1–5; Hb 6,18–19; CIC 1817–1821')),
+  ]),
+  'fe': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Crer envolve inteligência, vontade e vida', paragraphs: [
+      "A fé não é um sentimento passageiro nem a aceitação sem reflexão de qualquer afirmação religiosa. Ela envolve a inteligência, que reconhece a verdade anunciada, e a vontade, que responde livremente àquele que se revela. A pessoa crê porque confia em Deus, não porque tenha resolvido todas as perguntas ou eliminado toda dificuldade.",
+      "A fé procura compreender. O estudo da Escritura, da doutrina e da história ajuda o cristão a perceber a coerência da Revelação e a responder a dúvidas reais. Essa busca não substitui a oração nem transforma o mistério em algo totalmente dominado pela razão; permite, porém, que a fé amadureça e seja professada com maior responsabilidade.",
+    ], note: TopicPopupNote(title: 'Obediência da fé', body: "É a entrega livre e integral do ser humano a Deus que se revela, pela qual a pessoa submete inteligência e vontade à sua Palavra e acolhe a verdade que Ele comunica.", reference: 'Rm 1,5; Dei Verbum, 5; CIC 143–149')),
+  ]),
+  'graca': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A graça cura e eleva a liberdade humana', paragraphs: [
+      "A graça não destrói a liberdade, como se Deus agisse no lugar da pessoa. Ela cura a vontade ferida pelo pecado, ilumina a inteligência e torna possível uma resposta que, sem o auxílio divino, não alcançaria a comunhão sobrenatural. A iniciativa continua sendo de Deus, mas a pessoa é chamada a cooperar livremente com o dom recebido.",
+      "Essa cooperação não transforma a salvação numa conquista individual. Até a capacidade de responder é sustentada pela graça. A vida cristã cresce por meio da oração, dos sacramentos, das virtudes e da caridade; tudo isso é resposta a uma iniciativa divina anterior e não pagamento pelo amor de Deus.",
+    ], note: TopicPopupNote(title: 'Graça preveniente', body: "É a graça que precede e desperta a resposta humana. Deus toma a iniciativa de chamar, mover e sustentar a pessoa antes que ela possa apresentar qualquer mérito próprio.", reference: 'Jo 6,44; Fl 2,13; CIC 1996–2001')),
+  ]),
+  'igreja': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Igrejas particulares e comunhão universal', paragraphs: [
+      "A Igreja universal não é uma associação externa de comunidades independentes. Ela está presente nas Igrejas particulares reunidas em torno de seus bispos e em comunhão com o sucessor de Pedro. Cada diocese celebra a mesma fé, os mesmos sacramentos e a mesma missão, mas desenvolve sua vida concreta em uma cultura, território e história determinados.",
+      "A comunhão exige unidade sem uniformidade. Ritos orientais e latinos, espiritualidades, carismas e formas legítimas de organização podem ser diferentes sem romper a fé apostólica. A diversidade deixa de servir à comunhão quando se transforma em isolamento, rivalidade ou recusa da doutrina recebida; por isso, a autoridade eclesial tem função de preservar a unidade e favorecer a missão.",
+    ], note: TopicPopupNote(title: 'Igreja particular', body: "É uma porção do povo de Deus confiada a um bispo, na qual a Igreja de Cristo está verdadeiramente presente e opera, em comunhão com as demais Igrejas.", reference: 'Christus Dominus, 11; CIC 832–835')),
+  ]),
+  'misericordia': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Misericórdia, verdade e reparação', paragraphs: [
+      "A misericórdia cristã não chama o mal de bem nem apaga a responsabilidade de quem o praticou. Jesus acolhe pecadores e lhes oferece uma possibilidade real de recomeço, mas também os chama à conversão. O perdão não é uma declaração de que nada aconteceu; é a graça que impede que o pecado tenha a última palavra e abre caminho para a verdade.",
+      "Quando há dano causado a outra pessoa, a reconciliação pode exigir restituição, pedido de perdão, mudança de conduta e aceitação das consequências justas. Em situações de violência ou abuso, proteger quem sofreu e buscar justiça é indispensável. A misericórdia não pode ser usada para silenciar vítimas ou obrigá-las a permanecer em perigo.",
+    ], note: TopicPopupNote(title: 'Justiça restaurativa', body: "É uma abordagem que procura reconhecer o dano, responsabilizar quem o causou e promover reparação possível. Na perspectiva cristã, não substitui a justiça devida nem elimina a proteção das vítimas.", reference: 'Lc 19,1–10; Mt 5,23–24; CIC 2412')),
+  ]),
+  'oracao': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Perseverar na oração em tempos de silêncio', paragraphs: [
+      "A oração não depende de sentir consolação em todos os momentos. Há períodos de alegria, distração, secura e dificuldade. A tradição espiritual ensina que a fidelidade pode amadurecer justamente quando a pessoa permanece diante de Deus sem experimentar emoções intensas. O silêncio não é necessariamente ausência de Deus, e a falta de sensações não prova que a oração tenha fracassado.",
+      "A perseverança pode ser sustentada por horários simples, leitura orante da Escritura, participação na liturgia e oração comunitária. Quando surgem dificuldades persistentes, conversar com alguém experiente na vida espiritual pode ajudar. O objetivo não é acumular experiências extraordinárias, mas crescer na confiança, na conversão e na caridade.",
+    ], note: TopicPopupNote(title: 'Secura espiritual', body: "É a experiência em que a oração parece não produzir consolação ou gosto sensível. Pode ter causas diversas e não deve ser interpretada automaticamente como abandono de Deus ou falta de fé.", reference: 'Catecismo da Igreja Católica, 2731–2733')),
+  ]),
+  'pecado': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Pecado pessoal e consequências sociais', paragraphs: [
+      "O pecado é sempre um ato ou omissão pelo qual a liberdade se afasta do bem conhecido e devido. Ele fere a relação com Deus, prejudica a própria pessoa e pode atingir outras pessoas. Alguns pecados produzem consequências que ultrapassam o indivíduo: injustiças repetidas, corrupção, exploração e hábitos coletivos podem formar ambientes que facilitam novas escolhas más.",
+      "Falar de estruturas de pecado não elimina a responsabilidade pessoal. As estruturas surgem e permanecem por meio de decisões humanas, mas também condicionam as possibilidades de quem vive dentro delas. A conversão inclui reconhecer atos pessoais, reparar danos e colaborar para transformar práticas e instituições injustas.",
+    ], note: TopicPopupNote(title: 'Estruturas de pecado', body: "São situações e instituições contrárias à lei divina que se consolidam e favorecem novos pecados. Sua origem está em atos pessoais, mas seus efeitos podem atingir comunidades inteiras.", reference: 'Sollicitudo Rei Socialis, 36; CIC 1869')),
+  ]),
+  'ressurreicao': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'O corpo ressuscitado e a nova criação', paragraphs: [
+      "A Ressurreição de Jesus não significa apenas que sua mensagem continuou viva na memória dos discípulos. Os testemunhos apostólicos afirmam que o Crucificado vive de modo novo e que os discípulos o encontraram. Seu corpo ressuscitado conserva a identidade daquele que foi crucificado, mas já não está submetido à corrupção e à morte.",
+      "A esperança cristã inclui a ressurreição dos mortos. A salvação não consiste em abandonar definitivamente o corpo ou escapar da criação material; Deus quer redimir a pessoa inteira e renovar todas as coisas. A forma dessa vida ultrapassa nossa experiência atual, por isso a Igreja confessa a realidade da ressurreição sem pretender descrever todos os seus detalhes.",
+    ], note: TopicPopupNote(title: 'Corpo glorioso', body: "Expressão teológica para indicar o corpo ressuscitado, transformado e incorruptível, que permanece verdadeiramente corpo, mas participa da glória de Cristo.", reference: '1Cor 15,35–54; Fl 3,20–21; CIC 999–1004')),
+  ]),
+  'salvacao': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A Páscoa de Cristo como centro da salvação', paragraphs: [
+      "A salvação cristã não é apenas uma melhora moral ou uma libertação política, embora tenha consequências para toda a existência. Ela é reconciliação com Deus, libertação do pecado e da morte e participação na vida do Filho. A cruz revela a entrega de Cristo; a Ressurreição manifesta a vitória de Deus e inaugura a nova criação.",
+      "A graça salvadora alcança a pessoa inteira e abre uma vida de fé, esperança e caridade. Por isso, a Igreja anuncia a conversão, celebra os sacramentos e serve concretamente os necessitados. A salvação é dom gratuito, mas não torna indiferentes as escolhas humanas: a pessoa é chamada a acolher a graça e a perseverar na comunhão com Cristo.",
+    ], note: TopicPopupNote(title: 'Mistério pascal', body: "É o mistério da Paixão, Morte, Ressurreição e glorificação de Jesus Cristo, pelo qual a obra da salvação foi realizada e é celebrada sacramentalmente pela Igreja.", reference: '1Cor 15,3–5; Sacrosanctum Concilium, 5–6; CIC 571–573')),
+  ]),
+  'santissima-trindade': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A Trindade revelada na missão do Filho e do Espírito', paragraphs: [
+      "A fé trinitária não é uma conclusão filosófica acrescentada ao Evangelho. Ela nasce daquilo que Jesus revela sobre sua relação com o Pai e da experiência apostólica do Espírito Santo. O Filho é enviado pelo Pai e, depois de sua Ressurreição, comunica o Espírito à Igreja. A liturgia batiza em nome do Pai, do Filho e do Espírito Santo, confessando um único Deus em três Pessoas.",
+      "As missões do Filho e do Espírito na história manifestam as relações eternas da Trindade sem dividir a ação divina. A criação, a redenção e a santificação são obra do único Deus, embora a tradição possa atribuir certas ações de modo apropriado a uma Pessoa para ajudar a contemplar o mistério.",
+    ], note: TopicPopupNote(title: 'Missões trinitárias', body: "São os envios do Filho e do Espírito Santo na história da salvação. Eles manifestam temporalmente as relações eternas entre as Pessoas divinas.", reference: 'Jo 14–16; Mt 28,19; CIC 243–248')),
+  ]),
+  'espirito-santo': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'O Espírito Santo na vida e na missão da Igreja', paragraphs: [
+      "O Espírito Santo não é uma força impessoal nem uma energia que o cristão controla. É a terceira Pessoa da Santíssima Trindade, que habita nos fiéis, distribui dons e conduz a Igreja à verdade. Ele recorda os ensinamentos de Cristo, fortalece a oração, suscita vocações e torna possível o testemunho cristão.",
+      "Os carismas são concedidos para o bem comum e precisam ser discernidos. Nenhuma experiência individual pode se colocar acima do Evangelho, dos sacramentos ou da comunhão eclesial. Os frutos do Espírito — caridade, alegria, paz, paciência e domínio de si — ajudam a avaliar se uma experiência conduz realmente a Cristo e ao serviço dos irmãos.",
+    ], note: TopicPopupNote(title: 'Discernimento dos carismas', body: "É o processo de avaliar dons e experiências à luz da Escritura, da fé da Igreja, da prudência pastoral e dos frutos concretos de caridade e unidade.", reference: '1Cor 12–14; Gl 5,22–25; Lumen Gentium, 12')),
+  ]),
+  'revelacao': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Como ler a Escritura na unidade da fé', paragraphs: [
+      "A leitura da Bíblia considera que os livros foram escritos em épocas, línguas e gêneros diferentes. Narrativa, poesia, profecia, legislação, evangelho, carta e apocalipse não comunicam a verdade da mesma maneira. Para compreender um texto, é necessário observar seu contexto histórico, sua forma literária, a intenção do autor humano e a unidade de toda a Escritura.",
+      "A leitura católica também reconhece a relação entre Antigo e Novo Testamento e a centralidade de Cristo. Isso não autoriza ignorar o sentido histórico dos textos nem impor qualquer interpretação alegórica. A oração, o estudo e a comunhão com a fé da Igreja ajudam a acolher a Palavra como alimento para a doutrina e a vida.",
+    ], note: TopicPopupNote(title: 'Sentidos da Escritura', body: "A tradição distingue o sentido literal e os sentidos espirituais — alegórico, moral e anagógico. Os sentidos espirituais se apoiam no literal e ajudam a perceber a unidade do desígnio de Deus.", reference: 'CIC 115–119; Dei Verbum, 12')),
+  ]),
+  'justificacao': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A justificação e o caminho da santificação', paragraphs: [
+      "A justificação não é um prêmio concedido a quem já se tornou bom por esforço próprio. Deus toma a iniciativa, perdoa o pecado e comunica a graça de Cristo. Essa graça transforma a pessoa interiormente e inaugura uma vida nova. A fé acolhe o dom, e a caridade manifesta que essa fé está viva.",
+      "A santificação é o crescimento dessa vida recebida. O cristão continua precisando de perdão, formação e perseverança, mas pode cooperar livremente com a graça. As boas obras não compram a primeira justificação; são frutos do Espírito e expressão da comunhão com Cristo. Essa distinção ajuda a compreender juntos os ensinamentos de Paulo e Tiago.",
+    ], note: TopicPopupNote(title: 'Justificação e santificação', body: "A justificação inaugura a vida da graça por meio do perdão e da renovação interior. A santificação designa o crescimento nessa vida e a configuração progressiva a Cristo.", reference: 'Rm 5,1–5; Tg 2,14–26; CIC 1987–1995')),
+  ]),
+  'liturgia': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Os sinais litúrgicos e a participação dos fiéis', paragraphs: [
+      "A liturgia comunica a graça por sinais sensíveis: palavras, água, óleo, pão, vinho, gestos, silêncio, música, cores e espaços. Esses elementos não são acessórios arbitrários, pois a celebração cristã envolve a pessoa inteira. O sinal visível ajuda a Igreja a reconhecer e acolher a ação de Deus, sem reduzir o mistério a um espetáculo ou a uma explicação intelectual.",
+      "A participação ativa exige atenção interior, oração, escuta e união com a ação celebrada. Nem todos precisam exercer funções ministeriais em cada Missa. A assembleia participa quando cada fiel assume o próprio lugar e oferece sua vida em comunhão com Cristo. A liturgia é fonte e ápice da vida eclesial, mas conduz à missão e à caridade.",
+    ], note: TopicPopupNote(title: 'Sinal sacramental', body: "É um sinal sensível que, na economia sacramental, comunica a realidade espiritual que significa. A ação litúrgica une palavra, gesto e fé da Igreja.", reference: 'Sacrosanctum Concilium, 7; CIC 1131–1134')),
+  ]),
+  'mandamentos': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Os mandamentos e a formação de uma consciência livre', paragraphs: [
+      "Os mandamentos não foram dados para produzir medo servil, mas para orientar a liberdade para o bem. Eles protegem relações fundamentais: a relação com Deus, com a família, com a vida, com a sexualidade, com os bens e com a verdade. A obediência cristã amadurece quando a pessoa compreende o bem protegido por cada preceito e aprende a desejá-lo por amor.",
+      "A consciência precisa ser formada para aplicar os princípios morais a situações concretas. Isso exige conhecimento da doutrina, atenção às circunstâncias, prudência e abertura à correção. A liberdade não consiste em fazer qualquer coisa, mas em poder escolher o bem com responsabilidade e sem ser escravizado por paixões, pressões ou falsos absolutos.",
+    ], note: TopicPopupNote(title: 'Lei moral natural', body: "É a participação da criatura racional na sabedoria e na bondade de Deus. Seus princípios fundamentais podem ser reconhecidos pela razão e são iluminados pela Revelação.", reference: 'Rm 2,14–16; CIC 1954–1960')),
+  ]),
+  'maria': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Maria como discípula e figura da Igreja', paragraphs: [
+      "Maria é a primeira entre os discípulos não por ocupar o lugar de Cristo, mas por acolher a Palavra com fé e permanecer unida a seu Filho. Sua presença em Caná, aos pés da cruz e junto aos apóstolos reunidos em oração mostra uma maternidade que acompanha a missão de Jesus e a vida nascente da Igreja.",
+      "A Igreja contempla em Maria aquilo que é chamada a ser: escutar a Palavra, acolher Cristo, perseverar na fé e gerar frutos de caridade. A veneração mariana encontra seu sentido nesse vínculo com o mistério de Cristo. Quanto mais autêntica, mais conduz à Escritura, à liturgia, à oração e à missão.",
+    ], note: TopicPopupNote(title: 'Maria, tipo da Igreja', body: "Maria é apresentada como figura e modelo da Igreja na fé, na caridade e na união com Cristo. Sua missão singular ilumina a vocação de todo o povo de Deus.", reference: 'Jo 19,25–27; Lumen Gentium, 63–65')),
+  ]),
+  'purgatorio': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A tradição da oração pelos falecidos', paragraphs: [
+      "A oração pelos mortos está ligada à fé na comunhão dos santos. Desde a antiguidade, os cristãos recordam os falecidos na liturgia e oferecem sufrágios por eles, confiando-os à misericórdia de Deus. Essa prática expressa a esperança de que a morte não destrói a comunhão em Cristo e de que os fiéis podem interceder uns pelos outros.",
+      "O purgatório não deve ser imaginado por meio de mapas, cálculos de duração ou descrições físicas sem fundamento. A doutrina afirma a purificação final daqueles que morrem na graça, mas ainda não estão plenamente purificados. O essencial é a santidade de Deus, a necessidade de uma transformação completa e a esperança da comunhão definitiva.",
+    ], note: TopicPopupNote(title: 'Sufrágios', body: "São orações e obras oferecidas em favor dos falecidos, especialmente a celebração eucarística. A Igreja recomenda os sufrágios como expressão da comunhão dos santos.", reference: '2Mc 12,38–46; CIC 958; 1032')),
+  ]),
+  'reino-de-deus': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'As parábolas e os sinais do Reino', paragraphs: [
+      "Jesus anuncia o Reino por meio de parábolas que revelam tanto sua gratuidade quanto a exigência de uma resposta. A semente cresce de modo discreto, o fermento transforma a massa e o tesouro encontrado exige uma decisão. Essas imagens mostram que o reinado de Deus já atua, mesmo quando seus efeitos ainda não aparecem plenamente.",
+      "Os milagres e os exorcismos são sinais da chegada do Reino, pois manifestam a vitória de Deus sobre o mal e a restauração da vida. A cruz parece contradizer essa vitória, mas revela que o Reino não se impõe pela violência: o Rei entrega a própria vida. A Ressurreição confirma a inauguração da nova criação.",
+    ], note: TopicPopupNote(title: 'Parábolas do Reino', body: "São narrativas breves usadas por Jesus para revelar o modo de agir de Deus, provocar uma decisão e iluminar a presença do Reino na vida cotidiana.", reference: 'Mt 13; Mc 4; Lc 8; CIC 546')),
+  ]),
+  'sacramentos': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'O ministro, a celebração e a disposição de quem recebe', paragraphs: [
+      "Nos sacramentos, é Cristo quem age por meio da Igreja. A eficácia do sinal não depende da perfeição moral do ministro, pois a graça procede do Senhor. Isso não torna a preparação dispensável: quem recebe deve aproximar-se com fé e disposição adequada, para que o dom sacramental produza seus frutos na vida.",
+      "Cada sacramento possui requisitos próprios de matéria, forma, ministro e sujeito. Conhecê-los ajuda a distinguir o essencial da celebração de costumes legítimos que podem variar segundo os ritos. A liturgia sacramental é sempre ação da Igreja: não é propriedade privada do ministro, da família ou de quem organiza a celebração.",
+    ], note: TopicPopupNote(title: 'A disposição do sujeito', body: "É a abertura de fé e liberdade com que a pessoa recebe o sacramento. A disposição não produz a graça, mas pode favorecer ou impedir sua frutificação na vida.", reference: 'CIC 1128; 1131')),
+  ]),
+  'santidade': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A santidade nas vocações e nas tarefas comuns', paragraphs: [
+      "A santidade não está reservada a pessoas que realizam feitos extraordinários. Ela pode amadurecer na fidelidade ao matrimônio, no cuidado dos filhos, no trabalho honesto, no ministério ordenado, na vida consagrada, no serviço público e na atenção aos pobres. O que unifica esses caminhos é a caridade, pela qual a pessoa procura viver unida a Cristo.",
+      "A vida santa inclui combate espiritual, conversão e recomeço. Não significa ausência de limites ou de sofrimento, nem deve ser medida por visibilidade religiosa. A oração, os sacramentos, a direção espiritual quando necessária e a prática perseverante das virtudes formam o coração para responder à graça nas circunstâncias concretas.",
+    ], note: TopicPopupNote(title: 'Vocação universal à santidade', body: "Todos os fiéis, de qualquer estado ou condição, são chamados à plenitude da vida cristã e à perfeição da caridade. A santidade assume formas diversas segundo a vocação de cada pessoa.", reference: 'Lumen Gentium, 39–42; CIC 2012–2016')),
+  ]),
+  'vida-eterna': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A nova criação e a comunhão dos santos', paragraphs: [
+      "A vida eterna não é apenas a continuação interminável do tempo presente. É a comunhão plena com Deus, na qual a pessoa encontra a verdade e o amor para os quais foi criada. A esperança cristã inclui a ressurreição do corpo e a renovação da criação, pois Deus não abandona aquilo que criou, mas conduz todas as coisas à sua plenitude em Cristo.",
+      "A comunhão dos santos une os fiéis que ainda peregrinam, aqueles que passam pela purificação final e os que já contemplam Deus. Essa comunhão sustenta a oração pelos falecidos, a intercessão dos santos e a esperança da Igreja. O destino último não é isolamento individual, mas participação na vida de Deus e na comunhão de todos os redimidos.",
+    ], note: TopicPopupNote(title: 'Comunhão dos santos', body: "A expressão designa tanto a comunhão nas coisas santas, especialmente na Eucaristia, quanto a comunhão entre os fiéis unidos em Cristo, vivos e falecidos.", reference: 'CIC 946–962; Ap 21–22')),
+  ]),
+};
+
+TopicDeepening? topicDeepeningFor(String topicId) {
+  final original = topicDeepening[topicId];
+  final supplement = supplementalTopicDeepening[topicId];
+  if (original == null) return supplement;
+  if (supplement == null) return original;
+  return TopicDeepening(subLessons: [...original.subLessons, ...supplement.subLessons]);
+}
