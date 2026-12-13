@@ -815,5 +815,472 @@ const Map<String, StudyLessonDepth> studyLessonDepth = {
 
 };
 
-StudyLessonDepth? studyDepthForLesson(String lessonId) =>
-    studyLessonDepth[lessonId];
+
+const Map<String, StudyLessonDepth> supplementalStudyLessonDepth = {
+  'm-credo-l1': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'A fé recebida e transmitida pela Igreja', paragraphs: [
+      "A fé cristã não nasce de uma descoberta isolada nem depende da experiência privada de uma pessoa. Ela é uma resposta pessoal a Deus, mas essa resposta é despertada e alimentada pelo testemunho apostólico que chega até nós por meio da Igreja. Os cristãos de cada geração recebem uma mesma notícia: Deus entrou na história, revelou seu amor em Jesus Cristo e chama todos à comunhão com Ele.",
+      "Por isso, professar o Credo é entrar numa história que começou antes de nós e continuará depois de nós. A comunidade não fabrica o conteúdo da fé conforme as preferências de cada época; ela o recebe, celebra, explica e transmite. Ao mesmo tempo, cada fiel é chamado a compreender melhor aquilo que professa, relacionando as palavras do Credo com a Escritura, a liturgia e a vida concreta.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'O papel da Escritura, da Tradição e do Magistério', paragraphs: [
+        "A Escritura contém a Palavra de Deus consignada por inspiração do Espírito Santo. A Tradição apostólica transmite essa mesma Palavra na vida, na pregação, na liturgia e no testemunho da Igreja. O Magistério tem a missão de interpretar autenticamente o depósito da fé; não está acima da Palavra de Deus, mas a serve, escutando-a, guardando-a e explicando-a fielmente.",
+        "Essas realidades não competem entre si. A leitura católica da Bíblia acontece dentro da fé da Igreja, considera o sentido histórico dos textos e procura reconhecer a unidade da Escritura em Cristo. Assim se evita tanto separar a Bíblia da comunidade que a recebeu quanto transformar a Tradição numa coleção de costumes sem vínculo com o Evangelho.",
+      ], popups: [
+        StudyDepthPopup(title: 'Depósito da fé', body: "É a Revelação confiada por Cristo aos apóstolos e transmitida à Igreja. O seu conteúdo não é substituído por novas revelações públicas; cresce a compreensão daquilo que foi recebido.", reference: 'Dei Verbum, 7–10; CIC 74–100'),
+        StudyDepthPopup(title: 'Desenvolvimento da doutrina', body: "A Igreja pode aprofundar a compreensão de uma verdade sem mudar seu sentido essencial. O desenvolvimento autêntico conserva a identidade da fé apostólica e a exprime com maior clareza diante de novas perguntas.", reference: 'Dei Verbum, 8; CIC 94'),
+      ]),
+    ]),
+  ]),
+  'm-credo-l2': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Os sacramentos dentro da história da salvação', paragraphs: [
+      "A vida sacramental não começa como uma invenção posterior dos cristãos. Na história bíblica, Deus utiliza sinais concretos para comunicar sua promessa: a água do Êxodo, a unção dos reis, as refeições de aliança e os gestos proféticos preparam a compreensão dos sinais realizados por Cristo. Na Encarnação, o Filho assume a humanidade e torna visível a proximidade de Deus; os sacramentos prolongam, na Igreja, a ação salvadora de Cristo por sinais sensíveis.",
+      "Cada sacramento possui uma identidade própria, mas os sete formam uma unidade. Não são sete caminhos independentes de espiritualidade: conduzem à mesma vida em Cristo e edificam a mesma Igreja. O Batismo incorpora, a Confirmação fortalece, a Eucaristia alimenta, a Reconciliação restaura, a Unção sustenta, a Ordem serve e o Matrimônio santifica uma aliança de amor.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'A relação entre sacramentos e vida cotidiana', paragraphs: [
+        "A graça sacramental não deve ficar restrita ao momento da celebração. O Batismo chama a uma existência filial; a Eucaristia educa para a entrega; a Reconciliação torna possível recomeçar; a Unção acompanha a fragilidade; a Ordem e o Matrimônio configuram formas estáveis de serviço. A vida cristã amadurece quando o que se celebra passa a orientar o modo de trabalhar, decidir, perdoar e cuidar dos outros.",
+        "A preparação para os sacramentos também faz parte da vida da Igreja. Catequese, acompanhamento, participação litúrgica e conversão não substituem a ação de Deus, mas ajudam a pessoa a acolher o dom com liberdade e responsabilidade. Receber um sacramento não é completar uma etapa social: é entrar mais profundamente na missão de Cristo.",
+      ], popups: [
+        StudyDepthPopup(title: 'Ex opere operato', body: "Expressão teológica que afirma que a eficácia sacramental provém da ação de Cristo, e não do mérito pessoal do ministro. Isso não elimina a necessidade de disposição adequada em quem recebe o sacramento.", reference: 'CIC 1127–1128'),
+      ]),
+    ]),
+  ]),
+  'm-credo-l3': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'A cura sacramental e a restauração da comunhão', paragraphs: [
+      "Depois do Batismo, o cristão continua sujeito à fragilidade, à doença e à possibilidade de pecar. A Igreja não interpreta essa condição como abandono de Deus. Cristo se aproxima de quem está ferido, oferece perdão e sustenta os enfermos. Por isso, Penitência e Unção dos Enfermos são chamados sacramentos de cura: cada um responde a uma situação específica da existência humana.",
+      "A Reconciliação trata da ruptura causada pelo pecado e restaura a comunhão com Deus e com a Igreja. A Unção dos Enfermos fortalece quem enfrenta uma doença grave ou a fragilidade própria da velhice. Não são sacramentos intercambiáveis: um não substitui o outro, e a Unção não deve ser reduzida a um rito reservado aos últimos instantes de vida.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Perdão, cuidado pastoral e dignidade da pessoa', paragraphs: [
+        "O cuidado cristão não reduz uma pessoa ao pecado cometido nem à doença que enfrenta. Na confissão, o penitente é acolhido para reconhecer a verdade, receber a absolvição e iniciar uma mudança concreta. Junto ao enfermo, a comunidade reza, oferece presença, respeita sua consciência e procura também os cuidados médicos adequados.",
+        "A misericórdia não dispensa a responsabilidade. Quando o pecado feriu outras pessoas, a conversão inclui reparar o dano na medida do possível. Quando alguém está doente, a oração sacramental não autoriza abandonar tratamentos nem prometer cura física automática. A Igreja acompanha a pessoa inteira, corpo e alma, com prudência e esperança.",
+      ], popups: [
+        StudyDepthPopup(title: 'Contrição perfeita e imperfeita', body: "A contrição perfeita nasce do amor a Deus acima de todas as coisas; a contrição imperfeita surge também do reconhecimento da fealdade do pecado ou do temor de suas consequências. Ambas dispõem à conversão, e a contrição perfeita inclui o propósito de confessar-se assim que possível.", reference: 'CIC 1452–1453'),
+        StudyDepthPopup(title: 'Viático', body: "É a Eucaristia recebida por quem está próximo da morte, como alimento para a passagem desta vida à comunhão definitiva com Cristo.", reference: 'CIC 1524–1525'),
+      ]),
+    ]),
+  ]),
+  'm-credo-l4': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Vocação, sacramento e serviço da comunhão', paragraphs: [
+      "Ordem e Matrimônio são sacramentos diferentes, mas ambos estão orientados ao bem de outras pessoas e à edificação da Igreja. A Ordem configura o ministro para servir à comunidade por meio da pregação, da celebração dos sacramentos e do cuidado pastoral. O Matrimônio consagra a aliança dos esposos e faz da vida familiar um caminho de santificação, acolhida e educação dos filhos.",
+      "A vocação cristã não deve ser medida por prestígio, poder ou comparação entre estados de vida. O sacerdócio ministerial e o sacerdócio comum dos fiéis participam, de modos distintos, do único sacerdócio de Cristo. Do mesmo modo, a vida matrimonial não é uma alternativa inferior à vida consagrada: cada vocação tem dons, responsabilidades e exigências próprias.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'O sacerdócio comum e o sacerdócio ministerial', paragraphs: [
+        "Todos os batizados participam do sacerdócio de Cristo e são chamados a oferecer a própria vida como sacrifício espiritual, testemunhando o Evangelho e praticando a caridade. O sacerdócio ministerial, recebido pelo sacramento da Ordem, difere essencialmente e não apenas em grau: existe para servir à edificação do povo de Deus, especialmente pela presidência da Eucaristia e pelo ministério da Palavra.",
+        "Essa distinção impede dois equívocos. O ministro ordenado não é proprietário da comunidade nem superior em dignidade humana aos demais fiéis; o leigo, por sua vez, não substitui o ministério ordenado por iniciativa própria. A Igreja é um corpo com vocações e ministérios diversos, unidos na missão.",
+      ], popups: [
+        StudyDepthPopup(title: 'Igreja doméstica', body: "É a família cristã enquanto comunidade de fé, oração, serviço e transmissão da vida cristã. Não substitui a comunidade paroquial, mas nela encontra sua primeira escola de caridade.", reference: 'Lumen Gentium, 11; CIC 1655–1658'),
+      ]),
+    ]),
+  ]),
+  'm-mandamentos-l1': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'As duas tábuas e a unidade do Decálogo', paragraphs: [
+      "A tradição cristã costuma organizar os mandamentos em duas grandes relações: os três primeiros tratam do amor a Deus, e os sete seguintes orientam o relacionamento com o próximo. Essa divisão não separa religião e vida moral. O culto verdadeiro exige justiça, e a justiça cristã nasce do reconhecimento de que toda pessoa é criatura amada por Deus.",
+      "O Decálogo protege a liberdade de modo concreto. Proíbe a idolatria porque o ser humano não deve entregar sua consciência a falsos absolutos; protege o nome de Deus contra a manipulação; santifica o tempo; resguarda a família, a vida, a fidelidade, os bens, a verdade e o desejo interior. A Lei forma um povo capaz de viver a liberdade recebida na libertação do Egito.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Da letra da Lei à intenção do coração', paragraphs: [
+        "Jesus não elimina o Decálogo. Ele revela sua profundidade ao ensinar que a violência começa também no desprezo, que a infidelidade pode ser alimentada pelo olhar e que a verdade não precisa de manipulação para ser confiável. A observância exterior é necessária, mas não basta quando o coração cultiva aquilo que a Lei procura impedir.",
+        "A interpretação cristã deve evitar tanto o legalismo quanto a indiferença moral. O primeiro reduz a fidelidade a uma lista de atos exteriores; a segunda transforma a misericórdia em desculpa para não mudar. A graça de Cristo chama a uma liberdade interior capaz de escolher o bem por amor.",
+      ], popups: [
+        StudyDepthPopup(title: 'Decálogo', body: "Nome tradicional dos Dez Mandamentos, palavra de origem grega que significa literalmente dez palavras. A Escritura apresenta sua entrega em Ex 20 e Dt 5.", reference: 'Ex 20,1–17; Dt 5,6–21; CIC 2056–2063'),
+      ]),
+    ]),
+  ]),
+  'm-mandamentos-l2': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'As Bem-aventuranças e a forma de vida de Cristo', paragraphs: [
+      "O mandamento novo não é uma regra isolada acrescentada às antigas. Jesus oferece a si mesmo como medida do amor: amar como Ele amou significa entregar-se, buscar o bem do outro, servir e permanecer fiel mesmo quando isso exige sacrifício. As Bem-aventuranças descrevem a forma de vida daqueles que recebem o Reino e começam a viver segundo essa lógica.",
+      "A caridade cristã inclui o amor aos inimigos, a oração por quem persegue e a recusa da vingança. Isso não significa aprovar a injustiça, impedir a defesa de quem sofre ou dispensar a aplicação da justiça. Significa não permitir que o mal recebido determine o coração e a resposta moral do discípulo.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Amar o inimigo sem chamar o mal de bem', paragraphs: [
+        "O amor aos inimigos é possível porque o cristão procura o bem da pessoa diante de Deus, inclusive sua conversão, sem negar a verdade sobre seus atos. Perdoar não obriga a restabelecer confiança sem prudência, nem exige manter alguém em posição de causar novos danos. Pode ser necessário estabelecer limites, buscar proteção e recorrer às autoridades competentes.",
+        "A cruz revela um amor que não responde ao ódio com outro ódio. A comunidade cristã procura romper ciclos de violência por meio da verdade, da justiça, da oração e da reparação. Essa atitude não é fraqueza: é participação na liberdade de Cristo, que não se deixa governar pela vingança.",
+      ], popups: [
+        StudyDepthPopup(title: 'Caridade', body: "É a virtude teologal pela qual amamos a Deus sobre todas as coisas e ao próximo por amor de Deus. Ela dá forma às demais virtudes e procura o bem verdadeiro da pessoa.", reference: '1Cor 13; CIC 1822–1829'),
+      ]),
+    ]),
+  ]),
+  'm-mandamentos-l3': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Consciência, verdade e responsabilidade', paragraphs: [
+      "A consciência moral não cria o bem e o mal segundo a preferência individual. Ela é um juízo da razão pelo qual a pessoa reconhece a qualidade moral de uma ação concreta. Sua dignidade está em procurar a verdade e obedecer a ela; por isso, a consciência precisa ser formada, examinada e educada, e não apenas seguida de maneira automática.",
+      "A formação da consciência exige escuta da Palavra, conhecimento dos ensinamentos da Igreja, estudo da situação, conselho prudente e exame das próprias motivações. A ignorância pode diminuir a responsabilidade em determinadas circunstâncias, mas não torna irrelevante a obrigação de buscar a verdade, sobretudo quando a pessoa poderia ter se informado.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Prudência: aplicar princípios a situações reais', paragraphs: [
+        "A prudência é a virtude que ajuda a discernir o verdadeiro bem em cada circunstância e escolher os meios adequados para realizá-lo. Ela não é esperteza nem cálculo egoísta. Uma decisão prudente considera princípios morais, fatos, consequências previsíveis, deveres e pessoas envolvidas, sem transformar um resultado desejado em justificativa para qualquer meio.",
+        "Duas pessoas podem enfrentar situações externas semelhantes e ter responsabilidades diferentes por causa do conhecimento, da liberdade, da intenção e das circunstâncias. Isso não significa relativizar a lei moral; significa reconhecer que o juízo sobre uma pessoa concreta exige cuidado e que somente Deus conhece plenamente o coração.",
+      ], popups: [
+        StudyDepthPopup(title: 'Consciência invencivelmente errônea', body: "É aquela cujo erro não pode ser superado pela pessoa naquele momento, apesar de uma busca moralmente responsável. Quem age seguindo-a pode não ser culpável pelo erro, mas continua chamado a procurar a verdade e corrigir a consciência quando possível.", reference: 'CIC 1790–1794'),
+      ]),
+    ]),
+  ]),
+  'm-mandamentos-l4': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Conversão contínua e reconstrução da vida', paragraphs: [
+      "O perdão cristão não é o encerramento artificial de um problema. A conversão começa pela graça, mas envolve reconhecer o mal, abandonar o pecado, receber a reconciliação e reorganizar a vida para não voltar deliberadamente à mesma situação. O propósito de emenda não exige a certeza de nunca mais cair; exige uma vontade sincera de mudar e de utilizar os meios concretos para isso.",
+      "Quando o pecado produz consequências, a reparação pertence ao caminho moral. Devolver o que foi tomado, corrigir uma mentira, reconhecer publicamente um dano ou buscar ajuda para vencer um hábito destrutivo podem ser passos necessários. A reparação não compra a absolvição: é fruto de uma conversão que deseja restaurar, tanto quanto possível, o bem ferido.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Reconciliação sacramental e vida nova', paragraphs: [
+        "Na confissão, o penitente apresenta seus pecados com sinceridade, manifesta contrição e recebe a absolvição pelo ministério do sacerdote. A celebração não é uma conversa informal nem uma exposição pública: é um sacramento com forma própria, no qual Cristo reconcilia o pecador com Deus e com a Igreja. O sigilo sacramental protege absolutamente aquilo que o penitente manifesta.",
+        "Depois da absolvição, a pessoa é chamada a cumprir a penitência e a prosseguir na conversão. O acompanhamento espiritual, a oração, a participação na Eucaristia, a vigilância sobre as ocasiões de pecado e a prática das virtudes ajudam a transformar a decisão sacramental em vida concreta.",
+      ], popups: [
+        StudyDepthPopup(title: 'Sigilo sacramental', body: "O sacerdote está absolutamente proibido de revelar, por palavras ou de qualquer modo, o que conhece pela confissão. O sigilo não admite exceções motivadas por conveniência ou pressão externa.", reference: 'CIC 1467; Código de Direito Canônico, cân. 983–984'),
+      ]),
+    ]),
+  ]),
+  'm-maria-l1': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Maria na grande unidade da Escritura', paragraphs: [
+      "A leitura cristã reconhece em Maria uma mulher concreta de Israel e, ao mesmo tempo, uma figura decisiva na história da salvação. O anúncio do anjo retoma promessas feitas a Israel, apresenta Jesus como Filho de Davi e revela que a concepção será obra do Espírito Santo. A resposta de Maria não é um gesto mágico: é obediência livre à Palavra que lhe foi anunciada.",
+      "A tradição cristã também lê certos textos do Antigo Testamento em perspectiva tipológica, como a mulher que participa da promessa de vitória sobre a serpente e a filha de Sião que acolhe a salvação. Essas leituras não substituem o sentido original dos textos, mas mostram como a Igreja reconhece a unidade da Escritura quando contempla sua plenitude em Cristo.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'A nova Eva e a obediência da fé', paragraphs: [
+        "A comparação entre Eva e Maria aparece na tradição cristã antiga para explicar como a desobediência foi respondida pela obediência. Maria não é uma segunda salvadora independente: Cristo é o único Redentor. A participação de Maria é recebida, dependente e inteiramente orientada para o Filho, assim como a vocação de todo discípulo consiste em acolher a Palavra e cooperar com a graça.",
+        "Essa leitura ajuda a compreender por que Maria é modelo da Igreja. A comunidade cristã é chamada a escutar, acolher, gerar Cristo para o mundo pelo testemunho e permanecer fiel junto à cruz. A maternidade espiritual de Maria é apresentada dentro dessa relação e nunca como concorrência à mediação única de Jesus.",
+      ], popups: [
+        StudyDepthPopup(title: 'Tipologia bíblica', body: "É a leitura pela qual pessoas, acontecimentos e instituições da história da salvação são reconhecidos como figuras que encontram plenitude em Cristo. Não apaga o sentido histórico do texto anterior.", reference: 'CIC 128–130; Lumen Gentium, 55–56'),
+      ]),
+    ]),
+  ]),
+  'm-maria-l2': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Como a Igreja reconheceu os dogmas marianos', paragraphs: [
+      "Os dogmas marianos não foram criados para afastar Maria de Cristo. Eles protegem afirmações sobre o próprio mistério de Jesus e sobre a graça que Deus realiza na humanidade. A maternidade divina foi definida em Éfeso para confessar que aquele que nasceu de Maria é a única Pessoa do Filho eterno; a virgindade perpétua expressa a singularidade de sua maternidade e de sua consagração.",
+      "A Imaculada Conceição e a Assunção foram proclamadas solenemente em épocas posteriores, após longo amadurecimento da fé e da liturgia. A primeira afirma que Maria, em vista dos méritos de Cristo, foi preservada do pecado original desde o primeiro instante de sua concepção; a segunda confessa que, ao terminar sua vida terrena, foi elevada em corpo e alma à glória celeste.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Definição dogmática e desenvolvimento da fé', paragraphs: [
+        "Uma definição dogmática não é uma opinião teológica elevada por votação. É um ato do Magistério que declara de modo definitivo uma verdade contida na Revelação ou necessariamente ligada a ela. A história permite acompanhar a linguagem utilizada, as controvérsias enfrentadas e a forma como a Igreja reconheceu com maior precisão aquilo que já era professado na fé.",
+        "Os dogmas marianos devem ser lidos em conjunto com a cristologia, a graça e a eclesiologia. A Imaculada Conceição depende inteiramente da redenção de Cristo; a Assunção antecipa a esperança da Igreja; a maternidade divina protege a unidade pessoal de Jesus. A mariologia católica é, portanto, inseparável do centro cristológico da fé.",
+      ], popups: [
+        StudyDepthPopup(title: 'Theotokos', body: "Termo grego que significa Mãe de Deus. Foi afirmado no Concílio de Éfeso para confessar que Maria é mãe da Pessoa divina do Filho, segundo a humanidade que Ele assumiu.", reference: 'Concílio de Éfeso (431); CIC 495'),
+        StudyDepthPopup(title: 'Imaculada Conceição', body: "Dogma definido por Pio IX em 1854: Maria, desde o primeiro instante de sua concepção, foi preservada do pecado original por singular graça de Deus, em vista dos méritos de Jesus Cristo.", reference: 'Ineffabilis Deus; CIC 490–493'),
+      ]),
+    ]),
+  ]),
+  'm-maria-l3': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'O Rosário como contemplação dos mistérios de Cristo', paragraphs: [
+      "O Rosário combina repetição vocal e contemplação. As Ave-Marias não são um fim em si mesmas: formam um ritmo de oração que permite meditar os acontecimentos centrais da vida de Jesus com Maria. A repetição pode educar a atenção, acalmar a dispersão e dar continuidade à oração, desde que permaneça orientada para os mistérios evangélicos.",
+      "Os mistérios gozosos contemplam a Encarnação e a infância de Jesus; os luminosos, sua vida pública; os dolorosos, sua Paixão; e os gloriosos, a Ressurreição e a glória de Cristo e de sua Mãe. A sequência não substitui a leitura bíblica nem a liturgia, mas pode aprofundar a assimilação pessoal do Evangelho.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Da oração vocal à contemplação', paragraphs: [
+        "A oração vocal envolve o corpo, a voz, a memória e a comunidade. A meditação procura compreender o mistério, relacioná-lo à Escritura e reconhecer o que ele revela sobre Cristo. A contemplação é um olhar de fé e amor que permanece diante de Deus, sem exigir imagens interiores extraordinárias ou emoções constantes.",
+        "Uma forma simples de rezar cada mistério é anunciar o acontecimento, ler a passagem bíblica correspondente, permanecer alguns instantes em silêncio e depois rezar as orações. A atenção não precisa ser perfeita: quando a mente se dispersa, o fiel retorna com humildade ao mistério, sem transformar a oração numa prova de desempenho.",
+      ], popups: [
+        StudyDepthPopup(title: 'Mistérios luminosos', body: "Conjunto introduzido por São João Paulo II em 2002, que contempla momentos significativos da vida pública de Jesus: Batismo no Jordão, Caná, anúncio do Reino, Transfiguração e instituição da Eucaristia.", reference: 'Rosarium Virginis Mariae, 21–25'),
+      ]),
+    ]),
+  ]),
+  'm-maria-l4': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Aparecida: devoção, identidade e missão', paragraphs: [
+      "A devoção a Nossa Senhora Aparecida está ligada à imagem encontrada no rio Paraíba do Sul, em 1717, e à formação gradual de um lugar de oração e peregrinação. A memória do acontecimento foi transmitida pela tradição local, pelos registros e pelo crescimento do santuário. É importante distinguir o núcleo histórico documentado, a memória devocional e as interpretações espirituais que surgiram ao longo do tempo.",
+      "A imagem escura tornou-se sinal de acolhida e unidade para pessoas de diferentes condições sociais, especialmente no contexto brasileiro. A devoção mariana, porém, não se encerra na imagem nem transforma Maria em objeto de culto separado de Deus. O santuário é chamado a conduzir à Palavra, aos sacramentos, à caridade e à missão evangelizadora.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Peregrinação e responsabilidade pastoral', paragraphs: [
+        "A peregrinação expressa que a vida cristã é caminho para Deus. O deslocamento, a oração comunitária e o encontro com outros peregrinos podem favorecer conversão e esperança, mas não substituem os sacramentos nem dispensam a vida cotidiana de caridade. A experiência do santuário precisa retornar ao lar, ao trabalho e à comunidade local.",
+        "A devoção popular deve ser acolhida e acompanhada com formação. Isso significa explicar a diferença entre veneração e adoração, aproximar os fiéis da Escritura e da liturgia, combater práticas supersticiosas e favorecer o compromisso com quem sofre. Uma devoção mariana é autenticamente cristã quando aprofunda a união com Jesus.",
+      ], popups: [
+        StudyDepthPopup(title: 'Piedade popular', body: "É o conjunto de expressões de fé que nasce da cultura e da vida do povo cristão. A Igreja acolhe essas expressões, discerne seus frutos e procura orientá-las para a liturgia e o Evangelho.", reference: 'Diretório sobre Piedade Popular e Liturgia; Evangelii Gaudium, 122–126'),
+      ]),
+    ]),
+  ]),
+  'm-sacramentos-batismo': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Os sinais do rito e a transformação batismal', paragraphs: [
+      "A água é o sinal sacramental central do Batismo porque reúne sentidos bíblicos de vida, purificação, passagem e nascimento. A invocação trinitária liga o gesto à missão confiada por Cristo. A Igreja pode celebrar o Batismo por imersão ou infusão, desde que se conserve a matéria e a forma essenciais previstas pelo rito. Os demais sinais ajudam a explicitar os efeitos do sacramento.",
+      "A veste branca recorda a nova dignidade recebida; a vela acesa manifesta a luz de Cristo; a unção com o óleo do crisma indica a participação na missão sacerdotal, profética e real do Senhor. Esses sinais não são adornos teatrais. Eles tornam visível a identidade que o batizado recebe e que deverá amadurecer ao longo de toda a vida.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'O Batismo como nascimento e incorporação eclesial', paragraphs: [
+        "O Batismo perdoa o pecado original e os pecados pessoais, concede a graça santificante, faz a pessoa filho adotivo de Deus e a incorpora à Igreja. Esses efeitos não são apenas uma mudança de registro comunitário: indicam uma transformação real da relação com Deus e com os irmãos. O batizado passa a participar da vida de Cristo e recebe uma vocação que não pode ser reduzida à infância ou ao dia da celebração.",
+        "A comunidade tem responsabilidade depois do rito. A família, os padrinhos, a paróquia e os catequistas ajudam o neófito a aprender a rezar, conhecer a Escritura, participar da Eucaristia e viver a caridade. O Batismo é começo de um caminho, não um ponto final.",
+      ], popups: [
+        StudyDepthPopup(title: 'Caráter sacramental', body: "É a marca espiritual indelével que configura a pessoa a Cristo e a torna participante de sua missão. Por isso, Batismo, Confirmação e Ordem não podem ser repetidos.", reference: 'CIC 1121; 1272–1274'),
+      ]),
+    ]),
+  ]),
+  'm-sacramentos-confirmacao': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'A imposição das mãos, o crisma e a missão', paragraphs: [
+      "O gesto de impor as mãos aparece nos Atos dos Apóstolos associado à oração para que os batizados recebam o Espírito Santo. A unção com o crisma também pertence à tradição sacramental antiga. Na liturgia latina, o ministro unge a fronte do confirmando, traçando o sinal da cruz e pronunciando a fórmula própria; esse gesto expressa o selo do Espírito e a pertença mais firme à missão de Cristo.",
+      "As Igrejas orientais celebram a Crisma normalmente junto ao Batismo, utilizando o santo myron. Essa diversidade litúrgica não significa diferença na fé sobre o sacramento. Ela testemunha tradições legítimas que exprimem a mesma iniciação cristã e mostram que o Espírito age na Igreja por meio de sinais recebidos e transmitidos apostolicamente.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Dons do Espírito e discernimento dos carismas', paragraphs: [
+        "A tradição enumera os dons de sabedoria, entendimento, conselho, fortaleza, ciência, piedade e temor de Deus. Eles não são poderes para se destacar nem garantias de decisões infalíveis. São disposições que tornam a pessoa mais dócil à ação do Espírito e a ajudam a discernir e praticar o bem.",
+        "Os carismas são graças especiais concedidas para o bem da Igreja. Podem assumir formas diversas, mas precisam ser discernidos em comunhão com os pastores e avaliados pelos frutos de fé, unidade e caridade. A Confirmação fortalece o cristão para servir, não para buscar reconhecimento pessoal.",
+      ], popups: [
+        StudyDepthPopup(title: 'Selo do Espírito Santo', body: "Imagem bíblica e litúrgica que expressa a pertença definitiva a Cristo e a ação do Espírito na Confirmação. Não designa uma marca física, mas uma realidade sacramental.", reference: 'Ef 1,13–14; CIC 1295–1296'),
+      ]),
+    ]),
+  ]),
+  'm-sacramentos-eucaristia': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'A estrutura da Missa e a unidade do sacrifício', paragraphs: [
+      "A Missa possui duas grandes partes inseparáveis: a liturgia da Palavra e a liturgia eucarística. Na primeira, a assembleia escuta as Escrituras, recebe a homilia, professa a fé e apresenta suas preces. Na segunda, o pão e o vinho são apresentados, a oração eucarística é proclamada e os fiéis recebem a Comunhão. Os ritos iniciais e finais preparam e prolongam a ação celebrada.",
+      "A Eucaristia torna presente sacramentalmente o único sacrifício de Cristo. Não acrescenta uma nova cruz nem repete a Paixão como se ela estivesse incompleta. A Igreja participa do oferecimento do Filho ao Pai e recebe o fruto de sua Páscoa. A linguagem do memorial bíblico indica uma celebração que torna presente a obra salvadora, e não uma simples recordação psicológica.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Adoração eucarística e missão', paragraphs: [
+        "A adoração fora da Missa nasce da fé na presença real de Cristo sob as espécies consagradas. Ela prolonga a atitude de louvor e silêncio diante do Senhor, mas não substitui a participação na celebração eucarística. A reserva do Santíssimo Sacramento também está ligada ao cuidado dos enfermos e à comunhão levada aos que não podem participar da assembleia.",
+        "A Eucaristia exige coerência entre culto e vida. São Paulo adverte contra participar da mesa do Senhor enquanto se despreza o irmão. Por isso, a adoração deve conduzir à reconciliação, ao cuidado dos pobres e à unidade da comunidade. Quem recebe o Corpo de Cristo é chamado a tornar-se, em sua vida, sinal de comunhão.",
+      ], popups: [
+        StudyDepthPopup(title: 'Memorial pascal', body: "É a celebração sacramental da Páscoa de Cristo. Na Eucaristia, a Igreja não apenas recorda um evento passado: participa de seu mistério salvador, que permanece eficaz.", reference: 'Lc 22,19–20; 1Cor 11,23–26; CIC 1362–1367'),
+      ]),
+    ]),
+  ]),
+  'm-sacramentos-reconciliacao': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'A celebração da Reconciliação passo a passo', paragraphs: [
+      "O sacramento começa pela conversão interior e se expressa em atos concretos do penitente: contrição, confissão dos pecados, propósito de emenda e satisfação. A absolvição é pronunciada pelo sacerdote em nome de Cristo e da Igreja. Esses elementos não formam uma burocracia; revelam o movimento de retorno ao Pai, no qual a graça desperta a verdade e sustenta a liberdade.",
+      "A confissão deve ser íntegra segundo a consciência do penitente, sem ocultar deliberadamente pecados graves de que se lembra. O fiel pode procurar orientação quando tem dúvidas, mas não precisa transformar a preparação num interrogatório exaustivo de si mesmo. O sacramento pede sinceridade, confiança na misericórdia e disposição real para reparar o mal.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'O sacerdote, o penitente e o sigilo', paragraphs: [
+        "O sacerdote age como ministro da Igreja e instrumento de Cristo. Sua tarefa não é humilhar, investigar curiosidades ou substituir a consciência do fiel, mas acolher a confissão, oferecer orientação prudente e pronunciar a absolvição quando estão presentes as condições sacramentais. O penitente, por sua vez, assume a responsabilidade de dizer a verdade e de buscar mudança.",
+        "O sigilo sacramental protege integralmente a liberdade da confissão. O sacerdote não pode revelar o que ouviu nem utilizar esse conhecimento em prejuízo do penitente. Essa proteção não é mero costume disciplinar: pertence à confiança e à natureza própria do sacramento.",
+      ], popups: [
+        StudyDepthPopup(title: 'Absolvição', body: "É a fórmula sacramental pela qual o sacerdote, agindo em nome de Cristo e da Igreja, concede o perdão dos pecados ao penitente devidamente disposto.", reference: 'Jo 20,21–23; CIC 1449'),
+      ]),
+    ]),
+  ]),
+  'm-sacramentos-uncao': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'A Unção na vida pastoral da comunidade', paragraphs: [
+      "A Igreja recomenda que a Unção seja celebrada quando o fiel começa a estar em perigo por doença grave ou velhice, e não apenas quando já não consegue falar. O momento oportuno permite que a pessoa participe conscientemente, reze com a comunidade e receba a força sacramental. A repetição é possível quando a enfermidade se agrava ou surge outra doença grave.",
+      "A celebração pode acontecer na residência, no hospital ou na igreja, conforme a situação da pessoa. O sacerdote unge a fronte e as mãos com o óleo próprio e pronuncia a oração sacramental. A família e a comunidade não devem esperar que o doente esteja inconsciente ou à beira da morte para chamar o presbítero.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'O sofrimento cristão e a esperança da cura', paragraphs: [
+        "A Unção não explica por que determinada pessoa sofre, nem permite afirmar que a doença seja castigo por um pecado pessoal. O sacramento une o enfermo à Paixão de Cristo e pede a graça de suportar a provação com fé. Pode conceder perdão dos pecados quando o doente não pôde confessar-se e, se for conveniente à salvação, também a recuperação da saúde.",
+        "A oração sacramental é compatível com a medicina, a analgesia, o acompanhamento psicológico e os cuidados paliativos. A Igreja não opõe fé e tratamento; reconhece o valor da ciência e acompanha a pessoa até o fim, sem reduzir a dignidade humana à possibilidade de cura.",
+      ], popups: [
+        StudyDepthPopup(title: 'Óleo dos enfermos', body: "Óleo abençoado pelo bispo, utilizado na celebração da Unção dos Enfermos como sinal sacramental de fortalecimento e cuidado de Cristo.", reference: 'Tg 5,14–15; CIC 1513–1516'),
+      ]),
+    ]),
+  ]),
+  'm-sacramentos-ordem': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Bispos, presbíteros e diáconos', paragraphs: [
+      "O sacramento da Ordem possui três graus: episcopado, presbiterado e diaconado. O bispo recebe a plenitude do sacramento e é responsável por uma Igreja particular em comunhão com o colégio episcopal e o bispo de Roma. O presbítero coopera com o bispo no cuidado pastoral e na celebração dos sacramentos. O diácono é ordenado para o serviço da Palavra, da liturgia e da caridade.",
+      "A diversidade dos graus não cria três categorias de valor humano. Expressa diferentes formas de participação no ministério apostólico. A ordenação é conferida pela imposição das mãos e pela oração consecratória; não é uma delegação temporária concedida pela comunidade, mas um sacramento que configura o ordenado para um serviço estável.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Sucessão apostólica e comunhão episcopal', paragraphs: [
+        "A sucessão apostólica significa que a missão confiada por Cristo aos apóstolos continua na Igreja por meio dos bispos, que recebem a ordenação em continuidade histórica e sacramental. Ela não é apenas uma lista administrativa de nomes: envolve fidelidade à doutrina apostólica, comunhão e responsabilidade pastoral.",
+        "Um bispo não governa como proprietário isolado. Seu ministério está ligado à comunhão com os demais bispos e com o sucessor de Pedro. Essa dimensão colegial protege a unidade da Igreja e recorda que a autoridade eclesial existe para ensinar a fé, santificar e servir o povo de Deus.",
+      ], popups: [
+        StudyDepthPopup(title: 'Plenitude da Ordem', body: "Expressão aplicada ao episcopado: pela ordenação episcopal, o bispo recebe a plenitude do sacramento da Ordem e entra no colégio dos bispos.", reference: 'Lumen Gentium, 21; CIC 1555–1561'),
+      ]),
+    ]),
+  ]),
+  'm-sacramentos-matrimonio': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Consentimento, fidelidade e indissolubilidade', paragraphs: [
+      "O consentimento matrimonial é o ato livre pelo qual um homem e uma mulher se entregam e se recebem mutuamente numa aliança para toda a vida. Nenhuma autoridade humana pode substituir esse consentimento. A celebração pública manifesta que o matrimônio não é apenas um acordo privado: envolve a Igreja e a sociedade, e cria deveres concretos de fidelidade e cuidado.",
+      "A indissolubilidade não significa que a Igreja ignore violência, abandono ou situações em que a convivência se torna impossível. A separação física pode ser legítima em determinadas circunstâncias, e a proteção da pessoa em perigo tem prioridade. A indissolubilidade afirma que um matrimônio válido não pode ser dissolvido por simples decisão posterior; a declaração de nulidade examina se o vínculo chegou a existir validamente desde o início.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'A família como igreja doméstica', paragraphs: [
+        "A família cristã é chamada a ser lugar de oração, perdão, educação na fé e serviço. Os pais transmitem o Evangelho não apenas por explicações, mas pelo modo como tratam os filhos, resolvem conflitos, acolhem os pobres e participam da comunidade. A casa torna-se um espaço onde a fé pode ser aprendida e praticada.",
+        "A espiritualidade conjugal não elimina diferenças nem promete ausência de sofrimento. Ela pede diálogo, fidelidade, paciência, responsabilidade econômica e abertura à vida, segundo a vocação dos esposos. O matrimônio é caminho de santidade porque transforma o amor cotidiano em entrega concreta.",
+      ], popups: [
+        StudyDepthPopup(title: 'Consentimento matrimonial', body: "É o ato de vontade pelo qual os nubentes se entregam e se recebem para constituir o matrimônio. Sem consentimento verdadeiro, não há vínculo matrimonial válido.", reference: 'CIC 1625–1632; Código de Direito Canônico, cân. 1057'),
+      ]),
+    ]),
+  ]),
+  'm-historia-apostolica': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Fontes e organização da Igreja apostólica', paragraphs: [
+      "A Igreja dos primeiros anos é conhecida sobretudo pelo livro dos Atos dos Apóstolos, pelas cartas de Paulo e por outras cartas do Novo Testamento. Esses textos não são crônicas neutras escritas de fora: são testemunhos de fé que registram acontecimentos, conflitos, decisões e interpretações teológicas. Por isso, o historiador precisa distinguir o que cada autor pretende comunicar, o contexto de sua comunidade e os dados que podem ser comparados com outras fontes.",
+      "A expansão cristã não ocorreu como um movimento uniforme. Jerusalém permaneceu importante, mas Antioquia, Éfeso, Corinto e Roma tornaram-se centros de comunidades que se comunicavam por cartas, mensageiros e viagens missionárias. A unidade era preservada pela mesma fé em Cristo, pela fração do pão, pela oração e pela comunhão entre as Igrejas locais.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'O Concílio de Jerusalém e a missão aos gentios', paragraphs: [
+        "Atos 15 apresenta uma decisão fundamental: os gentios que acolhiam o Evangelho não deveriam ser obrigados a assumir toda a legislação ritual judaica para pertencer à Igreja. O discernimento envolveu testemunho missionário, leitura das Escrituras, debate e decisão comunitária. A questão não era desprezar Israel, mas reconhecer como a salvação em Cristo alcançava os povos.",
+        "O episódio mostra que a Igreja apostólica já enfrentava problemas de unidade e precisava discernir como conservar a fé recebida em novas situações. A missão universal exigiu decisões pastorais e doutrinais, e a comunhão não significou ausência de debate.",
+      ], popups: [
+        StudyDepthPopup(title: 'A Igreja em saída missionária', body: "Desde o início, a comunidade cristã compreendeu que a Ressurreição de Cristo deveria ser anunciada a todos os povos. A missão aos gentios não foi uma etapa secundária, mas parte da vocação apostólica.", reference: 'At 1,8; 15; Gl 2,1–10'),
+      ]),
+    ]),
+  ]),
+  'm-historia-perseguicoes': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Como compreender as perseguições pelas fontes antigas', paragraphs: [
+      "As perseguições aos cristãos no Império Romano não foram uma política contínua, idêntica e aplicada com a mesma intensidade em todos os lugares. Houve momentos de hostilidade local, decisões de governadores, acusações populares e medidas imperiais mais amplas. A situação variava conforme a cidade, o período e a relação entre as autoridades e as comunidades cristãs.",
+      "Cartas administrativas, atas de processos, relatos apologéticos e narrativas de martírio oferecem perspectivas diferentes. Plínio, governador da Bitínia, descreveu a Trajano como interrogava os acusados; autores cristãos registraram a memória dos mártires e a esperança que sustentava as comunidades. Ler essas fontes lado a lado ajuda a distinguir o testemunho histórico da elaboração litúrgica e espiritual posterior.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Martírio, culto e memória eclesial', paragraphs: [
+        "O mártir é testemunha de Cristo que prefere permanecer fiel à fé a renunciar a ela sob ameaça. A Igreja não celebra a violência sofrida nem procura o sofrimento por si mesmo; celebra a fidelidade e a esperança na Ressurreição. A memória dos mártires foi preservada em orações, aniversários litúrgicos e relatos que fortaleceram outras comunidades.",
+        "O culto dos mártires contribuiu para a compreensão da comunhão dos santos e da esperança cristã diante da morte. Ao estudar cada relato, é importante verificar sua proximidade com os acontecimentos, o gênero literário e a transmissão manuscrita, sem confundir tradição venerável com transcrição literal de um processo judicial.",
+      ], popups: [
+        StudyDepthPopup(title: 'Lapsi', body: "Termo latino usado para designar cristãos que cederam durante perseguições, por exemplo oferecendo sacrifícios exigidos pelas autoridades. A questão de sua reconciliação provocou debates pastorais sobre penitência e misericórdia.", reference: 'Cipriano de Cartago, De lapsis; CIC 817–822'),
+      ]),
+    ]),
+  ]),
+  'm-historia-concilios': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Por que a Igreja convoca concílios', paragraphs: [
+      "Os concílios surgem quando a comunhão e a transmissão da fé exigem discernimento comum dos pastores. Desde os primeiros séculos, bispos reuniam-se para tratar de questões doutrinais, disciplinares e pastorais. A forma de convocação, a participação e a recepção das decisões variaram ao longo da história, mas a finalidade permaneceu ligada à unidade da fé e à edificação das Igrejas.",
+      "Niceia, em 325, respondeu à controvérsia ariana e confessou que o Filho é consubstancial ao Pai. Constantinopla, em 381, aprofundou a confissão da fé trinitária. Éfeso, em 431, defendeu a unidade pessoal de Cristo e o título Theotokos; Calcedônia, em 451, confessou Cristo em duas naturezas, sem confusão nem divisão. Esses marcos não são apenas datas: respondem a perguntas concretas sobre quem é Jesus.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Definição, recepção e vida das Igrejas', paragraphs: [
+        "Uma definição conciliar procura proteger a fé recebida, muitas vezes esclarecendo palavras que se tornaram necessárias por causa de controvérsias. O uso de um termo técnico não pretende substituir o Evangelho, mas impedir interpretações incompatíveis com o testemunho apostólico. Para compreender uma fórmula, é preciso estudar a pergunta à qual ela responde.",
+        "A recepção de um concílio é o processo pelo qual suas decisões são reconhecidas, ensinadas e vividas nas Igrejas. Essa recepção pode envolver debates e dificuldades históricas. O estudo sério distingue o texto oficial, as reações de seus contemporâneos e a interpretação posterior do Magistério.",
+      ], popups: [
+        StudyDepthPopup(title: 'Homoousios', body: "Termo grego traduzido como consubstancial. No Credo de Niceia, afirma que o Filho possui a mesma natureza divina do Pai, contra a ideia de que seria uma criatura superior.", reference: 'Concílio de Niceia (325); CIC 242'),
+      ]),
+    ]),
+  ]),
+  'm-historia-padres': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Os Padres como leitores da Escritura e mestres da fé', paragraphs: [
+      "Os Padres da Igreja são testemunhas antigas cuja doutrina, santidade de vida e reconhecimento eclesial contribuíram de modo decisivo para a transmissão da fé. Eles escreveram em contextos muito diferentes: perseguições, controvérsias trinitárias e cristológicas, organização das comunidades e desenvolvimento da vida litúrgica. Seus textos incluem homilias, cartas, tratados, comentários bíblicos e regras de vida.",
+      "A leitura patrística não consiste em retirar frases isoladas para confirmar qualquer opinião atual. É preciso conhecer o problema discutido, o vocabulário de cada autor e a tradição que ele recebeu. A diversidade entre autores gregos e latinos revela uma riqueza de abordagens, sem eliminar a unidade da fé professada pela Igreja.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Antioquia, Alexandria e a interpretação bíblica', paragraphs: [
+        "A tradição alexandrina frequentemente explorou a dimensão espiritual e tipológica da Escritura, enquanto autores ligados a Antioquia deram grande atenção ao sentido histórico e literário. Essas tendências não devem ser caricaturadas como oposição absoluta. Bons intérpretes de ambas as tradições procuraram reconhecer o sentido do texto e sua unidade com o mistério de Cristo.",
+        "O estudo patrístico ajuda a perceber como a Igreja leu a Bíblia antes das divisões modernas entre disciplinas acadêmicas. Também mostra que a interpretação exige oração, inteligência, vida comunitária e atenção ao conjunto da fé, e não apenas a escolha de uma frase isolada.",
+      ], popups: [
+        StudyDepthPopup(title: 'Padres da Igreja', body: "Designação aplicada a testemunhas antigas reconhecidas por sua ortodoxia, santidade de vida e contribuição para a transmissão da fé. Entre os mais conhecidos estão Irineu, Atanásio, Basílio, Agostinho e João Crisóstomo.", reference: 'Dei Verbum, 8; Catecismo, 688'),
+      ]),
+    ]),
+  ]),
+  'm-historia-medieval': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Reformas, ensino e vida cristã no Ocidente medieval', paragraphs: [
+      "A Idade Média não foi um período homogêneo nem uma simples interrupção da cultura antiga. Houve transformação das estruturas políticas, crescimento das cidades, circulação de manuscritos, fundação de escolas e universidades e desenvolvimento de novas formas de espiritualidade. Mosteiros e catedrais foram centros de oração, ensino, produção intelectual e assistência, embora também estivessem envolvidos em relações de poder próprias de sua época.",
+      "Movimentos de reforma procuraram renovar a vida clerical e monástica, combater a simonia, afirmar a disciplina eclesiástica e aprofundar a formação. A reforma gregoriana, as escolas catedrais e as universidades surgiram em contextos diversos. A história precisa reconhecer tanto a contribuição cultural da Igreja quanto os conflitos, abusos e limites das instituições medievais.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Escolástica e o diálogo entre fé e razão', paragraphs: [
+        "A escolástica desenvolveu métodos de ensino baseados na leitura de autoridades, na formulação de questões, na apresentação de objeções e na busca de respostas argumentadas. Autores como Anselmo, Tomás de Aquino e Boaventura procuraram mostrar que a fé não teme o uso rigoroso da razão, embora reconheçam que o mistério de Deus ultrapassa a capacidade humana.",
+        "A universidade medieval contribuiu para organizar o estudo de teologia, direito, medicina e artes. Seu surgimento não foi obra de uma única pessoa ou instituição: resultou de comunidades de mestres e estudantes, privilégios eclesiásticos e civis e novas necessidades urbanas.",
+      ], popups: [
+        StudyDepthPopup(title: 'Escolástica', body: "Método intelectual medieval que procura esclarecer questões por meio de leitura, distinção conceitual, debate de objeções e argumentação. Seu objetivo era ordenar o conhecimento em diálogo com a fé.", reference: 'Tomás de Aquino, Suma Teológica, Prólogo'),
+      ]),
+    ]),
+  ]),
+  'm-historia-reformas': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Rupturas, respostas e renovação católica', paragraphs: [
+      "A Reforma protestante do século XVI nasceu de uma combinação de debates teológicos, críticas a abusos, tensões políticas e transformações culturais. As controvérsias sobre autoridade, justificação, sacramentos e interpretação da Escritura provocaram divisões que se consolidaram em diferentes comunidades e tradições. Uma narrativa responsável não reduz tudo a um único protagonista nem trata todas as correntes reformadoras como se fossem idênticas.",
+      "A Igreja Católica respondeu por meio de debates doutrinais, reformas disciplinares, novas formas de vida religiosa, renovação pastoral e do Concílio de Trento. A resposta não foi apenas defensiva: incluiu a formação do clero, a catequese, a reforma de ordens religiosas e a expansão missionária. Também é necessário distinguir definições doutrinais, decisões disciplinares e políticas dos governantes.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Unidade da Igreja e diálogo ecumênico', paragraphs: [
+        "As divisões históricas não anulam o Batismo e os elementos de santificação presentes em outras comunidades cristãs. O movimento ecumênico procura restaurar a unidade visível querida por Cristo, sem tratar a verdade doutrinal como algo negociável. O diálogo exige conhecer com precisão as posições de cada tradição e reconhecer com humildade as responsabilidades históricas.",
+        "A reconciliação não depende de apagar diferenças nem de relativizar os sacramentos e o ministério apostólico. Ela requer oração, estudo, conversão e busca paciente da comunhão. A Igreja Católica afirma que a unidade é dom de Deus e também tarefa de todos os batizados.",
+      ], popups: [
+        StudyDepthPopup(title: 'Ecumenismo', body: "É o conjunto de iniciativas e relações voltadas à busca da unidade entre os cristãos. Não equivale ao diálogo inter-religioso, que envolve tradições religiosas diferentes.", reference: 'Unitatis Redintegratio, 1–4'),
+      ]),
+    ]),
+  ]),
+  'm-historia-contemporanea': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'A Igreja entre os séculos XIX e XXI', paragraphs: [
+      "A Igreja contemporânea enfrentou revoluções políticas, secularização, industrialização, mudanças sociais, guerras mundiais e novas formas de comunicação. O Magistério aprofundou a reflexão sobre liberdade religiosa, relação entre Igreja e Estado, questão operária, paz, desenvolvimento, missão e dignidade humana. Essas respostas não surgiram de uma única vez: foram formuladas em documentos sucessivos e em diálogo com acontecimentos concretos.",
+      "O Concílio Vaticano II reuniu bispos de todo o mundo e procurou renovar a vida e a missão da Igreja sem abandonar a fé apostólica. Seus documentos trataram da liturgia, da Revelação, da Igreja, da missão, do ecumenismo, da liberdade religiosa e da presença cristã na sociedade. A recepção conciliar continua a exigir leitura integral, formação e discernimento.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'A recepção do Concílio no mundo atual', paragraphs: [
+        "A aplicação do Concílio ocorreu em contextos nacionais muito diferentes. A reforma litúrgica, a renovação bíblica, o diálogo ecumênico e a participação dos leigos são temas conciliares que exigem conhecer os textos oficiais e as normas posteriores. Práticas locais não devem ser automaticamente atribuídas ao Concílio sem verificar sua origem e seu fundamento.",
+        "A missão da Igreja permanece anunciar Cristo, celebrar os sacramentos e servir à dignidade humana. O diálogo com a sociedade não significa aceitar toda corrente cultural, assim como a fidelidade à tradição não exige recusar toda mudança legítima. O discernimento cristão procura uma renovação enraizada na continuidade da fé.",
+      ], popups: [
+        StudyDepthPopup(title: 'Aggiornamento', body: "Termo italiano associado à intenção de renovação pastoral do Concílio Vaticano II. Não significa adaptar a fé a qualquer moda, mas apresentá-la de modo inteligível e missionário em cada época.", reference: 'João XXIII, discurso de abertura do Vaticano II; Sacrosanctum Concilium'),
+      ]),
+    ]),
+  ]),
+  'm-historia-imperio': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'O cristianismo público e os novos desafios do século IV', paragraphs: [
+      "A liberdade concedida aos cristãos alterou a relação entre Igreja e sociedade, mas não eliminou imediatamente as disputas religiosas. A proteção imperial permitiu construir basílicas, convocar concílios e reorganizar comunidades; ao mesmo tempo, criou o risco de que interesses políticos interferissem em decisões eclesiais. A proximidade entre bispos e governantes produziu oportunidades pastorais e tensões que continuariam por muitos séculos.",
+      "A distinção entre liberdade de culto, favorecimento imperial e religião oficial é essencial. O acordo associado a Constantino e Licínio em 313 concedeu liberdade e restituição de bens; o cristianismo niceno recebeu condição de religião oficial do Império sob Teodósio I, em 380. Essas datas representam mudanças diferentes e não devem ser confundidas.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'A controvérsia ariana e a unidade da fé', paragraphs: [
+        "A controvérsia ariana levantou uma pergunta central: o Filho é verdadeiramente Deus ou uma criatura, ainda que superior a todas as outras? A resposta de Niceia protegeu a confissão cristã de que a salvação vem do próprio Deus: se o Filho não fosse plenamente divino, não poderia revelar o Pai nem comunicar a vida divina. A controvérsia continuou depois do concílio, mostrando que uma definição exige recepção e formação.",
+        "Bispos, imperadores e comunidades assumiram posições diferentes, e o conflito não pode ser reduzido a uma luta simples entre ortodoxos e políticos. A história mostra como a linguagem teológica, a disciplina e o poder imperial se encontraram em circunstâncias concretas.",
+      ], popups: [
+        StudyDepthPopup(title: 'Edito de Tessalônica', body: "Medida promulgada em 380 por Teodósio I e seus coimperadores, associada ao reconhecimento oficial da fé nicena como norma religiosa imperial.", reference: 'Codex Theodosianus, XVI, 1, 2 (380)'),
+      ]),
+    ]),
+  ]),
+  'm-historia-primado': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'O ministério de Pedro na comunhão dos bispos', paragraphs: [
+      "A doutrina católica sobre o primado romano está ligada à missão que Cristo confiou a Pedro e à continuidade do ministério apostólico na Igreja. O Novo Testamento apresenta Pedro em posição de destaque, mas também mostra a responsabilidade colegial dos apóstolos e a participação de outros líderes na missão. A compreensão católica do primado deve considerar ambos os aspectos.",
+      "Os testemunhos dos primeiros séculos mostram que a Igreja de Roma era reconhecida como uma referência importante de comunhão e de fidelidade apostólica. A linguagem utilizada por Clemente, Inácio e Irineu precisa ser lida no contexto das estruturas eclesiais antigas, sem projetar sobre o século I todas as formas jurídicas que se desenvolveriam posteriormente.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Primado e colegialidade: serviços que se relacionam', paragraphs: [
+        "O primado do bispo de Roma e a colegialidade episcopal não são princípios rivais. O Papa é princípio visível e perpétuo de unidade; os bispos, em comunhão com ele, exercem responsabilidade real sobre as Igrejas particulares e sobre a Igreja universal. A comunhão exige que a autoridade sirva à unidade, à fé e à caridade, não ao prestígio pessoal.",
+        "A história do primado inclui testemunhos teológicos, decisões conciliares, disputas políticas e diferentes modos de exercer a autoridade. Para estudar o tema, é preciso separar a doutrina sobre o ministério petrino de práticas históricas contingentes e de conflitos entre governantes.",
+      ], popups: [
+        StudyDepthPopup(title: 'Colegialidade episcopal', body: "É a comunhão e responsabilidade conjunta dos bispos, que exercem seu ministério em unidade entre si e com o bispo de Roma. Não elimina a autoridade própria de cada bispo em sua Igreja particular.", reference: 'Lumen Gentium, 22–23'),
+      ]),
+    ]),
+  ]),
+  'm-historia-oriente': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Diversidade oriental e caminhos de reconciliação', paragraphs: [
+      "As tradições orientais cristãs desenvolveram liturgias, espiritualidades, disciplinas e formas de organização próprias. A tradição bizantina, a siríaca, a alexandrina, a armênia e outras não são variações superficiais de uma única cultura: possuem histórias e patrimônios teológicos que enriquecem a Igreja. A unidade cristã dos primeiros séculos não exigia uniformidade ritual.",
+      "As separações posteriores envolveram controvérsias cristológicas, rivalidades imperiais, disputas sobre jurisdição e diferenças culturais. O marco de 1054 não explica sozinho o afastamento entre Roma e Constantinopla; o saque de Constantinopla em 1204 agravou uma ferida já profunda. O diálogo ecumênico procura recuperar a comunhão sem apagar a memória dos acontecimentos.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Igrejas católicas orientais e ortodoxas', paragraphs: [
+        "As Igrejas católicas orientais estão em plena comunhão com o bispo de Roma e preservam tradições litúrgicas, teológicas e disciplinares próprias. As Igrejas ortodoxas não estão em plena comunhão com Roma, mas conservam sucessão apostólica, sacramentos e uma rica tradição espiritual. Não se deve tratar todo o Oriente cristão como se fosse uma única instituição.",
+        "O diálogo católico-ortodoxo procura esclarecer questões sobre primado, sinodalidade e história das separações. A unidade desejada não significa latinizar as Igrejas orientais, mas reconhecer a legitimidade de tradições diversas dentro da mesma fé apostólica.",
+      ], popups: [
+        StudyDepthPopup(title: 'Sinodalidade', body: "É a dimensão da vida e do discernimento eclesial que envolve caminhar juntos, escutar, deliberar e assumir responsabilidades em comunhão. Sua expressão varia conforme a tradição e a estrutura da Igreja.", reference: 'Lumen Gentium, 22–23; Orientalium Ecclesiarum'),
+      ]),
+    ]),
+  ]),
+  'm-historia-missoes-medievais': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Tradução, liturgia e formação de Igrejas locais', paragraphs: [
+      "A evangelização medieval teve maior profundidade quando a mensagem cristã foi anunciada na língua e na cultura dos povos. A missão de Cirilo e Metódio entre os eslavos é exemplo importante: a tradução litúrgica e bíblica permitiu que comunidades locais participassem da oração e da formação cristã em seu próprio idioma. A adaptação exigia discernimento sobre o que podia variar e sobre o conteúdo essencial da fé.",
+      "A formação de Igrejas locais dependia de mais do que a conversão de um governante. Era necessário formar ministros, organizar a liturgia, transmitir a Escritura, acompanhar famílias e criar comunidades estáveis. O processo foi gradual e encontrou resistências, conflitos políticos e limites culturais; não deve ser descrito como uma expansão uniforme ou inevitavelmente pacífica.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Inculturação antes da linguagem moderna', paragraphs: [
+        "A inculturação procura anunciar o Evangelho de modo que ele seja compreendido e vivido por um povo, sem confundir a fé com uma cultura estrangeira. A tradução da Escritura, a música, a arte e as formas de oração podem assumir expressões locais, desde que permaneçam fiéis à fé e à comunhão eclesial.",
+        "A história missionária permite observar experiências bem-sucedidas e também tensões. Uma adaptação pode ser rejeitada por razões disciplinares, políticas ou teológicas; por isso, é importante estudar os argumentos e os documentos de cada época antes de emitir um juízo simplificador.",
+      ], popups: [
+        StudyDepthPopup(title: 'Igreja local', body: "É a comunidade cristã reunida em torno de seu bispo e em comunhão com as demais Igrejas. A missão procura formar comunidades enraizadas na própria cultura e unidas à Igreja universal.", reference: 'Ad Gentes, 19–22; Christus Dominus, 11'),
+      ]),
+    ]),
+  ]),
+  'm-historia-cruzadas': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Fontes, motivações e avaliação histórica das cruzadas', paragraphs: [
+      "As cruzadas precisam ser estudadas a partir de fontes diversas: cartas papais, crônicas latinas e orientais, relatos muçulmanos, registros urbanos e testemunhos de peregrinos. Cada fonte possui um ponto de vista e uma finalidade. A convocação de 1095, por exemplo, foi recebida em sociedades marcadas por espiritualidade penitencial, conflitos territoriais, insegurança de rotas e tensões entre poderes cristãos.",
+      "Nenhuma motivação isolada explica todos os participantes ou todas as campanhas. Fé, penitência, honra, interesses dinásticos, busca de terras e oportunidades econômicas podiam se misturar. Reconhecer essa diversidade não justifica massacres, ataques contra comunidades judaicas ou cristãs orientais e abusos cometidos em nome da religião.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'A crítica das fontes e a purificação da memória', paragraphs: [
+        "Uma avaliação responsável distingue o objetivo declarado de uma expedição, as decisões concretas de seus líderes e as consequências para as populações atingidas. O saque de Constantinopla em 1204 mostra que uma campanha convocada sob linguagem religiosa podia desviar-se profundamente de sua finalidade e produzir uma ferida duradoura entre cristãos.",
+        "A memória histórica deve evitar tanto a glorificação acrítica quanto a condenação indiferenciada de séculos inteiros. O cristão reconhece a dignidade das vítimas, examina responsabilidades e procura aprender com os erros para promover paz, liberdade religiosa e respeito entre os povos.",
+      ], popups: [
+        StudyDepthPopup(title: 'Purificação da memória', body: "Expressão usada para indicar o reconhecimento honesto de culpas, omissões e feridas históricas, sem apagar o contexto nem transformar o passado em arma contra pessoas de outras épocas.", reference: 'Comissão Teológica Internacional, Memória e Reconciliação (2000)'),
+      ]),
+    ]),
+  ]),
+  'm-historia-trento': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Doutrina, disciplina e renovação pastoral', paragraphs: [
+      "As decisões de Trento podem ser estudadas em dois grandes planos. No doutrinal, o Concílio esclareceu questões sobre Escritura e Tradição, pecado original, justificação, sacramentos, Eucaristia, Ordem e outros pontos debatidos na Reforma. No disciplinar e pastoral, procurou corrigir abusos, fortalecer a residência dos bispos, melhorar a pregação e organizar a formação do clero.",
+      "Esses planos se relacionam, mas não devem ser confundidos. Uma definição dogmática declara uma verdade da fé; uma norma disciplinar regula a vida eclesial em determinado contexto e pode ser reformada pela autoridade competente. Conhecer essa diferença impede tratar toda medida histórica como doutrina imutável ou reduzir o Concílio a uma reação política.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Seminários, catequese e reforma da vida clerical', paragraphs: [
+        "A determinação de estabelecer seminários procurou oferecer formação espiritual, intelectual e pastoral mais consistente aos futuros sacerdotes. A renovação também envolveu catecismos, missões populares, reforma de ordens religiosas e novas iniciativas educativas. A aplicação foi desigual e dependeu das condições de cada diocese e reino.",
+        "O período posterior ao Concílio é conhecido como Reforma Católica, embora a expressão Contrarreforma também apareça na historiografia. A primeira destaca a renovação interna; a segunda enfatiza a resposta ao protestantismo. As duas perspectivas iluminam aspectos diferentes, e uma leitura abrangente considera ambas.",
+      ], popups: [
+        StudyDepthPopup(title: 'Seminário', body: "Instituição destinada à formação dos candidatos ao sacerdócio. A disciplina tridentina fortaleceu a formação organizada do clero diocesano, com estudo, vida espiritual e preparação pastoral.", reference: 'Concílio de Trento, Sessão XXIII, Decreto de Reforma, cân. 18'),
+      ]),
+    ]),
+  ]),
+  'm-historia-missoes-modernas': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Evangelização, colonização e defesa da dignidade humana', paragraphs: [
+      "As missões modernas ocorreram em meio à expansão marítima e à formação de impérios coloniais. Missionários dependiam, em muitos lugares, de rotas, autoridades e estruturas criadas pela colonização, mas não formavam um bloco uniforme. Houve defensores dos povos submetidos, agentes que denunciaram abusos, iniciativas de educação e tradução, e também participação e silêncio diante de injustiças.",
+      "O estudo precisa dar atenção aos povos evangelizados como sujeitos da história, e não apenas como destinatários passivos. Línguas, costumes, lideranças locais e formas de resistência influenciaram a recepção do cristianismo. A avaliação moral deve distinguir o anúncio do Evangelho, a imposição de estruturas coloniais e os atos concretos de cada agente.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Francisco de Vitória, Las Casas e a liberdade dos povos', paragraphs: [
+        "Debates teológicos e jurídicos dos séculos XVI e XVII procuraram responder se os povos indígenas possuíam verdadeira autoridade sobre suas terras e comunidades e quais limites deveriam ser impostos à conquista. Autores como Francisco de Vitória questionaram títulos que justificavam a dominação, enquanto Bartolomé de las Casas denunciou violências contra populações indígenas.",
+        "Esses testemunhos não significam que toda a ação eclesial tenha sido coerente com os princípios defendidos. Eles mostram que a tradição católica também gerou instrumentos críticos contra a exploração e que a dignidade humana deve ser aplicada inclusive quando isso contraria interesses políticos e econômicos.",
+      ], popups: [
+        StudyDepthPopup(title: 'Inculturação', body: "É o processo pelo qual o Evangelho se enraíza numa cultura e nela encontra expressões legítimas, sem perder sua identidade. Não equivale a aceitar indiscriminadamente toda prática cultural.", reference: 'Ad Gentes, 22; Evangelii Gaudium, 115–118'),
+      ]),
+    ]),
+  ]),
+  'm-historia-social': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Princípios permanentes da doutrina social católica', paragraphs: [
+      "A doutrina social da Igreja não é um sistema partidário nem uma proposta técnica única para organizar a economia. Ela oferece princípios morais para avaliar relações de trabalho, propriedade, autoridade, participação, desenvolvimento e paz. A dignidade da pessoa humana é seu fundamento; o bem comum, a solidariedade e a subsidiariedade orientam a vida social e as instituições.",
+      "Esses princípios precisam ser considerados em conjunto. A solidariedade pede compromisso real com os vulneráveis; a subsidiariedade impede que instâncias superiores retirem responsabilidades que podem ser exercidas por pessoas e comunidades menores; o destino universal dos bens recorda que a propriedade possui função social. Nenhum deles autoriza tratar o ser humano como instrumento do Estado, do mercado ou de uma ideologia.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'Julgar os totalitarismos à luz da dignidade humana', paragraphs: [
+        "A Igreja rejeita sistemas que negam a transcendência da pessoa, suprimem a liberdade religiosa ou submetem toda a vida social a um poder absoluto. O exame histórico precisa estudar documentos e decisões concretas, distinguindo regimes, períodos e responsabilidades. Também deve reconhecer cristãos que resistiram e aqueles que falharam em proteger os perseguidos.",
+        "A doutrina social chama a construir uma ordem política na qual a autoridade seja limitada pelo direito, o bem comum seja buscado e a consciência possa agir livremente. A crítica a um totalitarismo não exige idealizar os adversários nem ignorar injustiças cometidas por outros sistemas.",
+      ], popups: [
+        StudyDepthPopup(title: 'Subsidiariedade', body: "Princípio segundo o qual uma instância superior não deve retirar de pessoas, famílias e comunidades menores aquilo que elas podem realizar por si, mas deve apoiá-las quando necessário.", reference: 'Quadragesimo Anno, 79–80; CIC 1883–1885'),
+      ]),
+    ]),
+  ]),
+  'm-historia-vaticano-documentos': StudyLessonDepth(chapters: [
+    StudyDepthChapter(title: 'Ler os documentos conciliares em seu gênero e contexto', paragraphs: [
+      "Os dezesseis documentos do Vaticano II não possuem todos o mesmo gênero nem a mesma função. As constituições apresentam ensinamentos fundamentais; os decretos orientam áreas específicas da vida e da missão; as declarações abordam questões particulares em relação à doutrina católica. A autoridade e o peso de cada passagem devem ser compreendidos a partir do texto, do contexto e da intenção dos padres conciliares.",
+      "Uma leitura cuidadosa começa pelo parágrafo integral, observa as referências bíblicas e patrísticas, identifica a questão pastoral ou doutrinal e acompanha os documentos posteriores que receberam ou desenvolveram o ensinamento. Não é adequado atribuir ao Concílio uma interpretação local sem verificar o que os textos realmente dizem.",
+    ], subLessons: [
+      StudyDepthSubLesson(title: 'As quatro constituições e seus eixos', paragraphs: [
+        "Sacrosanctum Concilium trata da liturgia e de sua renovação; Lumen Gentium desenvolve o mistério da Igreja, o Povo de Deus, a hierarquia, os leigos e a vocação universal à santidade; Dei Verbum apresenta a doutrina católica sobre a Revelação, a Escritura e a Tradição; Gaudium et Spes reflete sobre a presença da Igreja no mundo contemporâneo.",
+        "Essas constituições devem ser lidas em conjunto. A Igreja que celebra é a mesma que escuta a Palavra, vive em comunhão e se dirige ao mundo para anunciar Cristo. Separar uma constituição das outras pode produzir uma compreensão parcial do Concílio e de sua intenção pastoral.",
+      ], popups: [
+        StudyDepthPopup(title: 'Constituição dogmática e pastoral', body: "O gênero de um documento indica sua finalidade e seu modo de ensinar. Dei Verbum e Lumen Gentium são constituições dogmáticas; Gaudium et Spes é pastoral. Essa distinção não significa que uma seja doutrinal e a outra não possua ensinamentos de fé.", reference: 'Vaticano II, coleção dos 16 documentos'),
+      ]),
+    ]),
+  ]),
+};
+
+StudyLessonDepth? studyDepthForLesson(String lessonId) {
+  final original = studyLessonDepth[lessonId];
+  final supplement = supplementalStudyLessonDepth[lessonId];
+  if (original == null) return supplement;
+  if (supplement == null) return original;
+  return StudyLessonDepth(chapters: [...original.chapters, ...supplement.chapters]);
+}
