@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/app.dart';
 import 'package:rede_catolica/data/store.dart';
+import 'package:rede_catolica/screens/saint_detail_screen.dart';
+import 'package:rede_catolica/screens/course_assessment_screen.dart';
+import 'package:rede_catolica/screens/course_detail_screen.dart';
+import 'package:rede_catolica/data/saints_content.dart';
+import 'package:rede_catolica/data/course_curriculum.dart';
+import 'package:rede_catolica/data/study_content.dart';
 import 'package:rede_catolica/data/prayer_content.dart';
 import 'package:rede_catolica/screens/prayer_screen.dart';
 import 'package:rede_catolica/screens/lectio_divina_screen.dart';
@@ -302,6 +308,52 @@ void main() {
     expect(find.text('Formação'), findsOneWidget);
     expect(find.text('Conquistas'), findsOneWidget);
     expect(find.textContaining('Não medem santidade'), findsOneWidget);
+  });
+
+
+
+  testWidgets('curso apresenta ementa, unidades e avaliação bloqueada até concluir as aulas', (tester) async {
+    tester.view.physicalSize = const Size(800, 2200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final store = await _testStore();
+    final track = studyModules.firstWhere((item) => item.id == 'm-credo');
+    await tester.pumpWidget(MaterialApp(home: CourseDetailScreen(store: store, track: track)));
+    await tester.pumpAndSettle();
+    expect(find.text('Percurso didático'), findsOneWidget);
+    expect(find.text('A profissão de fé'), findsOneWidget);
+    expect(find.text('Avaliação final'), findsOneWidget);
+    expect(find.text('Conclua todas as aulas para liberar a avaliação do curso.'), findsOneWidget);
+  });
+
+  testWidgets('avaliação mostra questões e fontes de correção', (tester) async {
+    tester.view.physicalSize = const Size(800, 2200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final store = await _testStore();
+    await tester.pumpWidget(MaterialApp(home: CourseAssessmentScreen(
+      store: store, curriculum: courseCurriculumFor('m-credo'))));
+    await tester.pumpAndSettle();
+    expect(find.text('AVALIAÇÃO DO CURSO'), findsOneWidget);
+    expect(find.textContaining('O que a Igreja professa ao rezar o Credo?'), findsOneWidget);
+    expect(find.text('Corrigir avaliação'), findsOneWidget);
+  });
+
+  testWidgets('página do santo abre secções independentes e não inventa citações', (tester) async {
+    tester.view.physicalSize = const Size(800, 2200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final store = await _testStore();
+    final saint = saints.firstWhere((item) => item.id == 'clara');
+    await tester.pumpWidget(MaterialApp(home: SaintDetailScreen(store: store, saint: saint)));
+    await tester.pumpAndSettle();
+    expect(find.text('Explorar este santo'), findsOneWidget);
+    expect(find.text('Biografia'), findsOneWidget);
+    expect(find.text('Citações'), findsOneWidget);
+    await tester.tap(find.text('Citações').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Citações e ensinamentos'), findsOneWidget);
+    expect(find.textContaining('não dispõe de citações textuais'), findsOneWidget);
   });
 
 
