@@ -291,12 +291,11 @@ void main() {
 
     expect(find.text('Palavra para guardar'), findsOneWidget);
     expect(find.text('Para refletir'), findsOneWidget);
-    expect(
-      find.byWidgetPredicate((widget) =>
-          widget is Text &&
-          (widget.data ?? '').toLowerCase().contains('concluída')),
-      findsOneWidget,
+    final completionButton = find.byKey(
+      const ValueKey('lesson-completion-button'),
     );
+    await tester.scrollUntilVisible(completionButton, 240);
+    expect(completionButton, findsOneWidget);
   });;
 
   testWidgets('a jornada mostra missões, progresso e conquistas', (tester) async {

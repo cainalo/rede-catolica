@@ -447,6 +447,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
+                  key: const ValueKey('lesson-completion-button'),
                   onPressed: _toggleDone,
                   icon: Icon(
                     _done ? Icons.check_circle : Icons.check_circle_outline,
