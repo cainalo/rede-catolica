@@ -2,11 +2,12 @@
 
 Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, estudar a fé, rezar e conhecer os santos. O aplicativo é desenvolvido em Flutter para Android e Web, com conteúdo e imagens armazenados localmente.
 
-> **Versão 1.4.4** — nova identidade visual, navegação flutuante refinada, comentários bíblicos internos e remoção das consultas externas durante o uso.
+> **Versão 1.5.0** — nova identidade visual, navegação flutuante refinada, comentários bíblicos internos e remoção das consultas externas durante o uso.
 
 ## Funcionalidades
 
-- **Hoje** — destaque visual do tempo litúrgico, calendário local, jejum e abstinência quando previstos, santo do dia quando há biografia local e sorteio de leituras a partir de um versículo de todo o cânone ou dos quatro Evangelhos.
+- **Hoje** — destaque visual do tempo litúrgico, calendário local, jejum e abstinência quando previstos, santo do dia, rotina de oração, continuidade de leitura e acesso à Jornada da fé.
+- **Jornada da fé** — três trilhas diárias (Palavra, Oração e Formação), pontos de progresso, níveis, visão semanal e conquistas persistentes. As trilhas são registradas ao concluir atividades; os pontos não medem a vida espiritual e não são retirados em dias de pausa.
 - **Bíblia** — os 73 livros do cânone católico, incluindo os sete deuterocanônicos, com texto local da Bíblia Portuguesa Mundial (BPM), leitura por livro/capítulo/intervalo, seleção de vários versículos, comentários sob demanda, busca, favoritos, destaques, anotações, ajuste de fonte, modo noturno e sorteio de versículos.
 - **Comentários bíblicos** — 170 notas locais de síntese catequética em perícopes selecionadas dos 73 livros do cânone. A cobertura inclui o Antigo Testamento, os deuterocanônicos e o Novo Testamento; algumas notas patrísticas identificam autor, obra e passagem. As sínteses não são apresentadas como citações literais.
 - **Estudo e documentos** — módulos catequéticos locais. A biblioteca de documentos está temporariamente vazia: resumos e excertos foram retirados e só voltarão quando houver o texto integral e a permissão de reprodução correspondente.
@@ -32,6 +33,8 @@ O texto bíblico é gerado a partir de um pacote USFM arquivado no repositório.
 Os comentários bíblicos são textos de síntese próprios, relacionados a passagens específicas e acompanhados de referências doutrinais. Não são apresentados como citações literais dos Padres ou dos Papas, nem como reprodução integral da *Catena Aurea*. A biblioteca atual contém 170 notas em perícopes selecionadas dos 73 livros. Isso garante um ponto inicial de comentário para cada livro, mas não equivale a uma cobertura versículo por versículo nem a um comentário integral de toda a Bíblia.
 
 A área de documentos não exibe atualmente nenhum título. Os antigos resumos e excertos foram retirados para cumprir o requisito de texto integral. A presença de um documento no portal do Vaticano não prova, por si só, que uma edição ou tradução possa ser redistribuída dentro do aplicativo.
+
+O progresso da Jornada é armazenado localmente no aparelho, sem conta, sincronização ou chamadas de rede. Cada trilha concede pontos uma vez por dia, sem recompensas por repetição artificial.
 
 **O aplicativo não consulta serviços externos durante o uso.** Não há chamadas HTTP, abertura de páginas externas ou links externos na interface. A permissão Android de Internet foi removida. O conteúdo disponível, o calendário, as orações e as imagens são locais. Quando uma referência ou biografia não existe no acervo interno, ela não é substituída por uma consulta externa.
 
