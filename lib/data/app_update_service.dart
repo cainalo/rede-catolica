@@ -46,7 +46,16 @@ class AppUpdateService {
         final cached = preferences.getString(_cachedUpdateKey);
         if (cached == null) return null;
         final decoded = jsonDecode(cached) as Map<String, dynamic>;
-        return _parsePayload(decoded);
+        final cachedUpdate = _parsePayload(decoded);
+        final installedBuild =
+            await _channel.invokeMethod<int>('getInstalledBuildNumber') ?? 0;
+        if (cachedUpdate.buildNumber > installedBuild) {
+          return cachedUpdate;
+        }
+        // A mesma atualização já foi instalada. Descarta o cache e consulta
+        // o lançamento atual para evitar oferecer novamente o mesmo APK.
+        await preferences.remove(_cachedUpdateKey);
+        await preferences.remove(_lastCheckKey);
       }
     }
 
