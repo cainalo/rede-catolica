@@ -269,7 +269,7 @@ void main() {
   test('a versão 1.17.0 amplia 25 livros com uma segunda perícope desenvolvida', () {
     final expectedPericopes = [
       ('1ch', 29, 10, 19), ('1jn', 4, 7, 12), ('1th', 5, 12, 24),
-      ('1ti', 3, 14, 16), ('2ch', 20, 1, 22), ('2jn', 1, 4, 11),
+      ('1ti', 3, 14, 16), ('2ch', 20, 1, 22), ('2jn', 1, 12, 13),
       ('2ki', 5, 1, 15), ('2pe', 1, 16, 21), ('2sa', 12, 1, 13),
       ('2th', 3, 6, 13), ('2ti', 1, 6, 14), ('amo', 7, 10, 17),
       ('est', 4, 13, 17), ('ezr', 3, 10, 13), ('hab', 2, 1, 4),
