@@ -13,7 +13,7 @@ Aplicativo católico para acompanhar o calendário litúrgico, ler a Bíblia, es
 - **Estudo e documentos** — cinco cursos estruturados em 26 aulas, unidades didáticas, objetivos de aprendizagem, pré-requisitos, método de estudo, atividade de síntese, critérios de conclusão, fontes e avaliações finais. Cada unidade mostra seu progresso individual; notas e aprovação ficam salvas localmente. A biblioteca de documentos permanece sem reproduções integrais cuja licença não esteja confirmada.
 - **Oração** — orações bíblicas e fórmulas tradicionais da Igreja, Angelus dividido em etapas, terço guiado com mistérios automáticos conforme o dia da semana, exame de consciência e intenções pessoais. Os atalhos para Laudes, Vésperas, Completas e novena foram retirados enquanto não houver textos integrais revisados.
 - **Santos** — catálogo local de 35 santos com retratos e oito páginas temáticas navegáveis: biografia, espiritualidade, citações, obras e missão, festa e devoção, legado, passagens bíblicas e fontes. Os 14 dossiês especializados preservam capítulos, obras e citações documentadas; os demais organizam a biografia já cadastrada em capítulos editoriais e exibem as fontes disponíveis. Quando não há citação textual autenticada, o aplicativo sinaliza a ausência em vez de fabricar uma atribuição.
-- **Busca global e perfil** — pesquisa no conteúdo local, progresso, estatísticas e favoritos.
+- **Busca global e perfil** — pesquisa no conteúdo local, progresso, estatísticas e favoritos. O Perfil também oferece verificação manual de atualizações no Android.
 
 ## Identidade visual
 
@@ -39,7 +39,7 @@ A área de documentos não exibe atualmente nenhum título. Os antigos resumos e
 
 O progresso da Jornada é armazenado localmente no aparelho, sem conta, sincronização ou chamadas de rede. Cada trilha concede pontos uma vez por dia, sem recompensas por repetição artificial.
 
-**O aplicativo não consulta serviços externos durante o uso.** Não há chamadas HTTP, abertura de páginas externas ou links externos na interface. A permissão Android de Internet foi removida. O conteúdo disponível, o calendário, as orações e as imagens são locais. Quando uma referência ou biografia não existe no acervo interno, ela não é substituída por uma consulta externa.
+**O conteúdo religioso funciona localmente.** A Bíblia, os comentários, o calendário, as orações, os cursos e as imagens são armazenados no próprio aplicativo; não há consultas a serviços externos para preencher leituras, liturgia ou biografias. A permissão Android de Internet é usada exclusivamente pelo atualizador: ao abrir o app, ao retornar a ele ou ao solicitar uma verificação manual, o aplicativo consulta o lançamento oficial no GitHub. O download do APK só começa depois da confirmação do usuário, e o arquivo é validado por SHA-256 antes que o instalador do Android seja aberto. Quando uma referência ou biografia não existe no acervo interno, ela não é substituída por uma consulta externa.
 
 ## Limitações atuais
 
