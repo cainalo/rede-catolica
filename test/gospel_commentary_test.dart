@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:rede_catolica/data/gospel_commentary.dart';
 import 'package:rede_catolica/data/bible_canon.dart';
+import 'package:rede_catolica/data/bible_text.dart';
 
 void main() {
   test('há comentários internos para os quatro Evangelhos', () {
@@ -79,7 +80,7 @@ void main() {
         reason: 'Falta uma nota inicial para um dos livros do cânone.',
       );
     }
-    expect(biblicalCommentaries, hasLength(220));
+    expect(biblicalCommentaries, hasLength(245));
   });
 
   test('novas notas do Antigo Testamento respeitam os intervalos selecionados', () {
@@ -180,7 +181,7 @@ void main() {
       );
     }
 
-    expect(biblicalCommentaries, hasLength(220));
+    expect(biblicalCommentaries, hasLength(245));
   });
 
 
@@ -233,7 +234,7 @@ void main() {
         contains(exactNotes.single),
       );
     }
-    expect(biblicalCommentaries, hasLength(220));
+    expect(biblicalCommentaries, hasLength(245));
   });
 
 
@@ -261,7 +262,61 @@ void main() {
         contains(exactNotes.single),
       );
     }
-    expect(biblicalCommentaries, hasLength(220));
+    expect(biblicalCommentaries, hasLength(245));
+  });
+
+
+  test('a versão 1.17.0 amplia 25 livros com uma segunda perícope desenvolvida', () {
+    final expectedPericopes = [
+      ('1ch', 29, 10, 19), ('1jn', 4, 7, 12), ('1th', 5, 12, 24),
+      ('1ti', 3, 14, 16), ('2ch', 20, 1, 22), ('2jn', 1, 4, 11),
+      ('2ki', 5, 1, 15), ('2pe', 1, 16, 21), ('2sa', 12, 1, 13),
+      ('2th', 3, 6, 13), ('2ti', 1, 6, 14), ('amo', 7, 10, 17),
+      ('est', 4, 13, 17), ('ezr', 3, 10, 13), ('hab', 2, 1, 4),
+      ('hag', 1, 2, 11), ('jdg', 4, 4, 10), ('jos', 24, 14, 24),
+      ('lam', 3, 19, 26), ('neh', 2, 11, 20), ('oba', 1, 10, 15),
+      ('phm', 1, 4, 7), ('sng', 2, 8, 14), ('tit', 3, 3, 8),
+      ('zep', 3, 14, 17),
+    ];
+
+    for (final (bookId, chapterNumber, firstVerse, lastVerse)
+        in expectedPericopes) {
+      final matches = biblicalCommentaries.where((note) =>
+          note.bookId == bookId &&
+          note.chapter == chapterNumber &&
+          note.startVerse == firstVerse &&
+          note.endVerse == lastVerse);
+      expect(matches, hasLength(1),
+          reason: 'Falta o comentário $bookId $chapterNumber,$firstVerse-$lastVerse.');
+
+      final note = matches.single;
+      expect(note.body.trim().length, greaterThan(450), reason: note.title);
+      expect(note.sources.trim(), isNotEmpty, reason: note.title);
+
+      final chapter = bibleChapters.firstWhere(
+        (item) => item.bookId == bookId && item.chapter == chapterNumber,
+        orElse: () => throw StateError(
+          'Capítulo ausente para ${note.bookId} ${note.chapter}.',
+        ),
+      );
+      final maxVerse = chapter.verses.fold<int>(
+        0,
+        (max, verse) => max > (verse.endNumber ?? verse.number)
+            ? max
+            : (verse.endNumber ?? verse.number),
+      );
+      expect(lastVerse, lessThanOrEqualTo(maxVerse),
+          reason: 'O intervalo ultrapassa o capítulo de ${note.title}.');
+      expect(
+        chapter.verses.any((verse) =>
+            verse.number <= lastVerse &&
+            (verse.endNumber ?? verse.number) >= firstVerse),
+        isTrue,
+        reason: 'O comentário não intersecta nenhum versículo de ${note.title}.',
+      );
+    }
+
+    expect(biblicalCommentaries, hasLength(245));
   });
 
 }
