@@ -1044,6 +1044,209 @@ const List<BiblicalCommentary> biblicalCommentaries = [
     body: "A visão reúne uma multidão de todas as nações diante do trono e do Cordeiro. A salvação não é obra de uma elite isolada: Deus conduz seu povo à liturgia celeste, onde a vitória pertence ao Cordeiro que foi imolado. A promessa de que ele será o pastor e enxugará toda lágrima sustenta a esperança da Igreja peregrina.",
     sources: "Ap 7,9-17; CIC 954; 1023; 1137-1139"),
 
+
+  // v1.17.0 — segunda camada de comentários para 25 livros com cobertura mínima.
+  BiblicalCommentary(
+    bookId: '1ch', chapter: 29, startVerse: 10, endVerse: 19,
+    title: 'Tudo vem de Deus: generosidade e liberdade',
+    body: '''
+Na oração de Davi, a preparação para o templo não é apresentada como conquista autônoma do rei ou do povo. Davi reconhece que a grandeza, a riqueza e a força pertencem a Deus e que até a oferta generosa procede de bens recebidos. A pergunta “quem sou eu?” conduz à humildade, não ao desprezo de si: o ser humano é administrador, não proprietário absoluto. A passagem ajuda a compreender a destinação universal dos bens e a responsabilidade de colocá-los a serviço do bem comum. A generosidade cristã nasce da gratidão e não da busca de prestígio.
+''',
+    sources: '1Cr 29,10-19; CIC 2402-2406; 2637',
+  ),
+  BiblicalCommentary(
+    bookId: '1jn', chapter: 4, startVerse: 7, endVerse: 12,
+    title: 'Amar porque Deus nos amou primeiro',
+    body: '''
+João não começa a falar do amor a partir de uma exigência abstrata: recorda que a iniciativa pertence a Deus. O Pai enviou o Filho para que tivéssemos vida; por isso, a caridade não é simples simpatia nem recompensa por qualidades do outro. É participação no amor recebido. O apóstolo também une a relação com Deus ao vínculo concreto entre irmãos: dizer que se conhece o Senhor enquanto se recusa o próximo contradiz o próprio Evangelho. A comunidade torna visível algo do Deus que não vemos quando aprende a amar com a medida de Cristo.
+''',
+    sources: '1Jo 4,7-12; CIC 733-736; 1822-1829; Deus caritas est 1-2',
+  ),
+  BiblicalCommentary(
+    bookId: '1th', chapter: 5, startVerse: 12, endVerse: 24,
+    title: 'Uma comunidade vigilante, paciente e fiel',
+    body: '''
+Paulo descreve a espera cristã não como passividade, mas como uma forma concreta de vida comunitária. Reconhecer quem trabalha pelo bem da Igreja, corrigir sem humilhar, sustentar os desanimados e ter paciência com todos são atitudes ligadas à esperança na vinda do Senhor. A recomendação de examinar tudo e conservar o que é bom impede tanto a credulidade quanto o desprezo automático dos dons espirituais. No final, a confiança repousa na fidelidade de Deus: a santidade é resposta humana real, mas é o próprio Senhor quem conduz sua obra até o fim.
+''',
+    sources: '1Ts 5,12-24; CIC 1808; 1817-1821; 2013-2015',
+  ),
+  BiblicalCommentary(
+    bookId: '1ti', chapter: 3, startVerse: 14, endVerse: 16,
+    title: 'A Igreja a serviço da verdade recebida',
+    body: '''
+A imagem da casa de Deus descreve uma comunidade reunida em torno da fé apostólica. Chamar a Igreja de coluna e sustentáculo da verdade não significa que ela invente a Revelação ou seja sua proprietária: sua missão é guardar, confessar e anunciar fielmente aquilo que recebeu de Cristo por meio dos apóstolos. O breve hino cristológico que encerra a passagem concentra o olhar no mistério de Jesus, manifestado na carne e anunciado entre as nações. A autoridade eclesial encontra seu sentido nesse serviço à verdade viva, que é o próprio Cristo.
+''',
+    sources: '1Tm 3,14-16; CIC 84-87; 171; Dei Verbum 10',
+  ),
+  BiblicalCommentary(
+    bookId: '2ch', chapter: 20, startVerse: 1, endVerse: 22,
+    title: 'A oração de Josafá diante do perigo',
+    body: '''
+Diante de uma ameaça que o ultrapassa, Josafá reúne o povo e começa reconhecendo a soberania de Deus e a própria incapacidade de encontrar sozinho uma saída. A oração não substitui a ação: organiza a comunidade, recorda as promessas recebidas e a dispõe a escutar. A procissão que louva o Senhor antes de conhecer o desfecho expressa confiança, não uma técnica para obrigar Deus a conceder vitória. A passagem ensina que a intercessão cristã apresenta necessidades reais, procura discernir a vontade divina e deixa o resultado nas mãos do Senhor.
+''',
+    sources: '2Cr 20,1-22; CIC 2098; 2634-2636',
+  ),
+  BiblicalCommentary(
+    bookId: '2jn', chapter: 1, startVerse: 4, endVerse: 11,
+    title: 'A verdade e a caridade caminham juntas',
+    body: '''
+A carta reúne dois deveres que nunca devem ser separados: permanecer na verdade sobre Jesus Cristo e viver o mandamento do amor. O contexto também explica a advertência sobre acolher mestres que negavam a verdadeira encarnação do Senhor; não se trata de licença para hostilizar pessoas, mas de discernimento diante de um ensinamento que altera o coração da fé apostólica. A hospitalidade cristã é generosa, porém não transforma qualquer mensagem em Evangelho. A caridade protege a comunhão, e a verdade impede que essa comunhão perca sua referência a Cristo.
+''',
+    sources: '2Jo 1,4-11; CIC 2465-2470; 1822-1829',
+  ),
+  BiblicalCommentary(
+    bookId: '2ki', chapter: 5, startVerse: 1, endVerse: 15,
+    title: 'Naamã: a graça alcança também o estrangeiro',
+    body: '''
+Naamã ocupa posição elevada, mas não consegue vencer a doença por seus próprios recursos. O caminho da cura começa com o testemunho humilde de uma jovem israelita e passa por uma palavra profética simples, que o comandante inicialmente considera pequena demais. Ao aceitar lavar-se no Jordão, Naamã abandona a expectativa de controlar a ação de Deus. A narrativa mostra que a misericórdia do Senhor não está confinada às fronteiras de Israel e que a fé pede humildade para acolher o dom. Jesus recordará esse episódio ao falar da liberdade da missão profética.
+''',
+    sources: '2Rs 5,1-15; Lc 4,27; CIC 543; 2610',
+  ),
+  BiblicalCommentary(
+    bookId: '2pe', chapter: 1, startVerse: 16, endVerse: 21,
+    title: 'O testemunho apostólico e a palavra profética',
+    body: '''
+O autor rejeita a ideia de que o anúncio cristão seja uma fábula engenhosamente inventada: ele recorda o testemunho dos apóstolos e a manifestação da glória de Cristo. A experiência da Transfiguração confirma a esperança e ilumina a palavra profética recebida por Israel. A passagem convida a ler a Escritura com reverência e atenção, sem isolá-la de sua unidade, da Tradição viva e da fé da Igreja. A inspiração divina não apaga a participação dos autores humanos; Deus age por meio deles, com suas capacidades e linguagem.
+''',
+    sources: '2Pd 1,16-21; CIC 105-108; 112-114; Dei Verbum 11-12',
+  ),
+  BiblicalCommentary(
+    bookId: '2sa', chapter: 12, startVerse: 1, endVerse: 13,
+    title: 'Natã confronta Davi: a verdade que conduz ao arrependimento',
+    body: '''
+A parábola da cordeira permite que Davi reconheça a injustiça antes de perceber que a história fala de seus próprios atos. Natã não encobre o abuso de poder do rei nem transforma sua posição em justificativa. Quando Davi admite que pecou contra o Senhor, começa o caminho da conversão. O texto não ensina que o arrependimento apague automaticamente todas as consequências do mal; mostra que a verdade precisa ser nomeada e que a misericórdia abre a possibilidade de retorno. A autoridade, longe de dispensar a responsabilidade moral, torna-a ainda mais séria.
+''',
+    sources: '2Sm 12,1-13; CIC 1441-1442; 1451-1453',
+  ),
+  BiblicalCommentary(
+    bookId: '2th', chapter: 3, startVerse: 6, endVerse: 13,
+    title: 'Trabalhar com dignidade e não se cansar do bem',
+    body: '''
+Paulo corrige alguns membros que deixaram de assumir suas responsabilidades e perturbavam a vida da comunidade. Ele apresenta o próprio trabalho como exemplo de dedicação e pede que cada um procure viver com serenidade. A passagem não autoriza desprezar quem está desempregado, doente, incapacitado ou realiza trabalho doméstico e de cuidado; seu alvo é a recusa voluntária da responsabilidade, não a vulnerabilidade. O apóstolo encerra com uma exortação positiva: a comunidade não deve se cansar de fazer o bem. O trabalho participa da dignidade humana quando serve à vida e aos outros.
+''',
+    sources: '2Ts 3,6-13; CIC 2427-2428; Laborem exercens 6',
+  ),
+  BiblicalCommentary(
+    bookId: '2ti', chapter: 1, startVerse: 6, endVerse: 14,
+    title: 'Reavivar o dom e guardar o Evangelho',
+    body: '''
+A exortação a reavivar o dom recebido não é um convite à autoconfiança, mas à fidelidade sustentada pelo Espírito. Paulo associa coragem, caridade e domínio de si: a ousadia cristã não é agressividade, e a firmeza não dispensa a mansidão. O discípulo é chamado a não se envergonhar do testemunho de Cristo, mesmo quando isso traz sofrimento, e a guardar o depósito da fé com a ajuda do Espírito Santo. A transmissão apostólica exige memória, perseverança e responsabilidade; não basta conservar palavras se a vida deixa de ser moldada pelo Evangelho.
+''',
+    sources: '2Tm 1,6-14; CIC 84-87; 1816; Dei Verbum 10',
+  ),
+  BiblicalCommentary(
+    bookId: 'amo', chapter: 7, startVerse: 10, endVerse: 17,
+    title: 'Amós e a liberdade da palavra profética',
+    body: '''
+Amazias tenta afastar Amós de Betel e apresenta sua profecia como ameaça ao poder do reino. Amós responde que não fala por promoção, herança profissional ou conveniência política: foi chamado pelo Senhor enquanto exercia seu trabalho. O episódio recorda que a palavra profética julga também as estruturas que desejam domesticá-la. Isso não transforma toda discordância pessoal em profecia nem elimina o discernimento eclesial; mostra que a fidelidade a Deus pode exigir denunciar injustiças mesmo quando elas são protegidas por interesses poderosos.
+''',
+    sources: 'Am 7,10-17; CIC 2581-2584; Dei Verbum 3; Pontifícia Comissão Bíblica, A Bíblia e a moral 35-36',
+  ),
+  BiblicalCommentary(
+    bookId: 'est', chapter: 4, startVerse: 13, endVerse: 17,
+    title: 'Ester: coragem responsável em favor do povo',
+    body: '''
+Mardoqueu recorda a Ester que o privilégio de estar no palácio não a isenta da responsabilidade diante do sofrimento de seu povo. A decisão de apresentar-se ao rei envolve risco real; por isso, o jejum e a união da comunidade acompanham a coragem da rainha. O texto não apresenta a providência como substituição da liberdade humana: Ester precisa discernir e agir. Na leitura católica, a história integra o testemunho bíblico de mulheres que sustentaram a esperança de Israel. A confiança em Deus pode tornar-se decisão concreta em defesa dos vulneráveis.
+''',
+    sources: 'Est 4,13-17; CIC 64; 1808; 2634-2636',
+  ),
+  BiblicalCommentary(
+    bookId: 'ezr', chapter: 3, startVerse: 10, endVerse: 13,
+    title: 'O templo reconstruído: alegria e memória',
+    body: '''
+Quando os alicerces do templo são colocados, a assembleia canta e dá graças porque o Senhor é bom e sua misericórdia permanece. Os mais velhos, que conheceram o templo anterior, choram; os mais jovens celebram. A narrativa não força essas emoções a se anularem: a restauração reúne gratidão, memória da perda e esperança. A vida litúrgica do povo volta a ganhar forma, mas não por esquecimento da história. A passagem ajuda a compreender como a oração comunitária transmite a fé e integra gerações diferentes na mesma aliança.
+''',
+    sources: 'Esd 3,10-13; CIC 1093-1095; 120-123; Dei Verbum 14-15',
+  ),
+  BiblicalCommentary(
+    bookId: 'hab', chapter: 2, startVerse: 1, endVerse: 4,
+    title: 'O justo viverá pela fé',
+    body: '''
+Habacuque permanece atento à resposta de Deus diante da violência que vê ao redor. A visão tem um tempo próprio, e o profeta é chamado a esperar sem abandonar a fidelidade. A frase “o justo viverá pela fé” não promete uma vida sem provações nem recomenda resignação diante da injustiça; afirma que a confiança em Deus sustenta a pessoa quando a história parece contradizer a promessa. São Paulo retomará essa palavra ao explicar a justificação pela fé. A esperança cristã persevera porque se apoia na fidelidade de Deus, não no controle dos acontecimentos.
+''',
+    sources: 'Hab 2,1-4; Rm 1,17; Gl 3,11; CIC 1814-1816; São João Paulo II, Homilia de 7 de outubro de 2001',
+  ),
+  BiblicalCommentary(
+    bookId: 'hag', chapter: 1, startVerse: 2, endVerse: 11,
+    title: 'Reordenar as prioridades diante de Deus',
+    body: '''
+O povo retornou do exílio, mas a reconstrução do templo permanece abandonada enquanto cada um cuida de seus próprios interesses. Ageu denuncia a incoerência entre a memória da aliança e as prioridades escolhidas. O texto não deve ser usado para afirmar que toda dificuldade material seja castigo ou que uma obra religiosa tenha preferência automática sobre a dignidade das pessoas. Seu apelo é espiritual: a relação com Deus não pode ser empurrada indefinidamente para depois. A comunidade precisa ordenar seus projetos à luz da aliança e recuperar uma vida de culto e responsabilidade comum.
+''',
+    sources: 'Ag 1,2-11; CIC 2098; 2100; 1093-1095',
+  ),
+  BiblicalCommentary(
+    bookId: 'jdg', chapter: 4, startVerse: 4, endVerse: 10,
+    title: 'Débora e Baraque: coragem e cooperação',
+    body: '''
+Débora exerce a missão de juíza e profetisa num período de opressão. Ela transmite a palavra recebida e chama Baraque a assumir sua responsabilidade; ele, por sua vez, pede que ela o acompanhe. O episódio não reduz a libertação a um herói isolado: a missão envolve dons diferentes, coragem e obediência à palavra de Deus. A presença de Débora também integra o testemunho bíblico de mulheres por meio das quais o Senhor sustentou a esperança de Israel. A narrativa deve ser lida em seu contexto histórico, sem transformar a violência do período dos juízes em modelo para a vida cristã.
+''',
+    sources: 'Jz 4,4-10; CIC 64; 1808',
+  ),
+  BiblicalCommentary(
+    bookId: 'jos', chapter: 24, startVerse: 14, endVerse: 24,
+    title: 'Escolhei hoje a quem servireis',
+    body: '''
+Na renovação da aliança em Siquém, Josué primeiro recorda as ações de Deus na história do povo e depois apresenta a decisão que a resposta exige. A escolha de servir ao Senhor não surge do nada: é resposta à libertação e à fidelidade já recebidas. O povo não é chamado a uma adesão meramente verbal, mas a abandonar os ídolos e ordenar a vida segundo a aliança. A passagem ensina que a fé envolve liberdade e compromisso; a graça precede a resposta, mas não torna a decisão humana dispensável.
+''',
+    sources: 'Js 24,14-24; CIC 2083-2086; 1961-1964; Dei Verbum 14-16',
+  ),
+  BiblicalCommentary(
+    bookId: 'lam', chapter: 3, startVerse: 19, endVerse: 26,
+    title: 'Esperar na misericórdia em meio à dor',
+    body: '''
+O autor não esconde a amargura nem tenta explicar rapidamente a ruína de Jerusalém. A memória da aflição permanece, mas é confrontada com outra memória: a misericórdia do Senhor não se esgota e sua fidelidade se renova. A esperança nasce no interior do lamento, não pela negação do sofrimento. Por isso, este texto pode ser rezado por quem atravessa perdas e perguntas sem resposta. Esperar em Deus não significa deixar de procurar justiça ou auxílio; significa não permitir que a dor seja a última palavra sobre a história.
+''',
+    sources: 'Lm 3,19-26; CIC 1817-1821; 2734-2737',
+  ),
+  BiblicalCommentary(
+    bookId: 'neh', chapter: 2, startVerse: 11, endVerse: 20,
+    title: 'Discernir, organizar e reconstruir em comunidade',
+    body: '''
+Neemias chega a Jerusalém, observa os muros antes de anunciar seu plano e depois convoca o povo para uma obra comum. A oração e a ação aparecem unidas: ele reconhece a mão de Deus, avalia a situação concreta e mobiliza os moradores diante das dificuldades. A oposição e o escárnio não fazem desaparecer a responsabilidade de reconstruir. A imagem dos muros pertence à história específica de Jerusalém e não deve ser transformada em justificativa para excluir pessoas. O centro do episódio é a cooperação perseverante de uma comunidade que procura recuperar sua vida depois da devastação.
+''',
+    sources: 'Ne 2,11-20; CIC 1882-1883; 1939-1942; 1808',
+  ),
+  BiblicalCommentary(
+    bookId: 'oba', chapter: 1, startVerse: 10, endVerse: 15,
+    title: 'Não explorar a calamidade do irmão',
+    body: '''
+Obadias denuncia a conduta de Edom diante da queda de Jerusalém: em vez de agir com solidariedade, os edomitas aproveitaram a desgraça do povo aparentado. A acusação não é dirigida a uma etnia de todos os tempos, mas a uma potência histórica e a suas decisões concretas. O profeta rejeita a alegria diante da ruína alheia, a violência e o aproveitamento da vulnerabilidade. A justiça de Deus alcança também os povos e suas relações. A leitura cristã reconhece aqui um apelo permanente à fraternidade e à proteção de quem sofre.
+''',
+    sources: 'Ab 1,10-15; CIC 1939-1942; 2443-2449; Pontifícia Comissão Bíblica, A Bíblia e a moral 35-36',
+  ),
+  BiblicalCommentary(
+    bookId: 'phm', chapter: 1, startVerse: 4, endVerse: 7,
+    title: 'Uma fé que refrigera o coração dos irmãos',
+    body: '''
+Antes de apresentar seu pedido a Filemon, Paulo agradece pela fé e pelo amor que reconhece nele. A caridade de Filemon não fica restrita a um sentimento interior: ela fortalece a comunidade e anima os irmãos. Esse começo prepara a questão de Onésimo, mostrando que o apóstolo deseja uma decisão nascida da liberdade e da comunhão, não de uma obediência apenas exterior. A autoridade apostólica procura despertar o melhor que já existe na fé do destinatário. A vida cristã amadurece quando a fé se torna acolhida, serviço e consolo concreto.
+''',
+    sources: 'Fm 1,4-7; CIC 1822-1829; 953; Deus caritas est 1-2',
+  ),
+  BiblicalCommentary(
+    bookId: 'sng', chapter: 2, startVerse: 8, endVerse: 14,
+    title: 'A beleza do amor humano e do encontro',
+    body: '''
+A poesia descreve a aproximação dos amados com imagens de primavera, voz, presença e desejo. A linguagem bíblica não trata o amor humano e o corpo como realidades desprezíveis: reconhece sua beleza dentro da criação. A tradição cristã também leu o Cântico como imagem do amor de Deus por seu povo, mas essa leitura espiritual não precisa apagar o sentido humano do poema. As duas dimensões devem ser acolhidas sem confusão. O texto convida a perceber o amor como dom que pede delicadeza, fidelidade e respeito pela pessoa amada.
+''',
+    sources: 'Ct 2,8-14; CIC 1604; 1611; Deus caritas est 2-8',
+  ),
+  BiblicalCommentary(
+    bookId: 'tit', chapter: 3, startVerse: 3, endVerse: 8,
+    title: 'Salvos pela misericórdia, renovados pelo Espírito',
+    body: '''
+Paulo recorda que a salvação não nasce de obras pelas quais alguém pudesse apresentar uma dívida a Deus. Sua origem é a misericórdia do Pai, comunicada pelo Espírito e ligada ao banho do novo nascimento. A graça não torna as boas obras desnecessárias: ela transforma a pessoa e a capacita a viver de modo fecundo. Por isso, a passagem termina insistindo na prática do bem. O agir cristão não compra a salvação; manifesta a vida nova recebida. O Batismo é dom e começo de uma existência renovada, chamada a produzir frutos de caridade.
+''',
+    sources: 'Tt 3,3-8; CIC 1213-1216; 1996-2001',
+  ),
+  BiblicalCommentary(
+    bookId: 'zep', chapter: 3, startVerse: 14, endVerse: 17,
+    title: 'O Senhor está no meio de ti',
+    body: '''
+Depois de denunciar a infidelidade e anunciar a purificação, Sofonias convoca Sião à alegria: o Senhor está no meio do povo e é capaz de renovar sua vida. A esperança não depende de ignorar a injustiça nem de imaginar que tudo já esteja resolvido. Ela nasce da presença fiel de Deus, que reúne os humildes e afasta o medo. O profeta apresenta um Deus que não se limita a observar de longe: salva, alegra-se com seu povo e o renova em seu amor. A promessa sustenta a confiança da comunidade peregrina.
+''',
+    sources: 'Sf 3,14-17; CIC 64; 716; 736',
+  ),
+
 ];
 
 /// Retorna notas que intersectam o intervalo efetivamente aberto.
