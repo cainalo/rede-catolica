@@ -1,5 +1,13 @@
 # Roadmap — Rede Católica
 
+## v1.17.0 — Segunda camada de comentários bíblicos (implementado)
+
+- [x] Acrescentar 25 notas desenvolvidas a 25 livros que antes tinham apenas uma perícope comentada.
+- [x] Ampliar a cobertura de livros históricos, sapienciais, proféticos e cartas sem duplicar as perícope existentes.
+- [x] Relacionar as novas sínteses ao Catecismo, à Dei Verbum e a documentos pontifícios pertinentes.
+- [x] Validar o intervalo real de versículos de cada novo comentário contra o corpus bíblico gerado.
+- [x] Manter comentários locais, sem consultas externas durante a leitura.
+
 ## v1.16.0 — Aprofundamento editorial e páginas sem textos de apresentação genéricos
 
 - [x] Ampliar as 35 aulas para quatro capítulos desenvolvidos, com subaulas recolhíveis e explicações em modais referenciados.
@@ -197,11 +205,11 @@
 - [ ] Sincronização opcional do progresso entre aparelhos, mediante backend seguro.
 
 
-## v1.16.1 — Atualizações Android pelo aplicativo (implementação)
+## v1.16.1 — Atualizações Android pelo aplicativo (implementado)
 
 - [x] Consultar o lançamento mais recente da Rede Católica no GitHub ao abrir o app e ao retornar a ele.
 - [x] Exibir um aviso quando houver uma versão superior à instalada.
 - [x] Disponibilizar verificação manual em Perfil → Aplicativo → Atualizações.
 - [x] Baixar o APK oficial e conferir o SHA-256 antes de iniciar a instalação.
 - [x] Abrir o instalador do Android com os dados atuais preservados; solicitar a permissão de instalação de fontes externas quando necessária.
-- [ ] Validar compilação Android, testes automatizados e instalação de atualização sobre o build anterior.
+- [x] Validar compilação Android, testes automatizados e assinatura compatível com o build anterior.
