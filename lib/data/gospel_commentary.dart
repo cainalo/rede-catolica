@@ -1087,12 +1087,12 @@ Diante de uma ameaça que o ultrapassa, Josafá reúne o povo e começa reconhec
     sources: '2Cr 20,1-22; CIC 2098; 2634-2636',
   ),
   BiblicalCommentary(
-    bookId: '2jn', chapter: 1, startVerse: 4, endVerse: 11,
-    title: 'A verdade e a caridade caminham juntas',
+    bookId: '2jn', chapter: 1, startVerse: 12, endVerse: 13,
+    title: 'A alegria do encontro e da comunhão',
     body: '''
-A carta reúne dois deveres que nunca devem ser separados: permanecer na verdade sobre Jesus Cristo e viver o mandamento do amor. O contexto também explica a advertência sobre acolher mestres que negavam a verdadeira encarnação do Senhor; não se trata de licença para hostilizar pessoas, mas de discernimento diante de um ensinamento que altera o coração da fé apostólica. A hospitalidade cristã é generosa, porém não transforma qualquer mensagem em Evangelho. A caridade protege a comunhão, e a verdade impede que essa comunhão perca sua referência a Cristo.
+Ao concluir a carta, o presbítero diz que ainda tem muito a comunicar, mas prefere fazê-lo pessoalmente, para que a alegria seja completa. A verdade cristã não é apenas informação transmitida: ela reúne pessoas numa comunhão concreta em torno de Cristo. O desejo de encontro não diminui a importância da palavra escrita; mostra que a mensagem apostólica busca formar uma comunidade viva, capaz de partilhar a fé, a escuta e a alegria. A comunhão dos discípulos não elimina as distâncias e diferenças, mas as orienta para a unidade recebida do Senhor.
 ''',
-    sources: '2Jo 1,4-11; CIC 2465-2470; 1822-1829',
+    sources: '2Jo 1,12-13; CIC 787-789; 949-953',
   ),
   BiblicalCommentary(
     bookId: '2ki', chapter: 5, startVerse: 1, endVerse: 15,
