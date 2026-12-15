@@ -813,8 +813,8 @@ class _RosaryFramePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final centerX = size.width / 2;
-    final loopHeight = math.max(190.0, size.height - 225);
-    final loop = Rect.fromLTWH(18, 55, size.width - 36, loopHeight);
+    final loopHeight = math.max(180.0, size.height - 74);
+    final loop = Rect.fromLTWH(15, 12, size.width - 30, loopHeight);
 
     final cord = Paint()
       ..style = PaintingStyle.stroke
@@ -844,7 +844,7 @@ class _RosaryFramePainter extends CustomPainter {
       _drawRosaryBead(
         canvas,
         paterPoint,
-        radius: 7.8,
+        radius: 10.2,
         active: paterActive,
         completed: paterDone,
       );
@@ -859,7 +859,7 @@ class _RosaryFramePainter extends CustomPainter {
         _drawRosaryBead(
           canvas,
           point,
-          radius: 4.35,
+          radius: 5.8,
           active: !allCompleted && activeBead == globalBead,
           completed: allCompleted || globalBead <= completedBeads,
         );
@@ -867,12 +867,12 @@ class _RosaryFramePainter extends CustomPainter {
     }
 
     final tailTop = Offset(centerX, loop.bottom);
-    final crossCenter = Offset(centerX, size.height - 16);
-    final initialPater = Offset(centerX, size.height - 49);
+    final crossCenter = Offset(centerX, size.height - 14);
+    final initialPater = Offset(centerX, size.height - 42);
     final initialAves = [
-      Offset(centerX, size.height - 70),
-      Offset(centerX, size.height - 87),
-      Offset(centerX, size.height - 104),
+      Offset(centerX, size.height - 60),
+      Offset(centerX, size.height - 76),
+      Offset(centerX, size.height - 92),
     ];
 
     final tail = Path()..moveTo(tailTop.dx, tailTop.dy);
@@ -885,7 +885,7 @@ class _RosaryFramePainter extends CustomPainter {
       _drawRosaryBead(
         canvas,
         initialAves[index],
-        radius: 4.6,
+        radius: 6.0,
         active: stepIndex == index + 3,
         completed: stepIndex > index + 3,
       );
@@ -894,7 +894,7 @@ class _RosaryFramePainter extends CustomPainter {
     _drawRosaryBead(
       canvas,
       initialPater,
-      radius: 8,
+      radius: 10,
       active: stepIndex == 2,
       completed: stepIndex > 2,
     );
@@ -1044,7 +1044,7 @@ class _RosaryFixedControls extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+          padding: const EdgeInsets.fromLTRB(13, 5, 13, 5),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -1070,7 +1070,7 @@ class _RosaryFixedControls extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 7),
+              const SizedBox(height: 4),
               ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: TweenAnimationBuilder<double>(
@@ -1079,13 +1079,13 @@ class _RosaryFixedControls extends StatelessWidget {
                   curve: Curves.easeOutCubic,
                   builder: (context, value, child) => LinearProgressIndicator(
                     value: value,
-                    minHeight: 3,
+                    minHeight: 2,
                     backgroundColor: AppTheme.gold.withValues(alpha: 0.16),
                     color: AppTheme.goldDeep,
                   ),
                 ),
               ),
-              const SizedBox(height: 9),
+              const SizedBox(height: 5),
               Row(
                 children: [
                   SizedBox(
@@ -1096,7 +1096,7 @@ class _RosaryFixedControls extends StatelessWidget {
                       icon: const Icon(Icons.chevron_left_rounded, size: 18),
                       label: const Text('Anterior'),
                       style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(0, 46),
+                        minimumSize: const Size(0, 36),
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         textStyle: const TextStyle(
                           fontSize: 11,
@@ -1105,7 +1105,7 @@ class _RosaryFixedControls extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 7),
                   Expanded(
                     child: FilledButton.icon(
                       key: const ValueKey('rosary-next-fixed'),
