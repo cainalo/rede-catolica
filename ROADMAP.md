@@ -1,13 +1,25 @@
 # Roadmap — Rede Católica
 
-## v1.20.0 — Tema claro e escuro com preferência persistente (validação)
+## v1.21.0 — Terço guiado responsivo e personalizado (validação)
+
+- [x] Reorganizar o terço com as orações iniciais, invocações do Angelus nas três primeiras Ave-Marias e orações próprias após cada dezena.
+- [x] Incluir Ó meu Jesus com as súplicas pelo Santo Padre, bispo, clero e famílias.
+- [x] Incluir a oração à Imaculada do Espírito Santo após cada Glória.
+- [x] Acrescentar intenções somente após a apresentação do primeiro mistério e antes do primeiro Pai-Nosso.
+- [x] Acrescentar Infinitas graças, Salve Rainha e Providência Santíssima ao final.
+- [x] Desacoplar o botão Próxima oração do comprimento do texto e fixá-lo no rodapé.
+- [x] Animar a troca das orações, oferecer feedback tátil e indicar a conta atual em um rosário de 50 Ave-Marias.
+- [x] Justificar o alinhamento dos textos de oração e destacar visualmente cada mistério.
+- [ ] Validar análise estática, testes Flutter e build Android assinado.
+
+## v1.20.0 — Tema claro e escuro com preferência persistente (implementado)
 
 - [x] Recuperar a paleta editorial clara de pergaminho, pedra e dourado.
 - [x] Manter o tema noturno cinematográfico como padrão inicial.
 - [x] Adicionar seletor Escuro/Claro ao Perfil.
 - [x] Salvar a escolha localmente e restaurá-la ao abrir o aplicativo.
 - [x] Adaptar fundo arquitetônico, luz ambiente, cabeçalho, navegação, cartões, diálogos e campos às duas atmosferas.
-- [ ] Validar análise estática, testes Flutter e build Android assinado.
+- [x] Validar análise estática, testes Flutter e build Android assinado.
 
 ## v1.19.0 — Cenas imersivas e objetos interativos (implementado)
 

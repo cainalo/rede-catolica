@@ -10,6 +10,7 @@ import 'package:rede_catolica/data/course_curriculum.dart';
 import 'package:rede_catolica/data/study_content.dart';
 import 'package:rede_catolica/data/prayer_content.dart';
 import 'package:rede_catolica/screens/prayer_screen.dart';
+import 'package:rede_catolica/screens/rosary_screen.dart';
 import 'package:rede_catolica/screens/lectio_divina_screen.dart';
 import 'package:rede_catolica/screens/journey_screen.dart';
 import 'package:rede_catolica/theme/app_theme.dart';
@@ -267,7 +268,7 @@ void main() {
     final todayMysteries = rosarySetFor(DateTime.now());
     expect(find.text('TERÇO GUIADO'), findsOneWidget);
     expect(find.text(todayMysteries.title), findsOneWidget);
-    expect(find.text('PASSO 1 DE 78'), findsOneWidget);
+    expect(find.text('ETAPA 1 DE 88'), findsOneWidget);
     expect(find.text('Sinal da Cruz'), findsOneWidget);
     for (final mysterySet in rosarySets) {
       if (mysterySet.id == todayMysteries.id) {
@@ -276,6 +277,76 @@ void main() {
         expect(find.text(mysterySet.title), findsNothing);
       }
     }
+  });
+
+
+  testWidgets('terço segue a sequência personalizada e mantém o avanço fixo', (tester) async {
+    tester.view.physicalSize = const Size(390, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final store = await _testStore();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: RosaryScreen(store: store),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final next = find.byKey(const ValueKey('rosary-next-fixed'));
+    expect(next, findsOneWidget);
+    expect(find.text('Sinal da Cruz'), findsOneWidget);
+    expect(find.text('ETAPA 1 DE 88'), findsOneWidget);
+
+    Future<void> advance() async {
+      await tester.tap(next);
+      await tester.pump(const Duration(milliseconds: 420));
+      await tester.pump();
+    }
+
+    await advance();
+    expect(find.text('Creio em Deus — Credo'), findsOneWidget);
+    await advance();
+    expect(find.text('Pai-Nosso'), findsOneWidget);
+
+    final fatherPrayer = find.text(classicPrayerById('pai-nosso').body);
+    expect(fatherPrayer, findsOneWidget);
+    expect(tester.widget<Text>(fatherPrayer).textAlign, TextAlign.justify);
+
+    final fixedY = tester.getTopLeft(next).dy;
+    await tester.drag(find.byType(ListView).first, const Offset(0, -480));
+    await tester.pumpAndSettle();
+    expect(next, findsOneWidget);
+    expect(tester.getTopLeft(next).dy, closeTo(fixedY, 1));
+
+    await advance();
+    expect(find.text('Ave Maria · 1 de 3'), findsOneWidget);
+    expect(find.text('O anjo anunciou a Maria e ela concebeu do Espírito Santo.'),
+        findsOneWidget);
+    await advance();
+    expect(find.text('Eis aqui a escrava do Senhor. Faça-se em mim segundo a vossa palavra.'),
+        findsOneWidget);
+    await advance();
+    expect(find.text('E o Verbo divino se fez carne e habitou entre nós.'),
+        findsOneWidget);
+    await advance();
+    expect(find.text('Glória ao Pai'), findsOneWidget);
+    await advance();
+    expect(find.text('Ó meu Jesus'), findsOneWidget);
+    await advance();
+    expect(find.text('Imaculada do Espírito Santo'), findsOneWidget);
+    await advance();
+    expect(find.textContaining('1º mistério'), findsWidgets);
+    await advance();
+    expect(find.text('Intenções deste terço'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).last, 'Pelas famílias.');
+    await advance();
+    expect(store.intentions.any((item) => item.text == 'Pelas famílias.'),
+        isTrue);
+    expect(find.text('Pai-Nosso'), findsOneWidget);
+    expect(next, findsOneWidget);
   });
 
   testWidgets('navega para a aba de Estudo', (tester) async {
