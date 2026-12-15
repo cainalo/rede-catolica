@@ -20,7 +20,6 @@ import 'bible_reader_screen.dart';
 class RosaryScreen extends StatefulWidget {
   const RosaryScreen({super.key, required this.store});
 
-  final LocalStore store;
 
   @override
   State<RosaryScreen> createState() => _RosaryScreenState();
@@ -84,13 +83,6 @@ class _RosaryScreenState extends State<RosaryScreen> {
         mysteryIndex: mysteryIndex,
         aveNumber: step.aveMariaNumber,
         completedBeads: step.completedBeads,
-        image: mysteryIndex == null || step.type == RosaryStepType.intentions
-            ? null
-            : _mysteryImage(set.id, mysteryIndex),
-        mysteryIcon:
-            mysteryIndex == null ? null : _mysteryIcon(set.id, mysteryIndex),
-        mysteryTitle: step.mystery?.title,
-        mysteryScripture: step.mystery?.scripture,
         prayerId: step.prayerId,
         aveMariaTotal: step.aveMariaTotal,
         artwork: mysteryIndex == null || step.type != RosaryStepType.mystery
@@ -243,13 +235,11 @@ class _RosaryScreenState extends State<RosaryScreen> {
                             current: current,
                             displayedText: displayedText,
                             stepIndex: _stepIndex,
-                            totalSteps: total,
                             currentDecade: currentDecade,
                             completedBeads: current.completedBeads,
                             completeBeads: completeBeads,
                             showLatin: _showLatin,
                             intentionController: _intentionController,
-                            store: widget.store,
                             onLatinChanged: (value) =>
                                 setState(() => _showLatin = value),
                             onOpenScripture: _openScripture,
@@ -301,10 +291,6 @@ class _RosaryStep {
     this.mysteryIndex,
     this.aveNumber,
     this.completedBeads = 0,
-    this.image,
-    this.mysteryIcon,
-    this.mysteryTitle,
-    this.mysteryScripture,
     this.prayerId,
     this.aveMariaTotal,
     this.artwork,
@@ -320,10 +306,6 @@ class _RosaryStep {
   final int? mysteryIndex;
   final int? aveNumber;
   final int completedBeads;
-  final String? image;
-  final IconData? mysteryIcon;
-  final String? mysteryTitle;
-  final String? mysteryScripture;
   final String? prayerId;
   final int? aveMariaTotal;
   final RosaryArtwork? artwork;
@@ -336,13 +318,11 @@ class _RosaryStepBody extends StatelessWidget {
     required this.current,
     required this.displayedText,
     required this.stepIndex,
-    required this.totalSteps,
     required this.currentDecade,
     required this.completedBeads,
     required this.completeBeads,
     required this.showLatin,
     required this.intentionController,
-    required this.store,
     required this.onLatinChanged,
     required this.onOpenScripture,
     required this.activeBead,
@@ -352,7 +332,6 @@ class _RosaryStepBody extends StatelessWidget {
   final _RosaryStep current;
   final String displayedText;
   final int stepIndex;
-  final int totalSteps;
   final int? currentDecade;
   final int completedBeads;
   final bool completeBeads;
@@ -577,153 +556,142 @@ class _RosaryMysteryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final meditationSize = current.portuguese.length > 390 ? 12.0 : 13.0;
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(23),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppTheme.wine,
-          border: Border.all(
-            color: AppTheme.gold.withValues(alpha: 0.55),
-            width: 1,
-          ),
-          borderRadius: BorderRadius.circular(23),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.22),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
-            ),
-          ],
-        ),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            CachedNetworkImage(
-              imageUrl: artwork.imageUrl,
-              fit: BoxFit.cover,
-              memCacheWidth: 960,
-              placeholder: (context, url) => Container(
-                color: AppTheme.wine,
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.image_outlined,
-                  color: AppTheme.gold.withValues(alpha: 0.55),
-                  size: 28,
+    return LayoutBuilder(
+      builder: (context, constraints) => ClipRRect(
+        borderRadius: BorderRadius.circular(23),
+        child: SizedBox(
+          width: constraints.maxWidth,
+          height: constraints.maxHeight,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              CachedNetworkImage(
+                imageUrl: artwork.imageUrl,
+                fit: BoxFit.cover,
+                memCacheWidth: 960,
+                placeholder: (context, url) => Container(
+                  color: AppTheme.wine,
+                  alignment: Alignment.center,
+                  child: Icon(
+                    Icons.image_outlined,
+                    color: AppTheme.gold.withValues(alpha: 0.55),
+                    size: 28,
+                  ),
+                ),
+                errorWidget: (context, url, error) => Container(
+                  color: AppTheme.wine,
+                  alignment: Alignment.center,
+                  child: Icon(
+                    Icons.church_rounded,
+                    color: AppTheme.gold.withValues(alpha: 0.58),
+                    size: 35,
+                  ),
                 ),
               ),
-              errorWidget: (context, url, error) => Container(
-                color: AppTheme.wine,
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.church_rounded,
-                  color: AppTheme.gold.withValues(alpha: 0.58),
-                  size: 35,
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.44),
+                      Colors.black.withValues(alpha: 0.55),
+                      Colors.black.withValues(alpha: 0.90),
+                    ],
+                    stops: const [0, 0.40, 1],
+                  ),
                 ),
               ),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.44),
-                    Colors.black.withValues(alpha: 0.55),
-                    Colors.black.withValues(alpha: 0.90),
-                  ],
-                  stops: const [0, 0.40, 1],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 17, 16, 13),
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: SizedBox(
-                    width: 274,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          current.title,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontFamily: 'Georgia',
-                            fontWeight: FontWeight.w700,
-                            fontSize: 22,
-                            height: 1.16,
-                            shadows: [
-                              Shadow(color: Colors.black, blurRadius: 12),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          current.scripture ?? '',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: AppTheme.goldLight,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 11,
-                            letterSpacing: 0.5,
-                            shadows: const [
-                              Shadow(color: Colors.black, blurRadius: 8),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-                        Text(
-                          current.portuguese,
-                          textAlign: TextAlign.justify,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontFamily: 'Georgia',
-                            fontSize: meditationSize,
-                            height: 1.48,
-                            shadows: const [
-                              Shadow(color: Colors.black, blurRadius: 8),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Obra: ' + artwork.artist,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: AppTheme.goldLight,
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.3,
-                          ),
-                        ),
-                        TextButton.icon(
-                          onPressed: current.scripture == null
-                              ? null
-                              : () => onOpenScripture(current.scripture!),
-                          icon: const Icon(
-                            Icons.menu_book_rounded,
-                            size: 15,
-                          ),
-                          label: const Text('Ler passagem bíblica'),
-                          style: TextButton.styleFrom(
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 17, 16, 13),
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: SizedBox(
+                      width: constraints.maxWidth - 32,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            current.title,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontFamily: 'Georgia',
+                              fontWeight: FontWeight.w700,
+                              fontSize: 22,
+                              height: 1.16,
+                              shadows: [
+                                Shadow(color: Colors.black, blurRadius: 12),
+                              ],
                             ),
-                            minimumSize: const Size(0, 30),
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 8),
+                          Text(
+                            current.scripture ?? '',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: AppTheme.goldLight,
+                              fontWeight: FontWeight.w900,
+                              fontSize: 11,
+                              letterSpacing: 0.5,
+                              shadows: const [
+                                Shadow(color: Colors.black, blurRadius: 8),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            current.portuguese,
+                            textAlign: TextAlign.justify,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontFamily: 'Georgia',
+                              fontSize: meditationSize,
+                              height: 1.48,
+                              shadows: const [
+                                Shadow(color: Colors.black, blurRadius: 8),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            'Obra: ' + artwork.artist,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: AppTheme.goldLight,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.3,
+                            ),
+                          ),
+                          TextButton.icon(
+                            onPressed: current.scripture == null
+                                ? null
+                                : () => onOpenScripture(current.scripture!),
+                            icon: const Icon(
+                              Icons.menu_book_rounded,
+                              size: 15,
+                            ),
+                            label: const Text('Ler passagem bíblica'),
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              minimumSize: const Size(0, 30),
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
