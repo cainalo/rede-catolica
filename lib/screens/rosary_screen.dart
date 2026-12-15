@@ -385,6 +385,7 @@ class _RosaryStepBody extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         CustomPaint(
+          key: const ValueKey('rosary-fixed-drawing'),
           painter: _RosaryFramePainter(
             stepIndex: stepIndex,
             currentDecade: currentDecade,
