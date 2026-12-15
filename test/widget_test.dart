@@ -268,7 +268,7 @@ void main() {
     final todayMysteries = rosarySetFor(DateTime.now());
     expect(find.text('TERÇO GUIADO'), findsOneWidget);
     expect(find.text(todayMysteries.title), findsOneWidget);
-    expect(find.text('ETAPA 1 DE 88'), findsOneWidget);
+    expect(find.text('ETAPA 1 DE 89'), findsOneWidget);
     expect(find.text('Sinal da Cruz'), findsOneWidget);
     for (final mysterySet in rosarySets) {
       if (mysterySet.id == todayMysteries.id) {
@@ -294,10 +294,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final next = find.byKey(const ValueKey('rosary-next-fixed'));
+    final previous = find.byKey(const ValueKey('rosary-previous'));
+    final next = find.byKey(const ValueKey('rosary-next'));
+    expect(previous, findsOneWidget);
     expect(next, findsOneWidget);
+    expect(tester.getCenter(previous).dx, lessThan(100));
+    expect(tester.getCenter(next).dx, greaterThan(290));
+    expect(find.byType(LinearProgressIndicator), findsNothing);
     expect(find.text('Sinal da Cruz'), findsOneWidget);
-    expect(find.text('ETAPA 1 DE 88'), findsOneWidget);
+    expect(find.text('ETAPA 1 DE 89'), findsOneWidget);
 
     Future<void> advance() async {
       await tester.tap(next);
@@ -314,10 +319,8 @@ void main() {
     expect(fatherPrayer, findsOneWidget);
     expect(tester.widget<Text>(fatherPrayer).textAlign, TextAlign.justify);
 
-    final fixedY = tester.getTopLeft(next).dy;
     await advance();
     expect(find.text('Ave-Maria'), findsOneWidget);
-    expect(tester.getTopLeft(next).dy, closeTo(fixedY, 1));
     expect(find.text('O anjo anunciou a Maria e ela concebeu do Espírito Santo.'),
         findsOneWidget);
     await advance();
@@ -326,6 +329,8 @@ void main() {
     await advance();
     expect(find.text('E o Verbo divino se fez carne e habitou entre nós.'),
         findsOneWidget);
+    await advance();
+    expect(find.text('Pai-Nosso'), findsOneWidget);
     await advance();
     expect(find.text('Glória'), findsOneWidget);
     await advance();
