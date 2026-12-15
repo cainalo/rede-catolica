@@ -327,7 +327,7 @@ void main() {
     expect(find.text('E o Verbo divino se fez carne e habitou entre nós.'),
         findsOneWidget);
     await advance();
-    expect(find.text('Glória ao Pai'), findsOneWidget);
+    expect(find.text('Glória'), findsOneWidget);
     await advance();
     expect(find.text('Ó meu Jesus'), findsOneWidget);
     await advance();
