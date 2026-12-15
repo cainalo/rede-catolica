@@ -339,7 +339,6 @@ class _RosaryStepBody extends StatelessWidget {
   final bool completeBeads;
   final bool showLatin;
   final TextEditingController intentionController;
-  final LocalStore store;
   final ValueChanged<bool> onLatinChanged;
   final ValueChanged<String> onOpenScripture;
   final int? activeBead;
