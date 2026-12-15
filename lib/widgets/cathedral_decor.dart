@@ -368,9 +368,47 @@ class _CathedralHeroState extends State<CathedralHero>
     super.dispose();
   }
 
+  void _openImmersiveScene() {
+    showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'Fechar experiência visual',
+      barrierColor: const Color(0xE908060C),
+      transitionDuration: const Duration(milliseconds: 460),
+      pageBuilder: (dialogContext, animation, secondaryAnimation) {
+        return _ImmersiveHeroScene(
+          image: widget.image,
+          eyebrow: widget.eyebrow,
+          title: widget.title,
+          subtitle: widget.subtitle,
+          footer: widget.footer,
+          accent: widget.accent,
+          alignment: widget.alignment,
+        );
+      },
+      transitionBuilder: (dialogContext, animation, secondaryAnimation, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeInOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.94, end: 1).animate(curved),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: _openImmersiveScene,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
     child: Container(
       height: widget.height,
       padding: const EdgeInsets.all(1.2),
@@ -604,6 +642,217 @@ class _CathedralHeroState extends State<CathedralHero>
       ),
     ),
   );
+
+  }
+}
+
+class _ImmersiveHeroScene extends StatelessWidget {
+  const _ImmersiveHeroScene({
+    required this.image,
+    required this.eyebrow,
+    required this.title,
+    required this.accent,
+    this.subtitle,
+    this.footer,
+    this.alignment = Alignment.center,
+  });
+
+  final String image;
+  final String eyebrow;
+  final String title;
+  final String? subtitle;
+  final String? footer;
+  final Color accent;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return Scaffold(
+      backgroundColor: const Color(0xFF09070C),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          InteractiveViewer(
+            minScale: 1,
+            maxScale: 2.4,
+            boundaryMargin: const EdgeInsets.all(120),
+            clipBehavior: Clip.none,
+            child: SizedBox(
+              width: size.width,
+              height: size.height,
+              child: Image.asset(
+                image,
+                fit: BoxFit.cover,
+                alignment: alignment,
+                errorBuilder: (_, _, _) =>
+                    const ColoredBox(color: AppTheme.wine),
+              ),
+            ),
+          ),
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xA609070C),
+                    Color(0x1609070C),
+                    Color(0x3309070C),
+                    Color(0xF209070C),
+                  ],
+                  stops: [0, 0.24, 0.48, 1],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            right: -80,
+            top: 70,
+            child: IgnorePointer(
+              child: Container(
+                width: 290,
+                height: 290,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      accent.withValues(alpha: 0.19),
+                      accent.withValues(alpha: 0.045),
+                      Colors.transparent,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Align(
+              alignment: Alignment.topRight,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Material(
+                  color: AppTheme.glass.withValues(alpha: 0.94),
+                  shape: const CircleBorder(
+                    side: BorderSide(color: AppTheme.border),
+                  ),
+                  child: IconButton(
+                    tooltip: 'Fechar experiência',
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close_rounded),
+                    color: AppTheme.goldSoft,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(22, 60, 22, 24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 7,
+                          height: 7,
+                          decoration: BoxDecoration(
+                            color: accent,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: accent.withValues(alpha: 0.7),
+                                blurRadius: 12,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 9),
+                        Expanded(
+                          child: Text(
+                            eyebrow.toUpperCase(),
+                            style: TextStyle(
+                              color: accent,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 2,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'Georgia',
+                        fontWeight: FontWeight.w600,
+                        fontSize: 36,
+                        height: 1.04,
+                        shadows: [
+                          Shadow(color: Colors.black87, blurRadius: 18),
+                        ],
+                      ),
+                    ),
+                    if (subtitle != null && subtitle!.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        subtitle!,
+                        style: const TextStyle(
+                          color: Color(0xFFE4DCE5),
+                          fontSize: 15,
+                          height: 1.55,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 20),
+                    Row(
+                      children: [
+                        Icon(Icons.pan_tool_alt_rounded,
+                            color: accent, size: 16),
+                        const SizedBox(width: 8),
+                        const Expanded(
+                          child: Text(
+                            'Arraste para explorar · aproxime para observar',
+                            style: TextStyle(
+                              color: Color(0xFFC5B8C7),
+                              fontSize: 11,
+                              letterSpacing: 0.2,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 15),
+                    Container(
+                      height: 1,
+                      color: accent.withValues(alpha: 0.38),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      footer ?? 'REDE CATÓLICA',
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class CathedralImageTile extends StatelessWidget {
