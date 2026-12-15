@@ -203,7 +203,7 @@ class LocalStore {
       prefs.setDouble(_fontScaleKey, value.clamp(0.9, 1.4));
 
   /// Modo de leitura noturno (fundo escuro quente).
-  bool get nightMode => prefs.getBool(_nightModeKey) ?? false;
+  bool get nightMode => prefs.getBool(_nightModeKey) ?? true;
 
   Future<void> setNightMode(bool value) =>
       prefs.setBool(_nightModeKey, value);
