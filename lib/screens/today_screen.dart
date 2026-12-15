@@ -125,9 +125,9 @@ class _TodayScreenState extends State<TodayScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
         decoration: BoxDecoration(
-          color: const Color(0xFFF3E8D7),
+          color: AppTheme.card,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: const Color(0xFFE5D4B8)),
+          border: Border.all(color: AppTheme.border),
         ),
         child: Row(
           children: [
@@ -135,7 +135,7 @@ class _TodayScreenState extends State<TodayScreen> {
               height: 48,
               width: 48,
               decoration: BoxDecoration(
-                color: const Color(0xFFE6D2B0),
+                color: AppTheme.wine,
                 borderRadius: BorderRadius.circular(17),
               ),
               child: const Icon(
@@ -271,16 +271,16 @@ class _TodayScreenState extends State<TodayScreen> {
         title: 'Pai-Nosso',
         prayerId: 'pai-nosso',
         icon: Icons.wb_twilight_rounded,
-        background: Color(0xFFF2E8D8),
-        foreground: Color(0xFF8A6038),
+        background: Color(0xFF382A2C),
+        foreground: AppTheme.goldLight,
       ),
       (
         period: 'MEIO-DIA',
         title: 'Angelus',
         prayerId: 'angelus',
         icon: Icons.wb_sunny_rounded,
-        background: Color(0xFFE6EEE5),
-        foreground: Color(0xFF41664D),
+        background: Color(0xFF1D302B),
+        foreground: AppTheme.tealAccent,
       ),
       (
         period: 'NOITE',
@@ -599,13 +599,13 @@ class _TodayScreenState extends State<TodayScreen> {
                 const SizedBox(height: 7),
                 ClipRRect(borderRadius: BorderRadius.circular(5),
                   child: LinearProgressIndicator(value: done / 3,
-                    minHeight: 5, backgroundColor: Colors.white,
+                    minHeight: 5, backgroundColor: AppTheme.stone,
                     color: AppTheme.forest)),
               ],
             )),
             const SizedBox(width: 8),
             const Icon(Icons.arrow_forward_ios_rounded,
-              color: AppTheme.crimson, size: 16),
+              color: AppTheme.goldSoft, size: 16),
           ]),
         ),
       ),
