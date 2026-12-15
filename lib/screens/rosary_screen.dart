@@ -392,6 +392,7 @@ class _RosaryStepBody extends StatelessWidget {
             activeBead: activeBead,
             allCompleted: completeBeads,
             isFinalSign: isFinalSign,
+            isPaterPrayer: current.prayerId == 'pai-nosso',
           ),
         ),
         Padding(
@@ -624,6 +625,7 @@ class _RosaryPrayerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final prayerAccent = overImage ? AppTheme.goldLight : AppTheme.goldDeep;
     final textSize = displayedText.length > 520
         ? 13.0
         : displayedText.length > 350
@@ -662,11 +664,11 @@ class _RosaryPrayerCard extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.translate_rounded, size: 13, color: AppTheme.goldDeep),
+                          Icon(Icons.translate_rounded, size: 13, color: prayerAccent),
                           const SizedBox(width: 5),
                           Text(
                             showLatin ? 'LATIM' : 'PORTUGUÊS',
-                            style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 0.65),
+                            style: TextStyle(color: prayerAccent, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 0.65),
                           ),
                         ],
                       ),
@@ -902,6 +904,7 @@ class _RosaryFramePainter extends CustomPainter {
     required this.activeBead,
     required this.allCompleted,
     required this.isFinalSign,
+    required this.isPaterPrayer,
   });
 
   final int stepIndex;
@@ -910,12 +913,13 @@ class _RosaryFramePainter extends CustomPainter {
   final int? activeBead;
   final bool allCompleted;
   final bool isFinalSign;
+  final bool isPaterPrayer;
 
   @override
   void paint(Canvas canvas, Size size) {
     final centerX = size.width / 2;
     const top = 101.0;
-    const tailReserve = 270.0;
+    const tailReserve = 278.0;
     final left = 19.0;
     final right = size.width - 19.0;
     final bottom = math.max(top + 190, size.height - tailReserve);
@@ -974,8 +978,8 @@ class _RosaryFramePainter extends CustomPainter {
           anchor,
           radius: 10.8,
           active: !allCompleted &&
-              currentDecade == decade + 1 &&
-              activeBead == null,
+              isPaterPrayer &&
+              currentDecade == decade + 1,
           completed: allCompleted || completedBeads >= targetBeadCount,
         );
       }
@@ -985,11 +989,11 @@ class _RosaryFramePainter extends CustomPainter {
     // Pai-Nosso (primeira dezena) e entremeio. O desenho respira em ambas
     // as extremidades e não encosta na borda física do telefone.
     final crossCenter = Offset(centerX, size.height - 44);
-    final openingPater = Offset(centerX, size.height - 95);
-    final firstAve = Offset(centerX, size.height - 128);
-    final secondAve = Offset(centerX, size.height - 155);
-    final thirdAve = Offset(centerX, size.height - 183);
-    final firstMysteryPater = Offset(centerX, size.height - 229);
+    final openingPater = Offset(centerX, size.height - 100);
+    final firstAve = Offset(centerX, size.height - 139);
+    final secondAve = Offset(centerX, size.height - 167);
+    final thirdAve = Offset(centerX, size.height - 195);
+    final firstMysteryPater = Offset(centerX, size.height - 234);
     final medallion = Offset(centerX, bottom);
 
     final initialCord = Path()
@@ -1184,7 +1188,8 @@ class _RosaryFramePainter extends CustomPainter {
       oldDelegate.completedBeads != completedBeads ||
       oldDelegate.activeBead != activeBead ||
       oldDelegate.allCompleted != allCompleted ||
-      oldDelegate.isFinalSign != isFinalSign;
+      oldDelegate.isFinalSign != isFinalSign ||
+      oldDelegate.isPaterPrayer != isPaterPrayer;
 }
 
 class _RosaryCompleted extends StatelessWidget {
