@@ -1,59 +1,64 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-/// Sistema visual da Rede Católica: bordô, ouro antigo e papel marfim.
-/// A hierarquia editorial combina títulos serifados, corpo sem serifa,
-/// cartões claros com contorno discreto e superfícies de cor chapada.
+/// Identidade cinematográfica da Rede Católica: pedra escura, vinho,
+/// ouro iluminado e tipografia editorial. O contraste é sempre pensado
+/// para leitura prolongada, sem superfícies marfim ou telas claras.
 class AppTheme {
-  static const Color crimson = Color(0xFF7D273D);
-  static const Color crimsonBright = Color(0xFF9A344B);
-  static const Color wine = Color(0xFF4F1828);
+  static const Color crimson = Color(0xFF76263F);
+  static const Color crimsonBright = Color(0xFFB64E68);
+  static const Color wine = Color(0xFF26101D);
 
-  static const Color gold = Color(0xFFC9A64B);
-  static const Color goldLight = Color(0xFFDDBB6A);
-  static const Color goldSoft = Color(0xFFE8D7AE);
-  static const Color goldDeep = Color(0xFF9B7632);
-  static const Color goldPatina = Color(0xFFB48A3B);
-  static const Color stone = Color(0xFFE5D8C2);
-  static const Color glass = Color(0xDFFFFCF6);
+  static const Color gold = Color(0xFFD5AD5C);
+  static const Color goldLight = Color(0xFFF1D58E);
+  static const Color goldSoft = Color(0xFFE6CD98);
+  static const Color goldDeep = Color(0xFFD0A653);
+  static const Color goldPatina = Color(0xFF9D7740);
+  static const Color stone = Color(0xFF332A32);
+  static const Color glass = Color(0xCC211922);
 
-  static const Color paper = Color(0xFFF7F3EA);
-  static const Color cream = Color(0xFFEFE6D5);
-  static const Color card = Color(0xFFFFFCF6);
-  static const Color border = Color(0xFFE8DECD);
-  static const Color ink = Color(0xFF251D1B);
-  static const Color muted = Color(0xFF73685D);
+  static const Color paper = Color(0xFF100D13);
+  static const Color cream = Color(0xFF211922);
+  static const Color card = Color(0xFF251D28);
+  static const Color border = Color(0xFF4A3847);
+  static const Color ink = Color(0xFFF4EEE5);
+  static const Color muted = Color(0xFFB9AAB5);
 
-  static const Color nightBackground = Color(0xFF1E1410);
-  static const Color nightSurface = Color(0xFF2A1D16);
-  static const Color nightText = Color(0xFFF5EFE0);
-  static const Color nightMuted = Color(0xFFB9A98F);
+  static const Color nightBackground = Color(0xFF100D13);
+  static const Color nightSurface = Color(0xFF2A202D);
+  static const Color nightText = Color(0xFFF4EEE5);
+  static const Color nightMuted = Color(0xFFB9AAB5);
 
-  /// Mantido para compatibilidade com componentes antigos; o acento
-  /// secundário agora permanece dentro da paleta bordô e dourado.
-  static const Color tealAccent = Color(0xFF42685A);
-  static const Color forest = Color(0xFF355D4B);
-  static const Color forestPale = Color(0xFFE8EFE8);
-  static const Color terracotta = Color(0xFFB45D47);
-  static const Color indigo = Color(0xFF4B5578);
-  static const Color lilacPale = Color(0xFFEEEAF4);
+  static const Color tealAccent = Color(0xFF73A99A);
+  static const Color forest = Color(0xFF5B947A);
+  static const Color forestPale = Color(0xFF1B302B);
+  static const Color terracotta = Color(0xFFD17B62);
+  static const Color indigo = Color(0xFF8996C4);
+  static const Color lilacPale = Color(0xFF30283C);
 
-  /// Token legado sem transição cromática: mantém a cor chapada.
+  /// Token legado preservado para widgets que ainda consomem o gradiente.
   static const LinearGradient goldGradient = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [gold, gold],
+    colors: [gold, goldLight],
   );
 
   static const String _serif = 'Georgia';
 
-  static ThemeData get light {
+  static ThemeData get dark {
     final base = ThemeData(
+      brightness: Brightness.dark,
       colorScheme: ColorScheme.fromSeed(
         seedColor: crimson,
-        primary: crimson,
-        secondary: gold,
-        surface: paper,
+        brightness: Brightness.dark,
+      ).copyWith(
+        primary: gold,
+        onPrimary: wine,
+        secondary: crimsonBright,
+        onSecondary: Colors.white,
+        surface: card,
+        onSurface: ink,
+        error: const Color(0xFFFF8A80),
+        onError: const Color(0xFF350D12),
       ),
       scaffoldBackgroundColor: paper,
       useMaterial3: true,
@@ -62,26 +67,31 @@ class AppTheme {
     return base.copyWith(
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
-          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.windows: FadeUpwardsPageTransitionsBuilder(),
-          TargetPlatform.linux: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.android: _ImmersivePageTransitionsBuilder(),
+          TargetPlatform.iOS: _ImmersivePageTransitionsBuilder(),
+          TargetPlatform.macOS: _ImmersivePageTransitionsBuilder(),
+          TargetPlatform.windows: _ImmersivePageTransitionsBuilder(),
+          TargetPlatform.linux: _ImmersivePageTransitionsBuilder(),
         },
       ),
+      canvasColor: paper,
+      cardColor: card,
+      dividerColor: border,
+      splashColor: gold.withValues(alpha: 0.12),
+      highlightColor: gold.withValues(alpha: 0.055),
       cardTheme: CardThemeData(
         color: card,
-        elevation: 0.7,
-        shadowColor: wine.withValues(alpha: 0.07),
+        elevation: 5,
+        shadowColor: Colors.black.withValues(alpha: 0.45),
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(26),
-          side: const BorderSide(color: border, width: 0.7),
+          side: const BorderSide(color: border, width: 0.8),
         ),
       ),
       dividerTheme: const DividerThemeData(
         color: border,
-        thickness: 1,
+        thickness: 0.8,
         space: 1,
       ),
       textTheme: base.textTheme.copyWith(
@@ -116,37 +126,44 @@ class AppTheme {
           height: 1.45,
         ),
       ),
+      iconTheme: const IconThemeData(color: goldSoft),
+      primaryIconTheme: const IconThemeData(color: goldSoft),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: crimson,
-          foregroundColor: Colors.white,
-          minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+          foregroundColor: goldLight,
+          minimumSize: const Size(0, 50),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: const TextStyle(
             fontSize: 14,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w800,
           ),
+          elevation: 4,
+          shadowColor: Colors.black.withValues(alpha: 0.4),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
+            side: BorderSide(color: gold.withValues(alpha: 0.55)),
           ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: crimson,
-          minimumSize: const Size(0, 46),
+          foregroundColor: goldSoft,
+          minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          side: const BorderSide(color: crimson, width: 1),
+          side: const BorderSide(color: goldPatina, width: 1),
           textStyle: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w700,
           ),
-          shape: const StadiumBorder(),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(17),
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: crimson,
+          foregroundColor: goldSoft,
           textStyle: const TextStyle(fontWeight: FontWeight.w700),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -155,12 +172,13 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: card,
+        fillColor: nightSurface,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 15,
         ),
         hintStyle: const TextStyle(color: muted, fontSize: 14),
+        labelStyle: const TextStyle(color: goldSoft),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(17),
           borderSide: const BorderSide(color: border),
@@ -171,16 +189,17 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(17),
-          borderSide: const BorderSide(color: goldDeep, width: 1.5),
+          borderSide: const BorderSide(color: gold, width: 1.5),
         ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: gold,
         foregroundColor: wine,
+        elevation: 8,
       ),
       chipTheme: base.chipTheme.copyWith(
-        backgroundColor: cream,
-        selectedColor: wine,
+        backgroundColor: stone,
+        selectedColor: crimson,
         side: const BorderSide(color: border),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
@@ -191,10 +210,86 @@ class AppTheme {
           fontWeight: FontWeight.w600,
         ),
         secondaryLabelStyle: const TextStyle(
-          color: Colors.white,
+          color: goldLight,
           fontSize: 12,
           fontWeight: FontWeight.w700,
         ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: card,
+        surfaceTintColor: Colors.transparent,
+        elevation: 20,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(28),
+          side: const BorderSide(color: border),
+        ),
+        titleTextStyle: const TextStyle(
+          fontFamily: _serif,
+          color: ink,
+          fontSize: 22,
+          fontWeight: FontWeight.w600,
+        ),
+        contentTextStyle: const TextStyle(
+          color: ink,
+          fontSize: 14,
+          height: 1.5,
+        ),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: card,
+        modalBackgroundColor: card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          side: BorderSide(color: border),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: stone,
+        contentTextStyle: const TextStyle(color: ink),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: gold,
+        linearTrackColor: stone,
+        circularTrackColor: stone,
+      ),
+    );
+  }
+
+  /// Compatibilidade com chamadas antigas enquanto os módulos são migrados.
+  static ThemeData get light => dark;
+}
+
+/// Movimento de câmera curto e contínuo nas trocas de página.
+class _ImmersivePageTransitionsBuilder extends PageTransitionsBuilder {
+  const _ImmersivePageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeInOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    final slide = Tween<Offset>(
+      begin: const Offset(0.035, 0.012),
+      end: Offset.zero,
+    ).animate(curved);
+    final scale = Tween<double>(begin: 0.982, end: 1).animate(curved);
+
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: slide,
+        child: ScaleTransition(scale: scale, child: child),
       ),
     );
   }
