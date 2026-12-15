@@ -346,7 +346,7 @@ void main() {
     await advance();
     expect(store.intentions.any((item) => item.text == 'Pelas famílias.'),
         isTrue);
-    expect(find.text('Pai-Nosso'), findsOneWidget);
+    expect(find.text('Ave-Maria'), findsOneWidget);
     expect(next, findsOneWidget);
   });
 
