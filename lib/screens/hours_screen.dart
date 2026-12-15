@@ -69,7 +69,7 @@ class HoursScreen extends StatelessWidget {
                             color: AppTheme.paper,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: const Color(0xFFE4DCC8),
+                              color: AppTheme.border,
                             ),
                           ),
                           child: Column(
