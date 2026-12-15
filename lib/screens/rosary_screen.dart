@@ -20,6 +20,8 @@ import 'bible_reader_screen.dart';
 class RosaryScreen extends StatefulWidget {
   const RosaryScreen({super.key, required this.store});
 
+  final LocalStore store;
+
 
   @override
   State<RosaryScreen> createState() => _RosaryScreenState();
