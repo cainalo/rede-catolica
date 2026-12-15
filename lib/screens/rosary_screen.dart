@@ -311,7 +311,6 @@ class _RosaryStep {
 
 class _RosaryStepBody extends StatelessWidget {
   const _RosaryStepBody({
-    super.key,
     required this.set,
     required this.current,
     required this.displayedText,
