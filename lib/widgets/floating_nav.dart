@@ -39,7 +39,7 @@ class FloatingNavBar extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 7),
               decoration: BoxDecoration(
-                color: AppTheme.wine.withValues(alpha: 0.9),
+                color: AppTheme.wine.withValues(alpha: 0.94),
                 borderRadius: BorderRadius.circular(42),
                 border: Border.all(
                   color: AppTheme.gold.withValues(alpha: 0.58),
@@ -48,8 +48,8 @@ class FloatingNavBar extends StatelessWidget {
                 boxShadow: [
                   BoxShadow(
                     color: AppTheme.wine.withValues(alpha: 0.22),
-                    blurRadius: 20,
-                    offset: const Offset(0, 7),
+                    blurRadius: 28,
+                    offset: const Offset(0, 9),
                   ),
                 ],
               ),
@@ -99,7 +99,7 @@ class _NavItem extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(32),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 210),
+          duration: const Duration(milliseconds: 320),
           curve: Curves.easeOutCubic,
           padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 8),
           decoration: BoxDecoration(
