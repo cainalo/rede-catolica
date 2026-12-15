@@ -131,6 +131,7 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
     ));
   }
 
+  steps.add(classicPrayer('Pai-Nosso', 'pai-nosso'));
   steps.add(classicPrayer('Glória ao Pai', 'gloria'));
   steps.add(devotion('Ó meu Jesus', rosaryOMeuJesus));
   steps.add(devotion('Imaculada do Espírito Santo', rosaryImaculada));
