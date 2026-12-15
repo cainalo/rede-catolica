@@ -49,7 +49,7 @@ void main() {
       final intentionsIndex = steps.indexOf(intentions.single);
 
       expect(intentionsIndex, mysteryIndex + 1);
-      expect(steps[intentionsIndex + 1].prayerId, 'pai-nosso');
+      expect(steps[intentionsIndex + 1].isAveMaria, isTrue);
     });
 
     test('contém exatamente cinquenta Ave-Marias nas cinco dezenas', () {
@@ -76,6 +76,20 @@ void main() {
       }
     });
 
+    test('distribui os Pai-Nossos entre as cinco dezenas e fecha com o Sinal da Cruz', () {
+      final steps = buildRosarySequence(rosarySets.first);
+      for (var mystery = 1; mystery <= 4; mystery++) {
+        final decade = steps.where((step) =>
+            step.isAveMaria && step.mysteryNumber == mystery).toList();
+        expect(steps[steps.indexOf(decade.last) + 1].prayerId, 'pai-nosso');
+      }
+      final fifthDecade = steps.where((step) =>
+          step.isAveMaria && step.mysteryNumber == 5).toList();
+      expect(steps[steps.indexOf(fifthDecade.last) + 1].prayerId, 'gloria');
+      expect(steps.last.title, 'Sinal da Cruz');
+      expect(steps[steps.length - 2].title, 'Providência Santíssima');
+    });
+
     test('repete Glória, Ó meu Jesus e Imaculada após cada dezena', () {
       final steps = buildRosarySequence(rosarySets.first);
 
@@ -86,10 +100,13 @@ void main() {
             .toList();
         final lastAveMariaIndex = steps.indexOf(aveMarias.last);
 
-        expect(steps[lastAveMariaIndex + 1].prayerId, 'gloria');
-        expect(steps[lastAveMariaIndex + 2].title, 'Ó meu Jesus');
+        final expectedPrayer = mystery < 5 ? 'pai-nosso' : 'gloria';
+        expect(steps[lastAveMariaIndex + 1].prayerId, expectedPrayer);
+        final devotionOffset = mystery < 5 ? 2 : 1;
+        expect(steps[lastAveMariaIndex + devotionOffset].title, 'Glória ao Pai');
+        expect(steps[lastAveMariaIndex + devotionOffset + 1].title, 'Ó meu Jesus');
         expect(
-          steps[lastAveMariaIndex + 3].title,
+          steps[lastAveMariaIndex + devotionOffset + 2].title,
           'Imaculada do Espírito Santo',
         );
       }
