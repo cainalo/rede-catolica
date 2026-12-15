@@ -822,24 +822,22 @@ class _RosaryFramePainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..color = AppTheme.gold.withValues(alpha: 0.50);
 
-    canvas.drawOval(loop, cord);
-
-    final center = loop.center;
-    final radiusX = loop.width / 2;
-    final radiusY = loop.height / 2;
-    const decadeArc = math.pi * 2 / 5;
+    final frame = RRect.fromRectAndRadius(
+      loop,
+      Radius.circular(math.min(loop.width * 0.19, loop.height * 0.12)),
+    );
+    final framePath = Path()..addRRect(frame);
+    final metric = framePath.computeMetrics().first;
+    canvas.drawRRect(frame, cord);
 
     for (var decade = 0; decade < 5; decade++) {
-      final start = -math.pi / 2 + decade * decadeArc;
-      final paterPoint = Offset(
-        center.dx + math.cos(start) * radiusX,
-        center.dy + math.sin(start) * radiusY,
-      );
+      final startDistance = metric.length * decade / 5;
+      final endDistance = metric.length * (decade + 1) / 5;
+      final paterPoint = metric.getTangentForOffset(startDistance)!.position;
       final paterActive = !allCompleted &&
           currentDecade == decade + 1 &&
           activeBead == null;
-      final paterDone =
-          allCompleted || completedBeads >= (decade + 1) * 10;
+      final paterDone = allCompleted || completedBeads >= (decade + 1) * 10;
 
       _drawRosaryBead(
         canvas,
@@ -850,16 +848,14 @@ class _RosaryFramePainter extends CustomPainter {
       );
 
       for (var bead = 1; bead <= 10; bead++) {
-        final angle = start + decadeArc * (bead / 11);
-        final point = Offset(
-          center.dx + math.cos(angle) * radiusX,
-          center.dy + math.sin(angle) * radiusY,
-        );
+        final distance = startDistance +
+            (endDistance - startDistance) * bead / 11;
+        final point = metric.getTangentForOffset(distance)!.position;
         final globalBead = decade * 10 + bead;
         _drawRosaryBead(
           canvas,
           point,
-          radius: 5.8,
+          radius: 6.2,
           active: !allCompleted && activeBead == globalBead,
           completed: allCompleted || globalBead <= completedBeads,
         );
