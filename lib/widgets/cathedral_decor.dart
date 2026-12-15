@@ -20,7 +20,7 @@ class _CathedralBackdropState extends State<CathedralBackdrop>
     _atmosphere = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 26),
-    )..repeat();
+    )..forward();
   }
 
   @override
