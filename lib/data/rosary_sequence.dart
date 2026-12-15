@@ -1,7 +1,7 @@
 import '../models/models.dart';
 import 'prayer_content.dart';
 
-enum RosaryStepType { prayer, angelusInvocation, mystery, intentions, devotion }
+enum RosaryStepType { prayer, mystery, intentions, devotion, closing }
 
 /// Uma etapa individual do roteiro. Cada Ave-Maria é uma etapa própria.
 class RosaryStep {
@@ -11,11 +11,13 @@ class RosaryStep {
     required this.portuguese,
     this.prayerId,
     this.latin,
+    this.intro,
     this.scripture,
     this.mystery,
     this.mysteryNumber,
     this.aveMariaNumber,
     this.aveMariaTotal,
+    this.completedBeads = 0,
   });
 
   final RosaryStepType type;
@@ -23,11 +25,13 @@ class RosaryStep {
   final String portuguese;
   final String? prayerId;
   final String? latin;
+  final String? intro;
   final String? scripture;
   final RosaryMystery? mystery;
   final int? mysteryNumber;
   final int? aveMariaNumber;
   final int? aveMariaTotal;
+  final int completedBeads;
 
   bool get isAveMaria => prayerId == 'ave-maria';
   bool get isMystery => type == RosaryStepType.mystery;
@@ -64,29 +68,41 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
   RosaryStep classicPrayer(
     String title,
     String prayerId, {
+    String? intro,
     int? mysteryNumber,
     int? aveMariaNumber,
     int? aveMariaTotal,
+    int completedBeads = 0,
+    RosaryStepType type = RosaryStepType.prayer,
   }) {
     final prayer = classicPrayerById(prayerId);
     return RosaryStep(
-      type: RosaryStepType.prayer,
+      type: type,
       title: title,
       portuguese: prayer.body,
       prayerId: prayerId,
       latin: prayer.latin,
+      intro: intro,
       mysteryNumber: mysteryNumber,
       aveMariaNumber: aveMariaNumber,
       aveMariaTotal: aveMariaTotal,
+      completedBeads: completedBeads,
     );
   }
 
-  RosaryStep devotion(String title, String body, {int? mysteryNumber}) {
+  RosaryStep devotion(
+    String title,
+    String body, {
+    int? mysteryNumber,
+    int completedBeads = 0,
+    RosaryStepType type = RosaryStepType.devotion,
+  }) {
     return RosaryStep(
-      type: RosaryStepType.devotion,
+      type: type,
       title: title,
       portuguese: body,
       mysteryNumber: mysteryNumber,
+      completedBeads: completedBeads,
     );
   }
 
@@ -106,16 +122,10 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
 
   for (var index = 0; index < invocations.length; index++) {
     final number = index + 1;
-    steps.add(RosaryStep(
-      type: RosaryStepType.angelusInvocation,
-      title: 'Invocação do Ângelus · $number de 3',
-      portuguese: invocations[index],
-      aveMariaNumber: number,
-      aveMariaTotal: 3,
-    ));
     steps.add(classicPrayer(
       'Ave Maria · $number de 3',
       'ave-maria',
+      intro: invocations[index],
       aveMariaNumber: number,
       aveMariaTotal: 3,
     ));
@@ -128,26 +138,35 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
   for (var index = 0; index < set.mysteries.length; index++) {
     final number = index + 1;
     final mystery = set.mysteries[index];
+    final previousBeads = index * 10;
 
     steps.add(RosaryStep(
       type: RosaryStepType.mystery,
-      title: '$numberº Mistério',
+      title: '$numberº mistério',
       portuguese: mystery.meditation,
       scripture: mystery.scripture,
       mystery: mystery,
       mysteryNumber: number,
+      completedBeads: previousBeads,
     ));
 
     if (index == 0) {
       steps.add(const RosaryStep(
         type: RosaryStepType.intentions,
         title: 'Intenções deste terço',
-        portuguese: 'Apresente a Deus as intenções que deseja confiar a este terço.',
+        portuguese:
+            'Apresente a Deus as intenções que deseja confiar a este terço.',
         mysteryNumber: 1,
+        completedBeads: 0,
       ));
     }
 
-    steps.add(classicPrayer('Pai-Nosso', 'pai-nosso', mysteryNumber: number));
+    steps.add(classicPrayer(
+      'Pai-Nosso',
+      'pai-nosso',
+      mysteryNumber: number,
+      completedBeads: previousBeads,
+    ));
 
     for (var count = 1; count <= 10; count++) {
       steps.add(classicPrayer(
@@ -156,21 +175,49 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
         mysteryNumber: number,
         aveMariaNumber: count,
         aveMariaTotal: 10,
+        completedBeads: previousBeads + count - 1,
       ));
     }
 
-    steps.add(classicPrayer('Glória ao Pai', 'gloria', mysteryNumber: number));
-    steps.add(devotion('Ó meu Jesus', rosaryOMeuJesus, mysteryNumber: number));
+    final completedAfterDecade = (index + 1) * 10;
+    steps.add(classicPrayer(
+      'Glória ao Pai',
+      'gloria',
+      mysteryNumber: number,
+      completedBeads: completedAfterDecade,
+    ));
+    steps.add(devotion(
+      'Ó meu Jesus',
+      rosaryOMeuJesus,
+      mysteryNumber: number,
+      completedBeads: completedAfterDecade,
+    ));
     steps.add(devotion(
       'Imaculada do Espírito Santo',
       rosaryImaculada,
       mysteryNumber: number,
+      completedBeads: completedAfterDecade,
     ));
   }
 
-  steps.add(devotion('Infinitas graças vos damos', rosaryInfinitasGracas));
-  steps.add(classicPrayer('Salve Rainha', 'salve-rainha'));
-  steps.add(devotion('Providência Santíssima', rosaryProvidencia));
+  steps.add(devotion(
+    'Infinitas graças vos damos',
+    rosaryInfinitasGracas,
+    type: RosaryStepType.closing,
+    completedBeads: 50,
+  ));
+  steps.add(classicPrayer(
+    'Salve Rainha',
+    'salve-rainha',
+    type: RosaryStepType.closing,
+    completedBeads: 50,
+  ));
+  steps.add(devotion(
+    'Providência Santíssima',
+    rosaryProvidencia,
+    type: RosaryStepType.closing,
+    completedBeads: 50,
+  ));
 
   return steps;
 }
