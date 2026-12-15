@@ -111,7 +111,7 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
     title: 'Sinal da Cruz',
     portuguese: 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.',
   ));
-  steps.add(classicPrayer('Credo', 'credo'));
+  steps.add(classicPrayer('Creio em Deus — Credo', 'credo'));
   steps.add(classicPrayer('Pai-Nosso', 'pai-nosso'));
 
   const invocations = [
