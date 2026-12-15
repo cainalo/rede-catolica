@@ -243,7 +243,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                     const SizedBox(height: 14),
                     const LinearProgressIndicator(),
                     const SizedBox(height: 6),
-                    const Text(
+                    Text(
                       'Baixando e verificando o pacote…',
                       style: TextStyle(fontSize: 12, color: AppTheme.muted),
                     ),
