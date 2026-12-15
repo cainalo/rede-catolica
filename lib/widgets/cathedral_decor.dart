@@ -3,19 +3,123 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-class CathedralBackdrop extends StatelessWidget {
+class CathedralBackdrop extends StatefulWidget {
   const CathedralBackdrop({super.key});
+
   @override
-  Widget build(BuildContext context) => const Positioned.fill(
-    child: IgnorePointer(child: CustomPaint(painter: _CathedralBackdropPainter())),
+  State<CathedralBackdrop> createState() => _CathedralBackdropState();
+}
+
+class _CathedralBackdropState extends State<CathedralBackdrop>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _atmosphere;
+
+  @override
+  void initState() {
+    super.initState();
+    _atmosphere = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 26),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _atmosphere.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Positioned.fill(
+    child: IgnorePointer(
+      child: RepaintBoundary(
+        child: CustomPaint(
+          painter: _CathedralBackdropPainter(_atmosphere),
+        ),
+      ),
+    ),
   );
 }
 
 class _CathedralBackdropPainter extends CustomPainter {
-  const _CathedralBackdropPainter();
+  _CathedralBackdropPainter(this.atmosphere) : super(repaint: atmosphere);
+
+  final Animation<double> atmosphere;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final phase = atmosphere.value * math.pi * 2;
+    final bounds = Offset.zero & size;
+
+    // Base de carvão-vinho com dois focos de luz, como uma nave iluminada
+    // por velas e vitrais ao entardecer.
+    canvas.drawRect(bounds, Paint()..color = AppTheme.paper);
+    final crownGlow = Paint()
+      ..shader = RadialGradient(
+        center: Alignment(0.12 + math.sin(phase) * 0.10, -0.9),
+        radius: 1.15,
+        colors: [
+          AppTheme.crimson.withValues(alpha: 0.34),
+          AppTheme.wine.withValues(alpha: 0.12),
+          Colors.transparent,
+        ],
+        stops: const [0, 0.42, 1],
+      ).createShader(bounds);
+    canvas.drawRect(bounds, crownGlow);
+
+    final sideGlow = Paint()
+      ..shader = RadialGradient(
+        center: Alignment(1.0, -0.18 + math.cos(phase) * 0.08),
+        radius: 0.9,
+        colors: [
+          AppTheme.goldPatina.withValues(alpha: 0.12),
+          AppTheme.crimson.withValues(alpha: 0.07),
+          Colors.transparent,
+        ],
+        stops: const [0, 0.34, 1],
+      ).createShader(bounds);
+    canvas.drawRect(bounds, sideGlow);
+
+    // Feixes de luz muito suaves atravessam o alto da tela; a oscilação
+    // é lenta para criar profundidade sem competir com o conteúdo.
+    for (var ray = 0; ray < 3; ray++) {
+      final drift = math.sin(phase + ray * 1.7) * 13;
+      final x = size.width * (0.24 + ray * 0.25) + drift;
+      final beam = Path()
+        ..moveTo(x - 5, 0)
+        ..lineTo(x + 8, 0)
+        ..lineTo(x + size.width * 0.12, size.height * 0.62)
+        ..lineTo(x - size.width * 0.035, size.height * 0.62)
+        ..close();
+      final beamPaint = Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppTheme.goldLight.withValues(alpha: 0.035),
+            AppTheme.gold.withValues(alpha: 0.012),
+            Colors.transparent,
+          ],
+        ).createShader(Rect.fromLTWH(x - 8, 0, size.width * 0.16, size.height * 0.62));
+      canvas.drawPath(beam, beamPaint);
+    }
+
+    // Poeira dourada quase imperceptível, suspensa no campo de luz.
+    for (var mote = 0; mote < 18; mote++) {
+      final seed = mote * 2.399;
+      final x = (0.08 + ((mote * 37) % 83) / 100) * size.width;
+      final travel = (atmosphere.value + mote * 0.071) % 1.0;
+      final y = (0.08 + travel * 0.76) * size.height;
+      final pulse = 0.35 + 0.65 * ((math.sin(phase + seed) + 1) / 2);
+      final motePaint = Paint()
+        ..color = AppTheme.goldLight.withValues(alpha: 0.10 * pulse);
+      canvas.drawCircle(
+        Offset(x + math.sin(phase + seed) * 4, y),
+        0.7 + pulse * 0.65,
+        motePaint,
+      );
+    }
+
     // Estampa damascena repetida por toda a página: medalhões, pétalas,
     // losangos, folhas e volutas. A tinta ganha um pouco mais de presença
     // nas bordas e permanece ligeiramente mais leve atrás do texto.
@@ -36,13 +140,13 @@ class _CathedralBackdropPainter extends CustomPainter {
 
     void drawMedallion(double x, double y, double edgeStrength, bool alternate) {
       outline.color = AppTheme.goldDeep.withValues(
-        alpha: 0.105 + edgeStrength * 0.045,
+        alpha: 0.048 + edgeStrength * 0.022,
       );
       fill.color = AppTheme.goldDeep.withValues(
-        alpha: 0.035 + edgeStrength * 0.022,
+        alpha: 0.014 + edgeStrength * 0.008,
       );
       fine.color = AppTheme.goldDeep.withValues(
-        alpha: 0.075 + edgeStrength * 0.04,
+        alpha: 0.030 + edgeStrength * 0.014,
       );
 
       canvas.save();
@@ -148,7 +252,7 @@ class _CathedralBackdropPainter extends CustomPainter {
     // Filetes duplos e pequenas ogivas enquadram a estampa como papel de
     // guarda de um manuscrito, mantendo a mesma linguagem em todas as telas.
     final border = Paint()
-      ..color = AppTheme.goldDeep.withValues(alpha: 0.13)
+      ..color = AppTheme.goldDeep.withValues(alpha: 0.075)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.8;
     canvas.drawLine(const Offset(5, 0), Offset(5, size.height), border);
@@ -157,7 +261,7 @@ class _CathedralBackdropPainter extends CustomPainter {
     canvas.drawLine(Offset(size.width - 9, 0), Offset(size.width - 9, size.height), border);
 
     final archPaint = Paint()
-      ..color = AppTheme.goldDeep.withValues(alpha: 0.13)
+      ..color = AppTheme.goldDeep.withValues(alpha: 0.065)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.85
       ..strokeCap = StrokeCap.round;
@@ -180,15 +284,24 @@ class _CathedralBackdropPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _CathedralBackdropPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _CathedralBackdropPainter oldDelegate) =>
+      oldDelegate.atmosphere != atmosphere;
 }
 
-class CathedralHero extends StatelessWidget {
+class CathedralHero extends StatefulWidget {
   const CathedralHero({
-    super.key, required this.image, required this.eyebrow, required this.title,
-    this.subtitle, this.footer, this.detail, this.height = 252,
-    this.accent = AppTheme.goldSoft, this.alignment = Alignment.center,
+    super.key,
+    required this.image,
+    required this.eyebrow,
+    required this.title,
+    this.subtitle,
+    this.footer,
+    this.detail,
+    this.height = 252,
+    this.accent = AppTheme.goldSoft,
+    this.alignment = Alignment.center,
   });
+
   final String image, eyebrow, title;
   final String? subtitle, footer, detail;
   final double height;
@@ -196,82 +309,261 @@ class CathedralHero extends StatelessWidget {
   final Alignment alignment;
 
   @override
+  State<CathedralHero> createState() => _CathedralHeroState();
+}
+
+class _CathedralHeroState extends State<CathedralHero>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _camera;
+
+  @override
+  void initState() {
+    super.initState();
+    _camera = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 24),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _camera.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
     child: Container(
-      height: height, padding: const EdgeInsets.all(1.2),
+      height: widget.height,
+      padding: const EdgeInsets.all(1.2),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(27),
-        border: Border.all(color: AppTheme.gold.withValues(alpha: 0.82)),
-        boxShadow: [BoxShadow(color: AppTheme.wine.withValues(alpha: 0.19), blurRadius: 24, offset: const Offset(0, 10))],
+        border: Border.all(color: widget.accent.withValues(alpha: 0.88)),
+        boxShadow: [
+          BoxShadow(
+            color: AppTheme.wine.withValues(alpha: 0.62),
+            blurRadius: 30,
+            offset: const Offset(0, 13),
+          ),
+          BoxShadow(
+            color: widget.accent.withValues(alpha: 0.09),
+            blurRadius: 26,
+            spreadRadius: 1,
+          ),
+        ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(25.5),
-        child: Stack(fit: StackFit.expand, children: [
-          TweenAnimationBuilder<double>(
-            tween: Tween(begin: 1.07, end: 1),
-            duration: const Duration(milliseconds: 1050),
-            curve: Curves.easeOutCubic,
-            builder: (context, scale, child) => Transform(
-              alignment: Alignment.center,
-              transform: Matrix4.identity()..setEntry(3, 2, 0.001)..rotateX(0.012),
-              child: Transform.scale(scale: scale, child: child),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            AnimatedBuilder(
+              animation: _camera,
+              child: Image.asset(
+                widget.image,
+                fit: BoxFit.cover,
+                alignment: widget.alignment,
+                errorBuilder: (_, _, _) =>
+                    const ColoredBox(color: AppTheme.wine),
+              ),
+              builder: (context, image) {
+                final movement = Curves.easeInOutSine.transform(_camera.value);
+                return Transform(
+                  alignment: Alignment.center,
+                  transform: Matrix4.identity()
+                    ..setEntry(3, 2, 0.0012)
+                    ..rotateX(math.sin(movement * math.pi * 2) * 0.009)
+                    ..rotateY(math.cos(movement * math.pi * 2) * 0.012)
+                    ..translate(-7 + movement * 14, -5 + movement * 10),
+                  child: Transform.scale(
+                    scale: 1.045 + movement * 0.025,
+                    child: image,
+                  ),
+                );
+              },
             ),
-            child: Image.asset(image, fit: BoxFit.cover, alignment: alignment,
-              errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
-          ),
-          ColoredBox(color: AppTheme.wine.withValues(alpha: 0.74)),
-          Positioned(right: -18, top: -24, child: CustomPaint(
-            size: const Size(190, 190), painter: _RoseWindowPainter(accent: accent),
-          )),
-          Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _FiligreePainter(color: accent)))),
-          Positioned(left: 15, right: 15, top: 13, bottom: 13, child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border.all(color: accent.withValues(alpha: 0.28), width: 0.65),
-              borderRadius: BorderRadius.circular(16),
+            ColoredBox(
+              color: AppTheme.wine.withValues(alpha: 0.33),
             ),
-          )),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(children: [
-                  Container(width: 6, height: 6, decoration: BoxDecoration(
-                    color: accent, shape: BoxShape.circle,
-                    boxShadow: [BoxShadow(color: accent.withValues(alpha: 0.7), blurRadius: 9)],
-                  )),
-                  const SizedBox(width: 9),
-                  Expanded(child: Text(eyebrow.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: accent, fontSize: 9.5, fontWeight: FontWeight.w900, letterSpacing: 1.9))),
-                  if (detail != null && detail!.isNotEmpty)
-                    Text(detail!.toUpperCase(), style: TextStyle(
-                      color: accent.withValues(alpha: 0.94), fontSize: 8.2,
-                      fontWeight: FontWeight.w800, letterSpacing: 1,
-                    )),
-                ]),
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(
-                    fontFamily: 'Georgia', fontSize: 29, height: 1.05,
-                    fontWeight: FontWeight.w600, color: Colors.white,
-                    shadows: [Shadow(color: Color(0x66000000), blurRadius: 12, offset: Offset(0, 2))],
-                  )),
-                  if (subtitle != null && subtitle!.isNotEmpty) ...[
-                    const SizedBox(height: 9),
-                    Text(subtitle!, maxLines: 3, overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 12.3, height: 1.42)),
-                  ],
-                ]),
-                Row(children: [
-                  Expanded(child: Text(footer ?? 'REDE CATÓLICA', maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: accent.withValues(alpha: 0.96), fontSize: 9, fontWeight: FontWeight.w800, letterSpacing: 1.15))),
-                  Icon(Icons.auto_awesome, color: accent.withValues(alpha: 0.92), size: 17),
-                ]),
-              ],
+            const Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0x24000000),
+                      Color(0x17000000),
+                      Color(0xD90B0710),
+                    ],
+                    stops: [0, 0.42, 1],
+                  ),
+                ),
+              ),
             ),
-          ),
-        ]),
+            Positioned(
+              right: -18,
+              top: -24,
+              child: CustomPaint(
+                size: const Size(190, 190),
+                painter: _RoseWindowPainter(accent: widget.accent),
+              ),
+            ),
+            Positioned(
+              right: -62,
+              top: -68,
+              child: Container(
+                width: 225,
+                height: 225,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      widget.accent.withValues(alpha: 0.15),
+                      widget.accent.withValues(alpha: 0.035),
+                      Colors.transparent,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(
+                  painter: _FiligreePainter(color: widget.accent),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 15,
+              right: 15,
+              top: 13,
+              bottom: 13,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: widget.accent.withValues(alpha: 0.34),
+                    width: 0.65,
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: widget.accent,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: widget.accent.withValues(alpha: 0.85),
+                              blurRadius: 11,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 9),
+                      Expanded(
+                        child: Text(
+                          widget.eyebrow.toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: widget.accent,
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.9,
+                          ),
+                        ),
+                      ),
+                      if (widget.detail != null && widget.detail!.isNotEmpty)
+                        Text(
+                          widget.detail!.toUpperCase(),
+                          style: TextStyle(
+                            color: widget.accent.withValues(alpha: 0.94),
+                            fontSize: 8.2,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1,
+                          ),
+                        ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: 'Georgia',
+                          fontSize: 29,
+                          height: 1.05,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                          shadows: [
+                            Shadow(
+                              color: Color(0xAA000000),
+                              blurRadius: 16,
+                              offset: Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (widget.subtitle != null &&
+                          widget.subtitle!.isNotEmpty) ...[
+                        const SizedBox(height: 9),
+                        Text(
+                          widget.subtitle!,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.94),
+                            fontSize: 12.3,
+                            height: 1.42,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          widget.footer ?? 'REDE CATÓLICA',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: widget.accent.withValues(alpha: 0.98),
+                            fontSize: 9,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.15,
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        Icons.auto_awesome,
+                        color: widget.accent.withValues(alpha: 0.96),
+                        size: 17,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     ),
   );
