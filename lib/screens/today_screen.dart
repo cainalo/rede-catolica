@@ -20,6 +20,7 @@ import 'journey_screen.dart';
 import 'lectio_divina_screen.dart';
 import 'prayer_reader_screen.dart';
 import 'prayer_screen.dart';
+import 'rosary_screen.dart';
 import 'saint_detail_screen.dart';
 
 /// Tela inicial "Hoje": o dia litúrgico e o calendário de 2026.
@@ -74,6 +75,293 @@ class _TodayScreenState extends State<TodayScreen> {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => PrayerScreen(store: widget.store, standalone: true),
+      ),
+    );
+  }
+
+  void _openRosary() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RosaryScreen(store: widget.store),
+      ),
+    );
+  }
+
+  Future<void> _showOratoryObject({
+    required IconData icon,
+    required Color accent,
+    required String title,
+    required String description,
+    required String actionLabel,
+    required VoidCallback onOpen,
+  }) {
+    return showModalBottomSheet<void>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: false,
+      backgroundColor: Colors.transparent,
+      barrierColor: Colors.black.withValues(alpha: 0.72),
+      builder: (sheetContext) => Padding(
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppTheme.card,
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: accent.withValues(alpha: 0.62)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.52),
+                blurRadius: 34,
+                offset: const Offset(0, -8),
+              ),
+              BoxShadow(
+                color: accent.withValues(alpha: 0.08),
+                blurRadius: 26,
+                spreadRadius: 1,
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 13, 22, 22),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: Container(
+                    width: 42,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppTheme.gold.withValues(alpha: 0.42),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 22),
+                Center(
+                  child: Container(
+                    width: 68,
+                    height: 68,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: accent.withValues(alpha: 0.12),
+                      border: Border.all(
+                        color: accent.withValues(alpha: 0.62),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: accent.withValues(alpha: 0.15),
+                          blurRadius: 24,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                    child: Icon(icon, color: accent, size: 30),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: AppTheme.ink,
+                    fontFamily: 'Georgia',
+                    fontSize: 25,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 9),
+                Text(
+                  description,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: AppTheme.muted,
+                    fontSize: 14,
+                    height: 1.55,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.of(sheetContext).pop();
+                    onOpen();
+                  },
+                  icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                  label: Text(actionLabel),
+                ),
+                const SizedBox(height: 5),
+                TextButton(
+                  onPressed: () => Navigator.of(sheetContext).pop(),
+                  child: const Text('Permanecer aqui'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _oratoryScene() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+      child: Container(
+        height: 244,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(
+            color: AppTheme.gold.withValues(alpha: 0.72),
+            width: 1,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.42),
+              blurRadius: 28,
+              offset: const Offset(0, 12),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(27),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(
+                'assets/images/capa-velas.webp',
+                fit: BoxFit.cover,
+                alignment: const Alignment(0.5, 0.38),
+              ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0xA909070C),
+                      Color(0x55120B13),
+                      Color(0xEA100B13),
+                    ],
+                    stops: [0, 0.38, 1],
+                  ),
+                ),
+              ),
+              Positioned(
+                right: -42,
+                top: -76,
+                child: IgnorePointer(
+                  child: Container(
+                    width: 190,
+                    height: 190,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          AppTheme.gold.withValues(alpha: 0.19),
+                          AppTheme.gold.withValues(alpha: 0.025),
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.local_fire_department_rounded,
+                          color: AppTheme.goldLight,
+                          size: 15,
+                        ),
+                        const SizedBox(width: 7),
+                        const Text(
+                          'UM ESPAÇO DE RECOLHIMENTO',
+                          style: TextStyle(
+                            color: AppTheme.goldLight,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.55,
+                          ),
+                        ),
+                        const Spacer(),
+                        Icon(
+                          Icons.touch_app_rounded,
+                          color: Colors.white.withValues(alpha: 0.72),
+                          size: 17,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Escolha por onde começar.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'Georgia',
+                        fontSize: 22,
+                        fontWeight: FontWeight.w600,
+                        shadows: [
+                          Shadow(color: Colors.black87, blurRadius: 14),
+                        ],
+                      ),
+                    ),
+                    const Spacer(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        _OratoryObjectButton(
+                          icon: Icons.menu_book_rounded,
+                          label: 'Palavra',
+                          accent: AppTheme.goldLight,
+                          onTap: () => _showOratoryObject(
+                            icon: Icons.menu_book_rounded,
+                            accent: AppTheme.goldLight,
+                            title: 'Bíblia aberta',
+                            description:
+                                'Escolha um trecho da Escritura e entre na leitura orante. Acompanhe os passos de escuta, meditação, oração e silêncio.',
+                            actionLabel: 'Abrir leitura orante',
+                            onOpen: () => _openRandomReading(gospelOnly: false),
+                          ),
+                        ),
+                        _OratoryObjectButton(
+                          icon: Icons.flare_rounded,
+                          label: 'Oração',
+                          accent: AppTheme.goldLight,
+                          onTap: () => _showOratoryObject(
+                            icon: Icons.flare_rounded,
+                            accent: AppTheme.goldLight,
+                            title: 'Vela acesa',
+                            description:
+                                'Encontre as orações tradicionais da Igreja, retome suas intenções e reserve um momento de recolhimento.',
+                            actionLabel: 'Abrir orações',
+                            onOpen: _openPrayerArea,
+                          ),
+                        ),
+                        _OratoryObjectButton(
+                          icon: Icons.grain_rounded,
+                          label: 'Terço',
+                          accent: AppTheme.goldLight,
+                          onTap: () => _showOratoryObject(
+                            icon: Icons.grain_rounded,
+                            accent: AppTheme.goldLight,
+                            title: 'Rosário',
+                            description:
+                                'Reze os mistérios próprios do dia com passagens bíblicas e meditações organizadas em cinco dezenas.',
+                            actionLabel: 'Rezar o terço',
+                            onOpen: _openRosary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -644,6 +932,10 @@ class _TodayScreenState extends State<TodayScreen> {
         AnimatedEntrance(
           index: 0,
           child: _liturgicalHero(today),
+        ),
+        AnimatedEntrance(
+          index: 1,
+          child: _oratoryScene(),
         ),
         // Santo do dia e rotina de oração.
         _saintOfDayCard(DateTime.now()),
