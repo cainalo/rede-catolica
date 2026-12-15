@@ -359,7 +359,7 @@ class _CathedralHeroState extends State<CathedralHero>
     _camera = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 24),
-    )..repeat(reverse: true);
+    )..forward();
   }
 
   @override
