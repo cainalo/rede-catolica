@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Entrada discreta de lista: todos os itens ficam visíveis imediatamente,
-/// sem cascata, transparência inicial ou temporizadores por posição.
-/// A animação é apenas um pequeno deslocamento e ajuste de escala.
+/// Entrada cinematográfica de conteúdo: opacidade, profundidade e deslocamento
+/// suave revelam os elementos sem uma cascata agressiva.
 class AnimatedEntrance extends StatelessWidget {
   const AnimatedEntrance({
     super.key,
@@ -19,18 +18,24 @@ class AnimatedEntrance extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final duration = Duration(
+      milliseconds: 420 + (index < 0 ? 0 : index > 3 ? 135 : index * 45),
+    );
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 170),
-      curve: Curves.easeOutCubic,
+      duration: duration,
+      curve: Curves.easeInOutCubic,
       child: child,
       builder: (context, progress, child) {
-        return Transform.translate(
-          offset: Offset(0, (1 - progress) * 7),
-          child: Transform.scale(
-            scale: 0.985 + (progress * 0.015),
-            alignment: Alignment.center,
-            child: child,
+        return Opacity(
+          opacity: progress,
+          child: Transform.translate(
+            offset: Offset(0, (1 - progress) * 16),
+            child: Transform.scale(
+              scale: 0.972 + (progress * 0.028),
+              alignment: Alignment.center,
+              child: child,
+            ),
           ),
         );
       },
