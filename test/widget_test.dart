@@ -298,8 +298,8 @@ void main() {
     final next = find.byKey(const ValueKey('rosary-next')).last;
     expect(previous, findsOneWidget);
     expect(next, findsOneWidget);
-    expect(tester.getCenter(previous).dx, lessThan(100));
-    expect(tester.getCenter(next).dx, greaterThan(290));
+    expect(tester.getCenter(previous).dx, closeTo(117, 2));
+    expect(tester.getCenter(next).dx, closeTo(273, 2));
     expect(find.byType(LinearProgressIndicator), findsNothing);
     expect(find.text('Sinal da Cruz'), findsOneWidget);
     expect(find.text('ETAPA 1 DE 89'), findsOneWidget);
