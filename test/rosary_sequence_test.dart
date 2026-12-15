@@ -11,24 +11,6 @@ void main() {
       expect(steps[1].prayerId, 'credo');
       expect(steps[2].prayerId, 'pai-nosso');
 
-      final invocations = steps
-          .where((step) => step.type == RosaryStepType.angelusInvocation)
-          .toList();
-      expect(invocations, hasLength(3));
-      expect(
-        invocations.map((step) => step.portuguese).toList(),
-        [
-          'O anjo anunciou a Maria e ela concebeu do Espírito Santo.',
-          'Eis aqui a escrava do Senhor. Faça-se em mim segundo a vossa palavra.',
-          'E o Verbo divino se fez carne e habitou entre nós.',
-        ],
-      );
-
-      for (final invocation in invocations) {
-        final index = steps.indexOf(invocation);
-        expect(steps[index + 1].prayerId, 'ave-maria');
-      }
-
       final openingAveMarias = steps
           .where((step) =>
               step.isAveMaria &&
@@ -36,7 +18,22 @@ void main() {
               step.aveMariaTotal == 3)
           .toList();
       expect(openingAveMarias, hasLength(3));
-      expect(steps[steps.indexOf(openingAveMarias.last) + 1].prayerId, 'gloria');
+      expect(
+        openingAveMarias.map((step) => step.intro).toList(),
+        [
+          'O anjo anunciou a Maria e ela concebeu do Espírito Santo.',
+          'Eis aqui a escrava do Senhor. Faça-se em mim segundo a vossa palavra.',
+          'E o Verbo divino se fez carne e habitou entre nós.',
+        ],
+      );
+
+      final lastOpeningAveMariaIndex = steps.indexOf(openingAveMarias.last);
+      expect(steps[lastOpeningAveMariaIndex + 1].prayerId, 'gloria');
+      expect(steps[lastOpeningAveMariaIndex + 2].title, 'Ó meu Jesus');
+      expect(
+        steps[lastOpeningAveMariaIndex + 3].title,
+        'Imaculada do Espírito Santo',
+      );
     });
 
     test('apresenta intenções apenas após o primeiro mistério', () {
