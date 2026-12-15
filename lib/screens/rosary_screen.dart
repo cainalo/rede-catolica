@@ -492,29 +492,15 @@ class _RosaryPrayerCard extends StatelessWidget {
                 ],
                 if (current.intro != null) ...[
                   const SizedBox(height: 13),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 9,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppTheme.cream.withValues(alpha: 0.10),
-                      borderRadius: BorderRadius.circular(13),
-                      border: Border.all(
-                        color: AppTheme.gold.withValues(alpha: 0.30),
-                      ),
-                    ),
-                    child: Text(
-                      current.intro!,
-                      textAlign: TextAlign.justify,
-                      style: TextStyle(
-                        color: AppTheme.goldLight,
-                        fontFamily: 'Georgia',
-                        fontSize: 13,
-                        height: 1.42,
-                        fontStyle: FontStyle.italic,
-                      ),
+                  Text(
+                    current.intro!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppTheme.goldLight,
+                      fontFamily: 'Georgia',
+                      fontSize: 13,
+                      height: 1.42,
+                      fontStyle: FontStyle.italic,
                     ),
                   ),
                 ],
@@ -813,8 +799,8 @@ class _RosaryFramePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final centerX = size.width / 2;
-    final loopHeight = math.max(180.0, size.height - 74);
-    final loop = Rect.fromLTWH(15, 12, size.width - 30, loopHeight);
+    final loopHeight = math.max(180.0, size.height - 130);
+    final loop = Rect.fromLTWH(25, 52, size.width - 50, loopHeight);
 
     final cord = Paint()
       ..style = PaintingStyle.stroke
