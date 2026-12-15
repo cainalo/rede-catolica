@@ -152,7 +152,9 @@ class _RosaryScreenState extends State<RosaryScreen> {
         mysteryIndex: mysteryIndex,
         aveNumber: step.aveMariaNumber,
         completedBeads: step.completedBeads,
-        image: mysteryIndex == null ? null : _mysteryImage(set.id, mysteryIndex),
+        image: mysteryIndex == null || step.type == RosaryStepType.intentions
+            ? null
+            : _mysteryImage(set.id, mysteryIndex),
         mysteryIcon:
             mysteryIndex == null ? null : _mysteryIcon(set.id, mysteryIndex),
         mysteryTitle: step.mystery?.title,
