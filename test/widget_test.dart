@@ -306,7 +306,7 @@ void main() {
     }
 
     await advance();
-    expect(find.text('Creio em Deus — Credo'), findsOneWidget);
+    expect(find.text('Credo'), findsOneWidget);
     await advance();
     expect(find.text('Pai-Nosso'), findsOneWidget);
 
@@ -316,7 +316,7 @@ void main() {
 
     final fixedY = tester.getTopLeft(next).dy;
     await advance();
-    expect(find.text('Ave Maria · 1 de 3'), findsOneWidget);
+    expect(find.text('Ave-Maria'), findsOneWidget);
     expect(tester.getTopLeft(next).dy, closeTo(fixedY, 1));
     expect(find.text('O anjo anunciou a Maria e ela concebeu do Espírito Santo.'),
         findsOneWidget);
