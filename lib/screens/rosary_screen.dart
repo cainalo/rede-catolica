@@ -782,7 +782,7 @@ class _MysteryImageCard extends StatelessWidget {
                 child: Text(
                   stepCaption == null
                       ? mysteryNumber.toString() + 'º mistério'
-                      : mysteryNumber.toString() + 'º mistério · ' + stepCaption,
+                      : mysteryNumber.toString() + 'º mistério · ' + stepCaption!,
                   style: const TextStyle(
                     color: AppTheme.goldLight,
                     fontWeight: FontWeight.w900,
