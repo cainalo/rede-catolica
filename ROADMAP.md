@@ -1,5 +1,14 @@
 # Roadmap — Rede Católica
 
+## v1.19.0 — Cenas imersivas e objetos interativos (em implementação)
+
+- [x] Transformar os banners das áreas principais em cenas que se expandem para tela cheia.
+- [x] Permitir explorar as imagens em tela cheia com arraste e aproximação por gesto.
+- [x] Aplicar transição cinematográfica de escala e opacidade na abertura e no fechamento das cenas.
+- [x] Criar o oratório interativo na tela Hoje com três objetos funcionais: Bíblia, vela e rosário.
+- [x] Abrir pop-ups contextuais com descrições e ações reais para cada objeto.
+- [ ] Validar análise estática, testes Flutter e build Android assinado.
+
 ## v1.18.0 — Identidade noturna cinematográfica (em implementação)
 
 - [x] Substituir o fundo claro por uma base carvão-vinho em todo o aplicativo.
