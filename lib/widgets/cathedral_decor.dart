@@ -750,7 +750,7 @@ class _ImmersiveHeroScene extends StatelessWidget {
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(22, 60, 22, 24),
+                padding: const EdgeInsets.fromLTRB(22, 44, 22, 16),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -810,7 +810,7 @@ class _ImmersiveHeroScene extends StatelessWidget {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 14),
                     Row(
                       children: [
                         Icon(Icons.pan_tool_alt_rounded,
@@ -828,12 +828,12 @@ class _ImmersiveHeroScene extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 10),
                     Container(
                       height: 1,
                       color: accent.withValues(alpha: 0.38),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
                     Text(
                       footer ?? 'REDE CATÓLICA',
                       style: TextStyle(

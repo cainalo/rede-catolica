@@ -266,7 +266,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 58),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

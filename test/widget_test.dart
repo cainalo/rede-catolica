@@ -305,7 +305,7 @@ void main() {
     expect(find.text('História da Igreja'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Documentos'), 300);
     expect(find.text('Documentos'), findsOneWidget);
-  });;
+  });
 
   testWidgets('abre a leitura de uma lição', (tester) async {
     tester.view.physicalSize = const Size(800, 3000);
@@ -345,7 +345,7 @@ void main() {
     );
     await tester.scrollUntilVisible(completionButton, 240);
     expect(completionButton, findsOneWidget);
-  });;
+  });
 
   testWidgets('a jornada mostra missões, progresso e conquistas', (tester) async {
     tester.view.physicalSize = const Size(800, 1800);
