@@ -131,9 +131,9 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
     ));
   }
 
-  // Este é o Pai-Nosso que inicia a primeira dezena: não se repete
-  // outro Pai-Nosso antes das Ave-Marias do primeiro mistério.
-  steps.add(classicPrayer('Pai-Nosso', 'pai-nosso'));
+  // Depois das três Ave-Marias vêm as orações de louvor e devoção.
+  // O Pai-Nosso da primeira dezena entra somente após a apresentação
+  // do primeiro mistério, como acontece nas demais dezenas.
   steps.add(classicPrayer('Glória ao Pai', 'gloria'));
   steps.add(devotion('Ó meu Jesus', rosaryOMeuJesus));
   steps.add(devotion('Imaculada do Espírito Santo', rosaryImaculada));
@@ -152,6 +152,15 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
       mysteryNumber: number,
       completedBeads: previousBeads,
     ));
+
+    if (index == 0) {
+      steps.add(classicPrayer(
+        'Pai-Nosso',
+        'pai-nosso',
+        mysteryNumber: number,
+        completedBeads: previousBeads,
+      ));
+    }
 
     if (index == 0) {
       steps.add(const RosaryStep(

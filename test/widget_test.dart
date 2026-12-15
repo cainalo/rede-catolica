@@ -298,14 +298,16 @@ void main() {
     final next = find.byKey(const ValueKey('rosary-next')).last;
     expect(previous, findsOneWidget);
     expect(next, findsOneWidget);
-    expect(tester.getCenter(previous).dx, closeTo(117, 2));
-    expect(tester.getCenter(next).dx, closeTo(273, 2));
+    expect(tester.getCenter(previous).dx, closeTo(97.5, 2));
+    expect(tester.getCenter(next).dx, closeTo(292.5, 2));
     expect(find.byType(LinearProgressIndicator), findsNothing);
     expect(find.text('Sinal da Cruz'), findsOneWidget);
     expect(find.text('ETAPA 1 DE 89'), findsOneWidget);
 
     final fixedDrawing = find.byKey(const ValueKey('rosary-fixed-drawing'));
     final rosaryRect = tester.getRect(fixedDrawing);
+    expect(tester.getSize(previous), const Size(60, 60));
+    expect(tester.getCenter(previous).dy, closeTo(rosaryRect.bottom - 102, 2));
     expect(
       find.ancestor(of: fixedDrawing, matching: find.byType(AnimatedSwitcher)),
       findsNothing,
@@ -338,8 +340,6 @@ void main() {
     expect(find.text('E o Verbo divino se fez carne e habitou entre nós.'),
         findsOneWidget);
     await advance();
-    expect(find.text('Pai-Nosso'), findsOneWidget);
-    await advance();
     expect(find.text('Glória'), findsOneWidget);
     await advance();
     expect(find.text('Ó meu Jesus'), findsOneWidget);
@@ -347,6 +347,8 @@ void main() {
     expect(find.text('Imaculada do Espírito Santo'), findsOneWidget);
     await advance();
     expect(find.textContaining('1º mistério'), findsWidgets);
+    await advance();
+    expect(find.text('Pai-Nosso'), findsOneWidget);
     await advance();
     expect(find.text('Intenções deste terço'), findsOneWidget);
 

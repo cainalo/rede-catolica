@@ -28,13 +28,18 @@ void main() {
       );
 
       final lastOpeningAveMariaIndex = steps.indexOf(openingAveMarias.last);
-      expect(steps[lastOpeningAveMariaIndex + 1].prayerId, 'pai-nosso');
-      expect(steps[lastOpeningAveMariaIndex + 2].prayerId, 'gloria');
-      expect(steps[lastOpeningAveMariaIndex + 3].title, 'Ó meu Jesus');
+      expect(steps[lastOpeningAveMariaIndex + 1].prayerId, 'gloria');
+      expect(steps[lastOpeningAveMariaIndex + 2].title, 'Ó meu Jesus');
       expect(
-        steps[lastOpeningAveMariaIndex + 4].title,
+        steps[lastOpeningAveMariaIndex + 3].title,
         'Imaculada do Espírito Santo',
       );
+      expect(
+        steps[lastOpeningAveMariaIndex + 4].type,
+        RosaryStepType.mystery,
+      );
+      expect(steps[lastOpeningAveMariaIndex + 5].prayerId, 'pai-nosso');
+      expect(steps[lastOpeningAveMariaIndex + 5].mysteryNumber, 1);
     });
 
     test('apresenta intenções apenas após o primeiro mistério', () {
@@ -48,7 +53,8 @@ void main() {
           steps.indexWhere((step) => step.type == RosaryStepType.mystery);
       final intentionsIndex = steps.indexOf(intentions.single);
 
-      expect(intentionsIndex, mysteryIndex + 1);
+      expect(intentionsIndex, mysteryIndex + 2);
+      expect(steps[mysteryIndex + 1].prayerId, 'pai-nosso');
       expect(steps[intentionsIndex + 1].isAveMaria, isTrue);
     });
 

@@ -488,13 +488,16 @@ class _RosaryStepBody extends StatelessWidget {
         ),
         LayoutBuilder(
           builder: (context, constraints) {
-            final centerX = constraints.maxWidth / 2;
+            const buttonSize = 60.0;
+            const buttonBottom = 72.0;
+            final leftCenter = constraints.maxWidth * 0.25;
+            final rightCenter = constraints.maxWidth * 0.75;
             return Stack(
               fit: StackFit.expand,
               children: [
                 Positioned(
-                  left: centerX - 78 - 23,
-                  bottom: 21,
+                  left: leftCenter - buttonSize / 2,
+                  bottom: buttonBottom,
                   child: _RosaryNavigationButton(
                     key: const ValueKey('rosary-previous'),
                     tooltip: 'Oração anterior',
@@ -504,8 +507,8 @@ class _RosaryStepBody extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  left: centerX + 78 - 23,
-                  bottom: 21,
+                  left: rightCenter - buttonSize / 2,
+                  bottom: buttonBottom,
                   child: _RosaryNavigationButton(
                     key: const ValueKey('rosary-next'),
                     tooltip: isLast ? 'Concluir terço' : 'Próxima oração',
@@ -553,11 +556,11 @@ class _RosaryNavigationButton extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: enabled ? onPressed : null,
           child: SizedBox(
-            width: 46,
-            height: 46,
+            width: 60,
+            height: 60,
             child: Icon(
               icon,
-              size: 25,
+              size: 30,
               color: enabled ? AppTheme.goldLight : AppTheme.muted,
             ),
           ),
@@ -588,6 +591,7 @@ class _RosaryArtworkBackground extends StatelessWidget {
           errorWidget: (context, url, error) =>
               const ColoredBox(color: AppTheme.wine),
         ),
+        const ColoredBox(color: Color(0x38000000)),
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -1029,8 +1033,8 @@ class _RosaryFramePainter extends CustomPainter {
       canvas,
       firstMysteryPater,
       radius: 10.8,
-      active: stepIndex == 6,
-      completed: allCompleted || stepIndex > 6,
+      active: isPaterPrayer && currentDecade == 1,
+      completed: allCompleted || stepIndex > 10,
     );
 
     _drawRosaryMedallion(
