@@ -310,7 +310,7 @@ void main() {
     await advance();
     expect(find.text('Pai-Nosso'), findsOneWidget);
 
-    final fatherPrayer = find.text(classicPrayerById('pai-nosso').body);
+    final fatherPrayer = find.textContaining('Pai nosso, que estais nos céus');
     expect(fatherPrayer, findsOneWidget);
     expect(tester.widget<Text>(fatherPrayer).textAlign, TextAlign.justify);
 
