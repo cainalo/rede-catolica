@@ -94,16 +94,16 @@ class ConfessionScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.only(
               top: FloatingHeader.topPadding,
               bottom: 32,
             ),
             children: [
-              const SectionTitle(title: 'Confissão'),
-              const SizedBox(height: 12),
-              const Padding(
+              SectionTitle(title: 'Confissão'),
+              SizedBox(height: 12),
+              Padding(
                 padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
                 child: SectionLabel('EXAME DE CONSCIÊNCIA'),
               ),
@@ -122,20 +122,20 @@ class ConfessionScreen extends StatelessWidget {
                         children: [
                           Text(
                             title,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.w700,
                               fontFamily: 'Georgia',
                               fontSize: 16,
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          SizedBox(height: 8),
                           for (final question in questions)
                             Padding(
                               padding: const EdgeInsets.only(bottom: 6),
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
+                                  Text(
                                     '·  ',
                                     style: TextStyle(
                                       color: AppTheme.goldDeep,
@@ -146,7 +146,7 @@ class ConfessionScreen extends StatelessWidget {
                                     child: Text(
                                       question,
                                       textAlign: TextAlign.justify,
-                                      style: const TextStyle(height: 1.5),
+                                      style: TextStyle(height: 1.5),
                                     ),
                                   ),
                                 ],
@@ -157,8 +157,8 @@ class ConfessionScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-              const SizedBox(height: 16),
-              const Padding(
+              SizedBox(height: 16),
+              Padding(
                 padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
                 child: SectionLabel('COMO SE CONFESSAR'),
               ),
@@ -177,7 +177,7 @@ class ConfessionScreen extends StatelessWidget {
                             child: Text(
                               step,
                               textAlign: TextAlign.justify,
-                              style: const TextStyle(height: 1.6),
+                              style: TextStyle(height: 1.6),
                             ),
                           ),
                       ],
@@ -185,7 +185,7 @@ class ConfessionScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: OutlinedButton.icon(
@@ -199,12 +199,12 @@ class ConfessionScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  icon: const Icon(Icons.menu_book, size: 18),
-                  label: const Text('Rezar o Ato de Contrição'),
+                  icon: Icon(Icons.menu_book, size: 18),
+                  label: Text('Rezar o Ato de Contrição'),
                 ),
               ),
-              const SizedBox(height: 16),
-              const Padding(
+              SizedBox(height: 16),
+              Padding(
                 padding: EdgeInsets.symmetric(horizontal: 32),
                 child: Text(
                   'A confissão é feita pessoalmente com o sacerdote. O sigilo sacramental é inviolável: o padre nunca pode revelar o que ouviu.',

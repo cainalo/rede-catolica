@@ -52,7 +52,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
     }
     if (lessonToOpen == null || trackToOpen == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Você concluiu todas as lições disponíveis.')),
+        SnackBar(content: Text('Você concluiu todas as lições disponíveis.')),
       );
       return;
     }
@@ -96,18 +96,18 @@ class _JourneyScreenState extends State<JourneyScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        const CathedralBackdrop(),
+        CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.fromLTRB(16, FloatingHeader.topPadding + 14, 16, 40),
           children: [
-            const Text('SUA CAMINHADA', textAlign: TextAlign.center,
+            Text('SUA CAMINHADA', textAlign: TextAlign.center,
               style: TextStyle(color: AppTheme.goldDeep, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.8)),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Text('Jornada da fé', textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: 5),
-            const Text('Pequenos passos, uma caminhada inteira.', textAlign: TextAlign.center,
+            SizedBox(height: 5),
+            Text('Pequenos passos, uma caminhada inteira.', textAlign: TextAlign.center,
               style: TextStyle(color: AppTheme.muted, fontSize: 13)),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(color: AppTheme.wine, borderRadius: BorderRadius.circular(26)),
@@ -116,24 +116,24 @@ class _JourneyScreenState extends State<JourneyScreen> {
                   Container(width: 50, height: 50,
                     decoration: BoxDecoration(color: AppTheme.gold.withValues(alpha: 0.18), shape: BoxShape.circle,
                       border: Border.all(color: AppTheme.gold.withValues(alpha: 0.55))),
-                    child: const Icon(Icons.route_rounded, color: AppTheme.goldSoft, size: 25)),
-                  const SizedBox(width: 13),
+                    child: Icon(Icons.route_rounded, color: AppTheme.goldSoft, size: 25)),
+                  SizedBox(width: 13),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('NÍVEL $level · $_rankName', style: const TextStyle(color: AppTheme.goldSoft, fontWeight: FontWeight.w800, fontSize: 10, letterSpacing: 1.3)),
-                    const SizedBox(height: 4),
-                    Text('$xp pontos de jornada', style: const TextStyle(color: Colors.white, fontFamily: 'Georgia', fontSize: 21, fontWeight: FontWeight.w600)),
+                    Text('NÍVEL $level · $_rankName', style: TextStyle(color: AppTheme.goldSoft, fontWeight: FontWeight.w800, fontSize: 10, letterSpacing: 1.3)),
+                    SizedBox(height: 4),
+                    Text('$xp pontos de jornada', style: TextStyle(color: Colors.white, fontFamily: 'Georgia', fontSize: 21, fontWeight: FontWeight.w600)),
                   ])),
                 ]),
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
                 ClipRRect(borderRadius: BorderRadius.circular(8),
                   child: LinearProgressIndicator(value: progress, minHeight: 9,
                     backgroundColor: Colors.white.withValues(alpha: 0.14), color: AppTheme.gold)),
-                const SizedBox(height: 7),
+                SizedBox(height: 7),
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('${store.journeyLevelProgress}/120 XP neste nível', style: const TextStyle(color: Colors.white70, fontSize: 11)),
-                  Text('Nível ${level + 1}', style: const TextStyle(color: AppTheme.goldSoft, fontSize: 11, fontWeight: FontWeight.w700)),
+                  Text('${store.journeyLevelProgress}/120 XP neste nível', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                  Text('Nível ${level + 1}', style: TextStyle(color: AppTheme.goldSoft, fontSize: 11, fontWeight: FontWeight.w700)),
                 ]),
-                const SizedBox(height: 18),
+                SizedBox(height: 18),
                 Row(children: [
                   Expanded(child: _DarkStat(value: '${store.journeyActiveDays}', label: 'dias ativos')),
                   Container(width: 1, height: 35, color: Colors.white24),
@@ -143,28 +143,28 @@ class _JourneyScreenState extends State<JourneyScreen> {
                 ]),
               ]),
             ),
-            const SizedBox(height: 22),
+            SizedBox(height: 22),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('Missões de hoje', style: Theme.of(context).textTheme.titleLarge),
-              Text('${todayKinds.length}/3', style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800)),
+              Text('${todayKinds.length}/3', style: TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800)),
             ]),
-            const SizedBox(height: 5),
-            const Text('Três caminhos possíveis para alimentar sua caminhada.', style: TextStyle(color: AppTheme.muted, fontSize: 12.5)),
-            const SizedBox(height: 12),
+            SizedBox(height: 5),
+            Text('Três caminhos possíveis para alimentar sua caminhada.', style: TextStyle(color: AppTheme.muted, fontSize: 12.5)),
+            SizedBox(height: 12),
             _MissionCard(title: 'Palavra', subtitle: 'Faça uma Lectio Divina com a Escritura.',
               icon: Icons.menu_book_rounded, accent: AppTheme.indigo, completed: todayKinds.contains('word'), action: _openWord),
-            const SizedBox(height: 9),
+            SizedBox(height: 9),
             _MissionCard(title: 'Oração', subtitle: 'Reze uma oração ou conclua o terço guiado.',
               icon: Icons.volunteer_activism_rounded, accent: AppTheme.forest, completed: todayKinds.contains('prayer'), action: _openPrayer),
-            const SizedBox(height: 9),
+            SizedBox(height: 9),
             _MissionCard(title: 'Formação', subtitle: 'Conclua uma lição de estudo da fé.',
               icon: Icons.school_rounded, accent: AppTheme.terracotta, completed: todayKinds.contains('study'), action: _openStudy),
-            const SizedBox(height: 22),
+            SizedBox(height: 22),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('Seu ritmo nesta semana', style: Theme.of(context).textTheme.titleLarge),
-              Text('${store.journeyDaysInLastWeek()}/7 dias', style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800)),
+              Text('${store.journeyDaysInLastWeek()}/7 dias', style: TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800)),
             ]),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
               decoration: BoxDecoration(color: AppTheme.card, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppTheme.border)),
@@ -176,15 +176,15 @@ class _JourneyScreenState extends State<JourneyScreen> {
                   )),
               ]),
             ),
-            const SizedBox(height: 7),
-            const Text('O progresso é cumulativo. Um dia de pausa não apaga suas conquistas.',
+            SizedBox(height: 7),
+            Text('O progresso é cumulativo. Um dia de pausa não apaga suas conquistas.',
               textAlign: TextAlign.center, style: TextStyle(color: AppTheme.muted, fontSize: 11)),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
             Text('Conquistas', style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             for (var i = 0; i < achievements.length; i++) ...[
               _AchievementCard(item: achievements[i]),
-              if (i != achievements.length - 1) const SizedBox(height: 9),
+              if (i != achievements.length - 1) SizedBox(height: 9),
             ],
           ],
         ),
@@ -200,9 +200,9 @@ class _DarkStat extends StatelessWidget {
   final String value, label;
   @override
   Widget build(BuildContext context) => Column(children: [
-    Text(value, style: const TextStyle(color: Colors.white, fontFamily: 'Georgia', fontSize: 22, fontWeight: FontWeight.w600)),
-    const SizedBox(height: 3),
-    Text(label, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 9.5)),
+    Text(value, style: TextStyle(color: Colors.white, fontFamily: 'Georgia', fontSize: 22, fontWeight: FontWeight.w600)),
+    SizedBox(height: 3),
+    Text(label, textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 9.5)),
   ]);
 }
 
@@ -220,16 +220,16 @@ class _MissionCard extends StatelessWidget {
       child: Padding(padding: const EdgeInsets.all(14), child: Row(children: [
         Container(width: 46, height: 46, decoration: BoxDecoration(color: accent.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(16)),
           child: Icon(icon, color: accent, size: 23)),
-        const SizedBox(width: 12),
+        SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-            if (completed) ...[const SizedBox(width: 7), const Icon(Icons.check_circle_rounded, color: AppTheme.forest, size: 16)],
+            Text(title, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+            if (completed) ...[SizedBox(width: 7), Icon(Icons.check_circle_rounded, color: AppTheme.forest, size: 16)],
           ]),
-          const SizedBox(height: 3),
-          Text(completed ? 'Trilha concluída hoje.' : subtitle, style: const TextStyle(color: AppTheme.muted, fontSize: 11.5, height: 1.3)),
+          SizedBox(height: 3),
+          Text(completed ? 'Trilha concluída hoje.' : subtitle, style: TextStyle(color: AppTheme.muted, fontSize: 11.5, height: 1.3)),
         ])),
-        const SizedBox(width: 8),
+        SizedBox(width: 8),
         Icon(completed ? Icons.replay_rounded : Icons.arrow_forward_rounded, color: completed ? AppTheme.forest : AppTheme.crimson, size: 20),
       ])),
     ),
@@ -246,9 +246,9 @@ class _WeekDay extends StatelessWidget {
     final today = DateTime.now();
     final isToday = date.year == today.year && date.month == today.month && date.day == today.day;
     return Column(children: [
-      Text(label, style: const TextStyle(color: AppTheme.muted, fontSize: 10, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 8),
-      AnimatedContainer(duration: const Duration(milliseconds: 220), width: 29, height: 29,
+      Text(label, style: TextStyle(color: AppTheme.muted, fontSize: 10, fontWeight: FontWeight.w700)),
+      SizedBox(height: 8),
+      AnimatedContainer(duration: Duration(milliseconds: 220), width: 29, height: 29,
         decoration: BoxDecoration(shape: BoxShape.circle, color: active ? AppTheme.forest : AppTheme.cream,
           border: Border.all(color: isToday ? AppTheme.goldDeep : AppTheme.border, width: isToday ? 2 : 1)),
         child: Icon(active ? Icons.check_rounded : Icons.circle_outlined, size: 14, color: active ? Colors.white : AppTheme.muted)),
@@ -257,7 +257,7 @@ class _WeekDay extends StatelessWidget {
 }
 
 class _Achievement {
-  const _Achievement(this.title, this.description, this.icon, this.progress, this.target);
+  _Achievement(this.title, this.description, this.icon, this.progress, this.target);
   final String title, description;
   final IconData icon;
   final int progress, target;
@@ -278,18 +278,18 @@ class _AchievementCard extends StatelessWidget {
         Container(width: 44, height: 44, decoration: BoxDecoration(
           color: item.unlocked ? AppTheme.goldSoft : AppTheme.cream, borderRadius: BorderRadius.circular(15)),
           child: Icon(item.unlocked ? item.icon : Icons.lock_outline_rounded, color: item.unlocked ? AppTheme.goldDeep : AppTheme.muted)),
-        const SizedBox(width: 12),
+        SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(item.title, style: const TextStyle(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 2),
-          Text(item.description, style: const TextStyle(color: AppTheme.muted, fontSize: 11)),
-          const SizedBox(height: 8),
+          Text(item.title, style: TextStyle(fontWeight: FontWeight.w800)),
+          SizedBox(height: 2),
+          Text(item.description, style: TextStyle(color: AppTheme.muted, fontSize: 11)),
+          SizedBox(height: 8),
           ClipRRect(borderRadius: BorderRadius.circular(6), child: LinearProgressIndicator(value: value, minHeight: 5,
             backgroundColor: AppTheme.cream, color: item.unlocked ? AppTheme.goldDeep : AppTheme.crimson)),
         ])),
-        const SizedBox(width: 10),
+        SizedBox(width: 10),
         Text('${min(item.progress, item.target)}/${item.target}',
-          style: const TextStyle(color: AppTheme.muted, fontSize: 11, fontWeight: FontWeight.w800)),
+          style: TextStyle(color: AppTheme.muted, fontSize: 11, fontWeight: FontWeight.w800)),
       ]),
     );
   }

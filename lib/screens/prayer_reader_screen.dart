@@ -95,18 +95,18 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
               children: [
                 Text(
                   parts[i].title.toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.goldDeep,
                     fontWeight: FontWeight.w800,
                     fontSize: 10,
                     letterSpacing: 1.2,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   parts[i].text,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Georgia',
                     fontSize: 16,
                     height: 1.65,
@@ -139,7 +139,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,
@@ -148,7 +148,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
               32,
             ),
             children: [
-              const Text(
+              Text(
                 'ORAÇÃO DA IGREJA',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -158,13 +158,13 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                   letterSpacing: 1.8,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 prayer.title,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Center(
                 child: Container(
                   height: 2,
@@ -176,18 +176,18 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                 ),
               ),
               if (prayer.reference != null) ...[
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Text(
                   prayer.reference!,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppTheme.crimson,
                   ),
                 ),
               ],
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
               if (prayer.latin != null) ...[
                 Center(
                   child: SegmentedButton<bool>(
@@ -218,22 +218,22 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   _showLatin
                       ? 'Texto tradicional em latim'
                       : 'Versão em português',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     color: AppTheme.muted,
                   ),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
               ],
               Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 700),
+                  constraints: BoxConstraints(maxWidth: 700),
                   child: Container(
                     padding: const EdgeInsets.fromLTRB(22, 24, 22, 10),
                     decoration: BoxDecoration(
@@ -247,7 +247,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                         BoxShadow(
                           color: AppTheme.wine.withValues(alpha: 0.05),
                           blurRadius: 16,
-                          offset: const Offset(0, 5),
+                          offset: Offset(0, 5),
                         ),
                       ],
                     ),
@@ -261,7 +261,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                                   child: Text(
                                     paragraph,
                                     textAlign: TextAlign.justify,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontFamily: 'Georgia',
                                       fontSize: 17,
                                       height: 1.78,
@@ -274,7 +274,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
               OutlinedButton.icon(
                 onPressed: _journeyPrayerDone ? null : _recordPrayer,
                 icon: Icon(_journeyPrayerDone
@@ -284,7 +284,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                     ? 'Trilha de Oração concluída hoje'
                     : 'Marcar como rezada'),
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: 22),
             ],
           ),
           FloatingHeader(
@@ -304,7 +304,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                     '${prayer.title}\n\n${prayer.body}',
                   ),
                 ),
-                const SizedBox(width: 6),
+                SizedBox(width: 6),
                 FloatingHeaderButton(
                   icon: _favorite ? Icons.bookmark : Icons.bookmark_border,
                   tooltip: _favorite ? 'Remover dos favoritos' : 'Favoritar',

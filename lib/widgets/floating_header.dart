@@ -64,7 +64,14 @@ class FloatingHeader extends StatelessWidget {
                         border: Border.all(color: AppTheme.gold.withValues(alpha: 0.56), width: 1),
                         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.42), blurRadius: 26, offset: const Offset(0, 9)), BoxShadow(color: AppTheme.gold.withValues(alpha: 0.07), blurRadius: 18, spreadRadius: 1)],
                       ),
-                      child: const RedeCatolicaWordmark(fontSize: 18, color: AppTheme.goldLight, accent: AppTheme.goldDeep, showRule: false),
+                      child: RedeCatolicaWordmark(
+                        fontSize: 18,
+                        color: AppTheme.lightModeEnabled
+                            ? AppTheme.crimson
+                            : AppTheme.goldLight,
+                        accent: AppTheme.goldDeep,
+                        showRule: false,
+                      ),
                     ),
                   ),
                 ),
@@ -98,7 +105,11 @@ class FloatingHeaderButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      icon: Icon(icon, color: color, size: 20),
+      icon: Icon(
+        icon,
+        color: AppTheme.lightModeEnabled ? AppTheme.crimson : color,
+        size: 20,
+      ),
       tooltip: tooltip,
       onPressed: onPressed,
       style: IconButton.styleFrom(

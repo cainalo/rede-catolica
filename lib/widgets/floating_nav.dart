@@ -39,7 +39,9 @@ class FloatingNavBar extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 7),
               decoration: BoxDecoration(
-                color: AppTheme.wine.withValues(alpha: 0.94),
+                color: AppTheme.lightModeEnabled
+                    ? AppTheme.card.withValues(alpha: 0.96)
+                    : AppTheme.wine.withValues(alpha: 0.94),
                 borderRadius: BorderRadius.circular(42),
                 border: Border.all(
                   color: AppTheme.gold.withValues(alpha: 0.58),
@@ -47,7 +49,9 @@ class FloatingNavBar extends StatelessWidget {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.wine.withValues(alpha: 0.22),
+                    color: AppTheme.wine.withValues(
+                      alpha: AppTheme.lightModeEnabled ? 0.09 : 0.22,
+                    ),
                     blurRadius: 28,
                     offset: const Offset(0, 9),
                   ),
@@ -90,8 +94,10 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected
-        ? AppTheme.goldSoft
-        : Colors.white.withValues(alpha: 0.82);
+        ? (AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldSoft)
+        : (AppTheme.lightModeEnabled
+            ? AppTheme.muted
+            : Colors.white.withValues(alpha: 0.82));
 
     return Material(
       color: Colors.transparent,
@@ -104,7 +110,9 @@ class _NavItem extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 8),
           decoration: BoxDecoration(
             color: selected
-                ? Colors.white.withValues(alpha: 0.12)
+                ? (AppTheme.lightModeEnabled
+                    ? AppTheme.gold.withValues(alpha: 0.16)
+                    : Colors.white.withValues(alpha: 0.12))
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(32),
           ),
@@ -144,7 +152,9 @@ class _NavItem extends StatelessWidget {
                 width: selected ? 7 : 0,
                 height: 5,
                 decoration: BoxDecoration(
-                  color: AppTheme.gold,
+                  color: AppTheme.lightModeEnabled
+                      ? AppTheme.goldDeep
+                      : AppTheme.gold,
                   borderRadius: BorderRadius.circular(5),
                 ),
               ),

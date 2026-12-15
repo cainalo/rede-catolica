@@ -34,7 +34,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               16,
@@ -52,27 +52,27 @@ class _TopicsScreenState extends State<TopicsScreen> {
                 onChanged: (value) => setState(() => _query = value),
                 decoration: InputDecoration(
                   hintText: 'Buscar tema ou palavra-chave…',
-                  prefixIcon: const Icon(Icons.search, color: AppTheme.crimson),
+                  prefixIcon: Icon(Icons.search, color: AppTheme.crimson),
                   filled: true,
                   fillColor: AppTheme.card,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: AppTheme.border),
+                    borderSide: BorderSide(color: AppTheme.border),
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Text(
                 '${topics.length} temas em ordem alfabética',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.goldDeep,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.7,
                 ),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               for (final topic in topics)
                 Card(
                   margin: const EdgeInsets.only(bottom: 8),
@@ -94,32 +94,32 @@ class _TopicsScreenState extends State<TopicsScreen> {
                               color: AppTheme.cream,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.menu_book_rounded,
                               color: AppTheme.crimson,
                               size: 20,
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   topic.term,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontFamily: 'Georgia',
                                     fontSize: 17,
                                     fontWeight: FontWeight.w600,
                                     color: AppTheme.ink,
                                   ),
                                 ),
-                                const SizedBox(height: 3),
+                                SizedBox(height: 3),
                                 Text(
                                   topic.summary,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12,
                                     height: 1.4,
                                     color: AppTheme.muted,
@@ -128,14 +128,14 @@ class _TopicsScreenState extends State<TopicsScreen> {
                               ],
                             ),
                           ),
-                          const Icon(Icons.chevron_right, color: AppTheme.muted),
+                          Icon(Icons.chevron_right, color: AppTheme.muted),
                         ],
                       ),
                     ),
                   ),
                 ),
               if (topics.isEmpty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.all(28),
                   child: Text(
                     'Nenhum tema encontrado.',

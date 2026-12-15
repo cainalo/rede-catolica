@@ -37,14 +37,14 @@ class DocumentsScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.only(
               top: FloatingHeader.topPadding,
               bottom: 32,
             ),
             children: [
-              const SectionTitle(title: 'Documentos da Igreja'),
+              SectionTitle(title: 'Documentos da Igreja'),
               if (churchDocuments.isNotEmpty)
                 for (final kind in kinds) ...[
                 Padding(
@@ -77,7 +77,7 @@ class DocumentsScreen extends StatelessWidget {
                                   BoxShadow(
                                     color: AppTheme.wine.withValues(alpha: 0.045),
                                     blurRadius: 13,
-                                    offset: const Offset(0, 4),
+                                    offset: Offset(0, 4),
                                   ),
                                 ],
                               ),
@@ -92,31 +92,31 @@ class DocumentsScreen extends StatelessWidget {
                                         color: AppTheme.cream,
                                         borderRadius: BorderRadius.circular(16),
                                       ),
-                                      child: const Icon(
+                                      child: Icon(
                                         Icons.auto_stories_rounded,
                                         color: AppTheme.wine,
                                       ),
                                     ),
-                                    const SizedBox(width: 13),
+                                    SizedBox(width: 13),
                                     Expanded(
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             churchDocuments[i].title,
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               color: AppTheme.ink,
                                               fontFamily: 'Georgia',
                                               fontSize: 16,
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
-                                          const SizedBox(height: 5),
+                                          SizedBox(height: 5),
                                           Text(
                                             churchDocuments[i].excerpts.isEmpty
                                                 ? '${churchDocuments[i].year} · síntese local'
                                                 : '${churchDocuments[i].year} · ${churchDocuments[i].excerpts.length} trechos selecionados',
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               color: AppTheme.muted,
                                               fontSize: 11.5,
                                             ),
@@ -124,7 +124,7 @@ class DocumentsScreen extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    const Icon(
+                                    Icon(
                                       Icons.arrow_forward_rounded,
                                       color: AppTheme.goldDeep,
                                       size: 19,

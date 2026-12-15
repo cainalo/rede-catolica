@@ -77,14 +77,14 @@ class _SaintsScreenState extends State<SaintsScreen> {
         bottom: 120,
       ),
       children: [
-        const SectionTitle(title: 'Santos'),
-        const CathedralHero(
+        SectionTitle(title: 'Santos'),
+        CathedralHero(
           image: 'assets/images/capa-comunidade.webp',
           eyebrow: 'Testemunhas da fé',
           title: 'A vida dos santos',
           footer: 'BIOGRAFIAS · ESPIRITUALIDADE · FONTES', height: 204,
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         Padding(
           padding: const EdgeInsets.fromLTRB(32, 0, 32, 8),
           child: Text(
@@ -104,20 +104,20 @@ class _SaintsScreenState extends State<SaintsScreen> {
           child: TextField(
             decoration: InputDecoration(
               hintText: 'Buscar santo por nome…',
-              prefixIcon: const Icon(Icons.search, color: AppTheme.goldSoft),
+              prefixIcon: Icon(Icons.search, color: AppTheme.goldSoft),
               filled: true,
               fillColor: AppTheme.card,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppTheme.border),
+                borderSide: BorderSide(color: AppTheme.border),
               ),
             ),
             onChanged: (value) => setState(() => _query = value),
           ),
         ),
-        const SizedBox(height: 12),
-        const CathedralRule(width: 108),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
+        CathedralRule(width: 108),
+        SizedBox(height: 12),
         SizedBox(
           height: 40,
           child: ListView(
@@ -141,9 +141,9 @@ class _SaintsScreenState extends State<SaintsScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         if (filtered.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(32),
             child: Text(
               'Nenhum santo encontrado com esse filtro.',
@@ -184,7 +184,7 @@ class _SaintsScreenState extends State<SaintsScreen> {
                                       width: 86,
                                       height: 94,
                                       fit: BoxFit.cover,
-                                      alignment: const Alignment(0, -0.22),
+                                      alignment: Alignment(0, -0.22),
                                       errorBuilder: (_, _, _) => SaintPortraitPlaceholder(
                                         name: filtered[i].name,
                                         compact: true,
@@ -203,11 +203,11 @@ class _SaintsScreenState extends State<SaintsScreen> {
                                     filtered[i].name,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                  const SizedBox(height: 5),
+                                  SizedBox(height: 5),
                                   Text(
                                     '${filtered[i].category} · ${filtered[i].feastDay} de ${_months[filtered[i].feastMonth - 1]}',
                                     maxLines: 2,
@@ -221,12 +221,12 @@ class _SaintsScreenState extends State<SaintsScreen> {
                           Padding(
                             padding: const EdgeInsets.only(right: 12),
                             child: _favorites.contains(filtered[i].id)
-                                ? const Icon(
+                                ? Icon(
                                     Icons.bookmark,
                                     color: AppTheme.goldDeep,
                                     size: 20,
                                   )
-                                : const Icon(
+                                : Icon(
                                     Icons.chevron_right,
                                     color: AppTheme.muted,
                                   ),
@@ -268,7 +268,7 @@ class _MonthChip extends StatelessWidget {
           fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
         ),
         backgroundColor: AppTheme.card,
-        side: const BorderSide(color: Color(0xFFE7DCC3)),
+        side: BorderSide(color: Color(0xFFE7DCC3)),
       ),
     );
   }

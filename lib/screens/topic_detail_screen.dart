@@ -38,7 +38,7 @@ class TopicDetailScreen extends StatelessWidget {
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               20,
@@ -52,37 +52,37 @@ class TopicDetailScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Text(
                 topic.summary,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Georgia',
                   fontSize: 16,
                   height: 1.6,
                   color: AppTheme.crimson,
                 ),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               for (final section in topic.sections) ...[
                 Text(
                   section.title.toUpperCase(),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.goldDeep,
                     fontSize: 10.5,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.2,
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 for (final paragraph in section.paragraphs)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 14),
                     child: Text(
                       paragraph,
                       textAlign: TextAlign.justify,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Georgia',
                         fontSize: 15.5,
                         height: 1.75,
@@ -90,12 +90,12 @@ class TopicDetailScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
               ],
 
               if (deepDive != null) ...[
-                const Divider(color: AppTheme.border, height: 34),
-                const Text(
+                Divider(color: AppTheme.border, height: 34),
+                Text(
                   'CAPÍTULOS COMPLEMENTARES',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -105,7 +105,7 @@ class TopicDetailScreen extends StatelessWidget {
                     letterSpacing: 1.3,
                   ),
                 ),
-                const SizedBox(height: 11),
+                SizedBox(height: 11),
                 for (var index = 0; index < deepDive.subLessons.length; index++)
                   Container(
                     margin: const EdgeInsets.only(bottom: 12),
@@ -117,7 +117,7 @@ class TopicDetailScreen extends StatelessWidget {
                         BoxShadow(
                           color: AppTheme.wine.withValues(alpha: 0.055),
                           blurRadius: 12,
-                          offset: const Offset(0, 4),
+                          offset: Offset(0, 4),
                         ),
                       ],
                     ),
@@ -138,12 +138,12 @@ class TopicDetailScreen extends StatelessWidget {
                           ),
                           child: Text(
                             '${index + 1}',
-                            style: const TextStyle(color: AppTheme.goldSoft, fontWeight: FontWeight.w800),
+                            style: TextStyle(color: AppTheme.goldSoft, fontWeight: FontWeight.w800),
                           ),
                         ),
                         title: Text(
                           deepDive.subLessons[index].title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Georgia',
                             fontSize: 16,
                             color: AppTheme.ink,
@@ -157,14 +157,14 @@ class TopicDetailScreen extends StatelessWidget {
                               child: Text(
                                 paragraph,
                                 textAlign: TextAlign.justify,
-                                style: const TextStyle(fontSize: 14.5, height: 1.72, color: AppTheme.ink),
+                                style: TextStyle(fontSize: 14.5, height: 1.72, color: AppTheme.ink),
                               ),
                             ),
                           Align(
                             alignment: Alignment.centerLeft,
                             child: OutlinedButton.icon(
                               onPressed: () => _showTopicPopup(context, deepDive.subLessons[index].note),
-                              icon: const Icon(Icons.auto_stories_rounded, size: 16),
+                              icon: Icon(Icons.auto_stories_rounded, size: 16),
                               label: Text('Aprofundar: ${deepDive.subLessons[index].note.title}'),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: AppTheme.crimson,
@@ -180,8 +180,8 @@ class TopicDetailScreen extends StatelessWidget {
               ],
 
               if (topic.bibleReferences.isNotEmpty) ...[
-                const Divider(color: AppTheme.border, height: 28),
-                const Text(
+                Divider(color: AppTheme.border, height: 28),
+                Text(
                   'LEITURA BÍBLICA',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -191,7 +191,7 @@ class TopicDetailScreen extends StatelessWidget {
                     letterSpacing: 1.2,
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Wrap(
                   alignment: WrapAlignment.center,
                   spacing: 8,
@@ -199,7 +199,7 @@ class TopicDetailScreen extends StatelessWidget {
                   children: [
                     for (final reference in topic.bibleReferences)
                       ActionChip(
-                        avatar: const Icon(Icons.menu_book_rounded, size: 16),
+                        avatar: Icon(Icons.menu_book_rounded, size: 16),
                         label: Text(reference.label),
                         onPressed: () => _openBible(context, reference),
                       ),
@@ -207,8 +207,8 @@ class TopicDetailScreen extends StatelessWidget {
                 ),
               ],
               if (topic.churchReferences.isNotEmpty) ...[
-                const Divider(color: AppTheme.border, height: 28),
-                const Text(
+                Divider(color: AppTheme.border, height: 28),
+                Text(
                   'FONTES DO MAGISTÉRIO',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -218,14 +218,14 @@ class TopicDetailScreen extends StatelessWidget {
                     letterSpacing: 1.2,
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 for (final reference in topic.churchReferences)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Text(
                       reference,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 12,
                         height: 1.45,
@@ -255,7 +255,7 @@ void _showTopicPopup(BuildContext context, TopicPopupNote note) {
     context: context,
     isScrollControlled: true,
     backgroundColor: AppTheme.card,
-    shape: const RoundedRectangleBorder(
+    shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
     ),
     builder: (context) => SafeArea(
@@ -265,9 +265,9 @@ void _showTopicPopup(BuildContext context, TopicPopupNote note) {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Center(child: CathedralRule(width: 72)),
-            const SizedBox(height: 20),
-            const Text(
+            Center(child: CathedralRule(width: 72)),
+            SizedBox(height: 20),
+            Text(
               'EXPLICAÇÃO COMPLEMENTAR',
               style: TextStyle(
                 color: AppTheme.goldDeep,
@@ -276,10 +276,10 @@ void _showTopicPopup(BuildContext context, TopicPopupNote note) {
                 letterSpacing: 1.4,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Text(
               note.title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Georgia',
                 fontWeight: FontWeight.w700,
                 fontSize: 24,
@@ -287,13 +287,13 @@ void _showTopicPopup(BuildContext context, TopicPopupNote note) {
                 height: 1.2,
               ),
             ),
-            const SizedBox(height: 15),
+            SizedBox(height: 15),
             Text(
               note.body,
               textAlign: TextAlign.justify,
-              style: const TextStyle(fontSize: 15, height: 1.75, color: AppTheme.ink),
+              style: TextStyle(fontSize: 15, height: 1.75, color: AppTheme.ink),
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(13),
@@ -304,7 +304,7 @@ void _showTopicPopup(BuildContext context, TopicPopupNote note) {
               ),
               child: Text(
                 note.reference,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   height: 1.5,
                   color: AppTheme.muted,

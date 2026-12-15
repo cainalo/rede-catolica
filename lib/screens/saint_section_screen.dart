@@ -112,7 +112,7 @@ class SaintSectionScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        const CathedralBackdrop(),
+        CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.fromLTRB(18, FloatingHeader.topPadding + 12, 18, 40),
           children: [
@@ -122,15 +122,15 @@ class SaintSectionScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14),
                   child: Image.asset(saint.image!, width: 52, height: 64, fit: BoxFit.cover),
                 ),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Flexible(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(saint.name, style: const TextStyle(
+                Text(saint.name, style: TextStyle(
                   color: AppTheme.goldDeep, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.0)),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(_title, style: Theme.of(context).textTheme.titleLarge),
               ])),
             ]),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             ...content,
           ],
         ),
@@ -151,11 +151,11 @@ class SaintSectionScreen extends StatelessWidget {
     if (profile == null)
       for (var i = 0; i < saint.bio.length; i++)
         _TimelineParagraph(number: i + 1, text: saint.bio[i]),
-    const _NoteBox('As informações históricas e os pontos de incerteza devem ser lidos à luz das referências listadas em Fontes.'),
+    _NoteBox('As informações históricas e os pontos de incerteza devem ser lidos à luz das referências listadas em Fontes.'),
   ];
 
   List<Widget> _quotes(BuildContext context, SaintProfile? profile, List<_ScriptureReference> refs) => [
-    const _IntroBox(title: 'Palavras preservadas',
+    _IntroBox(title: 'Palavras preservadas',
       text: 'Os trechos aparecem acompanhados de sua origem. Textos bíblicos, escritos próprios e testemunhos históricos não são tratados como se fossem a mesma coisa.'),
     if (profile != null && profile.quotes.isNotEmpty)
       for (final quote in profile.quotes)
@@ -166,32 +166,32 @@ class SaintSectionScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: AppTheme.gold.withValues(alpha: 0.38))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Icon(Icons.format_quote_rounded, color: AppTheme.goldSoft, size: 27),
-            const SizedBox(height: 8),
-            Text(quote.text, style: const TextStyle(fontFamily: 'Georgia',
+            Icon(Icons.format_quote_rounded, color: AppTheme.goldSoft, size: 27),
+            SizedBox(height: 8),
+            Text(quote.text, style: TextStyle(fontFamily: 'Georgia',
               fontSize: 18, height: 1.5, fontStyle: FontStyle.italic, color: Colors.white)),
-            const SizedBox(height: 10),
-            Text(quote.source, style: const TextStyle(
+            SizedBox(height: 10),
+            Text(quote.source, style: TextStyle(
               color: AppTheme.goldSoft, fontWeight: FontWeight.w800, fontSize: 11)),
             if (quote.note != null) ...[
-              const SizedBox(height: 6),
-              Text(quote.note!, style: const TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.4)),
+              SizedBox(height: 6),
+              Text(quote.note!, style: TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.4)),
             ],
           ]),
         )
     else
-      const _NoteBox('Não há citações textuais atribuídas a este santo com segurança documental.'),
+      _NoteBox('Não há citações textuais atribuídas a este santo com segurança documental.'),
     if (refs.isNotEmpty) ...[
-      const _SectionHeading('Passagens bíblicas relacionadas'),
+      _SectionHeading('Passagens bíblicas relacionadas'),
       for (final ref in refs)
         _ReferenceButton(label: ref.label, onTap: () => _openScripture(context, ref)),
     ],
-    const _SectionHeading('Fontes para conferência'),
+    _SectionHeading('Fontes para conferência'),
     for (final source in _sources.take(6)) _SourceLine(text: source),
   ];
 
   List<Widget> _works(BuildContext context, SaintProfile? profile) => [
-    const _IntroBox(title: 'Obras, escritos e missão',
+    _IntroBox(title: 'Obras, escritos e missão',
       text: 'Nem todo santo deixou livros ou tratados. Quando há escritos conhecidos, eles são identificados; em outros casos, o testemunho é conhecido por fontes biográficas e históricas.'),
     if (profile != null && profile.works.isNotEmpty)
       for (final work in profile.works)
@@ -200,21 +200,21 @@ class SaintSectionScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(15),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(work.kind.toUpperCase(), style: const TextStyle(
+              Text(work.kind.toUpperCase(), style: TextStyle(
                 color: AppTheme.goldDeep, fontSize: 9.5, fontWeight: FontWeight.w800, letterSpacing: 1.0)),
-              const SizedBox(height: 5),
+              SizedBox(height: 5),
               Text(work.title, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 5),
-              Text(work.description, style: const TextStyle(height: 1.5)),
+              SizedBox(height: 5),
+              Text(work.description, style: TextStyle(height: 1.5)),
             ]),
           ),
         )
     else ...[
-      const _NoteBox('Não há obras escritas atribuídas a este santo com segurança documental. A ausência de livros conhecidos não diminui o valor de sua vida, missão ou testemunho.'),
+      _NoteBox('Não há obras escritas atribuídas a este santo com segurança documental. A ausência de livros conhecidos não diminui o valor de sua vida, missão ou testemunho.'),
       _EditorialText(title: 'A vida como testemunho', paragraphs: saint.bio.take(3).toList()),
     ],
     if (profile != null && profile.sections.isNotEmpty) ...[
-      const _SectionHeading('Atuação e contexto'),
+      _SectionHeading('Atuação e contexto'),
       for (final section in profile.sections.where((s) =>
         s.id == 'ensino' || s.id == 'obras' || s.id == 'missao' || s.id == 'roma'))
         _EditorialText(title: section.title, paragraphs: section.paragraphs),
@@ -222,48 +222,48 @@ class SaintSectionScreen extends StatelessWidget {
   ];
 
   List<Widget> _spirituality(SaintProfile? profile) => [
-    const _IntroBox(title: 'Um caminho de vida cristã',
+    _IntroBox(title: 'Um caminho de vida cristã',
       text: 'A espiritualidade é apresentada como leitura interpretativa da trajetória, não como uma coleção de frases supostamente pronunciadas pelo santo.'),
     if (profile != null && profile.legacy.isNotEmpty)
       for (var i = 0; i < profile.legacy.length; i++)
         _NumberedTheme(number: i + 1, text: profile.legacy[i])
     else ...[
-      const _NoteBox('Síntese editorial baseada na categoria, na biografia e nas fontes desta ficha. Não constitui citação direta nem substitui um estudo especializado.'),
+      _NoteBox('Síntese editorial baseada na categoria, na biografia e nas fontes desta ficha. Não constitui citação direta nem substitui um estudo especializado.'),
       _EditorialText(title: 'Testemunho e contexto', paragraphs: saint.bio.take(3).toList()),
     ],
     if (profile != null && profile.sections.isNotEmpty) ...[
-      const _SectionHeading('Capítulos para aprofundar'),
+      _SectionHeading('Capítulos para aprofundar'),
       for (final section in profile.sections.take(4))
         _EditorialText(title: section.title, paragraphs: section.paragraphs.take(1).toList()),
     ],
   ];
 
   List<Widget> _devotion() => [
-    const _IntroBox(title: 'Memória litúrgica',
+    _IntroBox(title: 'Memória litúrgica',
       text: 'A memória litúrgica pode ser celebrada de modo diferente conforme o calendário universal, nacional ou próprio de cada diocese.'),
     Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: AppTheme.wine, borderRadius: BorderRadius.circular(20)),
       child: Column(children: [
-        const Icon(Icons.calendar_month_rounded, size: 30, color: AppTheme.goldSoft),
-        const SizedBox(height: 8),
+        Icon(Icons.calendar_month_rounded, size: 30, color: AppTheme.goldSoft),
+        SizedBox(height: 8),
         Text('${saint.feastDay} de ${_months[saint.feastMonth - 1]}',
-          style: const TextStyle(color: Colors.white, fontFamily: 'Georgia', fontSize: 24)),
-        const SizedBox(height: 5),
-        Text(saint.category, style: const TextStyle(color: AppTheme.goldSoft, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        Text(saint.years, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          style: TextStyle(color: Colors.white, fontFamily: 'Georgia', fontSize: 24)),
+        SizedBox(height: 5),
+        Text(saint.category, style: TextStyle(color: AppTheme.goldSoft, fontWeight: FontWeight.w700)),
+        SizedBox(height: 4),
+        Text(saint.years, style: TextStyle(color: Colors.white70, fontSize: 12)),
       ]),
     ),
-    const SizedBox(height: 14),
+    SizedBox(height: 14),
     _EditorialText(title: 'Memória e testemunho', paragraphs: [saint.bio.last]),
-    const _NoteBox('Patrocínios e invocações locais exigem fonte histórica ou reconhecimento eclesiástico verificável.'),
-    const _SectionHeading('Fontes da memória'),
+    _NoteBox('Patrocínios e invocações locais exigem fonte histórica ou reconhecimento eclesiástico verificável.'),
+    _SectionHeading('Fontes da memória'),
     for (final source in _sources) _SourceLine(text: source),
   ];
 
   List<Widget> _legacy(SaintProfile? profile) => [
-    const _IntroBox(title: 'Contribuição para a Igreja',
+    _IntroBox(title: 'Contribuição para a Igreja',
       text: 'O legado é considerado no contexto da época, das obras ou ações e da recepção posterior pela comunidade cristã.'),
     if (profile != null && profile.legacy.isNotEmpty)
       for (var i = 0; i < profile.legacy.length; i++)
@@ -276,15 +276,15 @@ class SaintSectionScreen extends StatelessWidget {
               ? profile.sections.last.paragraphs
               : saint.bio.skip(saint.bio.length > 2 ? saint.bio.length - 2 : 0).toList(),
     ),
-    const _SectionHeading('Fontes utilizadas'),
+    _SectionHeading('Fontes utilizadas'),
     for (final source in _sources) _SourceLine(text: source),
   ];
 
   List<Widget> _scripture(BuildContext context, List<_ScriptureReference> refs) => [
-    const _IntroBox(title: 'A vida do santo à luz da Escritura',
+    _IntroBox(title: 'A vida do santo à luz da Escritura',
       text: 'As referências abaixo aparecem na biografia ou nos capítulos ampliados. São atalhos para o texto bíblico, não afirmações de que cada passagem narra diretamente a vida do santo.'),
     if (refs.isEmpty)
-      const _NoteBox('Não foram localizadas referências bíblicas específicas, com capítulo e versículo, para esta biografia.'),
+      _NoteBox('Não foram localizadas referências bíblicas específicas, com capítulo e versículo, para esta biografia.'),
     for (final ref in refs)
       _ReferenceButton(label: ref.label, onTap: () => _openScripture(context, ref)),
   ];
@@ -293,7 +293,7 @@ class SaintSectionScreen extends StatelessWidget {
     for (var i = 0; i < _sources.length; i++)
       _SourceLine(number: i + 1, text: _sources[i]),
     if (profile != null && profile.quotes.isNotEmpty) ...[
-      const _SectionHeading('Fontes das citações'),
+      _SectionHeading('Fontes das citações'),
       for (final quote in profile.quotes) _SourceLine(text: quote.source),
     ],
   ];
@@ -317,8 +317,8 @@ class _IntroBox extends StatelessWidget {
       border: Border.all(color: AppTheme.border)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(title, style: Theme.of(context).textTheme.titleLarge),
-      const SizedBox(height: 6),
-      Text(text, style: const TextStyle(color: AppTheme.muted, height: 1.5, fontSize: 12.5)),
+      SizedBox(height: 6),
+      Text(text, style: TextStyle(color: AppTheme.muted, height: 1.5, fontSize: 12.5)),
     ]),
   );
 }
@@ -333,11 +333,11 @@ class _TimelineParagraph extends StatelessWidget {
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Container(width: 28, height: 28,
         decoration: BoxDecoration(color: AppTheme.wine, borderRadius: BorderRadius.circular(10)),
-        child: Center(child: Text(number.toString(), style: const TextStyle(
+        child: Center(child: Text(number.toString(), style: TextStyle(
           color: AppTheme.goldSoft, fontSize: 11, fontWeight: FontWeight.w800)))),
-      const SizedBox(width: 10),
+      SizedBox(width: 10),
       Expanded(child: Text(text, textAlign: TextAlign.justify,
-        style: const TextStyle(fontFamily: 'Georgia', fontSize: 15.5, height: 1.68))),
+        style: TextStyle(fontFamily: 'Georgia', fontSize: 15.5, height: 1.68))),
     ]),
   );
 }
@@ -351,12 +351,12 @@ class _EditorialText extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 17),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(title, style: Theme.of(context).textTheme.titleMedium),
-      const SizedBox(height: 8),
+      SizedBox(height: 8),
       for (final paragraph in paragraphs)
         Padding(
           padding: const EdgeInsets.only(bottom: 11),
           child: Text(paragraph, textAlign: TextAlign.justify,
-            style: const TextStyle(fontFamily: 'Georgia', fontSize: 15, height: 1.65)),
+            style: TextStyle(fontFamily: 'Georgia', fontSize: 15, height: 1.65)),
         ),
     ]),
   );
@@ -373,23 +373,23 @@ class _NumberedTheme extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(number.toString().padLeft(2, '0'),
-          style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w900)),
-        const SizedBox(width: 12),
-        Expanded(child: Text(text, style: const TextStyle(height: 1.5))),
+          style: TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w900)),
+        SizedBox(width: 12),
+        Expanded(child: Text(text, style: TextStyle(height: 1.5))),
       ]),
     ),
   );
 }
 
 class _NoteBox extends StatelessWidget {
-  const _NoteBox(this.text);
+  _NoteBox(this.text);
   final String text;
   @override
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(bottom: 14),
     padding: const EdgeInsets.all(15),
     decoration: BoxDecoration(color: AppTheme.lilacPale, borderRadius: BorderRadius.circular(16)),
-    child: Text(text, style: const TextStyle(color: AppTheme.ink, fontSize: 12.5, height: 1.5)),
+    child: Text(text, style: TextStyle(color: AppTheme.ink, fontSize: 12.5, height: 1.5)),
   );
 }
 
@@ -403,15 +403,15 @@ class _SourceLine extends StatelessWidget {
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Icon(number == null ? Icons.menu_book_rounded : Icons.library_books_rounded,
         color: AppTheme.goldDeep, size: 17),
-      const SizedBox(width: 9),
+      SizedBox(width: 9),
       Expanded(child: Text('${number == null ? '' : '$number. '}$text',
-        style: const TextStyle(color: AppTheme.muted, fontSize: 12.5, height: 1.45))),
+        style: TextStyle(color: AppTheme.muted, fontSize: 12.5, height: 1.45))),
     ]),
   );
 }
 
 class _SectionHeading extends StatelessWidget {
-  const _SectionHeading(this.title);
+  _SectionHeading(this.title);
   final String title;
   @override
   Widget build(BuildContext context) => Padding(
@@ -429,9 +429,9 @@ class _ReferenceButton extends StatelessWidget {
     margin: const EdgeInsets.only(bottom: 8),
     child: ListTile(
       dense: true,
-      leading: const Icon(Icons.menu_book_rounded, color: AppTheme.crimson),
-      title: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
-      trailing: const Icon(Icons.open_in_new_rounded, size: 17),
+      leading: Icon(Icons.menu_book_rounded, color: AppTheme.crimson),
+      title: Text(label, style: TextStyle(fontWeight: FontWeight.w700)),
+      trailing: Icon(Icons.open_in_new_rounded, size: 17),
       onTap: onTap,
     ),
   );

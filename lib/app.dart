@@ -33,10 +33,23 @@ class RedeCatolicaApp extends StatefulWidget {
 
 class _RedeCatolicaAppState extends State<RedeCatolicaApp>
     with WidgetsBindingObserver {
+  late bool _lightMode;
+
   @override
   void initState() {
     super.initState();
+    _lightMode = widget.store.isLightTheme;
+    AppTheme.setLightMode(_lightMode);
     WidgetsBinding.instance.addObserver(this);
+  }
+
+  Future<void> _setLightMode(bool enabled) async {
+    if (!mounted || _lightMode == enabled) return;
+    setState(() {
+      _lightMode = enabled;
+      AppTheme.setLightMode(enabled);
+    });
+    await widget.store.setLightTheme(enabled);
   }
 
   @override
@@ -56,17 +69,30 @@ class _RedeCatolicaAppState extends State<RedeCatolicaApp>
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Rede Católica',
-      theme: AppTheme.dark,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: _lightMode ? ThemeMode.light : ThemeMode.dark,
       debugShowCheckedModeBanner: false,
-      home: HomeShell(store: widget.store),
+      home: HomeShell(
+        store: widget.store,
+        lightMode: _lightMode,
+        onLightModeChanged: _setLightMode,
+      ),
     );
   }
 }
 
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.store});
+  const HomeShell({
+    super.key,
+    required this.store,
+    this.lightMode = false,
+    this.onLightModeChanged,
+  });
 
   final LocalStore store;
+  final bool lightMode;
+  final ValueChanged<bool>? onLightModeChanged;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -127,6 +153,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         builder: (_) => ProfileScreen(
           store: widget.store,
           showBackButton: true,
+          lightMode: widget.lightMode,
+          onLightModeChanged: widget.onLightModeChanged,
           onCheckForUpdates: AppUpdateService.isSupported
               ? () => _checkForUpdates(force: true, showStatus: true)
               : null,
@@ -316,7 +344,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         onNotification: _handleScroll,
         child: Stack(
           children: [
-            const CathedralBackdrop(),
+            CathedralBackdrop(key: ValueKey('backdrop-${widget.lightMode}')),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 420),
               switchInCurve: Curves.easeInOutCubic,

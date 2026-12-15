@@ -56,7 +56,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        const CathedralBackdrop(),
+        CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
@@ -64,8 +64,8 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
               height: 360,
               child: Stack(fit: StackFit.expand, children: [
                 Image.asset(saint.image ?? 'assets/images/capa-igreja.webp', fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
-                const ColoredBox(color: Color(0xBB3D1422)),
+                  errorBuilder: (_, _, _) => ColoredBox(color: AppTheme.wine)),
+                ColoredBox(color: Color(0xBB3D1422)),
                 Positioned(right: -25, top: 14,
                   child: Icon(Icons.spa_rounded, size: 136,
                     color: AppTheme.goldSoft.withValues(alpha: 0.075))),
@@ -77,7 +77,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                         color: AppTheme.goldSoft, borderRadius: BorderRadius.circular(92),
                         border: Border.all(color: AppTheme.gold, width: 2),
                         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.25),
-                          blurRadius: 22, offset: const Offset(0, 9))],
+                          blurRadius: 22, offset: Offset(0, 9))],
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(88),
@@ -86,7 +86,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                           child: saint.image == null
                               ? SaintPortraitPlaceholder(name: saint.name)
                               : Image.asset(saint.image!, fit: BoxFit.cover,
-                                  alignment: const Alignment(0, -0.28),
+                                  alignment: Alignment(0, -0.28),
                                   errorBuilder: (_, _, _) => SaintPortraitPlaceholder(name: saint.name)),
                         ),
                       ),
@@ -96,16 +96,16 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                 Positioned(left: 22, right: 22, bottom: 22,
                   child: Column(children: [
                     Text(saint.category.toUpperCase(), textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppTheme.goldSoft, fontSize: 9.5,
+                      style: TextStyle(color: AppTheme.goldSoft, fontSize: 9.5,
                         fontWeight: FontWeight.w800, letterSpacing: 1.6)),
-                    const SizedBox(height: 6),
+                    SizedBox(height: 6),
                     Text(saint.name, textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontFamily: 'Georgia',
+                      style: TextStyle(color: Colors.white, fontFamily: 'Georgia',
                         fontSize: 27, height: 1.1, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 5),
+                    SizedBox(height: 5),
                     Text('${saint.years} · ${saint.feastDay} de ${_months[saint.feastMonth - 1]}',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white70, fontSize: 11.5)),
+                      style: TextStyle(color: Colors.white70, fontSize: 11.5)),
                   ]),
                 ),
               ]),
@@ -117,11 +117,11 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                 decoration: BoxDecoration(color: AppTheme.cream,
                   borderRadius: BorderRadius.circular(18), border: Border.all(color: AppTheme.border)),
                 child: Row(children: [
-                  const Icon(Icons.auto_awesome_rounded, color: AppTheme.goldDeep, size: 23),
-                  const SizedBox(width: 10),
+                  Icon(Icons.auto_awesome_rounded, color: AppTheme.goldDeep, size: 23),
+                  SizedBox(width: 10),
                   Expanded(child: Text(
                     'Dossiê com capítulos temáticos, obras documentadas, citações e fontes históricas.',
-                    style: const TextStyle(fontSize: 12, height: 1.4, color: AppTheme.ink))),
+                    style: TextStyle(fontSize: 12, height: 1.4, color: AppTheme.ink))),
                 ]),
               ),
             ),
@@ -130,16 +130,16 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('Explorar este santo', style: Theme.of(context).textTheme.titleLarge),
                 Text('${sections.length} áreas',
-                  style: const TextStyle(color: AppTheme.goldDeep, fontSize: 10.5, fontWeight: FontWeight.w800)),
+                  style: TextStyle(color: AppTheme.goldDeep, fontSize: 10.5, fontWeight: FontWeight.w800)),
               ]),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: GridView.builder(
                 shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
+                physics: NeverScrollableScrollPhysics(),
                 itemCount: sections.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2, crossAxisSpacing: 10, mainAxisSpacing: 10,
                   childAspectRatio: 1.15,
                 ),
@@ -149,13 +149,13 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18),
               child: OutlinedButton.icon(
                 onPressed: () => _openSection('fontes'),
-                icon: const Icon(Icons.menu_book_rounded),
-                label: const Text('Consultar fontes e referências'),
+                icon: Icon(Icons.menu_book_rounded),
+                label: Text('Consultar fontes e referências'),
               ),
             ),
           ],
@@ -176,7 +176,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
 }
 
 class _SaintSection {
-  const _SaintSection(this.id, this.title, this.subtitle, this.icon, this.image);
+  _SaintSection(this.id, this.title, this.subtitle, this.icon, this.image);
   final String id, title, subtitle, image;
   final IconData icon;
 }
@@ -195,18 +195,18 @@ class _SaintSectionCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Expanded(child: Stack(fit: StackFit.expand, children: [
           Image.asset(section.image, fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
-          const ColoredBox(color: Color(0x783D1522)),
+            errorBuilder: (_, _, _) => ColoredBox(color: AppTheme.wine)),
+          ColoredBox(color: Color(0x783D1522)),
           Center(child: Icon(section.icon, size: 37, color: AppTheme.goldSoft)),
         ])),
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 9, 10, 10),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(section.title, maxLines: 1, overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
-            const SizedBox(height: 3),
+              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
+            SizedBox(height: 3),
             Text(section.subtitle, maxLines: 2, overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: AppTheme.muted, fontSize: 9.5, height: 1.3)),
+              style: TextStyle(color: AppTheme.muted, fontSize: 9.5, height: 1.3)),
           ]),
         ),
       ]),

@@ -63,7 +63,7 @@ class BibleBookOverviewScreen extends StatelessWidget {
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               22,
@@ -77,45 +77,45 @@ class BibleBookOverviewScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
-              const SizedBox(height: 7),
+              SizedBox(height: 7),
               Text(
                 '$testamentLabel · ${book.chapters} CAPÍTULOS$deuterocanonicalLabel',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.goldDeep,
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.9,
                 ),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
               for (final detail in details) ...[
                 Text(
                   detail.$1,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.goldDeep,
                     fontSize: 10.5,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.15,
                   ),
                 ),
-                const SizedBox(height: 9),
+                SizedBox(height: 9),
                 Text(
                   detail.$2,
                   textAlign: TextAlign.justify,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Georgia',
                     fontSize: 15,
                     height: 1.7,
                     color: AppTheme.ink,
                   ),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
               ],
               if (overview.keyReferences.isNotEmpty) ...[
-                const Divider(color: AppTheme.border, height: 28),
-                const Text(
+                Divider(color: AppTheme.border, height: 28),
+                Text(
                   'PASSAGENS PARA COMEÇAR A LEITURA',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -125,7 +125,7 @@ class BibleBookOverviewScreen extends StatelessWidget {
                     letterSpacing: 1.15,
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Wrap(
                   alignment: WrapAlignment.center,
                   spacing: 8,
@@ -133,7 +133,7 @@ class BibleBookOverviewScreen extends StatelessWidget {
                   children: [
                     for (final reference in overview.keyReferences)
                       ActionChip(
-                        avatar: const Icon(Icons.menu_book_rounded, size: 15),
+                        avatar: Icon(Icons.menu_book_rounded, size: 15),
                         label: Text(reference),
                         onPressed: () => _openReference(context, reference),
                       ),

@@ -30,7 +30,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
 
   List<_RosaryStep> _stepsFor(RosarySet set) {
     final steps = <_RosaryStep>[
-      const _RosaryStep(
+      _RosaryStep(
         title: 'Sinal da Cruz',
         portuguese:
             'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.',
@@ -131,7 +131,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               18,
@@ -140,8 +140,8 @@ class _RosaryScreenState extends State<RosaryScreen> {
               32,
             ),
             children: [
-              const _RosaryHeading(),
-              const SizedBox(height: 10),
+              _RosaryHeading(),
+              SizedBox(height: 10),
               Text(
                 set.title,
                 textAlign: TextAlign.center,
@@ -150,9 +150,9 @@ class _RosaryScreenState extends State<RosaryScreen> {
               Text(
                 set.days,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppTheme.muted, fontSize: 12),
+                style: TextStyle(color: AppTheme.muted, fontSize: 12),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
               if (_completed) ...[
                 Container(
                   padding: const EdgeInsets.all(22),
@@ -163,34 +163,34 @@ class _RosaryScreenState extends State<RosaryScreen> {
                   ),
                   child: Column(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.check_circle_outline_rounded,
                         color: AppTheme.forest,
                         size: 46,
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
                       Text(
                         'Terço concluído',
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
-                      const SizedBox(height: 8),
-                      const Text(
+                      SizedBox(height: 8),
+                      Text(
                         'Que a meditação dos mistérios acompanhe sua vida e conduza você a Cristo.',
                         textAlign: TextAlign.center,
                         style: TextStyle(height: 1.55),
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
                       Text(
                         'Terços registrados hoje: ${widget.store.rosaryCount}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.crimson,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      SizedBox(height: 14),
                       FilledButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        child: const Text('Concluir'),
+                        child: Text('Concluir'),
                       ),
                     ],
                   ),
@@ -201,7 +201,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
                   children: [
                     Text(
                       'PASSO ${_stepIndex + 1} DE ${steps.length}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.goldDeep,
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
@@ -210,7 +210,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
                     ),
                     Text(
                       '${((_stepIndex + 1) / steps.length * 100).round()}%',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontWeight: FontWeight.w700,
                         fontSize: 11,
@@ -218,7 +218,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: LinearProgressIndicator(
@@ -228,7 +228,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
                     color: AppTheme.goldDeep,
                   ),
                 ),
-                const SizedBox(height: 18),
+                SizedBox(height: 18),
                 Container(
                   padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
@@ -239,7 +239,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
                       BoxShadow(
                         color: AppTheme.wine.withValues(alpha: 0.05),
                         blurRadius: 16,
-                        offset: const Offset(0, 5),
+                        offset: Offset(0, 5),
                       ),
                     ],
                   ),
@@ -249,37 +249,37 @@ class _RosaryScreenState extends State<RosaryScreen> {
                       Text(
                         current.isMeditation ? 'MEDITAÇÃO DO MISTÉRIO' : 'ORAÇÃO',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.goldDeep,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.4,
                           fontSize: 10,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
                       Text(
                         current.title,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       if (current.scripture != null) ...[
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8),
                         Text(
                           current.scripture!,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.crimson,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8),
                         OutlinedButton.icon(
                           onPressed: () => _openScripture(current.scripture!),
-                          icon: const Icon(Icons.menu_book_rounded, size: 17),
-                          label: const Text('Ler passagem bíblica'),
+                          icon: Icon(Icons.menu_book_rounded, size: 17),
+                          label: Text('Ler passagem bíblica'),
                         ),
                       ],
-                      const SizedBox(height: 14),
+                      SizedBox(height: 14),
                       if (current.latin != null && !current.isMeditation)
                         Center(
                           child: SegmentedButton<bool>(
@@ -293,13 +293,13 @@ class _RosaryScreenState extends State<RosaryScreen> {
                           ),
                         ),
                       if (current.latin != null && !current.isMeditation)
-                        const SizedBox(height: 14),
+                        SizedBox(height: 14),
                       Text(
                         current.isMeditation
                             ? current.portuguese
                             : displayedText,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Georgia',
                           fontSize: 18,
                           height: 1.75,
@@ -307,7 +307,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
                         ),
                       ),
                       if (current.isMeditation)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.only(top: 12),
                           child: Text(
                             'Leia a passagem, permaneça em silêncio e leve esta cena à oração.',
@@ -322,7 +322,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 18),
+                SizedBox(height: 18),
                 Row(
                   children: [
                     Expanded(
@@ -333,11 +333,11 @@ class _RosaryScreenState extends State<RosaryScreen> {
                                   _stepIndex--;
                                   _showLatin = false;
                                 }),
-                        icon: const Icon(Icons.chevron_left),
-                        label: const Text('Anterior'),
+                        icon: Icon(Icons.chevron_left),
+                        label: Text('Anterior'),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    SizedBox(width: 10),
                     Expanded(
                       child: FilledButton.icon(
                         onPressed: () => _advance(steps),
@@ -388,13 +388,13 @@ class _RosaryStep {
 }
 
 class _RosaryHeading extends StatelessWidget {
-  const _RosaryHeading();
+  _RosaryHeading();
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Text(
+        Text(
           'TERÇO GUIADO',
           style: TextStyle(
             color: AppTheme.goldDeep,
@@ -403,7 +403,7 @@ class _RosaryHeading extends StatelessWidget {
             fontSize: 10.5,
           ),
         ),
-        const SizedBox(height: 7),
+        SizedBox(height: 7),
         Text(
           'Uma oração de cada vez, com a vida de Cristo diante dos olhos.',
           textAlign: TextAlign.center,

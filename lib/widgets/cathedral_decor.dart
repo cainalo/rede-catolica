@@ -56,32 +56,56 @@ class _CathedralBackdropPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final bounds = Offset.zero & size;
 
-    // Base estática: carvão-vinho e focos suaves de luz.
+    // No modo claro, a luz repousa sobre pergaminho aquecido; no escuro,
+    // preserva o campo carvão-vinho da experiência noturna.
+    final light = AppTheme.lightModeEnabled;
     canvas.drawRect(bounds, Paint()..color = AppTheme.paper);
-    final crownGlow = Paint()
-      ..shader = const RadialGradient(
-        center: Alignment(0.12, -0.9),
-        radius: 1.15,
-        colors: [
-          Color(0x5576263F),
-          Color(0x2226101D),
-          Colors.transparent,
-        ],
-        stops: [0, 0.42, 1],
-      ).createShader(bounds);
+    final crownGradient = light
+        ? const RadialGradient(
+            center: Alignment(0.12, -0.9),
+            radius: 1.15,
+            colors: [
+              Color(0x24C9A64B),
+              Color(0x147D273D),
+              Colors.transparent,
+            ],
+            stops: [0, 0.42, 1],
+          )
+        : const RadialGradient(
+            center: Alignment(0.12, -0.9),
+            radius: 1.15,
+            colors: [
+              Color(0x5576263F),
+              Color(0x2226101D),
+              Colors.transparent,
+            ],
+            stops: [0, 0.42, 1],
+          );
+    final crownGlow = Paint()..shader = crownGradient.createShader(bounds);
     canvas.drawRect(bounds, crownGlow);
 
-    final sideGlow = Paint()
-      ..shader = const RadialGradient(
-        center: Alignment(1.0, -0.18),
-        radius: 0.9,
-        colors: [
-          Color(0x1F9D7740),
-          Color(0x1276263F),
-          Colors.transparent,
-        ],
-        stops: [0, 0.34, 1],
-      ).createShader(bounds);
+    final sideGradient = light
+        ? const RadialGradient(
+            center: Alignment(1.0, -0.18),
+            radius: 0.9,
+            colors: [
+              Color(0x1BC9A64B),
+              Color(0x0D9A344B),
+              Colors.transparent,
+            ],
+            stops: [0, 0.34, 1],
+          )
+        : const RadialGradient(
+            center: Alignment(1.0, -0.18),
+            radius: 0.9,
+            colors: [
+              Color(0x1F9D7740),
+              Color(0x1276263F),
+              Colors.transparent,
+            ],
+            stops: [0, 0.34, 1],
+          );
+    final sideGlow = Paint()..shader = sideGradient.createShader(bounds);
     canvas.drawRect(bounds, sideGlow);
 
     // Estampa damascena repetida por toda a página: medalhões, pétalas,
@@ -270,8 +294,11 @@ class _CathedralAtmospherePainter extends CustomPainter {
         ),
         radius: 1.12,
         colors: [
-          AppTheme.crimson.withValues(alpha: 0.13),
-          AppTheme.goldPatina.withValues(alpha: 0.035),
+          (AppTheme.lightModeEnabled ? AppTheme.goldDeep : AppTheme.crimson)
+              .withValues(alpha: AppTheme.lightModeEnabled ? 0.055 : 0.13),
+          AppTheme.goldPatina.withValues(
+            alpha: AppTheme.lightModeEnabled ? 0.025 : 0.035,
+          ),
           Colors.transparent,
         ],
         stops: const [0, 0.38, 1],
@@ -293,8 +320,12 @@ class _CathedralAtmospherePainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            AppTheme.goldLight.withValues(alpha: 0.035),
-            AppTheme.gold.withValues(alpha: 0.012),
+            AppTheme.goldLight.withValues(
+              alpha: AppTheme.lightModeEnabled ? 0.022 : 0.035,
+            ),
+            AppTheme.gold.withValues(
+              alpha: AppTheme.lightModeEnabled ? 0.008 : 0.012,
+            ),
             Colors.transparent,
           ],
         ).createShader(
@@ -311,7 +342,9 @@ class _CathedralAtmospherePainter extends CustomPainter {
       final y = (0.08 + travel * 0.76) * size.height;
       final pulse = 0.35 + 0.65 * ((math.sin(phase + seed) + 1) / 2);
       final motePaint = Paint()
-        ..color = AppTheme.goldLight.withValues(alpha: 0.10 * pulse);
+        ..color = AppTheme.goldLight.withValues(
+          alpha: (AppTheme.lightModeEnabled ? 0.07 : 0.10) * pulse,
+        );
       canvas.drawCircle(
         Offset(x + math.sin(phase + seed) * 4, y),
         0.7 + pulse * 0.65,

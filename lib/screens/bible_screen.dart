@@ -74,7 +74,7 @@ class _BibleScreenState extends State<BibleScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: AppTheme.card,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (sheetContext) => StatefulBuilder(
@@ -94,7 +94,7 @@ class _BibleScreenState extends State<BibleScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
+                  Text(
                     'Escolher trecho bíblico',
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -103,17 +103,17 @@ class _BibleScreenState extends State<BibleScreen> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
+                  SizedBox(height: 8),
+                  Text(
                     'Selecione o livro, o capítulo e o intervalo de versículos.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppTheme.muted, height: 1.5),
                   ),
-                  const SizedBox(height: 18),
+                  SizedBox(height: 18),
                   DropdownButtonFormField<String>(
                     value: selectedBook.id,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: 'Livro'),
+                    decoration: InputDecoration(labelText: 'Livro'),
                     items: [
                       for (final book in bibleCanon)
                         DropdownMenuItem(
@@ -131,11 +131,11 @@ class _BibleScreenState extends State<BibleScreen> {
                       });
                     },
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   DropdownButtonFormField<int>(
                     value: selectedChapter,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: 'Capítulo'),
+                    decoration: InputDecoration(labelText: 'Capítulo'),
                     items: [
                       for (var chapter = 1; chapter <= chapterCount; chapter++)
                         DropdownMenuItem(
@@ -152,14 +152,14 @@ class _BibleScreenState extends State<BibleScreen> {
                       });
                     },
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Row(
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<int>(
                           value: startVerse,
                           isExpanded: true,
-                          decoration: const InputDecoration(labelText: 'Do versículo'),
+                          decoration: InputDecoration(labelText: 'Do versículo'),
                           items: [
                             for (final verse in verseChoices)
                               DropdownMenuItem(value: verse, child: Text('$verse')),
@@ -173,12 +173,12 @@ class _BibleScreenState extends State<BibleScreen> {
                           },
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: 12),
                       Expanded(
                         child: DropdownButtonFormField<int>(
                           value: endVerse,
                           isExpanded: true,
-                          decoration: const InputDecoration(labelText: 'Até o versículo'),
+                          decoration: InputDecoration(labelText: 'Até o versículo'),
                           items: [
                             for (final verse in verseChoices.where((v) => v >= startVerse))
                               DropdownMenuItem(value: verse, child: Text('$verse')),
@@ -190,7 +190,7 @@ class _BibleScreenState extends State<BibleScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 18),
+                  SizedBox(height: 18),
                   FilledButton.icon(
                     onPressed: () {
                       final book = selectedBook;
@@ -205,8 +205,8 @@ class _BibleScreenState extends State<BibleScreen> {
                         endVerse: last,
                       );
                     },
-                    icon: const Icon(Icons.menu_book),
-                    label: const Text('Abrir este trecho'),
+                    icon: Icon(Icons.menu_book),
+                    label: Text('Abrir este trecho'),
                   ),
                 ],
               ),
@@ -266,7 +266,7 @@ class _BibleScreenState extends State<BibleScreen> {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppTheme.card,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
@@ -280,34 +280,34 @@ class _BibleScreenState extends State<BibleScreen> {
                   book.name,
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(
                   '${book.chapters} capítulos · ${book.testament == 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}${book.deuterocanonical ? ' · deuterocanônico' : ''}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppTheme.muted),
+                  style: TextStyle(color: AppTheme.muted),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 OutlinedButton.icon(
                   onPressed: () {
                     Navigator.of(context).pop();
                     _openBookOverview(book);
                   },
-                  icon: const Icon(Icons.auto_stories_outlined, size: 18),
-                  label: const Text('Conhecer este livro'),
+                  icon: Icon(Icons.auto_stories_outlined, size: 18),
+                  label: Text('Conhecer este livro'),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 if (included.isEmpty)
-                  const Text(
+                  Text(
                     'Leitura indisponível.',
                     textAlign: TextAlign.center,
                     style: TextStyle(height: 1.6),
                   )
                 else ...[
-                  const Text(
+                  Text(
                     'Capítulos com texto incluído:',
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -317,7 +317,7 @@ class _BibleScreenState extends State<BibleScreen> {
                         ActionChip(
                           label: Text('$chapter'),
                           backgroundColor: AppTheme.crimson,
-                          labelStyle: const TextStyle(color: Colors.white),
+                          labelStyle: TextStyle(color: Colors.white),
                           onPressed: () {
                             Navigator.of(context).pop();
                             _openChapter(book, chapter);
@@ -326,7 +326,7 @@ class _BibleScreenState extends State<BibleScreen> {
                     ],
                   ),
                 ],
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
               ],
             ),
           ),
@@ -349,15 +349,15 @@ class _BibleScreenState extends State<BibleScreen> {
         bottom: 120,
       ),
       children: [
-        const SectionTitle(title: 'Bíblia'),
-        const CathedralHero(
+        SectionTitle(title: 'Bíblia'),
+        CathedralHero(
           image: 'assets/images/capa-palavra.webp',
           eyebrow: 'A Palavra revelada',
           title: 'Uma história de salvação',
           subtitle: 'Leia, guarde e medite a Palavra de Deus nos 73 livros do cânone católico.',
           footer: 'BÍBLIA · LEITURA · MEDITAÇÃO', height: 190,
         ),
-        const Padding(
+        Padding(
           padding: EdgeInsets.fromLTRB(20, 22, 20, 9),
           child: SectionLabel('OS QUATRO EVANGELHOS'),
         ),
@@ -366,11 +366,11 @@ class _BibleScreenState extends State<BibleScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             CathedralImageTile(image: 'assets/images/capa-palavra.webp', title: bibleBookById('mat').name, kicker: 'EVANGELHO · 01', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('mat'))),
-            const SizedBox(width: 10),
+            SizedBox(width: 10),
             CathedralImageTile(image: 'assets/images/capa-igreja.webp', title: bibleBookById('mrk').name, kicker: 'EVANGELHO · 02', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('mrk'))),
-            const SizedBox(width: 10),
+            SizedBox(width: 10),
             CathedralImageTile(image: 'assets/images/capa-amanhecer.webp', title: bibleBookById('luk').name, kicker: 'EVANGELHO · 03', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('luk'))),
-            const SizedBox(width: 10),
+            SizedBox(width: 10),
             CathedralImageTile(image: 'assets/images/capa-velas.webp', title: bibleBookById('jhn').name, kicker: 'EVANGELHO · 04', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('jhn'))),
           ],
         )),
@@ -386,18 +386,18 @@ class _BibleScreenState extends State<BibleScreen> {
                 runSpacing: 8,
                 children: [
                   ActionChip(
-                    avatar: const Icon(Icons.tune, size: 17),
-                    label: const Text('Escolher trecho'),
+                    avatar: Icon(Icons.tune, size: 17),
+                    label: Text('Escolher trecho'),
                     onPressed: _openPassagePicker,
                   ),
                   ActionChip(
-                    avatar: const Icon(Icons.auto_awesome, size: 17),
-                    label: const Text('Evangelho ao acaso'),
+                    avatar: Icon(Icons.auto_awesome, size: 17),
+                    label: Text('Evangelho ao acaso'),
                     onPressed: () => _openRandomReading(gospelOnly: true),
                   ),
                   ActionChip(
-                    avatar: const Icon(Icons.shuffle, size: 17),
-                    label: const Text('Leitura ao acaso'),
+                    avatar: Icon(Icons.shuffle, size: 17),
+                    label: Text('Leitura ao acaso'),
                     onPressed: () => _openRandomReading(gospelOnly: false),
                   ),
                 ],
@@ -410,21 +410,21 @@ class _BibleScreenState extends State<BibleScreen> {
           child: TextField(
             decoration: InputDecoration(
               hintText: 'Buscar na Bíblia inteira…',
-              prefixIcon: const Icon(Icons.search, color: AppTheme.goldSoft),
+              prefixIcon: Icon(Icons.search, color: AppTheme.goldSoft),
               filled: true,
               fillColor: AppTheme.card,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppTheme.border),
+                borderSide: BorderSide(color: AppTheme.border),
               ),
             ),
             onChanged: (value) => setState(() => _query = value),
           ),
         ),
         if (_query.trim().isNotEmpty) ...[
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           if (results.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(24),
               child: Text(
                 'Nenhum trecho encontrado na Bíblia.',
@@ -440,8 +440,8 @@ class _BibleScreenState extends State<BibleScreen> {
                 onTap: () => _openChapter(_bookOf(chapter), chapter.chapter),
               ),
         ] else ...[
-          const SizedBox(height: 8),
-          const Padding(
+          SizedBox(height: 8),
+          Padding(
             padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
             child: SectionLabel('ANTIGO TESTAMENTO · 46 LIVROS'),
           ),
@@ -453,8 +453,8 @@ class _BibleScreenState extends State<BibleScreen> {
                 onTap: () => _openChapterPicker(atBooks[i]),
               ),
             ),
-          const SizedBox(height: 12),
-          const Padding(
+          SizedBox(height: 12),
+          Padding(
             padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
             child: SectionLabel('NOVO TESTAMENTO · 27 LIVROS'),
           ),
@@ -466,7 +466,7 @@ class _BibleScreenState extends State<BibleScreen> {
                 onTap: () => _openChapterPicker(ntBooks[i]),
               ),
             ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32),
             child: Column(
@@ -477,7 +477,7 @@ class _BibleScreenState extends State<BibleScreen> {
                     child: Text(
                       '“${quote.text}”\n— ${quote.reference}',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Georgia',
                         fontStyle: FontStyle.italic,
                         height: 1.6,
@@ -514,7 +514,7 @@ class _BookTile extends StatelessWidget {
             chapter == null
                 ? book.name
                 : '${book.name} ${chapter!}',
-            style: const TextStyle(fontWeight: FontWeight.w600),
+            style: TextStyle(fontWeight: FontWeight.w600),
           ),
           subtitle: chapter == null
               ? Text(
@@ -534,18 +534,18 @@ class _BookTile extends StatelessWidget {
                       ),
                       child: Text(
                         includedCount == book.chapters ? 'Completo' : '$includedCount/${book.chapters}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.goldDeep,
                           fontWeight: FontWeight.w700,
                           fontSize: 12,
                         ),
                       ),
                     )
-                  : const Icon(
+                  : Icon(
                       Icons.chevron_right,
                       color: AppTheme.muted,
                     ))
-              : const Icon(Icons.chevron_right, color: AppTheme.muted),
+              : Icon(Icons.chevron_right, color: AppTheme.muted),
           onTap: onTap,
         ),
       ),

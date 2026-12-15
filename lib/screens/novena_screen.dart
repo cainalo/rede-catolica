@@ -17,7 +17,7 @@ class NovenaScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               16,
@@ -26,8 +26,8 @@ class NovenaScreen extends StatelessWidget {
               32,
             ),
             children: [
-              const _SectionTitle(title: 'Novena ao Espírito Santo'),
-              const Padding(
+              _SectionTitle(title: 'Novena ao Espírito Santo'),
+              Padding(
                 padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
                 child: Text(
                   'Nove dias de oração pedindo os dons do Espírito Santo, em preparação para a festa de Pentecostes. Reze um dia por vez, com calma.',
@@ -35,7 +35,7 @@ class NovenaScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 15, height: 1.6),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               for (final day in pentecostNovena)
                 Card(
                   child: Theme(
@@ -54,7 +54,7 @@ class NovenaScreen extends StatelessWidget {
                       title: Text(
                         'Dia ${day.day} — ${day.title}',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Georgia',
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
@@ -64,7 +64,7 @@ class NovenaScreen extends StatelessWidget {
                       subtitle: Text(
                         day.scripture,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppTheme.crimson,
@@ -74,13 +74,13 @@ class NovenaScreen extends StatelessWidget {
                         Text(
                           day.body,
                           textAlign: TextAlign.justify,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             height: 1.65,
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        const Text(
+                        SizedBox(height: 12),
+                        Text(
                           'Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor. Amém.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -127,11 +127,11 @@ class _SectionTitle extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Container(
             height: 2,
             width: 48,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: AppTheme.goldGradient,
               borderRadius: BorderRadius.all(Radius.circular(1)),
             ),

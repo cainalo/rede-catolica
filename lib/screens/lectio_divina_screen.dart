@@ -79,7 +79,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               18,
@@ -88,7 +88,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
               34,
             ),
             children: [
-              const Text(
+              Text(
                 'LEITURA ORANTE DA PALAVRA',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -98,22 +98,22 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                   letterSpacing: 1.6,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 passage.title,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
               Text(
                 passage.reference,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.crimson,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(19),
                 decoration: BoxDecoration(
@@ -124,7 +124,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text(
+                    Text(
                       'TEXTO BÍBLICO',
                       textAlign: TextAlign.center,
                       style: TextStyle(
@@ -134,7 +134,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                         letterSpacing: 1.2,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10),
                     for (final verse in passage.verses)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 9),
@@ -143,7 +143,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                             children: [
                               TextSpan(
                                 text: '${verse.label} ',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppTheme.crimson,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w800,
@@ -151,7 +151,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                               ),
                               TextSpan(
                                 text: verse.text,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontFamily: 'Georgia',
                                   fontSize: 16,
                                   height: 1.68,
@@ -163,11 +163,11 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                           textAlign: TextAlign.justify,
                         ),
                       ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: 4),
                     Text(
                       'Versículo-âncora do sorteio: ${passage.anchorVerse}',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 11,
                       ),
@@ -175,19 +175,19 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _openBiblePassage,
-                icon: const Icon(Icons.menu_book_rounded, size: 17),
-                label: const Text('Abrir este trecho na Bíblia'),
+                icon: Icon(Icons.menu_book_rounded, size: 17),
+                label: Text('Abrir este trecho na Bíblia'),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     'ETAPA ${_stage + 1} DE 4',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppTheme.goldDeep,
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
@@ -196,7 +196,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                   ),
                   Text(
                     stage.latin,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppTheme.muted,
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
@@ -205,7 +205,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: LinearProgressIndicator(
@@ -215,7 +215,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                   color: AppTheme.goldDeep,
                 ),
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -230,26 +230,26 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     Text(
                       stage.question,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.crimson,
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     Text(
                       stage.guidance,
                       textAlign: TextAlign.justify,
-                      style: const TextStyle(height: 1.65),
+                      style: TextStyle(height: 1.65),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
               Row(
                 children: [
                   Expanded(
@@ -257,10 +257,10 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                       onPressed: _stage == 0
                           ? null
                           : () => setState(() => _stage--),
-                      child: const Text('Anterior'),
+                      child: Text('Anterior'),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10),
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () async {
@@ -285,8 +285,8 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
-              const Text(
+              SizedBox(height: 12),
+              Text(
                 'O sorteio serve apenas para escolher uma passagem da Escritura. Não é adivinhação nem uma mensagem automática e privada de Deus; a leitura cristã procura compreender o texto no seu contexto e responder a ele em oração.',
                 textAlign: TextAlign.center,
                 style: TextStyle(

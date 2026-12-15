@@ -48,11 +48,11 @@ class _StudyScreenState extends State<StudyScreen> {
     return ListView(
       padding: const EdgeInsets.only(top: FloatingHeader.topPadding, bottom: 120),
       children: [
-        const SizedBox(height: 10),
-        const Text('ESCOLA DA FÉ', textAlign: TextAlign.center,
+        SizedBox(height: 10),
+        Text('ESCOLA DA FÉ', textAlign: TextAlign.center,
           style: TextStyle(color: AppTheme.goldDeep, fontSize: 10,
             fontWeight: FontWeight.w800, letterSpacing: 2.0)),
-        const SizedBox(height: 7),
+        SizedBox(height: 7),
         Text('Estudo e formação', textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineSmall),
         CathedralHero(
@@ -62,7 +62,7 @@ class _StudyScreenState extends State<StudyScreen> {
           footer: '${(overall * 100).round()}% DO PERCURSO · $totalMinutes MIN',
           height: 206,
         ),
-        const Padding(
+        Padding(
           padding: EdgeInsets.fromLTRB(20, 22, 20, 6),
           child: CathedralRule(width: 110),
         ),
@@ -71,7 +71,7 @@ class _StudyScreenState extends State<StudyScreen> {
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('Biblioteca de cursos', style: Theme.of(context).textTheme.titleLarge),
             Text('${studyModules.length} cursos',
-              style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800, fontSize: 11)),
+              style: TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w800, fontSize: 11)),
           ]),
         ),
         for (var i = 0; i < studyModules.length; i++)
@@ -96,12 +96,12 @@ class _StudyScreenState extends State<StudyScreen> {
           child: Row(children: [
             _LibraryCard(icon: Icons.auto_awesome_mosaic_rounded,
               title: 'Temas da fé', subtitle: 'Conceitos e vocabulário', onTap: _openTopics),
-            const SizedBox(width: 10),
+            SizedBox(width: 10),
             _LibraryCard(icon: Icons.account_balance_rounded,
               title: 'Documentos', subtitle: 'Fontes do Magistério', onTap: _openDocuments),
           ]),
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: 20),
       ],
     );
   }
@@ -135,8 +135,8 @@ class _CourseCard extends StatelessWidget {
               child: Stack(fit: StackFit.expand, children: [
                 Image.asset(track.cover ?? 'assets/images/capa-igreja.webp',
                   fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
-                const ColoredBox(color: Color(0x743D1522)),
+                  errorBuilder: (_, _, _) => ColoredBox(color: AppTheme.wine)),
+                ColoredBox(color: Color(0x743D1522)),
                 Positioned(left: 15, top: 13,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -144,7 +144,7 @@ class _CourseCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(color: AppTheme.gold.withValues(alpha: 0.6))),
                     child: Text(curriculum.level.split(' · ').first.toUpperCase(),
-                      style: const TextStyle(color: AppTheme.goldSoft, fontSize: 8.5,
+                      style: TextStyle(color: AppTheme.goldSoft, fontSize: 8.5,
                         fontWeight: FontWeight.w800, letterSpacing: 1.0)),
                   )),
                 Positioned(right: 14, bottom: 12,
@@ -156,25 +156,25 @@ class _CourseCard extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(track.title, style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 5),
+                SizedBox(height: 5),
                 Text(track.description,
-                  style: const TextStyle(color: AppTheme.muted, fontSize: 12.5, height: 1.45)),
-                const SizedBox(height: 11),
+                  style: TextStyle(color: AppTheme.muted, fontSize: 12.5, height: 1.45)),
+                SizedBox(height: 11),
                 Row(children: [
                   _MiniMeta(icon: Icons.play_lesson_outlined, label: '${track.lessons.length} aulas'),
-                  const SizedBox(width: 13),
+                  SizedBox(width: 13),
                   _MiniMeta(icon: Icons.schedule_rounded, label: '${track.totalMinutes} min'),
-                  const SizedBox(width: 13),
+                  SizedBox(width: 13),
                   _MiniMeta(icon: Icons.layers_outlined, label: '${curriculum.units.length} unidades'),
                 ]),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 ClipRRect(borderRadius: BorderRadius.circular(8),
                   child: LinearProgressIndicator(value: progress, minHeight: 6,
                     backgroundColor: AppTheme.cream, color: passed ? AppTheme.forest : AppTheme.crimson)),
-                const SizedBox(height: 7),
+                SizedBox(height: 7),
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('$completed/${track.lessons.length} aulas · ${(progress * 100).round()}%',
-                    style: const TextStyle(color: AppTheme.muted, fontSize: 10.5)),
+                    style: TextStyle(color: AppTheme.muted, fontSize: 10.5)),
                   Text(
                     passed ? 'Aprovado · $bestScore/5' : progress == 1 ? 'Avaliação liberada' : 'Abrir curso',
                     style: TextStyle(color: passed ? AppTheme.forest : AppTheme.crimson,
@@ -196,8 +196,8 @@ class _MiniMeta extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
     Icon(icon, size: 13, color: AppTheme.goldDeep),
-    const SizedBox(width: 4),
-    Text(label, style: const TextStyle(fontSize: 10, color: AppTheme.muted)),
+    SizedBox(width: 4),
+    Text(label, style: TextStyle(fontSize: 10, color: AppTheme.muted)),
   ]);
 }
 
@@ -217,11 +217,11 @@ class _LibraryCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 16),
           child: Column(children: [
             Icon(icon, size: 27, color: AppTheme.crimson),
-            const SizedBox(height: 8),
-            Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
-            const SizedBox(height: 3),
+            SizedBox(height: 8),
+            Text(title, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+            SizedBox(height: 3),
             Text(subtitle, textAlign: TextAlign.center,
-              style: const TextStyle(color: AppTheme.muted, fontSize: 10.5)),
+              style: TextStyle(color: AppTheme.muted, fontSize: 10.5)),
           ]),
         ),
       ),

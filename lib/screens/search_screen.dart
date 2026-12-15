@@ -93,21 +93,21 @@ class _SearchScreenState extends State<SearchScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.only(
               top: FloatingHeader.topPadding,
               bottom: 32,
             ),
             children: [
-              const SectionTitle(title: 'Buscar'),
+              SectionTitle(title: 'Buscar'),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: TextField(
                   autofocus: true,
                   decoration: InputDecoration(
                     hintText: 'Orações, santos, lições, documentos…',
-                    prefixIcon: const Icon(
+                    prefixIcon: Icon(
                       Icons.search,
                       color: AppTheme.goldSoft,
                     ),
@@ -115,15 +115,15 @@ class _SearchScreenState extends State<SearchScreen> {
                     fillColor: AppTheme.card,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: AppTheme.border),
+                      borderSide: BorderSide(color: AppTheme.border),
                     ),
                   ),
                   onChanged: (value) => setState(() => _query = value),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               if (hasQuery && empty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.all(32),
                   child: Text(
                     'Nada encontrado. Tente outra palavra.',
@@ -133,7 +133,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 )
               else if (hasQuery) ...[
                 if (prayers.isNotEmpty) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
                     child: SectionLabel('ORAÇÕES'),
                   ),
@@ -152,7 +152,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                 ],
                 if (saintsResult.isNotEmpty) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
                     child: SectionLabel('SANTOS'),
                   ),
@@ -172,7 +172,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                 ],
                 if (lessons.isNotEmpty) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
                     child: SectionLabel('ESTUDO'),
                   ),
@@ -193,7 +193,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                 ],
                 if (documents.isNotEmpty) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.fromLTRB(20, 8, 20, 4),
                     child: SectionLabel('DOCUMENTOS'),
                   ),
@@ -247,10 +247,10 @@ class _ResultTile extends StatelessWidget {
         child: ListTile(
           title: Text(
             title,
-            style: const TextStyle(fontWeight: FontWeight.w600),
+            style: TextStyle(fontWeight: FontWeight.w600),
           ),
           subtitle: Text(subtitle),
-          trailing: const Icon(Icons.chevron_right, color: AppTheme.muted),
+          trailing: Icon(Icons.chevron_right, color: AppTheme.muted),
           onTap: onTap,
         ),
       ),

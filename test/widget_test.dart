@@ -426,4 +426,45 @@ void main() {
     expect(tester.getSize(rail).width, greaterThan(390));
   });
 
+
+  testWidgets('tema claro e escuro podem ser alternados e a escolha fica salva', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final store = await _testStore();
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp).first).themeMode,
+      ThemeMode.dark,
+    );
+    expect(AppTheme.lightModeEnabled, isFalse);
+
+    await tester.tap(find.byTooltip('Perfil'));
+    await tester.pumpAndSettle();
+    expect(find.text('APARÊNCIA'), findsOneWidget);
+
+    await tester.tap(find.text('Claro'));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp).first).themeMode,
+      ThemeMode.light,
+    );
+    expect(AppTheme.lightModeEnabled, isTrue);
+    expect(store.isLightTheme, isTrue);
+
+    await tester.tap(find.text('Escuro'));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<MaterialApp>(find.byType(MaterialApp).first).themeMode,
+      ThemeMode.dark,
+    );
+    expect(AppTheme.lightModeEnabled, isFalse);
+    expect(store.isLightTheme, isFalse);
+  });
+
 }

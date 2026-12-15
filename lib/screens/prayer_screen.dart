@@ -38,7 +38,7 @@ class _PrayerScreenState extends State<PrayerScreen>
     super.initState();
     _breath = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 5),
+      duration: Duration(seconds: 5),
     )..repeat(reverse: true);
   }
 
@@ -97,15 +97,15 @@ class _PrayerScreenState extends State<PrayerScreen>
           120,
         ),
         children: [
-        const _SectionTitle(title: 'Oração'),
-        const CathedralHero(
+        _SectionTitle(title: 'Oração'),
+        CathedralHero(
           image: 'assets/images/capa-oracao.webp',
           eyebrow: 'A tradição de oração',
           title: 'Permanecer na presença de Deus',
           subtitle: 'Orações da Igreja, terço guiado e caminhos de contemplação para o cotidiano.',
           footer: 'ORAÇÃO · SILÊNCIO · COMUNHÃO', height: 218,
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: 10),
         Center(child: AnimatedBuilder(
           animation: _breath,
           builder: (context, child) {
@@ -120,16 +120,16 @@ class _PrayerScreenState extends State<PrayerScreen>
                   border: Border.all(color: AppTheme.gold.withValues(alpha: 0.55)),
                   boxShadow: [BoxShadow(color: AppTheme.gold.withValues(alpha: 0.14), blurRadius: 14)],
                 ),
-                child: const Center(child: AppTabIconWidget(icon: AppTabIcon.prayer, color: AppTheme.goldDeep, size: 26)),
+                child: Center(child: AppTabIconWidget(icon: AppTabIcon.prayer, color: AppTheme.goldDeep, size: 26)),
               ),
             );
           },
         )),
-        const SizedBox(height: 8),
-        const CathedralRule(width: 100),
-        const SizedBox(height: 24),
-        const _SectionLabel('TERÇO'),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
+        CathedralRule(width: 100),
+        SizedBox(height: 24),
+        _SectionLabel('TERÇO'),
+        SizedBox(height: 8),
         Card(
           margin: EdgeInsets.zero,
           child: Padding(
@@ -141,30 +141,30 @@ class _PrayerScreenState extends State<PrayerScreen>
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   'Os mistérios próprios deste dia, com leitura bíblica e meditação, serão apresentados em cinco dezenas guiadas.',
                   textAlign: TextAlign.justify,
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   widget.store.rosaryCount == 0
                       ? 'Nenhum terço rezado hoje.'
                       : '${widget.store.rosaryCount} terço(s) rezado(s) hoje.',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 ElevatedButton(
                   onPressed: _openRosary,
-                  child: const Text('Rezar o terço'),
+                  child: Text('Rezar o terço'),
                 ),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 24),
-        const _SectionLabel('ORAÇÕES DA TRADIÇÃO DA IGREJA'),
-        const SizedBox(height: 8),
+        SizedBox(height: 24),
+        _SectionLabel('ORAÇÕES DA TRADIÇÃO DA IGREJA'),
+        SizedBox(height: 8),
         for (final category in const [
           'Orações fundamentais',
           'Intercessão e proteção',
@@ -196,9 +196,9 @@ class _PrayerScreenState extends State<PrayerScreen>
               ),
             ),
           ],
-        const SizedBox(height: 24),
-        const _SectionLabel('CONFISSÃO'),
-        const SizedBox(height: 8),
+        SizedBox(height: 24),
+        _SectionLabel('CONFISSÃO'),
+        SizedBox(height: 8),
         Card(
           margin: EdgeInsets.zero,
           child: _LinkRow(
@@ -207,9 +207,9 @@ class _PrayerScreenState extends State<PrayerScreen>
             onTap: _openConfession,
           ),
         ),
-        const SizedBox(height: 24),
-        const _SectionLabel('INTENÇÕES DE ORAÇÃO'),
-        const SizedBox(height: 8),
+        SizedBox(height: 24),
+        _SectionLabel('INTENÇÕES DE ORAÇÃO'),
+        SizedBox(height: 8),
         Card(
           margin: EdgeInsets.zero,
           child: Padding(
@@ -218,28 +218,28 @@ class _PrayerScreenState extends State<PrayerScreen>
               children: [
                 TextField(
                   controller: _controller,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     hintText: 'Escreva uma intenção...',
                     border: OutlineInputBorder(),
                   ),
                   onSubmitted: (_) => _addIntention(),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     onPressed: _addIntention,
-                    icon: const Icon(Icons.add),
-                    label: const Text('Adicionar intenção'),
+                    icon: Icon(Icons.add),
+                    label: Text('Adicionar intenção'),
                   ),
                 ),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         if (intentions.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(8),
             child: Text(
               'Nenhuma intenção por enquanto. Adicione a primeira acima.',
@@ -251,10 +251,10 @@ class _PrayerScreenState extends State<PrayerScreen>
           Card(
             margin: const EdgeInsets.only(bottom: 8),
             child: ListTile(
-              leading: const Icon(Icons.favorite, color: AppTheme.gold),
+              leading: Icon(Icons.favorite, color: AppTheme.gold),
               title: Text(intention.text),
               trailing: IconButton(
-                icon: const Icon(Icons.delete_outline),
+                icon: Icon(Icons.delete_outline),
                 tooltip: 'Remover',
                 onPressed: () async {
                   await widget.store.removeIntention(intention.id);
@@ -273,7 +273,7 @@ class _PrayerScreenState extends State<PrayerScreen>
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           content,
           FloatingHeader(
             leading: FloatingHeaderButton(
@@ -305,8 +305,8 @@ class _SectionTitle extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          const SizedBox(height: 8),
-          const CathedralRule(width: 78),
+          SizedBox(height: 8),
+          CathedralRule(width: 78),
         ],
       ),
     );
@@ -315,7 +315,7 @@ class _SectionTitle extends StatelessWidget {
 
 /// Rótulo pequeno em caixa alta, centralizado, para as subseções.
 class _SectionLabel extends StatelessWidget {
-  const _SectionLabel(this.text);
+  _SectionLabel(this.text);
 
   final String text;
 
@@ -324,7 +324,7 @@ class _SectionLabel extends StatelessWidget {
     return Text(
       text,
       textAlign: TextAlign.center,
-      style: const TextStyle(
+      style: TextStyle(
         color: AppTheme.goldDeep,
         fontWeight: FontWeight.w700,
         letterSpacing: 2,
@@ -356,15 +356,15 @@ class _PrayerRow extends StatelessWidget {
             Expanded(
               child: Text(
                 prayerTitle,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
             if (favorite)
-              const Icon(Icons.bookmark, size: 18, color: AppTheme.gold),
-            const Icon(Icons.chevron_right, color: AppTheme.muted),
+              Icon(Icons.bookmark, size: 18, color: AppTheme.gold),
+            Icon(Icons.chevron_right, color: AppTheme.muted),
           ],
         ),
       ),
@@ -397,12 +397,12 @@ class _LinkRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                   Text(
                     subtitle,
                     style: Theme.of(context).textTheme.bodySmall,
@@ -410,7 +410,7 @@ class _LinkRow extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppTheme.muted),
+            Icon(Icons.chevron_right, color: AppTheme.muted),
           ],
         ),
       ),

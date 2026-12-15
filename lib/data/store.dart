@@ -28,6 +28,7 @@ class LocalStore {
   static const _bibleNotesKey = 'bible_notes_v1';
   static const _fontScaleKey = 'font_scale_v1';
   static const _nightModeKey = 'night_mode_v1';
+  static const _lightThemeKey = 'app_light_theme_v1';
   static const _journeyEventsKey = 'journey_events_v1';
   static const _courseScoresKey = 'course_scores_v1';
   static const _completedCoursesKey = 'completed_courses_v1';
@@ -207,6 +208,12 @@ class LocalStore {
 
   Future<void> setNightMode(bool value) =>
       prefs.setBool(_nightModeKey, value);
+
+  /// Aparência geral do aplicativo; o padrão permanece cinematográfico escuro.
+  bool get isLightTheme => prefs.getBool(_lightThemeKey) ?? false;
+
+  Future<void> setLightTheme(bool value) =>
+      prefs.setBool(_lightThemeKey, value);
 
   /// Histórico local das três trilhas da Jornada.
   List<Map<String, String>> get journeyEvents {

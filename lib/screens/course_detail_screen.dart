@@ -51,7 +51,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        const CathedralBackdrop(),
+        CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
@@ -60,8 +60,8 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
               child: Stack(fit: StackFit.expand, children: [
                 Image.asset(track.cover ?? 'assets/images/capa-igreja.webp',
                   fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.wine)),
-                const ColoredBox(color: Color(0xB84F1828)),
+                  errorBuilder: (_, _, _) => ColoredBox(color: AppTheme.wine)),
+                ColoredBox(color: Color(0xB84F1828)),
                 Positioned(right: -18, top: 28,
                   child: Icon(Icons.auto_stories_rounded, size: 150,
                     color: AppTheme.goldSoft.withValues(alpha: 0.16))),
@@ -72,15 +72,15 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(curriculum.level.toUpperCase(),
-                        style: const TextStyle(color: AppTheme.goldSoft,
+                        style: TextStyle(color: AppTheme.goldSoft,
                           fontWeight: FontWeight.w800, letterSpacing: 1.5, fontSize: 10)),
-                      const SizedBox(height: 8),
-                      Text(track.title, style: const TextStyle(
+                      SizedBox(height: 8),
+                      Text(track.title, style: TextStyle(
                         color: Colors.white, fontFamily: 'Georgia',
                         fontWeight: FontWeight.w600, fontSize: 29, height: 1.12)),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8),
                       Text('${track.lessons.length} aulas · ${track.totalMinutes} min · ${curriculum.units.length} unidades',
-                        style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                        style: TextStyle(color: Colors.white70, fontSize: 12)),
                     ],
                   ),
                 ),
@@ -100,17 +100,17 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(color: AppTheme.wine, borderRadius: BorderRadius.circular(22)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('OBJETIVOS DE APRENDIZAGEM',
+                  Text('OBJETIVOS DE APRENDIZAGEM',
                     style: TextStyle(color: AppTheme.goldSoft, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.2)),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
                   for (final objective in curriculum.objectives)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 7),
                       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        const Icon(Icons.check_rounded, color: AppTheme.gold, size: 17),
-                        const SizedBox(width: 8),
+                        Icon(Icons.check_rounded, color: AppTheme.gold, size: 17),
+                        SizedBox(width: 8),
                         Expanded(child: Text(objective,
-                          style: const TextStyle(color: Colors.white, fontSize: 12.5, height: 1.4))),
+                          style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.4))),
                       ]),
                     ),
                 ]),
@@ -123,31 +123,31 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                 decoration: BoxDecoration(color: AppTheme.cream, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppTheme.border)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [
-                    const Icon(Icons.school_rounded, color: AppTheme.goldDeep, size: 20),
-                    const SizedBox(width: 8),
+                    Icon(Icons.school_rounded, color: AppTheme.goldDeep, size: 20),
+                    SizedBox(width: 8),
                     Text('GUIA DE ESTUDO', style: Theme.of(context).textTheme.titleMedium),
                   ]),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
                   if (curriculum.prerequisites.isNotEmpty) ...[
-                    const Text('ANTES DE COMEÇAR', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
-                    const SizedBox(height: 5),
+                    Text('ANTES DE COMEÇAR', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                    SizedBox(height: 5),
                     for (final item in curriculum.prerequisites) _GuideLine(text: item),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10),
                   ],
-                  const Text('MÉTODO RECOMENDADO', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
-                  const SizedBox(height: 5),
+                  Text('MÉTODO RECOMENDADO', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                  SizedBox(height: 5),
                   for (var i = 0; i < curriculum.studyMethod.length; i++)
                     _GuideLine(text: curriculum.studyMethod[i], number: i + 1),
-                  const SizedBox(height: 12),
-                  const Divider(height: 1),
-                  const SizedBox(height: 10),
-                  const Text('ATIVIDADE DE SÍNTESE', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
-                  const SizedBox(height: 5),
-                  Text(curriculum.finalActivity, style: const TextStyle(fontSize: 12.5, height: 1.5, color: AppTheme.ink)),
-                  const SizedBox(height: 10),
-                  const Text('CRITÉRIO DE CONCLUSÃO', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
-                  const SizedBox(height: 5),
-                  Text(curriculum.completionCriteria, style: const TextStyle(fontSize: 12, height: 1.45, color: AppTheme.muted)),
+                  SizedBox(height: 12),
+                  Divider(height: 1),
+                  SizedBox(height: 10),
+                  Text('ATIVIDADE DE SÍNTESE', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                  SizedBox(height: 5),
+                  Text(curriculum.finalActivity, style: TextStyle(fontSize: 12.5, height: 1.5, color: AppTheme.ink)),
+                  SizedBox(height: 10),
+                  Text('CRITÉRIO DE CONCLUSÃO', style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                  SizedBox(height: 5),
+                  Text(curriculum.completionCriteria, style: TextStyle(fontSize: 12, height: 1.45, color: AppTheme.muted)),
                 ]),
               ),
             ),
@@ -156,7 +156,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('Percurso didático', style: Theme.of(context).textTheme.titleLarge),
                 Text('${curriculum.units.length} unidades',
-                  style: const TextStyle(color: AppTheme.goldDeep, fontSize: 11, fontWeight: FontWeight.w800)),
+                  style: TextStyle(color: AppTheme.goldDeep, fontSize: 11, fontWeight: FontWeight.w800)),
               ]),
             ),
             for (var i = 0; i < curriculum.units.length; i++)
@@ -177,22 +177,22 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                   Row(children: [
                     Icon(passed ? Icons.workspace_premium_rounded : Icons.school_rounded,
                       size: 27, color: passed ? AppTheme.forest : AppTheme.goldDeep),
-                    const SizedBox(width: 10),
+                    SizedBox(width: 10),
                     Expanded(child: Text('Avaliação final', style: Theme.of(context).textTheme.titleLarge)),
-                    if (passed) const Icon(Icons.check_circle_rounded, color: AppTheme.forest),
+                    if (passed) Icon(Icons.check_circle_rounded, color: AppTheme.forest),
                   ]),
-                  const SizedBox(height: 7),
+                  SizedBox(height: 7),
                   Text(
                     passed ? 'Aprovado. Sua melhor nota foi $score de 5.'
                       : completed == track.lessons.length
                           ? 'Você concluiu todas as aulas. Agora demonstre o que aprendeu.'
                           : 'Conclua todas as aulas para liberar a avaliação do curso.',
-                    style: const TextStyle(color: AppTheme.muted, height: 1.45)),
-                  const SizedBox(height: 12),
+                    style: TextStyle(color: AppTheme.muted, height: 1.45)),
+                  SizedBox(height: 12),
                   SizedBox(width: double.infinity,
                     child: FilledButton.icon(
                       onPressed: completed == track.lessons.length ? _openAssessment : null,
-                      icon: const Icon(Icons.quiz_rounded),
+                      icon: Icon(Icons.quiz_rounded),
                       label: Text(passed ? 'Refazer avaliação' : 'Iniciar avaliação · 5 questões'))),
                 ]),
               ),
@@ -201,20 +201,20 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
               padding: const EdgeInsets.fromLTRB(18, 20, 18, 0),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Fontes para aprofundamento', style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 for (final source in curriculum.sources)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Icon(Icons.menu_book_rounded, color: AppTheme.goldDeep, size: 17),
-                      const SizedBox(width: 8),
+                      Icon(Icons.menu_book_rounded, color: AppTheme.goldDeep, size: 17),
+                      SizedBox(width: 8),
                       Expanded(child: Text(source,
-                        style: const TextStyle(fontSize: 12.5, height: 1.45, color: AppTheme.muted))),
+                        style: TextStyle(fontSize: 12.5, height: 1.45, color: AppTheme.muted))),
                     ]),
                   ),
               ]),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
           ],
         ),
         FloatingHeader(leading: FloatingHeaderButton(icon: Icons.arrow_back,
@@ -233,11 +233,11 @@ class _GuideLine extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 6),
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (number != null)
-        Container(width: 18, height: 18, alignment: Alignment.center, decoration: const BoxDecoration(color: AppTheme.wine, shape: BoxShape.circle), child: Text('$number', style: const TextStyle(color: AppTheme.goldSoft, fontSize: 9, fontWeight: FontWeight.w800)))
+        Container(width: 18, height: 18, alignment: Alignment.center, decoration: BoxDecoration(color: AppTheme.wine, shape: BoxShape.circle), child: Text('$number', style: TextStyle(color: AppTheme.goldSoft, fontSize: 9, fontWeight: FontWeight.w800)))
       else
-        const Icon(Icons.check_rounded, color: AppTheme.goldDeep, size: 17),
-      const SizedBox(width: 7),
-      Expanded(child: Text(text, style: const TextStyle(color: AppTheme.ink, fontSize: 12, height: 1.45))),
+        Icon(Icons.check_rounded, color: AppTheme.goldDeep, size: 17),
+      SizedBox(width: 7),
+      Expanded(child: Text(text, style: TextStyle(color: AppTheme.ink, fontSize: 12, height: 1.45))),
     ]),
   );
 }
@@ -246,11 +246,11 @@ class _Metric extends StatelessWidget {
   final String value, label;
   @override
   Widget build(BuildContext context) => Column(children: [
-    Text(value, style: const TextStyle(fontFamily: 'Georgia', fontSize: 20,
+    Text(value, style: TextStyle(fontFamily: 'Georgia', fontSize: 20,
       fontWeight: FontWeight.w700, color: AppTheme.crimson)),
-    const SizedBox(height: 3),
+    SizedBox(height: 3),
     Text(label, textAlign: TextAlign.center,
-      style: const TextStyle(color: AppTheme.muted, fontSize: 10.5)),
+      style: TextStyle(color: AppTheme.muted, fontSize: 10.5)),
   ]);
 }
 
@@ -284,26 +284,26 @@ class _CourseUnitCard extends StatelessWidget {
               Container(width: 34, height: 34,
                 decoration: BoxDecoration(color: AppTheme.cream, borderRadius: BorderRadius.circular(11)),
                 child: Center(child: Text(number.toString().padLeft(2, '0'),
-                  style: const TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w900)))),
-              const SizedBox(width: 10),
+                  style: TextStyle(color: AppTheme.goldDeep, fontWeight: FontWeight.w900)))),
+              SizedBox(width: 10),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(unit.title, style: const TextStyle(fontWeight: FontWeight.w800)),
-                const SizedBox(height: 2),
+                Text(unit.title, style: TextStyle(fontWeight: FontWeight.w800)),
+                SizedBox(height: 2),
                 Text('$completed/${lessons.length} aulas',
-                  style: const TextStyle(color: AppTheme.muted, fontSize: 10.5)),
-                const SizedBox(height: 5),
+                  style: TextStyle(color: AppTheme.muted, fontSize: 10.5)),
+                SizedBox(height: 5),
                 SizedBox(width: 112, child: ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: lessons.isEmpty ? 0 : completed / lessons.length, minHeight: 4, backgroundColor: AppTheme.border, color: AppTheme.goldDeep))),
               ])),
               if (lessons.isNotEmpty && completed == lessons.length)
-                const Icon(Icons.check_circle_rounded, color: AppTheme.forest),
+                Icon(Icons.check_circle_rounded, color: AppTheme.forest),
             ]),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
             child: Text(unit.description,
-              style: const TextStyle(color: AppTheme.muted, fontSize: 12, height: 1.45)),
+              style: TextStyle(color: AppTheme.muted, fontSize: 12, height: 1.45)),
           ),
-          const Divider(height: 1),
+          Divider(height: 1),
           for (final lesson in lessons)
             Material(
               color: AppTheme.card,
@@ -320,12 +320,12 @@ class _CourseUnitCard extends StatelessWidget {
                 ),
                 title: Text(
                   lesson.title,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                 ),
                 subtitle: Text(
                   '${lesson.minutes} min · ${lesson.questions.length} questões para reflexão',
                 ),
-                trailing: const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+                trailing: Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
                 onTap: () => onOpen(lesson),
               ),
             ),

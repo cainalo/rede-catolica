@@ -92,22 +92,22 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Anotação'),
+        title: Text('Anotação'),
         content: TextField(
           controller: controller,
           maxLines: 4,
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             hintText: 'Escreva sua anotação…',
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancelar'),
+            child: Text('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(controller.text),
-            child: const Text('Salvar'),
+            child: Text('Salvar'),
           ),
         ],
       ),
@@ -123,7 +123,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppTheme.card,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) => SafeArea(
@@ -167,7 +167,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.note_add, color: AppTheme.crimson),
+                leading: Icon(Icons.note_add, color: AppTheme.crimson),
                 title: Text(
                   _notes.containsKey(key) ? 'Editar anotação' : 'Anotar',
                 ),
@@ -177,8 +177,8 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.share, color: AppTheme.crimson),
-                title: const Text('Compartilhar versículo'),
+                leading: Icon(Icons.share, color: AppTheme.crimson),
+                title: Text('Compartilhar versículo'),
                 onTap: () {
                   Navigator.of(context).pop();
                   shareText(
@@ -232,7 +232,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: AppTheme.card,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) => SafeArea(
@@ -253,22 +253,22 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
                 Text(
                   'Comentário do trecho selecionado',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(
                   '${widget.book.name} ${widget.chapter},${selected.first}–${selected.last}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.crimson,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 Expanded(
                   child: ListView(
                     children: [
@@ -282,7 +282,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                           child: Text(
                             passage,
                             textAlign: TextAlign.justify,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Georgia',
                               fontSize: 15,
                               height: 1.55,
@@ -290,9 +290,9 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                             ),
                           ),
                         ),
-                      const SizedBox(height: 14),
+                      SizedBox(height: 14),
                       if (notes.isEmpty)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.all(18),
                           child: Text(
                             'Ainda não há comentário cadastrado que corresponda a estes versículos. A seleção ficou disponível, mas não será exibida uma explicação inventada.',
@@ -320,30 +320,30 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                                     note.author == null
                                         ? 'COMENTÁRIO BÍBLICO'
                                         : 'TRADIÇÃO PATRÍSTICA · ${note.author!.toUpperCase()}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: AppTheme.goldDeep,
                                       fontSize: 10,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: 1,
                                     ),
                                   ),
-                                  const SizedBox(height: 6),
+                                  SizedBox(height: 6),
                                   Text(
                                     note.title,
                                     style: Theme.of(context).textTheme.titleMedium,
                                   ),
-                                  const SizedBox(height: 8),
+                                  SizedBox(height: 8),
                                   Text(
                                     note.body,
                                     textAlign: TextAlign.justify,
-                                    style: const TextStyle(height: 1.6),
+                                    style: TextStyle(height: 1.6),
                                   ),
-                                  const SizedBox(height: 9),
+                                  SizedBox(height: 9),
                                   Text(
                                     note.sourceReference == null
                                         ? 'Referências: ${note.sources}'
                                         : note.sourceReference!,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: AppTheme.muted,
                                       fontSize: 11.5,
                                       height: 1.4,
@@ -357,7 +357,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton(
@@ -365,7 +365,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                       Navigator.of(context).pop();
                       setState(() => _selectedVerses.clear());
                     },
-                    child: const Text('Fechar e limpar seleção'),
+                    child: Text('Fechar e limpar seleção'),
                   ),
                 ),
               ],
@@ -419,7 +419,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
       backgroundColor: bg,
       body: Stack(
         children: [
-          if (!_nightMode) const CathedralBackdrop(),
+          if (!_nightMode) CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,
@@ -428,7 +428,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
               32,
             ),
             children: [
-              const Text(
+              Text(
                 'LEITURA BÍBLICA',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -438,7 +438,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   letterSpacing: 1.8,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 '${widget.book.name} ${widget.chapter}${widget.startVerse != null ? ', a partir do versículo ${widget.startVerse}' : ''}',
                 textAlign: TextAlign.center,
@@ -446,7 +446,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                       color: textColor,
                     ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Center(
                 child: Container(
                   height: 2,
@@ -457,7 +457,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               TextButton.icon(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(
@@ -467,35 +467,35 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                     ),
                   ),
                 ),
-                icon: const Icon(Icons.auto_stories_outlined, size: 16),
-                label: const Text('Conhecer este livro'),
+                icon: Icon(Icons.auto_stories_outlined, size: 16),
+                label: Text('Conhecer este livro'),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 'Toque nos versículos para selecionar um trecho. Mantenha pressionado para marcar, anotar ou compartilhar.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, height: 1.4, color: mutedColor),
               ),
-              const SizedBox(height: 7),
+              SizedBox(height: 7),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.chat_bubble_outline_rounded,
                     size: 12, color: _nightMode ? AppTheme.goldSoft : AppTheme.goldDeep),
-                  const SizedBox(width: 5),
+                  SizedBox(width: 5),
                   Text('Comentário disponível',
                     style: TextStyle(fontSize: 10, color: mutedColor)),
                 ],
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
               if (chapter == null)
-                const Text(
+                Text(
                   'Leitura indisponível.',
                   textAlign: TextAlign.center,
                   style: TextStyle(height: 1.6),
                 )
               else if (displayedVerses.isEmpty)
-                const Text(
+                Text(
                   'Não há versículos dentro do intervalo selecionado.',
                   textAlign: TextAlign.center,
                 )
@@ -518,7 +518,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                     ),
                   Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 760),
+                      constraints: BoxConstraints(maxWidth: 760),
                       child: _VerseTile(
                         verse: verse,
                         hasCommentary: chapterCommentaries.any((note) =>
@@ -539,7 +539,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                     ),
                   ),
                 ],
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -547,7 +547,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                     onPressed: prev == null
                         ? null
                         : () => _goToChapter(prev),
-                    icon: const Icon(Icons.chevron_left, size: 18),
+                    icon: Icon(Icons.chevron_left, size: 18),
                     label: Text(
                       prev == null
                           ? 'Início'
@@ -557,7 +557,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   OutlinedButton.icon(
                     onPressed:
                         next == null ? null : () => _goToChapter(next),
-                    icon: const Icon(Icons.chevron_right, size: 18),
+                    icon: Icon(Icons.chevron_right, size: 18),
                     label: Text(
                       next == null ? 'Fim' : 'Cap. $next',
                     ),
@@ -584,7 +584,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                     setState(() => _fontScale = nextScale);
                   },
                 ),
-                const SizedBox(width: 6),
+                SizedBox(width: 6),
                 FloatingHeaderButton(
                   icon: _nightMode ? Icons.light_mode : Icons.dark_mode,
                   tooltip: _nightMode ? 'Modo claro' : 'Modo noturno',
@@ -612,22 +612,22 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   children: [
                     Text(
                       '${_selectedVerses.length} selecionado(s)',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.crimson,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     TextButton(
                       onPressed: () => setState(_selectedVerses.clear),
-                      child: const Text('Limpar'),
+                      child: Text('Limpar'),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: ElevatedButton.icon(
                         onPressed: _showSelectedCommentaries,
-                        icon: const Icon(Icons.auto_stories_rounded, size: 18),
-                        label: const Text('Ver comentários'),
+                        icon: Icon(Icons.auto_stories_rounded, size: 18),
+                        label: Text('Ver comentários'),
                       ),
                     ),
                   ],
@@ -761,7 +761,7 @@ class _VerseTile extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: '${verse.label} ',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: AppTheme.crimson,
                       fontSize: 13,
@@ -785,7 +785,7 @@ class _VerseTile extends StatelessWidget {
                     ),
                   ..._keywordSpans(verse.text, onKeywordTap, fontScale),
                   if (bookmarked)
-                    const WidgetSpan(
+                    WidgetSpan(
                       alignment: PlaceholderAlignment.middle,
                       child: Padding(
                         padding: EdgeInsets.only(left: 4),

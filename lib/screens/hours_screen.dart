@@ -16,7 +16,7 @@ class HoursScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               16,
@@ -25,8 +25,8 @@ class HoursScreen extends StatelessWidget {
               32,
             ),
             children: [
-              const _SectionTitle(title: 'Liturgia das Horas'),
-              const Padding(
+              _SectionTitle(title: 'Liturgia das Horas'),
+              Padding(
                 padding: EdgeInsets.fromLTRB(32, 0, 32, 8),
                 child: Text(
                   'A Liturgia das Horas é a oração oficial da Igreja: ao longo do dia, a Igreja reza sobretudo com os salmos e a Escritura, santificando as horas do trabalho e do descanso.',
@@ -34,7 +34,7 @@ class HoursScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 15, height: 1.6),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               for (final hour in liturgyHours)
                 Card(
                   child: Padding(
@@ -46,22 +46,22 @@ class HoursScreen extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: 4),
                         Text(
                           hour.time,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: AppTheme.goldDeep,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        SizedBox(height: 10),
                         Text(
                           hour.description,
                           textAlign: TextAlign.justify,
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12),
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(14),
@@ -75,7 +75,7 @@ class HoursScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
+                              Text(
                                 'ESTRUTURA',
                                 style: TextStyle(
                                   color: AppTheme.goldDeep,
@@ -84,7 +84,7 @@ class HoursScreen extends StatelessWidget {
                                   fontSize: 11,
                                 ),
                               ),
-                              const SizedBox(height: 6),
+                              SizedBox(height: 6),
                               Text(
                                 hour.structure,
                                 textAlign: TextAlign.justify,
@@ -128,11 +128,11 @@ class _SectionTitle extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Container(
             height: 2,
             width: 48,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: AppTheme.goldGradient,
               borderRadius: BorderRadius.all(Radius.circular(1)),
             ),

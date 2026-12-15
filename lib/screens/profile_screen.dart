@@ -21,11 +21,15 @@ class ProfileScreen extends StatefulWidget {
     required this.store,
     this.showBackButton = false,
     this.onCheckForUpdates,
+    this.lightMode = false,
+    this.onLightModeChanged,
   });
 
   final LocalStore store;
   final bool showBackButton;
   final VoidCallback? onCheckForUpdates;
+  final bool lightMode;
+  final ValueChanged<bool>? onLightModeChanged;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -127,7 +131,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         120,
       ),
       children: [
-        const _SectionTitle(title: 'Perfil'),
+        _SectionTitle(title: 'Perfil'),
         Card(
           margin: EdgeInsets.zero,
           clipBehavior: Clip.antiAlias,
@@ -136,8 +140,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
-                decoration: const BoxDecoration(color: AppTheme.crimson),
-                child: const Column(
+                decoration: BoxDecoration(color: AppTheme.crimson),
+                child: Column(
                   children: [
                     RedeCatolicaLogo(size: 72),
                     SizedBox(height: 12),
@@ -163,20 +167,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
-                    const SizedBox(height: 4),
-                    const Text(
+                    SizedBox(height: 4),
+                    Text(
                       'Caminhada de fé, passo a passo',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: AppTheme.muted, fontSize: 13),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
                     AnimatedProgressBar(value: progress),
-                    const SizedBox(height: 6),
+                    SizedBox(height: 6),
                     Text(
                       'Estudo: ${(progress * 100).round()}% concluído',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
@@ -198,9 +202,74 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 24),
-        const _SectionLabel('SEU NOME'),
-        const SizedBox(height: 8),
+        SizedBox(height: 24),
+        _SectionLabel('APARÊNCIA'),
+        SizedBox(height: 8),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 15, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      lightMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                      color: AppTheme.goldDeep,
+                      size: 23,
+                    ),
+                    SizedBox(width: 11),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Tema do aplicativo',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          SizedBox(height: 3),
+                          Text(
+                            lightMode
+                                ? 'Pergaminho, pedra clara e dourado.'
+                                : 'Carvão, vinho e luz dourada.',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 15),
+                SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment<bool>(
+                        value: false,
+                        icon: Icon(Icons.dark_mode_rounded),
+                        label: Text('Escuro'),
+                      ),
+                      ButtonSegment<bool>(
+                        value: true,
+                        icon: Icon(Icons.light_mode_rounded),
+                        label: Text('Claro'),
+                      ),
+                    ],
+                    selected: {lightMode},
+                    onSelectionChanged: onLightModeChanged == null
+                        ? null
+                        : (selection) => onLightModeChanged!(selection.first),
+                    showSelectedIcon: false,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SizedBox(height: 24),
+        _SectionLabel('SEU NOME'),
+        SizedBox(height: 8),
         Card(
           margin: EdgeInsets.zero,
           child: Padding(
@@ -210,46 +279,46 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Expanded(
                   child: TextField(
                     controller: _nameController,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       border: OutlineInputBorder(),
                       labelText: 'Como devemos chamar você?',
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 ElevatedButton(
                   onPressed: () async {
                     await widget.store.setUserName(_nameController.text);
                     setState(() {});
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Nome atualizado.')),
+                        SnackBar(content: Text('Nome atualizado.')),
                       );
                     }
                   },
-                  child: const Text('Salvar'),
+                  child: Text('Salvar'),
                 ),
               ],
             ),
           ),
         ),
         if (widget.onCheckForUpdates != null) ...[
-          const SizedBox(height: 24),
-          const _SectionLabel('APLICATIVO'),
-          const SizedBox(height: 8),
+          SizedBox(height: 24),
+          _SectionLabel('APLICATIVO'),
+          SizedBox(height: 8),
           Card(
             margin: EdgeInsets.zero,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.system_update_alt,
                     color: AppTheme.crimson,
                     size: 26,
                   ),
-                  const SizedBox(width: 12),
-                  const Expanded(
+                  SizedBox(width: 12),
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -274,7 +343,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   IconButton(
                     tooltip: 'Verificar atualizações',
                     onPressed: widget.onCheckForUpdates,
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.refresh,
                       color: AppTheme.crimson,
                     ),
@@ -285,9 +354,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ],
         if (favoriteLessons.isNotEmpty) ...[
-          const SizedBox(height: 24),
-          const _SectionLabel('LIÇÕES FAVORITAS'),
-          const SizedBox(height: 8),
+          SizedBox(height: 24),
+          _SectionLabel('LIÇÕES FAVORITAS'),
+          SizedBox(height: 8),
           Card(
             margin: EdgeInsets.zero,
             child: Column(
@@ -302,9 +371,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ],
         if (favoritePrayers.isNotEmpty) ...[
-          const SizedBox(height: 24),
-          const _SectionLabel('ORAÇÕES FAVORITAS'),
-          const SizedBox(height: 8),
+          SizedBox(height: 24),
+          _SectionLabel('ORAÇÕES FAVORITAS'),
+          SizedBox(height: 8),
           Card(
             margin: EdgeInsets.zero,
             child: Column(
@@ -319,9 +388,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ],
         if (favoriteSaints.isNotEmpty) ...[
-          const SizedBox(height: 24),
-          const _SectionLabel('SANTOS FAVORITOS'),
-          const SizedBox(height: 8),
+          SizedBox(height: 24),
+          _SectionLabel('SANTOS FAVORITOS'),
+          SizedBox(height: 8),
           Card(
             margin: EdgeInsets.zero,
             child: Column(
@@ -342,7 +411,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          const CathedralBackdrop(),
+          CathedralBackdrop(),
           content,
           FloatingHeader(
             leading: FloatingHeaderButton(
@@ -374,11 +443,11 @@ class _SectionTitle extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Container(
             height: 2,
             width: 48,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: AppTheme.goldGradient,
               borderRadius: BorderRadius.all(Radius.circular(1)),
             ),
@@ -391,7 +460,7 @@ class _SectionTitle extends StatelessWidget {
 
 /// Rótulo pequeno em caixa alta, centralizado, para as subseções.
 class _SectionLabel extends StatelessWidget {
-  const _SectionLabel(this.text);
+  _SectionLabel(this.text);
 
   final String text;
 
@@ -400,7 +469,7 @@ class _SectionLabel extends StatelessWidget {
     return Text(
       text,
       textAlign: TextAlign.center,
-      style: const TextStyle(
+      style: TextStyle(
         color: AppTheme.goldDeep,
         fontWeight: FontWeight.w700,
         letterSpacing: 2,
@@ -422,7 +491,7 @@ class _Stat extends StatelessWidget {
       children: [
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
             color: AppTheme.crimson,
@@ -451,14 +520,14 @@ class _FavoriteRow extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
-            const Icon(Icons.bookmark, size: 18, color: AppTheme.gold),
-            const Icon(Icons.chevron_right, color: AppTheme.muted),
+            Icon(Icons.bookmark, size: 18, color: AppTheme.gold),
+            Icon(Icons.chevron_right, color: AppTheme.muted),
           ],
         ),
       ),

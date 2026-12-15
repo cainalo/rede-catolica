@@ -1,13 +1,22 @@
 # Roadmap — Rede Católica
 
-## v1.19.0 — Cenas imersivas e objetos interativos (validação)
+## v1.20.0 — Tema claro e escuro com preferência persistente (validação)
+
+- [x] Recuperar a paleta editorial clara de pergaminho, pedra e dourado.
+- [x] Manter o tema noturno cinematográfico como padrão inicial.
+- [x] Adicionar seletor Escuro/Claro ao Perfil.
+- [x] Salvar a escolha localmente e restaurá-la ao abrir o aplicativo.
+- [x] Adaptar fundo arquitetônico, luz ambiente, cabeçalho, navegação, cartões, diálogos e campos às duas atmosferas.
+- [ ] Validar análise estática, testes Flutter e build Android assinado.
+
+## v1.19.0 — Cenas imersivas e objetos interativos (implementado)
 
 - [x] Transformar os banners das áreas principais em cenas que se expandem para tela cheia.
 - [x] Permitir explorar as imagens em tela cheia com arraste e aproximação por gesto.
 - [x] Aplicar transição cinematográfica de escala e opacidade na abertura e no fechamento das cenas.
 - [x] Criar o oratório interativo na tela Hoje com três objetos funcionais: Bíblia, vela e rosário.
 - [x] Abrir pop-ups contextuais com descrições e ações reais para cada objeto.
-- [ ] Validar análise estática, testes Flutter e build Android assinado.
+- [x] Validar análise estática, testes Flutter e build Android assinado.
 
 ## v1.18.0 — Identidade noturna cinematográfica (implementado)
 
