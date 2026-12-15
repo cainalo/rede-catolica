@@ -249,7 +249,7 @@ class _CathedralBackdropPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CathedralBackdropPainter oldDelegate) =>
-      oldDelegate.atmosphere != atmosphere;
+      false;
 }
 
 class _CathedralAtmospherePainter extends CustomPainter {
