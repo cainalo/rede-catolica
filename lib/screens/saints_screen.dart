@@ -104,12 +104,12 @@ class _SaintsScreenState extends State<SaintsScreen> {
           child: TextField(
             decoration: InputDecoration(
               hintText: 'Buscar santo por nome…',
-              prefixIcon: const Icon(Icons.search, color: AppTheme.crimson),
+              prefixIcon: const Icon(Icons.search, color: AppTheme.goldSoft),
               filled: true,
               fillColor: AppTheme.card,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFE7DCC3)),
+                borderSide: const BorderSide(color: AppTheme.border),
               ),
             ),
             onChanged: (value) => setState(() => _query = value),
