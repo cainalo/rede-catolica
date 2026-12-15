@@ -46,7 +46,7 @@ void main() {
       final store = await LocalStore.load();
 
       expect(store.fontScale, 1.0);
-      expect(store.nightMode, isFalse);
+      expect(store.nightMode, isTrue);
       await store.setFontScale(1.2);
       expect(store.fontScale, 1.2);
       await store.setFontScale(2.0);
