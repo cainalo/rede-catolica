@@ -584,7 +584,7 @@ class _RosaryStepBody extends StatelessWidget {
           completedBeads: completedBeads,
           activeBead: current.aveNumber == null || currentDecade == null
               ? null
-              : (currentDecade - 1) * 10 + current.aveNumber!,
+              : (currentDecade! - 1) * 10 + current.aveNumber!,
           allCompleted: completeBeads,
           currentDecadeLabel: currentDecade == null
               ? (completeBeads ? 'Cinco dezenas concluídas' : 'Orações iniciais')
