@@ -304,6 +304,13 @@ void main() {
     expect(find.text('Sinal da Cruz'), findsOneWidget);
     expect(find.text('ETAPA 1 DE 89'), findsOneWidget);
 
+    final fixedDrawing = find.byKey(const ValueKey('rosary-fixed-drawing'));
+    final rosaryRect = tester.getRect(fixedDrawing);
+    expect(
+      find.ancestor(of: fixedDrawing, matching: find.byType(AnimatedSwitcher)),
+      findsNothing,
+    );
+
     Future<void> advance() async {
       await tester.tap(next);
       await tester.pump(const Duration(milliseconds: 420));
@@ -312,6 +319,7 @@ void main() {
 
     await advance();
     expect(find.text('Credo'), findsOneWidget);
+    expect(tester.getRect(fixedDrawing), rosaryRect);
     await advance();
     expect(find.text('Pai-Nosso'), findsOneWidget);
 
