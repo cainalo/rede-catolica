@@ -363,17 +363,32 @@ class _RosaryStepBody extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(43, 67, 43, 76),
           child: Column(
             children: [
-              Text(
-                set.title.toUpperCase(),
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppTheme.goldDeep,
-                  fontSize: 9,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.7,
-                ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'TERÇO GUIADO',
+                    style: TextStyle(
+                      color: AppTheme.goldDeep,
+                      fontSize: 8,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.9,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    set.title,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppTheme.goldLight,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.35,
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 8),
               Expanded(
@@ -1031,7 +1046,7 @@ class _RosaryFixedControls extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'ETAPA ${stepIndex + 1} / $totalSteps',
+                    'ETAPA ${stepIndex + 1} DE $totalSteps',
                     style: TextStyle(
                       color: AppTheme.muted,
                       fontWeight: FontWeight.w800,
