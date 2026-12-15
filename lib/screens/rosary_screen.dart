@@ -1,11 +1,13 @@
 import 'dart:math' as math;
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/bible_canon.dart';
 import '../data/prayer_content.dart';
 import '../data/rosary_sequence.dart';
+import '../data/rosary_artwork.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
@@ -43,76 +45,6 @@ class _RosaryScreenState extends State<RosaryScreen> {
   void dispose() {
     _intentionController.dispose();
     super.dispose();
-  }
-
-  String _mysteryImage(String setId, int index) {
-    const images = <String, List<String>>{
-      'gozosos': [
-        'assets/images/capa-palavra.webp',
-        'assets/images/capa-comunidade.webp',
-        'assets/images/capa-amanhecer.webp',
-        'assets/images/capa-igreja.webp',
-        'assets/images/capa-palavra.webp',
-      ],
-      'luminosos': [
-        'assets/images/capa-igreja.webp',
-        'assets/images/capa-comunidade.webp',
-        'assets/images/capa-palavra.webp',
-        'assets/images/capa-amanhecer.webp',
-        'assets/images/capa-velas.webp',
-      ],
-      'dolorosos': [
-        'assets/images/capa-velas.webp',
-        'assets/images/capa-igreja.webp',
-        'assets/images/capa-palavra.webp',
-        'assets/images/capa-comunidade.webp',
-        'assets/images/capa-velas.webp',
-      ],
-      'gloriosos': [
-        'assets/images/capa-amanhecer.webp',
-        'assets/images/capa-igreja.webp',
-        'assets/images/capa-oracao.webp',
-        'assets/images/capa-velas.webp',
-        'assets/images/capa-comunidade.webp',
-      ],
-    };
-    final setImages = images[setId] ?? images['gozosos']!;
-    return setImages[index.clamp(0, setImages.length - 1)];
-  }
-
-  IconData _mysteryIcon(String setId, int index) {
-    const icons = <String, List<IconData>>{
-      'gozosos': [
-        Icons.mark_email_unread_rounded,
-        Icons.volunteer_activism_rounded,
-        Icons.child_friendly_rounded,
-        Icons.church_rounded,
-        Icons.menu_book_rounded,
-      ],
-      'luminosos': [
-        Icons.water_drop_rounded,
-        Icons.wine_bar_rounded,
-        Icons.campaign_rounded,
-        Icons.wb_twilight_rounded,
-        Icons.bakery_dining_rounded,
-      ],
-      'dolorosos': [
-        Icons.nightlight_round,
-        Icons.healing_rounded,
-        Icons.workspace_premium_rounded,
-        Icons.add_road_rounded,
-        Icons.add_rounded,
-      ],
-      'gloriosos': [
-        Icons.wb_sunny_rounded,
-        Icons.cloud_rounded,
-        Icons.air_rounded,
-        Icons.star_rounded,
-        Icons.workspace_premium_rounded,
-      ],
-    };
-    final setIcons = icons[setId] ?? icons['gozosos']!;
-    return setIcons[index.clamp(0, setIcons.length - 1)];
   }
 
   List<_RosaryStep> _stepsFor(RosarySet set) {
@@ -159,6 +91,11 @@ class _RosaryScreenState extends State<RosaryScreen> {
             mysteryIndex == null ? null : _mysteryIcon(set.id, mysteryIndex),
         mysteryTitle: step.mystery?.title,
         mysteryScripture: step.mystery?.scripture,
+        prayerId: step.prayerId,
+        aveMariaTotal: step.aveMariaTotal,
+        artwork: mysteryIndex == null || step.type != RosaryStepType.mystery
+            ? null
+            : rosaryArtworkFor(set.id, mysteryIndex),
       );
     }).toList(growable: false);
   }
@@ -316,6 +253,11 @@ class _RosaryScreenState extends State<RosaryScreen> {
                             onLatinChanged: (value) =>
                                 setState(() => _showLatin = value),
                             onOpenScripture: _openScripture,
+                            activeBead: current.aveMariaTotal == 10 &&
+                                    current.aveNumber != null &&
+                                    currentDecade != null
+                                ? (currentDecade - 1) * 10 + current.aveNumber!
+                                : null,
                           ),
                   ),
                 ),
@@ -363,6 +305,9 @@ class _RosaryStep {
     this.mysteryIcon,
     this.mysteryTitle,
     this.mysteryScripture,
+    this.prayerId,
+    this.aveMariaTotal,
+    this.artwork,
   });
 
   final String id;
@@ -379,6 +324,9 @@ class _RosaryStep {
   final IconData? mysteryIcon;
   final String? mysteryTitle;
   final String? mysteryScripture;
+  final String? prayerId;
+  final int? aveMariaTotal;
+  final RosaryArtwork? artwork;
 }
 
 class _RosaryStepBody extends StatelessWidget {
@@ -397,6 +345,7 @@ class _RosaryStepBody extends StatelessWidget {
     required this.store,
     required this.onLatinChanged,
     required this.onOpenScripture,
+    required this.activeBead,
   });
 
   final RosarySet set;
@@ -412,346 +361,265 @@ class _RosaryStepBody extends StatelessWidget {
   final LocalStore store;
   final ValueChanged<bool> onLatinChanged;
   final ValueChanged<String> onOpenScripture;
+  final int? activeBead;
 
   @override
   Widget build(BuildContext context) {
     final isMeditation = current.kind == _RosaryStepKind.meditation;
     final isIntentions = current.kind == _RosaryStepKind.intentions;
-    final isClosing = current.kind == _RosaryStepKind.closing;
 
-    return ListView(
-      key: PageStorageKey<String>('rosary-step-$stepIndex'),
-      padding: const EdgeInsets.fromLTRB(
-        18,
-        FloatingHeader.topPadding + 4,
-        18,
-        16,
-      ),
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        const _RosaryHeading(),
-        const SizedBox(height: 12),
-        _RosarySetLine(set: set),
-        const SizedBox(height: 9),
-        Align(
-          alignment: Alignment.centerRight,
-          child: Text(
-            'ETAPA ' + (stepIndex + 1).toString() + ' DE ' + totalSteps.toString(),
-            style: TextStyle(
-              color: AppTheme.goldDeep,
-              fontSize: 9,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.5,
-            ),
+        CustomPaint(
+          painter: _RosaryFramePainter(
+            stepIndex: stepIndex,
+            currentDecade: currentDecade,
+            completedBeads: completedBeads,
+            activeBead: activeBead,
+            allCompleted: completeBeads,
           ),
         ),
-        const SizedBox(height: 9),
-        if (current.image != null)
-          _MysteryImageCard(
-            image: current.image!,
-            title: current.mysteryTitle ?? current.title,
-            scripture: current.mysteryScripture ?? current.scripture,
-            icon: current.mysteryIcon ?? Icons.auto_awesome_rounded,
-            mysteryNumber: (current.mysteryIndex ?? 0) + 1,
-            isMeditation: isMeditation,
-            stepCaption: isMeditation ? null : current.title,
-          ),
-        if (current.image != null) const SizedBox(height: 14),
-        _RosaryBeadMap(
-          currentDecade: currentDecade,
-          completedBeads: completedBeads,
-          activeBead: current.aveNumber == null || currentDecade == null
-              ? null
-              : (currentDecade! - 1) * 10 + current.aveNumber!,
-          allCompleted: completeBeads,
-          currentDecadeLabel: currentDecade == null
-              ? (completeBeads ? 'Cinco dezenas concluídas' : 'Orações iniciais')
-              : 'Mistério $currentDecade de 5'
-                  '${current.aveNumber == null ? '' : ' · Ave Maria ${current.aveNumber} de 10'}',
-        ),
-        const SizedBox(height: 14),
-        Container(
-          padding: const EdgeInsets.fromLTRB(19, 19, 19, 21),
-          decoration: BoxDecoration(
-            color: AppTheme.card,
-            borderRadius: BorderRadius.circular(25),
-            border: Border.all(color: AppTheme.border),
-            boxShadow: [
-              BoxShadow(
-                color: AppTheme.wine.withValues(
-                  alpha: AppTheme.lightModeEnabled ? 0.07 : 0.22,
-                ),
-                blurRadius: 24,
-                offset: const Offset(0, 9),
-              ),
-              BoxShadow(
-                color: AppTheme.gold.withValues(alpha: 0.055),
-                blurRadius: 16,
-                spreadRadius: 1,
-              ),
-            ],
-          ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(43, 67, 43, 76),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                isMeditation
-                    ? 'CONTEMPLAÇÃO DO MISTÉRIO'
-                    : isIntentions
-                        ? 'SILÊNCIO E OFERECIMENTO'
-                        : isClosing
-                            ? 'ORAÇÃO FINAL'
-                            : current.intro == null
-                                ? 'ORAÇÃO'
-                                : 'ANGELUS',
+                set.title.toUpperCase(),
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: AppTheme.goldDeep,
+                  fontSize: 9,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 1.6,
-                  fontSize: 9.5,
+                  letterSpacing: 1.7,
                 ),
               ),
-              const SizedBox(height: 10),
-              Text(
-                current.title,
-                style: Theme.of(context).textTheme.headlineSmall,
+              const SizedBox(height: 8),
+              Expanded(
+                child: Center(
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: isMeditation && current.artwork != null
+                        ? _RosaryMysteryCard(
+                            current: current,
+                            artwork: current.artwork!,
+                            onOpenScripture: onOpenScripture,
+                          )
+                        : isIntentions
+                            ? _RosaryIntentionsCard(
+                                controller: intentionController,
+                              )
+                            : _RosaryPrayerCard(
+                                current: current,
+                                displayedText: displayedText,
+                                showLatin: showLatin,
+                                onLatinChanged: onLatinChanged,
+                              ),
+                  ),
+                ),
               ),
-              if (current.intro != null) ...[
-                const SizedBox(height: 13),
-                Container(
-                  padding: const EdgeInsets.fromLTRB(13, 11, 13, 11),
-                  decoration: BoxDecoration(
-                    color: AppTheme.cream,
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(
-                      color: AppTheme.gold.withValues(alpha: 0.30),
-                    ),
-                  ),
-                  child: Text(
-                    current.intro!,
-                    textAlign: TextAlign.justify,
-                    style: TextStyle(
-                      color: AppTheme.goldDeep,
-                      fontStyle: FontStyle.italic,
-                      fontSize: 15,
-                      height: 1.55,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-              if (current.scripture != null) ...[
-                const SizedBox(height: 11),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.menu_book_rounded,
-                      size: 16,
-                      color: AppTheme.goldDeep,
-                    ),
-                    const SizedBox(width: 7),
-                    Expanded(
-                      child: Text(
-                        current.scripture!,
-                        style: TextStyle(
-                          color: AppTheme.muted,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () => onOpenScripture(current.scripture!),
-                      child: const Text('Ler'),
-                    ),
-                  ],
-                ),
-              ],
-              if (current.latin != null && !isMeditation && !isIntentions) ...[
-                const SizedBox(height: 15),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: SegmentedButton<bool>(
-                    segments: const [
-                      ButtonSegment(
-                        value: false,
-                        label: Text('Português'),
-                      ),
-                      ButtonSegment(
-                        value: true,
-                        label: Text('Latim'),
-                      ),
-                    ],
-                    selected: {showLatin},
-                    onSelectionChanged: (value) =>
-                        onLatinChanged(value.first),
-                    showSelectedIcon: false,
-                  ),
-                ),
-              ],
-              const SizedBox(height: 13),
-              if (isIntentions)
-                _IntentionsEditor(
-                  controller: intentionController,
-                  savedIntentions: store.intentions,
-                )
-              else
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  switchInCurve: Curves.easeOutCubic,
-                  child: Text(
-                    displayedText,
-                    key: ValueKey('${current.id}-${showLatin}'),
-                    textAlign: TextAlign.justify,
-                    style: TextStyle(
-                      fontFamily: 'Georgia',
-                      fontSize: isMeditation ? 16 : 17,
-                      height: isMeditation ? 1.72 : 1.82,
-                      color: AppTheme.ink,
-                    ),
-                  ),
-                ),
-              if (isMeditation) ...[
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.spa_rounded,
-                      color: AppTheme.goldDeep,
-                      size: 17,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'Permaneça um instante nesta cena antes de seguir.',
-                        style: TextStyle(
-                          color: AppTheme.muted,
-                          fontSize: 11.5,
-                          fontStyle: FontStyle.italic,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-              if (isIntentions) ...[
-                const SizedBox(height: 10),
-                Text(
-                  'As intenções salvas ficam registradas junto às demais intenções de oração do aplicativo.',
-                  style: TextStyle(
-                    color: AppTheme.muted,
-                    fontSize: 11.5,
-                    height: 1.45,
-                  ),
-                ),
-              ],
             ],
           ),
         ),
-        const SizedBox(height: 8),
       ],
     );
   }
 }
 
-class _RosaryHeading extends StatelessWidget {
-  const _RosaryHeading();
+class _RosaryPrayerCard extends StatelessWidget {
+  const _RosaryPrayerCard({
+    required this.current,
+    required this.displayedText,
+    required this.showLatin,
+    required this.onLatinChanged,
+  });
+
+  final _RosaryStep current;
+  final String displayedText;
+  final bool showLatin;
+  final ValueChanged<bool> onLatinChanged;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          'TERÇO GUIADO',
-          style: TextStyle(
-            color: AppTheme.goldDeep,
-            fontWeight: FontWeight.w900,
-            letterSpacing: 2.2,
-            fontSize: 10,
-          ),
-        ),
-        const SizedBox(height: 5),
-        Text(
-          'Reze com Maria, caminhe com Cristo.',
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-      ],
-    );
-  }
-}
+    final textSize = displayedText.length > 520
+        ? 13.0
+        : displayedText.length > 350
+            ? 13.7
+            : displayedText.length > 220
+                ? 14.5
+                : 16.0;
 
-class _RosarySetLine extends StatelessWidget {
-  const _RosarySetLine({required this.set});
-
-  final RosarySet set;
-
-  @override
-  Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
       decoration: BoxDecoration(
-        color: AppTheme.glass.withValues(alpha: 0.72),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.gold.withValues(alpha: 0.24)),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.auto_awesome_rounded, color: AppTheme.goldDeep, size: 17),
-          const SizedBox(width: 9),
-          Expanded(
-            child: Text(
-              set.title,
-              style: TextStyle(
-                color: AppTheme.ink,
-                fontWeight: FontWeight.w800,
-                fontSize: 12.5,
-              ),
-            ),
+        color: AppTheme.card.withValues(alpha: 0.96),
+        borderRadius: BorderRadius.circular(23),
+        border: Border.all(
+          color: AppTheme.gold.withValues(alpha: 0.42),
+          width: 0.9,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.19),
+            blurRadius: 22,
+            offset: const Offset(0, 8),
           ),
-          Text(
-            set.days,
-            style: TextStyle(color: AppTheme.muted, fontSize: 10.5),
+          BoxShadow(
+            color: AppTheme.gold.withValues(alpha: 0.055),
+            blurRadius: 15,
+            spreadRadius: 1,
           ),
         ],
       ),
+      child: Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SizedBox(
+            width: 274,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  current.title,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontSize: 21,
+                        height: 1.18,
+                        color: AppTheme.goldLight,
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+                if (current.intro != null) ...[
+                  const SizedBox(height: 13),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppTheme.cream.withValues(alpha: 0.10),
+                      borderRadius: BorderRadius.circular(13),
+                      border: Border.all(
+                        color: AppTheme.gold.withValues(alpha: 0.30),
+                      ),
+                    ),
+                    child: Text(
+                      current.intro!,
+                      textAlign: TextAlign.justify,
+                      style: TextStyle(
+                        color: AppTheme.goldLight,
+                        fontFamily: 'Georgia',
+                        fontSize: 13,
+                        height: 1.42,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 15),
+                Text(
+                  displayedText,
+                  textAlign: TextAlign.justify,
+                  style: TextStyle(
+                    fontFamily: 'Georgia',
+                    fontSize: textSize,
+                    height: 1.52,
+                    color: AppTheme.ink,
+                  ),
+                ),
+                if (current.latin != null) ...[
+                  const SizedBox(height: 10),
+                  TextButton(
+                    onPressed: () => onLatinChanged(!showLatin),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 5,
+                      ),
+                      minimumSize: const Size(0, 30),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: Text(
+                      showLatin ? 'Ler em português' : 'Ler em latim',
+                      style: TextStyle(
+                        color: AppTheme.goldDeep,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
 
-class _MysteryImageCard extends StatelessWidget {
-  const _MysteryImageCard({
-    required this.image,
-    required this.title,
-    required this.scripture,
-    required this.icon,
-    required this.mysteryNumber,
-    required this.isMeditation,
-    this.stepCaption,
+class _RosaryMysteryCard extends StatelessWidget {
+  const _RosaryMysteryCard({
+    required this.current,
+    required this.artwork,
+    required this.onOpenScripture,
   });
 
-  final String image;
-  final String title;
-  final String? scripture;
-  final IconData icon;
-  final int mysteryNumber;
-  final bool isMeditation;
-  final String? stepCaption;
+  final _RosaryStep current;
+  final RosaryArtwork artwork;
+  final ValueChanged<String> onOpenScripture;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 154,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(22),
+    final meditationSize = current.portuguese.length > 390 ? 12.0 : 13.0;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(23),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppTheme.wine,
+          border: Border.all(
+            color: AppTheme.gold.withValues(alpha: 0.55),
+            width: 1,
+          ),
+          borderRadius: BorderRadius.circular(23),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.22),
+              blurRadius: 24,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(
-              image,
+            CachedNetworkImage(
+              imageUrl: artwork.imageUrl,
               fit: BoxFit.cover,
-              alignment: Alignment.center,
-              errorBuilder: (_, _, _) =>
-                  const ColoredBox(color: AppTheme.wine),
+              memCacheWidth: 960,
+              placeholder: (context, url) => Container(
+                color: AppTheme.wine,
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.image_outlined,
+                  color: AppTheme.gold.withValues(alpha: 0.55),
+                  size: 28,
+                ),
+              ),
+              errorWidget: (context, url, error) => Container(
+                color: AppTheme.wine,
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.church_rounded,
+                  color: AppTheme.gold.withValues(alpha: 0.58),
+                  size: 35,
+                ),
+              ),
             ),
             DecoratedBox(
               decoration: BoxDecoration(
@@ -759,85 +627,100 @@ class _MysteryImageCard extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.10),
-                    Colors.black.withValues(alpha: 0.22),
-                    Colors.black.withValues(alpha: 0.83),
+                    Colors.black.withValues(alpha: 0.44),
+                    Colors.black.withValues(alpha: 0.55),
+                    Colors.black.withValues(alpha: 0.90),
                   ],
+                  stops: const [0, 0.40, 1],
                 ),
               ),
             ),
-            Positioned(
-              top: 12,
-              left: 13,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: AppTheme.wine.withValues(alpha: 0.82),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: AppTheme.gold.withValues(alpha: 0.55),
-                  ),
-                ),
-                child: Text(
-                  stepCaption == null
-                      ? mysteryNumber.toString() + 'º mistério'
-                      : mysteryNumber.toString() + 'º mistério · ' + stepCaption!,
-                  style: const TextStyle(
-                    color: AppTheme.goldLight,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 8.5,
-                    letterSpacing: 1.4,
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              left: 15,
-              right: 15,
-              bottom: 13,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Container(
-                    width: 39,
-                    height: 39,
-                    decoration: BoxDecoration(
-                      color: AppTheme.wine.withValues(alpha: 0.85),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: AppTheme.gold.withValues(alpha: 0.72),
-                      ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 17, 16, 13),
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: 274,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          current.title,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontFamily: 'Georgia',
+                            fontWeight: FontWeight.w700,
+                            fontSize: 22,
+                            height: 1.16,
+                            shadows: [
+                              Shadow(color: Colors.black, blurRadius: 12),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          current.scripture ?? '',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppTheme.goldLight,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 11,
+                            letterSpacing: 0.5,
+                            shadows: const [
+                              Shadow(color: Colors.black, blurRadius: 8),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Text(
+                          current.portuguese,
+                          textAlign: TextAlign.justify,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontFamily: 'Georgia',
+                            fontSize: meditationSize,
+                            height: 1.48,
+                            shadows: const [
+                              Shadow(color: Colors.black, blurRadius: 8),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          'Obra: ' + artwork.artist,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: AppTheme.goldLight,
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.3,
+                          ),
+                        ),
+                        TextButton.icon(
+                          onPressed: current.scripture == null
+                              ? null
+                              : () => onOpenScripture(current.scripture!),
+                          icon: const Icon(
+                            Icons.menu_book_rounded,
+                            size: 15,
+                          ),
+                          label: const Text('Ler passagem bíblica'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            minimumSize: const Size(0, 30),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                        ),
+                      ],
                     ),
-                    child: Icon(icon, color: AppTheme.goldLight, size: 20),
                   ),
-                  const SizedBox(width: 11),
-                  Expanded(
-                    child: Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'Georgia',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 18,
-                        height: 1.12,
-                        shadows: [
-                          Shadow(color: Colors.black87, blurRadius: 12),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (scripture != null && isMeditation)
-                    const Icon(
-                      Icons.menu_book_rounded,
-                      color: AppTheme.goldLight,
-                      size: 19,
-                    ),
-                ],
+                ),
               ),
             ),
           ],
@@ -847,143 +730,93 @@ class _MysteryImageCard extends StatelessWidget {
   }
 }
 
-class _IntentionsEditor extends StatelessWidget {
-  const _IntentionsEditor({
-    required this.controller,
-    required this.savedIntentions,
-  });
+class _RosaryIntentionsCard extends StatelessWidget {
+  const _RosaryIntentionsCard({required this.controller});
 
   final TextEditingController controller;
-  final List<PrayerIntention> savedIntentions;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TextField(
-          controller: controller,
-          minLines: 3,
-          maxLines: 5,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-            hintText:
-                'Escreva uma intenção ou o nome de alguém por quem deseja rezar…',
-            alignLabelWithHint: true,
-            prefixIcon: Icon(Icons.volunteer_activism_rounded),
-          ),
-        ),
-        if (savedIntentions.isNotEmpty) ...[
-          const SizedBox(height: 13),
-          Text(
-            'INTENÇÕES JÁ REGISTRADAS',
-            style: TextStyle(
-              color: AppTheme.goldDeep,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 1.2,
-              fontSize: 9,
-            ),
-          ),
-          const SizedBox(height: 7),
-          for (final intention in savedIntentions.take(3))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 7),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.favorite_border_rounded,
-                    color: AppTheme.goldDeep,
-                    size: 15,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      intention.text,
-                      textAlign: TextAlign.justify,
-                      style: TextStyle(
-                        color: AppTheme.muted,
-                        fontSize: 12,
-                        height: 1.45,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ],
-    );
-  }
-}
-
-class _RosaryBeadMap extends StatelessWidget {
-  const _RosaryBeadMap({
-    required this.currentDecade,
-    required this.completedBeads,
-    required this.activeBead,
-    required this.allCompleted,
-    required this.currentDecadeLabel,
-  });
-
-  final int? currentDecade;
-  final int completedBeads;
-  final int? activeBead;
-  final bool allCompleted;
-  final String currentDecadeLabel;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 126,
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 3),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(17, 19, 17, 18),
       decoration: BoxDecoration(
-        color: AppTheme.card.withValues(alpha: 0.72),
-        borderRadius: BorderRadius.circular(21),
-        border: Border.all(color: AppTheme.gold.withValues(alpha: 0.22)),
+        color: AppTheme.card.withValues(alpha: 0.96),
+        borderRadius: BorderRadius.circular(23),
+        border: Border.all(color: AppTheme.gold.withValues(alpha: 0.42)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.18),
+            blurRadius: 20,
+            offset: const Offset(0, 7),
+          ),
+        ],
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            child: CustomPaint(
-              painter: _RosaryBeadPainter(
-                currentDecade: currentDecade,
-                completedBeads: completedBeads,
-                activeBead: activeBead,
-                allCompleted: allCompleted,
-              ),
-              child: const SizedBox.expand(),
+          Text(
+            'Intenções deste terço',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: AppTheme.goldLight,
+                  fontSize: 21,
+                ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Apresente a Deus, em silêncio, as pessoas e necessidades que deseja confiar a este terço.',
+            textAlign: TextAlign.justify,
+            style: TextStyle(
+              color: AppTheme.ink,
+              fontFamily: 'Georgia',
+              fontSize: 13,
+              height: 1.45,
             ),
           ),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 250),
-            child: Text(
-              currentDecadeLabel.toUpperCase(),
-              key: ValueKey(currentDecadeLabel),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppTheme.goldDeep,
-                fontSize: 9,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.3,
+          const SizedBox(height: 14),
+          TextField(
+            controller: controller,
+            minLines: 2,
+            maxLines: 2,
+            textCapitalization: TextCapitalization.sentences,
+            style: TextStyle(color: AppTheme.ink, height: 1.35),
+            decoration: InputDecoration(
+              hintText: 'Escreva uma intenção (opcional)',
+              hintStyle: TextStyle(color: AppTheme.muted, fontSize: 12),
+              filled: true,
+              fillColor: AppTheme.nightSurface.withValues(alpha: 0.55),
+              contentPadding: const EdgeInsets.all(12),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide(color: AppTheme.border),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide(color: AppTheme.border),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide(color: AppTheme.gold, width: 1.3),
               ),
             ),
           ),
-          const SizedBox(height: 3),
         ],
       ),
     );
   }
 }
 
-class _RosaryBeadPainter extends CustomPainter {
-  const _RosaryBeadPainter({
+class _RosaryFramePainter extends CustomPainter {
+  const _RosaryFramePainter({
+    required this.stepIndex,
     required this.currentDecade,
     required this.completedBeads,
     required this.activeBead,
     required this.allCompleted,
   });
 
+  final int stepIndex;
   final int? currentDecade;
   final int completedBeads;
   final int? activeBead;
@@ -991,81 +824,124 @@ class _RosaryBeadPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final oval = Rect.fromCenter(
-      center: Offset(size.width / 2, size.height / 2),
-      width: size.width - 54,
-      height: size.height - 14,
-    );
-    final pathPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.3
-      ..color = AppTheme.gold.withValues(alpha: 0.35);
-    canvas.drawOval(oval, pathPaint);
+    final centerX = size.width / 2;
+    final loopHeight = math.max(190.0, size.height - 225);
+    final loop = Rect.fromLTWH(18, 55, size.width - 36, loopHeight);
 
-    final center = oval.center;
-    final rx = oval.width / 2;
-    final ry = oval.height / 2;
-    const segment = (math.pi * 2) / 5;
+    final cord = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.35
+      ..strokeCap = StrokeCap.round
+      ..color = AppTheme.gold.withValues(alpha: 0.50);
+
+    canvas.drawOval(loop, cord);
+
+    final center = loop.center;
+    final radiusX = loop.width / 2;
+    final radiusY = loop.height / 2;
+    const decadeArc = math.pi * 2 / 5;
 
     for (var decade = 0; decade < 5; decade++) {
-      final start = -math.pi / 2 + decade * segment;
-      final fatherPoint = Offset(
-        center.dx + math.cos(start) * rx,
-        center.dy + math.sin(start) * ry,
+      final start = -math.pi / 2 + decade * decadeArc;
+      final paterPoint = Offset(
+        center.dx + math.cos(start) * radiusX,
+        center.dy + math.sin(start) * radiusY,
       );
-      final fatherDone =
+      final paterActive = !allCompleted &&
+          currentDecade == decade + 1 &&
+          activeBead == null;
+      final paterDone =
           allCompleted || completedBeads >= (decade + 1) * 10;
-      final fatherCurrent =
-          !allCompleted && currentDecade == decade + 1;
-      _drawBead(
+
+      _drawRosaryBead(
         canvas,
-        fatherPoint,
-        radius: 6.7,
-        active: fatherCurrent,
-        completed: fatherDone,
+        paterPoint,
+        radius: 7.8,
+        active: paterActive,
+        completed: paterDone,
       );
 
       for (var bead = 1; bead <= 10; bead++) {
-        final angle = start + segment * (bead / 11);
+        final angle = start + decadeArc * (bead / 11);
         final point = Offset(
-          center.dx + math.cos(angle) * rx,
-          center.dy + math.sin(angle) * ry,
+          center.dx + math.cos(angle) * radiusX,
+          center.dy + math.sin(angle) * radiusY,
         );
-        final global = decade * 10 + bead;
-        final isCurrent = !allCompleted && activeBead == global;
-        final done = allCompleted || global <= completedBeads;
-        _drawBead(
+        final globalBead = decade * 10 + bead;
+        _drawRosaryBead(
           canvas,
           point,
-          radius: 3.75,
-          active: isCurrent,
-          completed: done,
+          radius: 4.35,
+          active: !allCompleted && activeBead == globalBead,
+          completed: allCompleted || globalBead <= completedBeads,
         );
       }
     }
+
+    final tailTop = Offset(centerX, loop.bottom);
+    final crossCenter = Offset(centerX, size.height - 16);
+    final initialPater = Offset(centerX, size.height - 49);
+    final initialAves = [
+      Offset(centerX, size.height - 70),
+      Offset(centerX, size.height - 87),
+      Offset(centerX, size.height - 104),
+    ];
+
+    final tail = Path()..moveTo(tailTop.dx, tailTop.dy);
+    tail.lineTo(initialAves.last.dx, initialAves.last.dy);
+    tail.lineTo(initialPater.dx, initialPater.dy);
+    tail.lineTo(crossCenter.dx, crossCenter.dy - 12);
+    canvas.drawPath(tail, cord);
+
+    for (var index = 0; index < initialAves.length; index++) {
+      _drawRosaryBead(
+        canvas,
+        initialAves[index],
+        radius: 4.6,
+        active: stepIndex == index + 3,
+        completed: stepIndex > index + 3,
+      );
+    }
+
+    _drawRosaryBead(
+      canvas,
+      initialPater,
+      radius: 8,
+      active: stepIndex == 2,
+      completed: stepIndex > 2,
+    );
+
+    _drawRosaryCross(
+      canvas,
+      crossCenter,
+      active: stepIndex == 0,
+      completed: stepIndex > 0,
+    );
   }
 
-  void _drawBead(
+  void _drawRosaryBead(
     Canvas canvas,
     Offset center, {
     required double radius,
     required bool active,
     required bool completed,
   }) {
-    final color = active
+    final baseColor = active
         ? AppTheme.goldLight
         : completed
             ? AppTheme.gold
-            : AppTheme.muted.withValues(alpha: 0.40);
+            : AppTheme.muted.withValues(alpha: 0.52);
+
     if (active) {
       canvas.drawCircle(
         center,
-        radius + 5,
+        radius + 4.5,
         Paint()
-          ..color = AppTheme.gold.withValues(alpha: 0.30)
+          ..color = AppTheme.gold.withValues(alpha: 0.34)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7),
       );
     }
+
     final shader = RadialGradient(
       center: const Alignment(-0.32, -0.38),
       colors: active
@@ -1074,23 +950,65 @@ class _RosaryBeadPainter extends CustomPainter {
               ? [AppTheme.goldLight, AppTheme.gold, AppTheme.goldDeep]
               : [
                   AppTheme.card,
-                  AppTheme.muted.withValues(alpha: 0.35),
-                  AppTheme.muted.withValues(alpha: 0.62),
+                  AppTheme.muted.withValues(alpha: 0.38),
+                  AppTheme.muted.withValues(alpha: 0.72),
                 ],
     ).createShader(Rect.fromCircle(center: center, radius: radius));
+
     canvas.drawCircle(center, radius, Paint()..shader = shader);
     canvas.drawCircle(
       center,
       radius,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = active ? 1.4 : 0.65
-        ..color = color.withValues(alpha: active ? 1 : 0.85),
+        ..strokeWidth = active ? 1.35 : 0.8
+        ..color = baseColor,
+    );
+  }
+
+  void _drawRosaryCross(
+    Canvas canvas,
+    Offset center, {
+    required bool active,
+    required bool completed,
+  }) {
+    final color = active
+        ? AppTheme.goldLight
+        : completed
+            ? AppTheme.gold
+            : AppTheme.muted.withValues(alpha: 0.70);
+
+    if (active) {
+      canvas.drawCircle(
+        center,
+        17,
+        Paint()
+          ..color = AppTheme.gold.withValues(alpha: 0.32)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9),
+      );
+    }
+
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 3.6
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    final cross = Path()
+      ..moveTo(center.dx, center.dy - 13)
+      ..lineTo(center.dx, center.dy + 12)
+      ..moveTo(center.dx - 8, center.dy - 4)
+      ..lineTo(center.dx + 8, center.dy - 4);
+    canvas.drawPath(cross, paint);
+    canvas.drawCircle(
+      center,
+      2.2,
+      Paint()..color = color.withValues(alpha: 0.85),
     );
   }
 
   @override
-  bool shouldRepaint(covariant _RosaryBeadPainter oldDelegate) =>
+  bool shouldRepaint(covariant _RosaryFramePainter oldDelegate) =>
+      oldDelegate.stepIndex != stepIndex ||
       oldDelegate.currentDecade != currentDecade ||
       oldDelegate.completedBeads != completedBeads ||
       oldDelegate.activeBead != activeBead ||
