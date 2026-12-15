@@ -38,6 +38,53 @@ void main() {
     expect(find.byType(CathedralImageTile), findsWidgets);
   });
 
+  testWidgets('banner abre uma cena imersiva que permite explorar a imagem', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final store = await _testStore();
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(CathedralHero).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Arraste para explorar · aproxime para observar'),
+        findsOneWidget);
+    expect(find.byType(InteractiveViewer), findsOneWidget);
+    await tester.tap(find.byTooltip('Fechar experiência'));
+    await tester.pumpAndSettle();
+    expect(find.byType(InteractiveViewer), findsNothing);
+  });
+
+  testWidgets('oratório abre pop-ups funcionais para Palavra, oração e terço', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final store = await _testStore();
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Escolha por onde começar.'), findsOneWidget);
+    await tester.tap(find.text('Palavra').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Bíblia aberta'), findsOneWidget);
+    expect(find.text('Abrir leitura orante'), findsOneWidget);
+    await tester.tap(find.text('Permanecer aqui'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Oração').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Vela acesa'), findsOneWidget);
+    await tester.tap(find.text('Permanecer aqui'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Terço').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Rosário'), findsOneWidget);
+    expect(find.text('Rezar o terço'), findsOneWidget);
+  });
+
   testWidgets('mostra as 5 abas da navegação flutuante', (tester) async {
     final store = await _testStore();
     await tester.pumpWidget(RedeCatolicaApp(store: store));
