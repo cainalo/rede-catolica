@@ -287,8 +287,8 @@ class _TodayScreenState extends State<TodayScreen> {
         title: 'Credo',
         prayerId: 'credo',
         icon: Icons.nights_stay_rounded,
-        background: Color(0xFFECEAF3),
-        foreground: Color(0xFF555C83),
+        background: Color(0xFF30283C),
+        foreground: AppTheme.indigo,
       ),
     ];
 
