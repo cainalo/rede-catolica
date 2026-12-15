@@ -87,7 +87,7 @@ class _TodayScreenState extends State<TodayScreen> {
     );
   }
 
-  Future<void> _showOratoryObject({
+  void _showOratoryObject({
     required IconData icon,
     required Color accent,
     required String title,
@@ -95,7 +95,7 @@ class _TodayScreenState extends State<TodayScreen> {
     required String actionLabel,
     required VoidCallback onOpen,
   }) {
-    return showModalBottomSheet<void>(
+    showModalBottomSheet<void>(
       context: context,
       useSafeArea: true,
       isScrollControlled: false,
