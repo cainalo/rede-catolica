@@ -983,7 +983,8 @@ class _RosaryFramePainter extends CustomPainter {
           radius: 10.8,
           active: !allCompleted &&
               isPaterPrayer &&
-              currentDecade == decade + 1,
+              currentDecade == decade + 1 &&
+              completedBeads >= targetBeadCount,
           completed: allCompleted || completedBeads >= targetBeadCount,
         );
       }
