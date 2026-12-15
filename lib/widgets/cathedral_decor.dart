@@ -19,7 +19,7 @@ class _CathedralBackdropState extends State<CathedralBackdrop>
     super.initState();
     _atmosphere = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 26),
+      duration: const Duration(milliseconds: 720),
     )..forward();
   }
 
@@ -358,7 +358,7 @@ class _CathedralHeroState extends State<CathedralHero>
     super.initState();
     _camera = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 24),
+      duration: const Duration(milliseconds: 860),
     )..forward();
   }
 
