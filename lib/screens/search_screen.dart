@@ -109,13 +109,13 @@ class _SearchScreenState extends State<SearchScreen> {
                     hintText: 'Orações, santos, lições, documentos…',
                     prefixIcon: const Icon(
                       Icons.search,
-                      color: AppTheme.crimson,
+                      color: AppTheme.goldSoft,
                     ),
                     filled: true,
                     fillColor: AppTheme.card,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Color(0xFFE7DCC3)),
+                      borderSide: const BorderSide(color: AppTheme.border),
                     ),
                   ),
                   onChanged: (value) => setState(() => _query = value),
