@@ -315,6 +315,7 @@ class _TodayScreenState extends State<TodayScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         _OratoryObjectButton(
+                          key: const ValueKey('oratory-object-word'),
                           icon: Icons.menu_book_rounded,
                           label: 'Palavra',
                           accent: AppTheme.goldLight,
@@ -329,6 +330,7 @@ class _TodayScreenState extends State<TodayScreen> {
                           ),
                         ),
                         _OratoryObjectButton(
+                          key: const ValueKey('oratory-object-prayer'),
                           icon: Icons.flare_rounded,
                           label: 'Oração',
                           accent: AppTheme.goldLight,
@@ -343,6 +345,7 @@ class _TodayScreenState extends State<TodayScreen> {
                           ),
                         ),
                         _OratoryObjectButton(
+                          key: const ValueKey('oratory-object-rosary'),
                           icon: Icons.grain_rounded,
                           label: 'Terço',
                           accent: AppTheme.goldLight,
@@ -1257,6 +1260,7 @@ class _TodayScreenState extends State<TodayScreen> {
 
 class _OratoryObjectButton extends StatelessWidget {
   const _OratoryObjectButton({
+    super.key,
     required this.icon,
     required this.label,
     required this.accent,

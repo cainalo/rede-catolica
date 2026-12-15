@@ -66,20 +66,20 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Escolha por onde começar.'), findsOneWidget);
-    await tester.tap(find.text('Palavra').last);
+    await tester.tap(find.byKey(const ValueKey('oratory-object-word')));
     await tester.pumpAndSettle();
     expect(find.text('Bíblia aberta'), findsOneWidget);
     expect(find.text('Abrir leitura orante'), findsOneWidget);
     await tester.tap(find.text('Permanecer aqui'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Oração').last);
+    await tester.tap(find.byKey(const ValueKey('oratory-object-prayer')));
     await tester.pumpAndSettle();
     expect(find.text('Vela acesa'), findsOneWidget);
     await tester.tap(find.text('Permanecer aqui'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Terço').last);
+    await tester.tap(find.byKey(const ValueKey('oratory-object-rosary')));
     await tester.pumpAndSettle();
     expect(find.text('Rosário'), findsOneWidget);
     expect(find.text('Rezar o terço'), findsOneWidget);
