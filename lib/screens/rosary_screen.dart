@@ -195,74 +195,63 @@ class _RosaryScreenState extends State<RosaryScreen> {
         children: [
           const CathedralBackdrop(),
           SafeArea(
-            child: Column(
-              children: [
-                Expanded(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 390),
-                    switchInCurve: Curves.easeOutCubic,
-                    switchOutCurve: Curves.easeInCubic,
-                    transitionBuilder: (child, animation) {
-                      final curved = CurvedAnimation(
-                        parent: animation,
-                        curve: Curves.easeInOutCubic,
-                      );
-                      return FadeTransition(
-                        opacity: curved,
-                        child: SlideTransition(
-                          position: Tween<Offset>(
-                            begin: const Offset(0.035, 0.025),
-                            end: Offset.zero,
-                          ).animate(curved),
-                          child: ScaleTransition(
-                            scale: Tween<double>(
-                              begin: 0.985,
-                              end: 1,
-                            ).animate(curved),
-                            child: child,
-                          ),
-                        ),
-                      );
-                    },
-                    child: _completed
-                        ? _RosaryCompleted(
-                            key: const ValueKey('rosary-completed'),
-                            count: widget.store.rosaryCount,
-                            onClose: () => Navigator.of(context).pop(),
-                          )
-                        : _RosaryStepBody(
-                            key: ValueKey(current.id),
-                            set: set,
-                            current: current,
-                            displayedText: displayedText,
-                            stepIndex: _stepIndex,
-                            currentDecade: currentDecade,
-                            completedBeads: current.completedBeads,
-                            completeBeads: completeBeads,
-                            showLatin: _showLatin,
-                            intentionController: _intentionController,
-                            onLatinChanged: (value) =>
-                                setState(() => _showLatin = value),
-                            onOpenScripture: _openScripture,
-                            activeBead: current.aveMariaTotal == 10 &&
-                                    current.aveNumber != null &&
-                                    currentDecade != null
-                                ? (currentDecade - 1) * 10 + current.aveNumber!
-                                : null,
-                          ),
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 390),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (child, animation) {
+                final curved = CurvedAnimation(
+                  parent: animation,
+                  curve: Curves.easeInOutCubic,
+                );
+                return FadeTransition(
+                  opacity: curved,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(0.035, 0.025),
+                      end: Offset.zero,
+                    ).animate(curved),
+                    child: ScaleTransition(
+                      scale: Tween<double>(
+                        begin: 0.985,
+                        end: 1,
+                      ).animate(curved),
+                      child: child,
+                    ),
                   ),
-                ),
-                if (!_completed)
-                  _RosaryFixedControls(
-                    key: const ValueKey('rosary-fixed-controls'),
-                    stepIndex: _stepIndex,
-                    totalSteps: total,
-                    isLast: _stepIndex == total - 1,
-                    isIntentions: current.kind == _RosaryStepKind.intentions,
-                    onPrevious: _previous,
-                    onNext: () => _advance(steps),
-                  ),
-              ],
+                );
+              },
+              child: _completed
+                  ? _RosaryCompleted(
+                      key: const ValueKey('rosary-completed'),
+                      count: widget.store.rosaryCount,
+                      onClose: () => Navigator.of(context).pop(),
+                    )
+                  : _RosaryStepBody(
+                      key: ValueKey(current.id),
+                      set: set,
+                      current: current,
+                      displayedText: displayedText,
+                      stepIndex: _stepIndex,
+                      totalSteps: total,
+                      currentDecade: currentDecade,
+                      completedBeads: current.completedBeads,
+                      completeBeads: completeBeads,
+                      showLatin: _showLatin,
+                      canGoPrevious: _stepIndex > 0,
+                      isLast: _stepIndex == total - 1,
+                      intentionController: _intentionController,
+                      onLatinChanged: (value) =>
+                          setState(() => _showLatin = value),
+                      onOpenScripture: _openScripture,
+                      onPrevious: _previous,
+                      onNext: () => _advance(steps),
+                      activeBead: current.aveMariaTotal == 10 &&
+                              current.aveNumber != null &&
+                              currentDecade != null
+                          ? (currentDecade - 1) * 10 + current.aveNumber!
+                          : null,
+                    ),
             ),
           ),
         ],
@@ -323,13 +312,18 @@ class _RosaryStepBody extends StatelessWidget {
     required this.current,
     required this.displayedText,
     required this.stepIndex,
+    required this.totalSteps,
     required this.currentDecade,
     required this.completedBeads,
     required this.completeBeads,
     required this.showLatin,
+    required this.canGoPrevious,
+    required this.isLast,
     required this.intentionController,
     required this.onLatinChanged,
     required this.onOpenScripture,
+    required this.onPrevious,
+    required this.onNext,
     required this.activeBead,
   });
 
@@ -337,19 +331,25 @@ class _RosaryStepBody extends StatelessWidget {
   final _RosaryStep current;
   final String displayedText;
   final int stepIndex;
+  final int totalSteps;
   final int? currentDecade;
   final int completedBeads;
   final bool completeBeads;
   final bool showLatin;
+  final bool canGoPrevious;
+  final bool isLast;
   final TextEditingController intentionController;
   final ValueChanged<bool> onLatinChanged;
   final ValueChanged<String> onOpenScripture;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
   final int? activeBead;
 
   @override
   Widget build(BuildContext context) {
     final isMeditation = current.kind == _RosaryStepKind.meditation;
     final isIntentions = current.kind == _RosaryStepKind.intentions;
+    final progress = ((stepIndex + 1) / totalSteps * 100).round();
 
     return Stack(
       fit: StackFit.expand,
@@ -364,22 +364,14 @@ class _RosaryStepBody extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(22, 17, 22, 18),
+          // Reserva a parte inferior para a corrente inicial, a cruz e os
+          // dois controles laterais. Nenhum elemento cobre as contas.
+          padding: const EdgeInsets.fromLTRB(42, 13, 42, 218),
           child: Column(
             children: [
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    'TERÇO GUIADO',
-                    style: TextStyle(
-                      color: AppTheme.goldDeep,
-                      fontSize: 8,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.9,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
                   Text(
                     set.title,
                     textAlign: TextAlign.center,
@@ -387,14 +379,32 @@ class _RosaryStepBody extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: AppTheme.goldLight,
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 0.35,
+                      letterSpacing: 0.45,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    'ETAPA ${stepIndex + 1} DE $totalSteps',
+                    style: TextStyle(
+                      color: AppTheme.ink.withValues(alpha: 0.78),
+                      fontSize: 8,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                  Text(
+                    '$progress%',
+                    style: TextStyle(
+                      color: AppTheme.goldLight,
+                      fontSize: 8,
+                      fontWeight: FontWeight.w900,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 9),
               Expanded(
                 child: Center(
                   child: SizedBox(
@@ -421,7 +431,73 @@ class _RosaryStepBody extends StatelessWidget {
             ],
           ),
         ),
+        Positioned(
+          left: 5,
+          bottom: 1,
+          child: _RosaryNavigationButton(
+            key: const ValueKey('rosary-previous'),
+            tooltip: 'Oração anterior',
+            icon: Icons.chevron_left_rounded,
+            enabled: canGoPrevious,
+            onPressed: onPrevious,
+          ),
+        ),
+        Positioned(
+          right: 5,
+          bottom: 1,
+          child: _RosaryNavigationButton(
+            key: const ValueKey('rosary-next'),
+            tooltip: isLast ? 'Concluir terço' : 'Próxima oração',
+            icon: isLast ? Icons.check_rounded : Icons.chevron_right_rounded,
+            enabled: true,
+            onPressed: onNext,
+          ),
+        ),
       ],
+    );
+  }
+}
+
+class _RosaryNavigationButton extends StatelessWidget {
+  const _RosaryNavigationButton({
+    super.key,
+    required this.tooltip,
+    required this.icon,
+    required this.enabled,
+    required this.onPressed,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final bool enabled;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: AppTheme.card.withValues(alpha: 0.94),
+        shape: CircleBorder(
+          side: BorderSide(
+            color: AppTheme.gold.withValues(alpha: enabled ? 0.72 : 0.28),
+            width: 1,
+          ),
+        ),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: enabled ? onPressed : null,
+          child: SizedBox(
+            width: 46,
+            height: 46,
+            child: Icon(
+              icon,
+              size: 25,
+              color: enabled ? AppTheme.goldLight : AppTheme.muted,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -507,7 +583,7 @@ class _RosaryPrayerCard extends StatelessWidget {
                 const SizedBox(height: 15),
                 _JustifiedLastLineText(
                   displayedText,
-                  style: TextStyle(fontFamily: 'Georgia', fontSize: textSize, height: 1.52, color: AppTheme.cream),
+                  style: TextStyle(fontFamily: 'Georgia', fontSize: textSize, height: 1.52, color: AppTheme.ink),
                 ),
               ],
             ),
@@ -525,25 +601,14 @@ class _JustifiedLastLineText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, constraints) {
-      final painter = TextPainter(
-        text: TextSpan(text: value, style: style),
-        textDirection: Directionality.of(context),
-        textAlign: TextAlign.justify,
-      )..layout(maxWidth: constraints.maxWidth);
-      final range = painter.getLineBoundary(TextPosition(offset: value.length));
-      if (range.start <= 0 || range.start >= value.length) {
-        return Text(value, textAlign: TextAlign.center, style: style);
-      }
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(value.substring(0, range.start).trimRight(), textAlign: TextAlign.justify, style: style),
-          Text(value.substring(range.start).trim(), textAlign: TextAlign.center, style: style),
-        ],
-      );
-    });
+    // A quebra final explícita faz o Flutter justificar também a última
+    // linha, sem removê-la do parágrafo nem renderizá-la separadamente.
+    return Text(
+      '${value.trimRight()}\n',
+      textAlign: TextAlign.justify,
+      softWrap: true,
+      style: style,
+    );
   }
 }
 
@@ -799,75 +864,106 @@ class _RosaryFramePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final centerX = size.width / 2;
-    final loopHeight = math.max(180.0, size.height - 130);
-    final loop = Rect.fromLTWH(25, 52, size.width - 50, loopHeight);
+    const top = 62.0;
+    const tailHeight = 218.0;
+    final left = 20.0;
+    final right = size.width - 20.0;
+    final bottom = math.max(top + 190, size.height - tailHeight);
+    final radius = math.min(28.0, (right - left) * 0.12);
 
     final cord = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.35
+      ..strokeWidth = 1.45
       ..strokeCap = StrokeCap.round
-      ..color = AppTheme.gold.withValues(alpha: 0.50);
+      ..color = AppTheme.gold.withValues(alpha: 0.62);
 
-    final frame = RRect.fromRectAndRadius(
-      loop,
-      Radius.circular(math.min(loop.width * 0.19, loop.height * 0.12)),
-    );
-    final framePath = Path()..addRRect(frame);
-    final metric = framePath.computeMetrics().first;
-    canvas.drawRRect(frame, cord);
+    // Percurso único: começa no entremeio inferior, contorna os quatro lados
+    // e retorna ao mesmo ponto. Assim as cinco dezenas não ficam soltas.
+    final loopPath = Path()
+      ..moveTo(centerX, bottom)
+      ..lineTo(left + radius, bottom)
+      ..quadraticBezierTo(left, bottom, left, bottom - radius)
+      ..lineTo(left, top + radius)
+      ..quadraticBezierTo(left, top, left + radius, top)
+      ..lineTo(right - radius, top)
+      ..quadraticBezierTo(right, top, right, top + radius)
+      ..lineTo(right, bottom - radius)
+      ..quadraticBezierTo(right, bottom, right - radius, bottom)
+      ..lineTo(centerX, bottom);
+    canvas.drawPath(loopPath, cord);
+
+    final metric = loopPath.computeMetrics().first;
+    final decadeSpan = metric.length / 5;
 
     for (var decade = 0; decade < 5; decade++) {
-      final startDistance = metric.length * decade / 5;
-      final endDistance = metric.length * (decade + 1) / 5;
-      final paterPoint = metric.getTangentForOffset(startDistance)!.position;
+      // O entremeio é o ponto zero. Cada dezena tem um Pai-Nosso grande,
+      // seguido por dez Ave-Marias pequenas, antes da próxima dezena.
+      final paterOffset = decadeSpan * (decade + 1 / 12);
+      final paterPoint =
+          metric.getTangentForOffset(paterOffset)!.position;
       final paterActive = !allCompleted &&
           currentDecade == decade + 1 &&
           activeBead == null;
-      final paterDone = allCompleted || completedBeads >= (decade + 1) * 10;
+      final paterDone =
+          allCompleted || completedBeads >= (decade + 1) * 10;
 
       _drawRosaryBead(
         canvas,
         paterPoint,
-        radius: 10.2,
+        radius: 10.8,
         active: paterActive,
         completed: paterDone,
       );
 
       for (var bead = 1; bead <= 10; bead++) {
-        final distance = startDistance +
-            (endDistance - startDistance) * bead / 11;
+        final distance =
+            decadeSpan * (decade + (bead + 1) / 12);
         final point = metric.getTangentForOffset(distance)!.position;
         final globalBead = decade * 10 + bead;
         _drawRosaryBead(
           canvas,
           point,
-          radius: 6.2,
+          radius: 7.4,
           active: !allCompleted && activeBead == globalBead,
           completed: allCompleted || globalBead <= completedBeads,
         );
       }
     }
 
-    final tailTop = Offset(centerX, loop.bottom);
-    final crossCenter = Offset(centerX, size.height - 14);
-    final initialPater = Offset(centerX, size.height - 42);
-    final initialAves = [
-      Offset(centerX, size.height - 60),
-      Offset(centerX, size.height - 76),
-      Offset(centerX, size.height - 92),
-    ];
+    // Trecho inicial em ordem inversa de baixo para cima:
+    // cruz, Pai-Nosso, três Ave-Marias, Pai-Nosso e entremeio.
+    final crossCenter = Offset(centerX, size.height - 19);
+    final firstPater = Offset(centerX, size.height - 61);
+    final firstAve = Offset(centerX, size.height - 94);
+    final secondAve = Offset(centerX, size.height - 124);
+    final thirdAve = Offset(centerX, size.height - 154);
+    final secondPater = Offset(centerX, size.height - 188);
+    final medallion = Offset(centerX, bottom);
 
-    final tail = Path()..moveTo(tailTop.dx, tailTop.dy);
-    tail.lineTo(initialAves.last.dx, initialAves.last.dy);
-    tail.lineTo(initialPater.dx, initialPater.dy);
-    tail.lineTo(crossCenter.dx, crossCenter.dy - 12);
-    canvas.drawPath(tail, cord);
+    final initialCord = Path()
+      ..moveTo(medallion.dx, medallion.dy)
+      ..lineTo(secondPater.dx, secondPater.dy)
+      ..lineTo(thirdAve.dx, thirdAve.dy)
+      ..lineTo(secondAve.dx, secondAve.dy)
+      ..lineTo(firstAve.dx, firstAve.dy)
+      ..lineTo(firstPater.dx, firstPater.dy)
+      ..lineTo(crossCenter.dx, crossCenter.dy - 13);
+    canvas.drawPath(initialCord, cord);
 
+    _drawRosaryBead(
+      canvas,
+      firstPater,
+      radius: 10.8,
+      active: stepIndex == 2,
+      completed: stepIndex > 2,
+    );
+
+    final initialAves = [firstAve, secondAve, thirdAve];
     for (var index = 0; index < initialAves.length; index++) {
       _drawRosaryBead(
         canvas,
         initialAves[index],
-        radius: 6.0,
+        radius: 7.4,
         active: stepIndex == index + 3,
         completed: stepIndex > index + 3,
       );
@@ -875,17 +971,77 @@ class _RosaryFramePainter extends CustomPainter {
 
     _drawRosaryBead(
       canvas,
-      initialPater,
-      radius: 10,
-      active: stepIndex == 2,
-      completed: stepIndex > 2,
+      secondPater,
+      radius: 10.8,
+      active: stepIndex == 6,
+      completed: stepIndex > 6,
+    );
+
+    _drawRosaryMedallion(
+      canvas,
+      medallion,
+      active: stepIndex >= 7 && stepIndex <= 9,
+      completed: allCompleted || stepIndex > 9,
     );
 
     _drawRosaryCross(
       canvas,
       crossCenter,
-      active: stepIndex == 0,
-      completed: stepIndex > 0,
+      active: stepIndex <= 1,
+      completed: stepIndex > 1,
+    );
+  }
+
+  void _drawRosaryMedallion(
+    Canvas canvas,
+    Offset center, {
+    required bool active,
+    required bool completed,
+  }) {
+    final color = active
+        ? AppTheme.goldLight
+        : completed
+            ? AppTheme.gold
+            : AppTheme.muted.withValues(alpha: 0.72);
+    canvas.drawCircle(
+      center,
+      13.2,
+      Paint()
+        ..color = AppTheme.gold.withValues(alpha: active ? 0.24 : 0.12),
+    );
+    canvas.drawCircle(
+      center,
+      10.8,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            AppTheme.goldLight.withValues(alpha: 0.96),
+            AppTheme.gold,
+            AppTheme.goldPatina,
+          ],
+        ).createShader(Rect.fromCircle(center: center, radius: 10.8)),
+    );
+    canvas.drawCircle(
+      center,
+      10.8,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.0
+        ..color = color,
+    );
+    final mark = Paint()
+      ..color = AppTheme.wine.withValues(alpha: 0.78)
+      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      center.translate(-4, 0),
+      center.translate(4, 0),
+      mark,
+    );
+    canvas.drawLine(
+      center.translate(0, -4),
+      center.translate(0, 4),
+      mark,
     );
   }
 
@@ -983,146 +1139,6 @@ class _RosaryFramePainter extends CustomPainter {
       oldDelegate.completedBeads != completedBeads ||
       oldDelegate.activeBead != activeBead ||
       oldDelegate.allCompleted != allCompleted;
-}
-
-class _RosaryFixedControls extends StatelessWidget {
-  const _RosaryFixedControls({
-    super.key,
-    required this.stepIndex,
-    required this.totalSteps,
-    required this.isLast,
-    required this.isIntentions,
-    required this.onPrevious,
-    required this.onNext,
-  });
-
-  final int stepIndex;
-  final int totalSteps;
-  final bool isLast;
-  final bool isIntentions;
-  final VoidCallback onPrevious;
-  final VoidCallback onNext;
-
-  @override
-  Widget build(BuildContext context) {
-    final progress = (stepIndex + 1) / totalSteps;
-    return Container(
-      decoration: BoxDecoration(
-        color: AppTheme.card.withValues(alpha: 0.97),
-        border: Border(
-          top: BorderSide(
-            color: AppTheme.gold.withValues(alpha: 0.34),
-            width: 0.8,
-          ),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppTheme.wine.withValues(alpha: 0.16),
-            blurRadius: 20,
-            offset: const Offset(0, -5),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(13, 5, 13, 5),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    'ETAPA ${stepIndex + 1} DE $totalSteps',
-                    style: TextStyle(
-                      color: AppTheme.muted,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 9,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    '${(progress * 100).round()}%',
-                    style: TextStyle(
-                      color: AppTheme.goldDeep,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 10,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 4),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween<double>(begin: 0, end: progress),
-                  duration: const Duration(milliseconds: 350),
-                  curve: Curves.easeOutCubic,
-                  builder: (context, value, child) => LinearProgressIndicator(
-                    value: value,
-                    minHeight: 2,
-                    backgroundColor: AppTheme.gold.withValues(alpha: 0.16),
-                    color: AppTheme.goldDeep,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 5),
-              Row(
-                children: [
-                  SizedBox(
-                    width: 112,
-                    child: OutlinedButton.icon(
-                      key: const ValueKey('rosary-previous-fixed'),
-                      onPressed: stepIndex == 0 ? null : onPrevious,
-                      icon: const Icon(Icons.chevron_left_rounded, size: 18),
-                      label: const Text('Anterior'),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(0, 36),
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        textStyle: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 7),
-                  Expanded(
-                    child: FilledButton.icon(
-                      key: const ValueKey('rosary-next-fixed'),
-                      onPressed: onNext,
-                      icon: Icon(
-                        isLast
-                            ? Icons.check_circle_rounded
-                            : Icons.arrow_forward_rounded,
-                        size: 18,
-                      ),
-                      label: Text(
-                        isLast
-                            ? 'Concluir terço'
-                            : isIntentions
-                                ? 'Começar o Pai-Nosso'
-                                : 'Próxima oração',
-                      ),
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(0, 46),
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        textStyle: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _RosaryCompleted extends StatelessWidget {
