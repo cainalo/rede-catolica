@@ -111,7 +111,7 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
     title: 'Sinal da Cruz',
     portuguese: 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.',
   ));
-  steps.add(classicPrayer('Creio em Deus — Credo', 'credo'));
+  steps.add(classicPrayer('Credo', 'credo'));
   steps.add(classicPrayer('Pai-Nosso', 'pai-nosso'));
 
   const invocations = [
@@ -131,6 +131,8 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
     ));
   }
 
+  // Este é o Pai-Nosso que inicia a primeira dezena: não se repete
+  // outro Pai-Nosso antes das Ave-Marias do primeiro mistério.
   steps.add(classicPrayer('Pai-Nosso', 'pai-nosso'));
   steps.add(classicPrayer('Glória ao Pai', 'gloria'));
   steps.add(devotion('Ó meu Jesus', rosaryOMeuJesus));
@@ -162,13 +164,6 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
       ));
     }
 
-    steps.add(classicPrayer(
-      'Pai-Nosso',
-      'pai-nosso',
-      mysteryNumber: number,
-      completedBeads: previousBeads,
-    ));
-
     for (var count = 1; count <= 10; count++) {
       steps.add(classicPrayer(
         'Ave Maria · $count de 10',
@@ -181,6 +176,18 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
     }
 
     final completedAfterDecade = (index + 1) * 10;
+
+    // Quatro Pai-Nossos separam as cinco dezenas. O quinto grupo
+    // termina diretamente no entremeio, sem uma conta extra.
+    if (index < set.mysteries.length - 1) {
+      steps.add(classicPrayer(
+        'Pai-Nosso',
+        'pai-nosso',
+        mysteryNumber: number,
+        completedBeads: completedAfterDecade,
+      ));
+    }
+
     steps.add(classicPrayer(
       'Glória ao Pai',
       'gloria',
@@ -204,21 +211,30 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
   steps.add(devotion(
     'Infinitas graças vos damos',
     rosaryInfinitasGracas,
+    mysteryNumber: 5,
     type: RosaryStepType.closing,
     completedBeads: 50,
   ));
   steps.add(classicPrayer(
     'Salve Rainha',
     'salve-rainha',
+    mysteryNumber: 5,
     type: RosaryStepType.closing,
     completedBeads: 50,
   ));
   steps.add(devotion(
     'Providência Santíssima',
     rosaryProvidencia,
+    mysteryNumber: 5,
     type: RosaryStepType.closing,
     completedBeads: 50,
   ));
-
+  steps.add(const RosaryStep(
+    type: RosaryStepType.closing,
+    title: 'Sinal da Cruz',
+    portuguese: 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.',
+    mysteryNumber: 5,
+    completedBeads: 50,
+  ));
   return steps;
 }
