@@ -482,7 +482,7 @@ class _RosaryPrayerCard extends StatelessWidget {
                           Icon(Icons.translate_rounded, size: 13, color: AppTheme.goldDeep),
                           const SizedBox(width: 5),
                           Text(
-                            showLatin ? 'LATIM ATIVO' : 'PORTUGUÊS · TOQUE PARA LATIM',
+                            showLatin ? 'LATIM' : 'PORTUGUÊS',
                             style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 0.65),
                           ),
                         ],
