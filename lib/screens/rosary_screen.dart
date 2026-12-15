@@ -429,7 +429,20 @@ class _RosaryStepBody extends StatelessWidget {
         const _RosaryHeading(),
         const SizedBox(height: 12),
         _RosarySetLine(set: set),
-        const SizedBox(height: 14),
+        const SizedBox(height: 9),
+        Align(
+          alignment: Alignment.centerRight,
+          child: Text(
+            'ETAPA ' + (stepIndex + 1).toString() + ' DE ' + totalSteps.toString(),
+            style: TextStyle(
+              color: AppTheme.goldDeep,
+              fontSize: 9,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.5,
+            ),
+          ),
+        ),
+        const SizedBox(height: 9),
         if (current.image != null)
           _MysteryImageCard(
             image: current.image!,
@@ -632,27 +645,7 @@ class _RosaryStepBody extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.auto_awesome_rounded,
-              color: AppTheme.gold.withValues(alpha: 0.75),
-              size: 13,
-            ),
-            const SizedBox(width: 7),
-            Text(
-              'ETAPA ${stepIndex + 1} DE $totalSteps',
-              style: TextStyle(
-                color: AppTheme.muted,
-                fontSize: 9,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.5,
-              ),
-            ),
-          ],
-        ),
+        const SizedBox(height: 8),
       ],
     );
   }
