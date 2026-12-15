@@ -182,17 +182,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     SizedBox(height: 16),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _Stat(value: '$doneCount/$totalLessons', label: 'Lições'),
-                        _Stat(value: '$favoritesCount', label: 'Favoritas'),
-                        _Stat(
-                          value: '${widget.store.rosaryCount}',
-                          label: 'Terços hoje',
+                        Expanded(
+                          child: _Stat(
+                            value: '$doneCount/$totalLessons',
+                            label: 'Lições',
+                          ),
                         ),
-                        _Stat(
-                          value: '${widget.store.intentions.length}',
-                          label: 'Intenções',
+                        Expanded(
+                          child: _Stat(
+                            value: '$favoritesCount',
+                            label: 'Favoritas',
+                          ),
+                        ),
+                        Expanded(
+                          child: _Stat(
+                            value: '${widget.store.rosaryCount}',
+                            label: 'Terços hoje',
+                          ),
+                        ),
+                        Expanded(
+                          child: _Stat(
+                            value: '${widget.store.intentions.length}',
+                            label: 'Intenções',
+                          ),
                         ),
                       ],
                     ),
