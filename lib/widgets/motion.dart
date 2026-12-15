@@ -17,13 +17,13 @@ class Motion {
   static const Duration micro = Duration(milliseconds: 150);
 
   /// Transição de componente (cartão, indicador): 200–300 ms.
-  static const Duration component = Duration(milliseconds: 280);
+  static const Duration component = Duration(milliseconds: 320);
 
-  /// Transição de página / Hero: 300–400 ms.
-  static const Duration page = Duration(milliseconds: 350);
+  /// Transição de página / Hero: 400–450 ms.
+  static const Duration page = Duration(milliseconds: 420);
 
   /// Entrada escalonada de lista: passo entre itens.
-  static const Duration staggerStep = Duration(milliseconds: 60);
+  static const Duration staggerStep = Duration(milliseconds: 72);
 
   /// Curva padrão: suave, com leve aceleração no fim.
   static const Curve standard = Curves.easeOutCubic;
