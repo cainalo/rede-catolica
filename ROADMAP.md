@@ -7,7 +7,7 @@
 - [x] Aplicar transição cinematográfica de escala e opacidade na abertura e no fechamento das cenas.
 - [x] Criar o oratório interativo na tela Hoje com três objetos funcionais: Bíblia, vela e rosário.
 - [x] Abrir pop-ups contextuais com descrições e ações reais para cada objeto.
-- [x] Validar análise estática, testes Flutter e build Android assinado.
+- [ ] Validar análise estática, testes Flutter e build Android assinado.
 
 ## v1.18.0 — Identidade noturna cinematográfica (implementado)
 
@@ -17,7 +17,7 @@
 - [x] Aplicar transições de página e troca de abas com deslocamento, escala e duração de média duração.
 - [x] Atualizar cabeçalho, navegação, cartões, diálogos, campos e cartões litúrgicos para superfícies escuras.
 - [x] Revisar telas internas e fluxos de leitura para eliminar superfícies claras residuais.
-- [ ] Validar análise estática, testes Flutter e build Android assinado.
+- [x] Validar análise estática, testes Flutter e build Android assinado.
 
 ## v1.17.0 — Segunda camada de comentários bíblicos (implementado)
 

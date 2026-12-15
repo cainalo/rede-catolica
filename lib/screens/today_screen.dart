@@ -98,12 +98,13 @@ class _TodayScreenState extends State<TodayScreen> {
     showModalBottomSheet<void>(
       context: context,
       useSafeArea: true,
-      isScrollControlled: false,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: Colors.black.withValues(alpha: 0.72),
-      builder: (sheetContext) => Padding(
-        padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        child: Container(
+      builder: (sheetContext) => SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          child: Container(
           decoration: BoxDecoration(
             color: AppTheme.card,
             borderRadius: BorderRadius.circular(30),
@@ -197,6 +198,7 @@ class _TodayScreenState extends State<TodayScreen> {
               ],
             ),
           ),
+          ),
         ),
       ),
     );
@@ -266,7 +268,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(18, 16, 18, 58),
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -913,22 +915,8 @@ class _TodayScreenState extends State<TodayScreen> {
         bottom: 120,
       ),
       children: [
-        const SectionTitle(title: 'Hoje'),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32),
-          child: Text(
-            _longDate(DateTime.now()),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: AppTheme.muted,
-              height: 1.45,
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        // Destaque visual do tempo litúrgico.
+        // O banner fotográfico concentra o tempo litúrgico e a data;
+        // a página começa diretamente na cena, sem repetir o cabeçalho.
         AnimatedEntrance(
           index: 0,
           child: _liturgicalHero(today),
