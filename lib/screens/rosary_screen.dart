@@ -1037,7 +1037,7 @@ class _RosaryFramePainter extends CustomPainter {
       canvas,
       medallion,
       active: currentDecade == 1 && !allCompleted,
-      completed: allCompleted || (currentDecade != null && currentDecade > 1),
+      completed: allCompleted || (currentDecade != null && currentDecade! > 1),
     );
 
     _drawRosaryCross(
