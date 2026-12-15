@@ -29,7 +29,7 @@ class AppTheme {
   static const Color nightMuted = Color(0xFFB9AAB5);
 
   static const Color tealAccent = Color(0xFF73A99A);
-  static const Color forest = Color(0xFF5B947A);
+  static const Color forest = Color(0xFF2E5142);
   static const Color forestPale = Color(0xFF1B302B);
   static const Color terracotta = Color(0xFFD17B62);
   static const Color indigo = Color(0xFF8996C4);
