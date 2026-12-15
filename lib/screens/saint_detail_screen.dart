@@ -43,14 +43,14 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
   Widget build(BuildContext context) {
     final saint = widget.saint;
     const sections = <_SaintSection>[
-      _SaintSection('biografia','Biografia','Vida, contexto e principais acontecimentos.',Icons.history_edu_rounded,'assets/images/capa-comunidade.webp'),
-      _SaintSection('espiritualidade','Espiritualidade','Virtudes, testemunho e caminho cristão.',Icons.local_florist_rounded,'assets/images/capa-oracao.webp'),
-      _SaintSection('citacoes','Citações','Palavras preservadas e ensinamentos com fonte.',Icons.format_quote_rounded,'assets/images/capa-palavra.webp'),
-      _SaintSection('obras','Obras e missão','Escritos, iniciativas e serviço à Igreja.',Icons.auto_stories_rounded,'assets/images/capa-igreja.webp'),
-      _SaintSection('devocao','Festa e devoção','Memória litúrgica e tradição devocional documentada.',Icons.light_mode_rounded,'assets/images/capa-velas.webp'),
-      _SaintSection('legado','Legado','Influência histórica e contribuição para a Igreja.',Icons.account_balance_rounded,'assets/images/capa-amanhecer.webp'),
-      _SaintSection('escritura','Na Sagrada Escritura','Referências bíblicas relacionadas à sua vida.',Icons.menu_book_rounded,'assets/images/capa-palavra.webp'),
-      _SaintSection('fontes','Fontes e referências','Bibliografia, documentos e origem das informações.',Icons.library_books_rounded,'assets/images/capa-comunidade.webp'),
+      const _SaintSection('biografia','Biografia','Vida, contexto e principais acontecimentos.',Icons.history_edu_rounded,'assets/images/capa-comunidade.webp'),
+      const _SaintSection('espiritualidade','Espiritualidade','Virtudes, testemunho e caminho cristão.',Icons.local_florist_rounded,'assets/images/capa-oracao.webp'),
+      const _SaintSection('citacoes','Citações','Palavras preservadas e ensinamentos com fonte.',Icons.format_quote_rounded,'assets/images/capa-palavra.webp'),
+      const _SaintSection('obras','Obras e missão','Escritos, iniciativas e serviço à Igreja.',Icons.auto_stories_rounded,'assets/images/capa-igreja.webp'),
+      const _SaintSection('devocao','Festa e devoção','Memória litúrgica e tradição devocional documentada.',Icons.light_mode_rounded,'assets/images/capa-velas.webp'),
+      const _SaintSection('legado','Legado','Influência histórica e contribuição para a Igreja.',Icons.account_balance_rounded,'assets/images/capa-amanhecer.webp'),
+      const _SaintSection('escritura','Na Sagrada Escritura','Referências bíblicas relacionadas à sua vida.',Icons.menu_book_rounded,'assets/images/capa-palavra.webp'),
+      const _SaintSection('fontes','Fontes e referências','Bibliografia, documentos e origem das informações.',Icons.library_books_rounded,'assets/images/capa-comunidade.webp'),
     ];
 
     return Scaffold(

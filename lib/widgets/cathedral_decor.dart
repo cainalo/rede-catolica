@@ -766,7 +766,7 @@ class _ImmersiveHeroScene extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: Material(
                   color: AppTheme.glass.withValues(alpha: 0.94),
-                  shape: const CircleBorder(
+                  shape: CircleBorder(
                     side: BorderSide(color: AppTheme.border),
                   ),
                   child: IconButton(

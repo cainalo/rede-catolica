@@ -215,7 +215,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Row(
                   children: [
                     Icon(
-                      lightMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                      widget.lightMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
                       color: AppTheme.goldDeep,
                       size: 23,
                     ),
@@ -230,7 +230,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                           SizedBox(height: 3),
                           Text(
-                            lightMode
+                            widget.lightMode
                                 ? 'Pergaminho, pedra clara e dourado.'
                                 : 'Carvão, vinho e luz dourada.',
                             style: Theme.of(context).textTheme.bodySmall,
@@ -256,10 +256,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         label: Text('Claro'),
                       ),
                     ],
-                    selected: {lightMode},
-                    onSelectionChanged: onLightModeChanged == null
+                    selected: {widget.lightMode},
+                    onSelectionChanged: widget.onLightModeChanged == null
                         ? null
-                        : (selection) => onLightModeChanged!(selection.first),
+                        : (selection) => widget.onLightModeChanged!(selection.first),
                     showSelectedIcon: false,
                   ),
                 ),
