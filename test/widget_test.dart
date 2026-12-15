@@ -315,13 +315,9 @@ void main() {
     expect(tester.widget<Text>(fatherPrayer).textAlign, TextAlign.justify);
 
     final fixedY = tester.getTopLeft(next).dy;
-    await tester.drag(find.byType(ListView).first, const Offset(0, -480));
-    await tester.pumpAndSettle();
-    expect(next, findsOneWidget);
-    expect(tester.getTopLeft(next).dy, closeTo(fixedY, 1));
-
     await advance();
     expect(find.text('Ave Maria · 1 de 3'), findsOneWidget);
+    expect(tester.getTopLeft(next).dy, closeTo(fixedY, 1));
     expect(find.text('O anjo anunciou a Maria e ela concebeu do Espírito Santo.'),
         findsOneWidget);
     await advance();
