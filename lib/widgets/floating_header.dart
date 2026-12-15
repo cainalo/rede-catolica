@@ -26,11 +26,11 @@ class FloatingHeader extends StatelessWidget {
   Widget _action(Widget child, bool show) {
     return AnimatedSlide(
       offset: show ? Offset.zero : const Offset(0, -0.65),
-      duration: const Duration(milliseconds: 220),
+      duration: const Duration(milliseconds: 340),
       curve: Curves.easeOutCubic,
       child: AnimatedOpacity(
         opacity: show ? 1 : 0,
-        duration: const Duration(milliseconds: 160),
+        duration: const Duration(milliseconds: 240),
         child: IgnorePointer(ignoring: !show, child: child),
       ),
     );
@@ -62,9 +62,9 @@ class FloatingHeader extends StatelessWidget {
                         color: AppTheme.card.withValues(alpha: visible ? 0.82 : 0.72),
                         borderRadius: BorderRadius.circular(40),
                         border: Border.all(color: AppTheme.gold.withValues(alpha: 0.56), width: 1),
-                        boxShadow: [BoxShadow(color: AppTheme.wine.withValues(alpha: 0.13), blurRadius: 22, offset: const Offset(0, 7))],
+                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.42), blurRadius: 26, offset: const Offset(0, 9)), BoxShadow(color: AppTheme.gold.withValues(alpha: 0.07), blurRadius: 18, spreadRadius: 1)],
                       ),
-                      child: const RedeCatolicaWordmark(fontSize: 18, color: AppTheme.wine, accent: AppTheme.goldDeep, showRule: false),
+                      child: const RedeCatolicaWordmark(fontSize: 18, color: AppTheme.goldLight, accent: AppTheme.goldDeep, showRule: false),
                     ),
                   ),
                 ),
@@ -87,7 +87,7 @@ class FloatingHeaderButton extends StatelessWidget {
     required this.icon,
     required this.onPressed,
     this.tooltip,
-    this.color = AppTheme.wine,
+    this.color = AppTheme.goldSoft,
   });
 
   final IconData icon;
@@ -105,7 +105,7 @@ class FloatingHeaderButton extends StatelessWidget {
         minimumSize: const Size(40, 40),
         maximumSize: const Size(40, 40),
         padding: EdgeInsets.zero,
-        backgroundColor: AppTheme.card.withValues(alpha: 0.88),
+        backgroundColor: AppTheme.glass.withValues(alpha: 0.92),
         side: BorderSide(
           color: AppTheme.gold.withValues(alpha: 0.56),
           width: 0.8,
