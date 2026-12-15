@@ -12,7 +12,6 @@ import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
-import '../widgets/floating_header.dart';
 import 'bible_reader_screen.dart';
 
 /// Terço em etapas: a oração muda com uma transição perceptível, enquanto
@@ -76,7 +75,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
             ? step.mysteryNumber.toString() +
                 'º mistério · ' +
                 (step.mystery?.title ?? step.title)
-            : step.title,
+            : _rosaryPrayerTitle(step.prayerId, step.title),
         portuguese: step.portuguese,
         latin: step.latin,
         intro: step.intro,
@@ -266,16 +265,20 @@ class _RosaryScreenState extends State<RosaryScreen> {
               ],
             ),
           ),
-          FloatingHeader(
-            leading: FloatingHeaderButton(
-              icon: Icons.arrow_back,
-              tooltip: 'Voltar',
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-          ),
         ],
       ),
     );
+  }
+}
+
+String _rosaryPrayerTitle(String? prayerId, String fallback) {
+  switch (prayerId) {
+    case 'credo': return 'Credo';
+    case 'pai-nosso': return 'Pai-Nosso';
+    case 'ave-maria': return 'Ave-Maria';
+    case 'gloria': return 'Glória';
+    case 'salve-rainha': return 'Salve-Rainha';
+    default: return fallback;
   }
 }
 
@@ -361,7 +364,7 @@ class _RosaryStepBody extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(43, 67, 43, 76),
+          padding: const EdgeInsets.fromLTRB(22, 17, 22, 18),
           child: Column(
             children: [
               Column(
@@ -391,7 +394,7 @@ class _RosaryStepBody extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 5),
               Expanded(
                 child: Center(
                   child: SizedBox(
@@ -446,34 +449,13 @@ class _RosaryPrayerCard extends StatelessWidget {
                 ? 14.5
                 : 16.0;
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-      decoration: BoxDecoration(
-        color: AppTheme.card.withValues(alpha: 0.96),
-        borderRadius: BorderRadius.circular(23),
-        border: Border.all(
-          color: AppTheme.gold.withValues(alpha: 0.42),
-          width: 0.9,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.19),
-            blurRadius: 22,
-            offset: const Offset(0, 8),
-          ),
-          BoxShadow(
-            color: AppTheme.gold.withValues(alpha: 0.055),
-            blurRadius: 15,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
-      child: Center(
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 8),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: SizedBox(
-            width: 274,
+            width: 300,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -487,6 +469,27 @@ class _RosaryPrayerCard extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                       ),
                 ),
+                if (current.latin != null) ...[
+                  const SizedBox(height: 5),
+                  InkWell(
+                    onTap: () => onLatinChanged(!showLatin),
+                    borderRadius: BorderRadius.circular(18),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.translate_rounded, size: 13, color: AppTheme.goldDeep),
+                          const SizedBox(width: 5),
+                          Text(
+                            showLatin ? 'LATIM ATIVO' : 'PORTUGUÊS · TOQUE PARA LATIM',
+                            style: TextStyle(color: AppTheme.goldDeep, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 0.65),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 if (current.intro != null) ...[
                   const SizedBox(height: 13),
                   Container(
@@ -516,44 +519,45 @@ class _RosaryPrayerCard extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 15),
-                Text(
+                _JustifiedLastLineText(
                   displayedText,
-                  textAlign: TextAlign.justify,
-                  style: TextStyle(
-                    fontFamily: 'Georgia',
-                    fontSize: textSize,
-                    height: 1.52,
-                    color: AppTheme.ink,
-                  ),
+                  style: TextStyle(fontFamily: 'Georgia', fontSize: textSize, height: 1.52, color: AppTheme.cream),
                 ),
-                if (current.latin != null) ...[
-                  const SizedBox(height: 10),
-                  TextButton(
-                    onPressed: () => onLatinChanged(!showLatin),
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 5,
-                      ),
-                      minimumSize: const Size(0, 30),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    child: Text(
-                      showLatin ? 'Ler em português' : 'Ler em latim',
-                      style: TextStyle(
-                        color: AppTheme.goldDeep,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ],
               ],
             ),
           ),
         ),
       ),
     );
+  }
+}
+
+class _JustifiedLastLineText extends StatelessWidget {
+  const _JustifiedLastLineText(this.value, {required this.style});
+  final String value;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      final painter = TextPainter(
+        text: TextSpan(text: value, style: style),
+        textDirection: Directionality.of(context),
+        textAlign: TextAlign.justify,
+      )..layout(maxWidth: constraints.maxWidth);
+      final range = painter.getLineBoundary(TextPosition(offset: value.length));
+      if (range.start <= 0 || range.start >= value.length) {
+        return Text(value, textAlign: TextAlign.center, style: style);
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(value.substring(0, range.start).trimRight(), textAlign: TextAlign.justify, style: style),
+          Text(value.substring(range.start).trim(), textAlign: TextAlign.center, style: style),
+        ],
+      );
+    });
   }
 }
 
