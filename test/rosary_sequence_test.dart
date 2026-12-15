@@ -28,10 +28,11 @@ void main() {
       );
 
       final lastOpeningAveMariaIndex = steps.indexOf(openingAveMarias.last);
-      expect(steps[lastOpeningAveMariaIndex + 1].prayerId, 'gloria');
-      expect(steps[lastOpeningAveMariaIndex + 2].title, 'Ó meu Jesus');
+      expect(steps[lastOpeningAveMariaIndex + 1].prayerId, 'pai-nosso');
+      expect(steps[lastOpeningAveMariaIndex + 2].prayerId, 'gloria');
+      expect(steps[lastOpeningAveMariaIndex + 3].title, 'Ó meu Jesus');
       expect(
-        steps[lastOpeningAveMariaIndex + 3].title,
+        steps[lastOpeningAveMariaIndex + 4].title,
         'Imaculada do Espírito Santo',
       );
     });
