@@ -1,0 +1,176 @@
+import '../models/models.dart';
+import 'prayer_content.dart';
+
+enum RosaryStepType { prayer, angelusInvocation, mystery, intentions, devotion }
+
+/// Uma etapa individual do roteiro. Cada Ave-Maria é uma etapa própria.
+class RosaryStep {
+  const RosaryStep({
+    required this.type,
+    required this.title,
+    required this.portuguese,
+    this.prayerId,
+    this.latin,
+    this.scripture,
+    this.mystery,
+    this.mysteryNumber,
+    this.aveMariaNumber,
+    this.aveMariaTotal,
+  });
+
+  final RosaryStepType type;
+  final String title;
+  final String portuguese;
+  final String? prayerId;
+  final String? latin;
+  final String? scripture;
+  final RosaryMystery? mystery;
+  final int? mysteryNumber;
+  final int? aveMariaNumber;
+  final int? aveMariaTotal;
+
+  bool get isAveMaria => prayerId == 'ave-maria';
+  bool get isMystery => type == RosaryStepType.mystery;
+  bool get isIntentions => type == RosaryStepType.intentions;
+}
+
+const String rosaryOMeuJesus =
+    'Ó meu Jesus, perdoai-nos e livrai-nos do fogo do inferno, '
+    'levai as almas todas para o céu e socorrei principalmente aquelas '
+    'que mais precisarem. Abençoai o Santo Padre o Papa, nosso bispo e '
+    'todo o clero. Abençoai e santificai as nossas famílias e dai-nos a paz.';
+
+const String rosaryImaculada =
+    'Imaculada do Espírito Santo, pelo poder que o eterno Pai te deu '
+    'sobre os anjos e arcanjos, enviai fileiras de anjos com o chefe '
+    'São Miguel Arcanjo para livrar-nos do maligno e curar-nos, amém.';
+
+const String rosaryInfinitasGracas =
+    'Infinitas graças vos damos, Soberana Rainha, pelos benefícios que '
+    'todos os dias recebemos de vossas mãos liberais. Dignai-vos, agora '
+    'e para sempre, tomar-nos debaixo do vosso poderoso amparo e, para '
+    'mais vos obrigar, vos saudamos com uma Salve-Rainha.';
+
+const String rosaryProvidencia =
+    'Providência Santíssima do Eterno Onipotente e misericordiosíssimo '
+    'Deus, que tudo tendes providenciado, providenciareis para o nosso '
+    'bem. Providenciai em todas as nossas necessidades, assim creio, '
+    'assim espero. Seja sempre feita a vossa santíssima vontade. Amém.';
+
+/// Monta a sequência completa sem alterar a escolha dos mistérios do dia.
+List<RosaryStep> buildRosarySequence(RosarySet set) {
+  final steps = <RosaryStep>[];
+
+  RosaryStep classicPrayer(
+    String title,
+    String prayerId, {
+    int? mysteryNumber,
+    int? aveMariaNumber,
+    int? aveMariaTotal,
+  }) {
+    final prayer = classicPrayerById(prayerId);
+    return RosaryStep(
+      type: RosaryStepType.prayer,
+      title: title,
+      portuguese: prayer.body,
+      prayerId: prayerId,
+      latin: prayer.latin,
+      mysteryNumber: mysteryNumber,
+      aveMariaNumber: aveMariaNumber,
+      aveMariaTotal: aveMariaTotal,
+    );
+  }
+
+  RosaryStep devotion(String title, String body, {int? mysteryNumber}) {
+    return RosaryStep(
+      type: RosaryStepType.devotion,
+      title: title,
+      portuguese: body,
+      mysteryNumber: mysteryNumber,
+    );
+  }
+
+  steps.add(const RosaryStep(
+    type: RosaryStepType.prayer,
+    title: 'Sinal da Cruz',
+    portuguese: 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.',
+  ));
+  steps.add(classicPrayer('Credo', 'credo'));
+  steps.add(classicPrayer('Pai-Nosso', 'pai-nosso'));
+
+  const invocations = [
+    'O anjo anunciou a Maria e ela concebeu do Espírito Santo.',
+    'Eis aqui a escrava do Senhor. Faça-se em mim segundo a vossa palavra.',
+    'E o Verbo divino se fez carne e habitou entre nós.',
+  ];
+
+  for (var index = 0; index < invocations.length; index++) {
+    final number = index + 1;
+    steps.add(RosaryStep(
+      type: RosaryStepType.angelusInvocation,
+      title: 'Invocação do Ângelus · $number de 3',
+      portuguese: invocations[index],
+      aveMariaNumber: number,
+      aveMariaTotal: 3,
+    ));
+    steps.add(classicPrayer(
+      'Ave Maria · $number de 3',
+      'ave-maria',
+      aveMariaNumber: number,
+      aveMariaTotal: 3,
+    ));
+  }
+
+  steps.add(classicPrayer('Glória ao Pai', 'gloria'));
+  steps.add(devotion('Ó meu Jesus', rosaryOMeuJesus));
+  steps.add(devotion('Imaculada do Espírito Santo', rosaryImaculada));
+
+  for (var index = 0; index < set.mysteries.length; index++) {
+    final number = index + 1;
+    final mystery = set.mysteries[index];
+
+    steps.add(RosaryStep(
+      type: RosaryStepType.mystery,
+      title: '$numberº Mistério',
+      portuguese: mystery.meditation,
+      scripture: mystery.scripture,
+      mystery: mystery,
+      mysteryNumber: number,
+    ));
+
+    if (index == 0) {
+      steps.add(const RosaryStep(
+        type: RosaryStepType.intentions,
+        title: 'Intenções deste terço',
+        portuguese: 'Apresente a Deus as intenções que deseja confiar a este terço.',
+        mysteryNumber: 1,
+      ));
+    }
+
+    steps.add(classicPrayer('Pai-Nosso', 'pai-nosso', mysteryNumber: number));
+
+    for (var count = 1; count <= 10; count++) {
+      steps.add(classicPrayer(
+        'Ave Maria · $count de 10',
+        'ave-maria',
+        mysteryNumber: number,
+        aveMariaNumber: count,
+        aveMariaTotal: 10,
+      ));
+    }
+
+    steps.add(classicPrayer('Glória ao Pai', 'gloria', mysteryNumber: number));
+    steps.add(devotion('Ó meu Jesus', rosaryOMeuJesus, mysteryNumber: number));
+    steps.add(devotion(
+      'Imaculada do Espírito Santo',
+      rosaryImaculada,
+      mysteryNumber: number,
+    ));
+  }
+
+  steps.add(devotion('Infinitas graças vos damos', rosaryInfinitasGracas));
+  steps.add(classicPrayer('Salve Rainha', 'salve-rainha'));
+  steps.add(devotion('Providência Santíssima', rosaryProvidencia));
+
+  return steps;
+}
