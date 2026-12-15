@@ -56,7 +56,7 @@ class _RedeCatolicaAppState extends State<RedeCatolicaApp>
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Rede Católica',
-      theme: AppTheme.light,
+      theme: AppTheme.dark,
       debugShowCheckedModeBanner: false,
       home: HomeShell(store: widget.store),
     );
@@ -318,17 +318,28 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           children: [
             const CathedralBackdrop(),
             AnimatedSwitcher(
-              duration: const Duration(milliseconds: 280),
-              transitionBuilder: (child, animation) => FadeTransition(
-                opacity: animation,
-                child: SlideTransition(
-                  position: Tween<Offset>(
-                    begin: const Offset(0, 0.04),
-                    end: Offset.zero,
-                  ).animate(animation),
-                  child: child,
-                ),
-              ),
+              duration: const Duration(milliseconds: 420),
+              switchInCurve: Curves.easeInOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (child, animation) {
+                final curved = CurvedAnimation(
+                  parent: animation,
+                  curve: Curves.easeInOutCubic,
+                );
+                return FadeTransition(
+                  opacity: curved,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(0.018, 0.035),
+                      end: Offset.zero,
+                    ).animate(curved),
+                    child: ScaleTransition(
+                      scale: Tween<double>(begin: 0.988, end: 1).animate(curved),
+                      child: child,
+                    ),
+                  ),
+                );
+              },
               child: KeyedSubtree(
                 key: ValueKey(_index),
                 child: _screens[_index],
@@ -352,11 +363,11 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       ),
       bottomNavigationBar: AnimatedSlide(
         offset: _chromeVisible ? Offset.zero : const Offset(0, 1.2),
-        duration: const Duration(milliseconds: 240),
-        curve: Curves.easeOutCubic,
+        duration: const Duration(milliseconds: 340),
+        curve: Curves.easeInOutCubic,
         child: AnimatedOpacity(
           opacity: _chromeVisible ? 1 : 0,
-          duration: const Duration(milliseconds: 180),
+          duration: const Duration(milliseconds: 240),
           child: IgnorePointer(
             ignoring: !_chromeVisible,
             child: FloatingNavBar(
