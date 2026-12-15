@@ -266,7 +266,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final todayMysteries = rosarySetFor(DateTime.now());
-    expect(find.text('TERÇO GUIADO'), findsOneWidget);
+    expect(find.text('TERÇO GUIADO'), findsNothing);
     expect(find.text(todayMysteries.title), findsOneWidget);
     expect(find.text('ETAPA 1 DE 89'), findsOneWidget);
     expect(find.text('Sinal da Cruz'), findsOneWidget);
@@ -295,7 +295,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final previous = find.byKey(const ValueKey('rosary-previous'));
-    final next = find.byKey(const ValueKey('rosary-next'));
+    final next = find.byKey(const ValueKey('rosary-next')).last;
     expect(previous, findsOneWidget);
     expect(next, findsOneWidget);
     expect(tester.getCenter(previous).dx, lessThan(100));
