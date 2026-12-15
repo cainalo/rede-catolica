@@ -124,13 +124,14 @@ void main() {
     test('encerra na ordem indicada depois do quinto mistério', () {
       final steps = buildRosarySequence(rosarySets.first);
 
-      expect(steps[steps.length - 3].title, 'Infinitas graças vos damos');
-      expect(steps[steps.length - 2].prayerId, 'salve-rainha');
-      expect(steps.last.title, 'Providência Santíssima');
+      expect(steps[steps.length - 4].title, 'Infinitas graças vos damos');
+      expect(steps[steps.length - 3].prayerId, 'salve-rainha');
+      expect(steps[steps.length - 2].title, 'Providência Santíssima');
       expect(
-        steps.last.portuguese,
+        steps[steps.length - 2].portuguese,
         contains('Seja sempre feita a vossa santíssima vontade.'),
       );
+      expect(steps.last.title, 'Sinal da Cruz');
     });
   });
 }
