@@ -33,8 +33,16 @@ class _CathedralBackdropState extends State<CathedralBackdrop>
   Widget build(BuildContext context) => Positioned.fill(
     child: IgnorePointer(
       child: RepaintBoundary(
-        child: CustomPaint(
-          painter: _CathedralBackdropPainter(_atmosphere),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            const CustomPaint(painter: _CathedralBackdropPainter()),
+            RepaintBoundary(
+              child: CustomPaint(
+                painter: _CathedralAtmospherePainter(_atmosphere),
+              ),
+            ),
+          ],
         ),
       ),
     ),
@@ -42,83 +50,39 @@ class _CathedralBackdropState extends State<CathedralBackdrop>
 }
 
 class _CathedralBackdropPainter extends CustomPainter {
-  _CathedralBackdropPainter(this.atmosphere) : super(repaint: atmosphere);
-
-  final Animation<double> atmosphere;
+  const _CathedralBackdropPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final phase = atmosphere.value * math.pi * 2;
     final bounds = Offset.zero & size;
 
-    // Base de carvão-vinho com dois focos de luz, como uma nave iluminada
-    // por velas e vitrais ao entardecer.
+    // Base estática: carvão-vinho e focos suaves de luz.
     canvas.drawRect(bounds, Paint()..color = AppTheme.paper);
     final crownGlow = Paint()
-      ..shader = RadialGradient(
-        center: Alignment(0.12 + math.sin(phase) * 0.10, -0.9),
+      ..shader = const RadialGradient(
+        center: Alignment(0.12, -0.9),
         radius: 1.15,
         colors: [
-          AppTheme.crimson.withValues(alpha: 0.34),
-          AppTheme.wine.withValues(alpha: 0.12),
+          Color(0x5576263F),
+          Color(0x2226101D),
           Colors.transparent,
         ],
-        stops: const [0, 0.42, 1],
+        stops: [0, 0.42, 1],
       ).createShader(bounds);
     canvas.drawRect(bounds, crownGlow);
 
     final sideGlow = Paint()
-      ..shader = RadialGradient(
-        center: Alignment(1.0, -0.18 + math.cos(phase) * 0.08),
+      ..shader = const RadialGradient(
+        center: Alignment(1.0, -0.18),
         radius: 0.9,
         colors: [
-          AppTheme.goldPatina.withValues(alpha: 0.12),
-          AppTheme.crimson.withValues(alpha: 0.07),
+          Color(0x1F9D7740),
+          Color(0x1276263F),
           Colors.transparent,
         ],
-        stops: const [0, 0.34, 1],
+        stops: [0, 0.34, 1],
       ).createShader(bounds);
     canvas.drawRect(bounds, sideGlow);
-
-    // Feixes de luz muito suaves atravessam o alto da tela; a oscilação
-    // é lenta para criar profundidade sem competir com o conteúdo.
-    for (var ray = 0; ray < 3; ray++) {
-      final drift = math.sin(phase + ray * 1.7) * 13;
-      final x = size.width * (0.24 + ray * 0.25) + drift;
-      final beam = Path()
-        ..moveTo(x - 5, 0)
-        ..lineTo(x + 8, 0)
-        ..lineTo(x + size.width * 0.12, size.height * 0.62)
-        ..lineTo(x - size.width * 0.035, size.height * 0.62)
-        ..close();
-      final beamPaint = Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppTheme.goldLight.withValues(alpha: 0.035),
-            AppTheme.gold.withValues(alpha: 0.012),
-            Colors.transparent,
-          ],
-        ).createShader(Rect.fromLTWH(x - 8, 0, size.width * 0.16, size.height * 0.62));
-      canvas.drawPath(beam, beamPaint);
-    }
-
-    // Poeira dourada quase imperceptível, suspensa no campo de luz.
-    for (var mote = 0; mote < 18; mote++) {
-      final seed = mote * 2.399;
-      final x = (0.08 + ((mote * 37) % 83) / 100) * size.width;
-      final travel = (atmosphere.value + mote * 0.071) % 1.0;
-      final y = (0.08 + travel * 0.76) * size.height;
-      final pulse = 0.35 + 0.65 * ((math.sin(phase + seed) + 1) / 2);
-      final motePaint = Paint()
-        ..color = AppTheme.goldLight.withValues(alpha: 0.10 * pulse);
-      canvas.drawCircle(
-        Offset(x + math.sin(phase + seed) * 4, y),
-        0.7 + pulse * 0.65,
-        motePaint,
-      );
-    }
 
     // Estampa damascena repetida por toda a página: medalhões, pétalas,
     // losangos, folhas e volutas. A tinta ganha um pouco mais de presença
@@ -285,6 +249,79 @@ class _CathedralBackdropPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CathedralBackdropPainter oldDelegate) =>
+      oldDelegate.atmosphere != atmosphere;
+}
+
+class _CathedralAtmospherePainter extends CustomPainter {
+  _CathedralAtmospherePainter(this.atmosphere) : super(repaint: atmosphere);
+
+  final Animation<double> atmosphere;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final phase = atmosphere.value * math.pi * 2;
+    final bounds = Offset.zero & size;
+
+    final movingGlow = Paint()
+      ..shader = RadialGradient(
+        center: Alignment(
+          0.42 + math.sin(phase) * 0.16,
+          -0.66 + math.cos(phase * 0.7) * 0.08,
+        ),
+        radius: 1.12,
+        colors: [
+          AppTheme.crimson.withValues(alpha: 0.13),
+          AppTheme.goldPatina.withValues(alpha: 0.035),
+          Colors.transparent,
+        ],
+        stops: const [0, 0.38, 1],
+      ).createShader(bounds);
+    canvas.drawRect(bounds, movingGlow);
+
+    // Três feixes suaves oscilam lentamente sobre a arquitetura.
+    for (var ray = 0; ray < 3; ray++) {
+      final drift = math.sin(phase + ray * 1.7) * 13;
+      final x = size.width * (0.24 + ray * 0.25) + drift;
+      final beam = Path()
+        ..moveTo(x - 5, 0)
+        ..lineTo(x + 8, 0)
+        ..lineTo(x + size.width * 0.12, size.height * 0.62)
+        ..lineTo(x - size.width * 0.035, size.height * 0.62)
+        ..close();
+      final beamPaint = Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppTheme.goldLight.withValues(alpha: 0.035),
+            AppTheme.gold.withValues(alpha: 0.012),
+            Colors.transparent,
+          ],
+        ).createShader(
+          Rect.fromLTWH(x - 8, 0, size.width * 0.16, size.height * 0.62),
+        );
+      canvas.drawPath(beam, beamPaint);
+    }
+
+    // Poeira dourada muito discreta, suspensa no campo de luz.
+    for (var mote = 0; mote < 18; mote++) {
+      final seed = mote * 2.399;
+      final x = (0.08 + ((mote * 37) % 83) / 100) * size.width;
+      final travel = (atmosphere.value + mote * 0.071) % 1.0;
+      final y = (0.08 + travel * 0.76) * size.height;
+      final pulse = 0.35 + 0.65 * ((math.sin(phase + seed) + 1) / 2);
+      final motePaint = Paint()
+        ..color = AppTheme.goldLight.withValues(alpha: 0.10 * pulse);
+      canvas.drawCircle(
+        Offset(x + math.sin(phase + seed) * 4, y),
+        0.7 + pulse * 0.65,
+        motePaint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CathedralAtmospherePainter oldDelegate) =>
       oldDelegate.atmosphere != atmosphere;
 }
 
