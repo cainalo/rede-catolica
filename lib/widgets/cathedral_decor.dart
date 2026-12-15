@@ -641,9 +641,8 @@ class _CathedralHeroState extends State<CathedralHero>
         ),
       ),
     ),
+    ),
   );
-
-  }
 }
 
 class _ImmersiveHeroScene extends StatelessWidget {
