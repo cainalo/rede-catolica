@@ -1,5 +1,15 @@
 # Roadmap — Rede Católica
 
+## v1.18.0 — Identidade noturna cinematográfica (em implementação)
+
+- [x] Substituir o fundo claro por uma base carvão-vinho em todo o aplicativo.
+- [x] Introduzir luz ambiente animada, feixes sutis e partículas douradas no fundo arquitetônico.
+- [x] Dar movimento lento de câmera aos banners fotográficos, com perspectiva e profundidade.
+- [x] Aplicar transições de página e troca de abas com deslocamento, escala e duração de média duração.
+- [x] Atualizar cabeçalho, navegação, cartões, diálogos, campos e cartões litúrgicos para superfícies escuras.
+- [ ] Revisar telas internas e fluxos de leitura para eliminar superfícies claras residuais.
+- [ ] Validar análise estática, testes Flutter e build Android assinado.
+
 ## v1.17.0 — Segunda camada de comentários bíblicos (implementado)
 
 - [x] Acrescentar 25 notas desenvolvidas a 25 livros que antes tinham apenas uma perícope comentada.
