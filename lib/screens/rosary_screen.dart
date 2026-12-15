@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../data/bible_canon.dart';
 import '../data/prayer_content.dart';
+import '../data/rosary_sequence.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
@@ -115,188 +116,49 @@ class _RosaryScreenState extends State<RosaryScreen> {
   }
 
   List<_RosaryStep> _stepsFor(RosarySet set) {
-    final steps = <_RosaryStep>[];
+    return buildRosarySequence(set).asMap().entries.map((entry) {
+      final index = entry.key;
+      final step = entry.value;
+      final mysteryIndex = step.mysteryNumber == null
+          ? null
+          : step.mysteryNumber! - 1;
 
-    void addCustom(
-      String id,
-      String title,
-      String text, {
-      String? intro,
-      int? mysteryIndex,
-      int? aveNumber,
-      int completedBeads = 0,
-      String? scripture,
-      _RosaryStepKind kind = _RosaryStepKind.prayer,
-    }) {
-      steps.add(_RosaryStep(
-        id: '${id}_${steps.length}',
-        title: title,
-        portuguese: text,
-        intro: intro,
-        scripture: scripture,
-        mysteryIndex: mysteryIndex,
-        aveNumber: aveNumber,
-        completedBeads: completedBeads,
-        kind: kind,
-        image: mysteryIndex == null ? null : _mysteryImage(set.id, mysteryIndex),
-        mysteryIcon: mysteryIndex == null ? null : _mysteryIcon(set.id, mysteryIndex),
-        mysteryTitle: mysteryIndex == null ? null : set.mysteries[mysteryIndex].title,
-        mysteryScripture: mysteryIndex == null ? null : set.mysteries[mysteryIndex].scripture,
-      ));
-    }
-
-    void addClassic(
-      String id,
-      String title, {
-      String? intro,
-      int? mysteryIndex,
-      int? aveNumber,
-      int completedBeads = 0,
-      _RosaryStepKind kind = _RosaryStepKind.prayer,
-    }) {
-      final prayer = classicPrayerById(id);
-      steps.add(_RosaryStep(
-        id: '${id}_${steps.length}',
-        title: title,
-        portuguese: prayer.body,
-        latin: prayer.latin,
-        intro: intro,
-        mysteryIndex: mysteryIndex,
-        aveNumber: aveNumber,
-        completedBeads: completedBeads,
-        kind: kind,
-        image: mysteryIndex == null ? null : _mysteryImage(set.id, mysteryIndex),
-        mysteryIcon: mysteryIndex == null ? null : _mysteryIcon(set.id, mysteryIndex),
-        mysteryTitle: mysteryIndex == null ? null : set.mysteries[mysteryIndex].title,
-        mysteryScripture: mysteryIndex == null ? null : set.mysteries[mysteryIndex].scripture,
-      ));
-    }
-
-    const sinalDaCruz =
-        'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.';
-    const oMeuJesus =
-        'Ó meu Jesus, perdoai-nos e livrai-nos do fogo do inferno; levai as almas todas para o Céu e socorrei principalmente aquelas que mais precisarem.\n\nAbençoai o Santo Padre, o Papa, nosso bispo e todo o clero. Abençoai e santificai as nossas famílias e dai-nos a paz. Amém.';
-    const imaculada =
-        'Imaculada do Espírito Santo, pelo poder que o Eterno Pai te deu sobre os anjos e arcanjos, enviai fileiras de anjos com o chefe São Miguel Arcanjo para livrar-nos do maligno e curar-nos. Amém.';
-
-    // Orações iniciais e as três Ave-Marias acompanhadas das invocações
-    // do Angelus, na ordem informada pelo usuário.
-    addCustom('opening-cross', 'Sinal da Cruz', sinalDaCruz);
-    addClassic('credo', 'Creio em Deus — Credo');
-    addClassic('pai-nosso', 'Pai-Nosso');
-    const angelusVerses = [
-      'O anjo anunciou a Maria e ela concebeu do Espírito Santo.',
-      'Eis aqui a escrava do Senhor. Faça-se em mim segundo a vossa palavra.',
-      'E o Verbo divino se fez carne e habitou entre nós.',
-    ];
-    for (var i = 0; i < 3; i++) {
-      addClassic(
-        'ave-maria',
-        'Ave Maria · ${i + 1} de 3',
-        intro: angelusVerses[i],
-      );
-    }
-    addClassic('gloria', 'Glória ao Pai');
-    addCustom('opening-fatima', 'Ó meu Jesus', oMeuJesus);
-    addCustom('opening-imaculada', 'Imaculada do Espírito Santo', imaculada);
-
-    for (var mysteryIndex = 0;
-        mysteryIndex < set.mysteries.length;
-        mysteryIndex++) {
-      final mystery = set.mysteries[mysteryIndex];
-      final image = _mysteryImage(set.id, mysteryIndex);
-      final icon = _mysteryIcon(set.id, mysteryIndex);
-      steps.add(_RosaryStep(
-        id: 'mystery_${mysteryIndex + 1}',
-        title: '${mysteryIndex + 1}º mistério · ${mystery.title}',
-        portuguese: mystery.meditation,
-        scripture: mystery.scripture,
-        kind: _RosaryStepKind.meditation,
-        mysteryIndex: mysteryIndex,
-        completedBeads: mysteryIndex * 10,
-        image: image,
-        mysteryIcon: icon,
-        mysteryTitle: mystery.title,
-        mysteryScripture: mystery.scripture,
-      ));
-
-      // As intenções aparecem uma única vez: depois da apresentação do
-      // primeiro mistério e imediatamente antes do primeiro Pai-Nosso.
-      if (mysteryIndex == 0) {
-        steps.add(_RosaryStep(
-          id: 'intentions',
-          title: 'Intenções deste terço',
-          portuguese:
-              'Apresente a Deus, em silêncio ou por escrito, as intenções pelas quais deseja oferecer este terço.',
-          kind: _RosaryStepKind.intentions,
-          mysteryIndex: mysteryIndex,
-          completedBeads: 0,
-          image: image,
-          mysteryIcon: icon,
-          mysteryTitle: mystery.title,
-          mysteryScripture: mystery.scripture,
-        ));
+      late final _RosaryStepKind kind;
+      switch (step.type) {
+        case RosaryStepType.prayer:
+          kind = _RosaryStepKind.prayer;
+        case RosaryStepType.mystery:
+          kind = _RosaryStepKind.meditation;
+        case RosaryStepType.intentions:
+          kind = _RosaryStepKind.intentions;
+        case RosaryStepType.devotion:
+          kind = _RosaryStepKind.prayer;
+        case RosaryStepType.closing:
+          kind = _RosaryStepKind.closing;
       }
 
-      addClassic(
-        'pai-nosso',
-        'Pai-Nosso',
+      return _RosaryStep(
+        id: 'rosary-step-' + index.toString(),
+        title: step.type == RosaryStepType.mystery
+            ? step.mysteryNumber.toString() +
+                'º mistério · ' +
+                (step.mystery?.title ?? step.title)
+            : step.title,
+        portuguese: step.portuguese,
+        latin: step.latin,
+        intro: step.intro,
+        scripture: step.scripture,
+        kind: kind,
         mysteryIndex: mysteryIndex,
-        completedBeads: mysteryIndex * 10,
+        aveNumber: step.aveMariaNumber,
+        completedBeads: step.completedBeads,
+        image: mysteryIndex == null ? null : _mysteryImage(set.id, mysteryIndex),
+        mysteryIcon:
+            mysteryIndex == null ? null : _mysteryIcon(set.id, mysteryIndex),
+        mysteryTitle: step.mystery?.title,
+        mysteryScripture: step.mystery?.scripture,
       );
-      for (var bead = 1; bead <= 10; bead++) {
-        addClassic(
-          'ave-maria',
-          'Ave Maria · $bead de 10',
-          mysteryIndex: mysteryIndex,
-          aveNumber: bead,
-          completedBeads: mysteryIndex * 10 + bead - 1,
-        );
-      }
-      addClassic(
-        'gloria',
-        'Glória ao Pai',
-        mysteryIndex: mysteryIndex,
-        completedBeads: (mysteryIndex + 1) * 10,
-      );
-      addCustom(
-        'fatima_${mysteryIndex + 1}',
-        'Ó meu Jesus',
-        oMeuJesus,
-        mysteryIndex: mysteryIndex,
-        completedBeads: (mysteryIndex + 1) * 10,
-      );
-      addCustom(
-        'imaculada_${mysteryIndex + 1}',
-        'Imaculada do Espírito Santo',
-        imaculada,
-        mysteryIndex: mysteryIndex,
-        completedBeads: (mysteryIndex + 1) * 10,
-      );
-    }
-
-    addCustom(
-      'infinitas-gracas',
-      'Infinitas graças vos damos',
-      'Infinitas graças vos damos, soberana Rainha, pelos benefícios que todos os dias recebemos de vossas mãos liberais. Dignai-vos agora e para sempre tomar-nos debaixo do vosso poderoso amparo e, para mais vos obrigar, vos saudamos com uma Salve-Rainha.',
-      kind: _RosaryStepKind.closing,
-      completedBeads: 50,
-    );
-    addClassic(
-      'salve-rainha',
-      'Salve Rainha',
-      completedBeads: 50,
-      kind: _RosaryStepKind.closing,
-    );
-    addCustom(
-      'providencia-santissima',
-      'Providência Santíssima',
-      'Providência Santíssima do Eterno Onipotente e misericordiosíssimo Deus, que tudo tendes providenciado, providenciareis para o nosso bem. Providenciai em todas as nossas necessidades, assim creio, assim espero. Seja sempre feita a vossa santíssima vontade. Amém.',
-      kind: _RosaryStepKind.closing,
-      completedBeads: 50,
-    );
-
-    return steps;
+    }).toList(growable: false);
   }
 
   Future<void> _advance(List<_RosaryStep> steps) async {
