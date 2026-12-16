@@ -127,6 +127,8 @@ class DailyLiturgyService {
   static const _baseUrl = 'https://liturgia.up.railway.app/v2/';
   static const _cachePrefix = 'daily_liturgy_v2_';
 
+  void close() => _client.close();
+
   Future<DailyLiturgy> forDate(DateTime date) async {
     final day = DateTime(date.year, date.month, date.day);
     final key = '$_cachePrefix${day.year}-${_two(day.month)}-${_two(day.day)}';
@@ -145,6 +147,12 @@ class DailyLiturgyService {
           .timeout(const Duration(seconds: 18));
 
       if (response.statusCode == 404) {
+        if (cachedJson != null) {
+          final cached = jsonDecode(cachedJson);
+          if (cached is Map<String, dynamic>) {
+            return DailyLiturgy.fromJson(cached, fromCache: true);
+          }
+        }
         throw DailyLiturgyNotFoundException(day);
       }
       if (response.statusCode != 200) {
