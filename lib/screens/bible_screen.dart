@@ -350,30 +350,70 @@ class _BibleScreenState extends State<BibleScreen> {
       ),
       children: [
         SectionTitle(title: 'Bíblia'),
-        CathedralHero(
-          image: 'assets/images/capa-palavra.webp',
-          eyebrow: 'A Palavra revelada',
-          title: 'Uma história de salvação',
-          subtitle: 'Leia, guarde e medite a Palavra de Deus nos 73 livros do cânone católico.',
-          footer: 'BÍBLIA · LEITURA · MEDITAÇÃO', height: 190,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'A PALAVRA REVELADA',
+                style: TextStyle(
+                  color: AppTheme.accent,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.5,
+                ),
+              ),
+              const SizedBox(height: 7),
+              Text(
+                'Uma história de salvação',
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 5),
+              Text(
+                'Leia, guarde e medite os 73 livros do cânone católico.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
         ),
         Padding(
           padding: EdgeInsets.fromLTRB(20, 22, 20, 9),
           child: SectionLabel('OS QUATRO EVANGELHOS'),
         ),
-        SizedBox(height: 158, child: ListView(
-          scrollDirection: Axis.horizontal,
+        Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          children: [
-            CathedralImageTile(image: 'assets/images/capa-palavra.webp', title: bibleBookById('mat').name, kicker: 'EVANGELHO · 01', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('mat'))),
-            SizedBox(width: 10),
-            CathedralImageTile(image: 'assets/images/capa-igreja.webp', title: bibleBookById('mrk').name, kicker: 'EVANGELHO · 02', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('mrk'))),
-            SizedBox(width: 10),
-            CathedralImageTile(image: 'assets/images/capa-amanhecer.webp', title: bibleBookById('luk').name, kicker: 'EVANGELHO · 03', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('luk'))),
-            SizedBox(width: 10),
-            CathedralImageTile(image: 'assets/images/capa-velas.webp', title: bibleBookById('jhn').name, kicker: 'EVANGELHO · 04', width: 142, height: 150, onTap: () => _openChapterPicker(bibleBookById('jhn'))),
-          ],
-        )),
+          child: GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisSpacing: 9,
+            mainAxisSpacing: 9,
+            childAspectRatio: 2.65,
+            children: [
+              _GospelTile(
+                title: bibleBookById('mat').name,
+                number: '01',
+                onTap: () => _openChapterPicker(bibleBookById('mat')),
+              ),
+              _GospelTile(
+                title: bibleBookById('mrk').name,
+                number: '02',
+                onTap: () => _openChapterPicker(bibleBookById('mrk')),
+              ),
+              _GospelTile(
+                title: bibleBookById('luk').name,
+                number: '03',
+                onTap: () => _openChapterPicker(bibleBookById('luk')),
+              ),
+              _GospelTile(
+                title: bibleBookById('jhn').name,
+                number: '04',
+                onTap: () => _openChapterPicker(bibleBookById('jhn')),
+              ),
+            ],
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Card(
@@ -551,4 +591,61 @@ class _BookTile extends StatelessWidget {
       ),
     );
   }
+}
+
+class _GospelTile extends StatelessWidget {
+  const _GospelTile({
+    required this.title,
+    required this.number,
+    required this.onTap,
+  });
+
+  final String title;
+  final String number;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+        color: AppTheme.card,
+        borderRadius: BorderRadius.circular(15),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(15),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(
+                color: AppTheme.accent.withValues(alpha: 0.27),
+                width: 0.8,
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.menu_book_rounded, color: AppTheme.accent, size: 19),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Text(
+                  number,
+                  style: TextStyle(
+                    color: AppTheme.accent.withValues(alpha: 0.72),
+                    fontSize: 10,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
 }
