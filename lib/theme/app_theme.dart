@@ -13,18 +13,19 @@ class AppTheme {
   static const Color goldSoft = Color(0xFFE6CD98);
   static const Color goldDeep = Color(0xFFD0A653);
   static const Color goldPatina = Color(0xFF9D7740);
-  static const Color darkStone = Color(0xFF332A32);
+  static const Color darkStone = Color(0xFF303035);
   static const Color lightStone = Color(0xFFE5D8C2);
-  static const Color darkGlass = Color(0xCC211922);
+  static const Color darkGlass = Color(0xCC202024);
   static const Color lightGlass = Color(0xDFFFFCF6);
 
-  static const Color darkPaper = Color(0xFF100D13);
-  static const Color darkCream = Color(0xFF211922);
-  static const Color darkCard = Color(0xFF251D28);
-  static const Color darkBorder = Color(0xFF4A3847);
-  static const Color darkInk = Color(0xFFF4EEE5);
-  static const Color darkMuted = Color(0xFFB9AAB5);
-  static const Color darkNightSurface = Color(0xFF2A202D);
+  // Carvão fosco: fundo neutro e suave, sem o tom roxo/vinho dominante.
+  static const Color darkPaper = Color(0xFF151517);
+  static const Color darkCream = Color(0xFF202024);
+  static const Color darkCard = Color(0xFF252529);
+  static const Color darkBorder = Color(0xFF3D3D43);
+  static const Color darkInk = Color(0xFFF0EFEB);
+  static const Color darkMuted = Color(0xFFAAA9A5);
+  static const Color darkNightSurface = Color(0xFF2B2B30);
 
   // Paleta clara editorial: pergaminho, pedra, tinta e ouro antigo.
   static const Color lightPaper = Color(0xFFF7F3EA);
@@ -39,6 +40,32 @@ class AppTheme {
 
   static bool _lightModeEnabled = false;
   static bool get lightModeEnabled => _lightModeEnabled;
+
+  static bool _liturgicalAccentsEnabled = true;
+  static Color _liturgicalAccent = const Color(0xFF8069A8);
+  static String _liturgicalColorName = 'roxo';
+
+  static Color get accent =>
+      _liturgicalAccentsEnabled ? _liturgicalAccent : goldDeep;
+  static Color get accentSoft =>
+      Color.lerp(accent, lightModeEnabled ? lightInk : darkInk, 0.22)!;
+  static Color get accentPale =>
+      Color.lerp(accent, lightModeEnabled ? lightPaper : darkPaper, 0.84)!;
+  static bool get liturgicalAccentsEnabled => _liturgicalAccentsEnabled;
+  static String get liturgicalColorName => _liturgicalColorName;
+
+  static void setLiturgicalColor(String color, {bool enabled = true}) {
+    _liturgicalColorName = color.toLowerCase();
+    _liturgicalAccentsEnabled = enabled;
+    _liturgicalAccent = switch (_liturgicalColorName) {
+      'roxo' || 'violeta' => const Color(0xFF8B75B5),
+      'verde' => const Color(0xFF668D70),
+      'vermelho' => const Color(0xFFB75E64),
+      'rosa' => const Color(0xFFBA7D91),
+      'branco' || 'dourado' => const Color(0xFFB39458),
+      _ => goldDeep,
+    };
+  }
   static void setLightMode(bool enabled) => _lightModeEnabled = enabled;
 
   static Color get stone => _lightModeEnabled ? lightStone : darkStone;
@@ -46,15 +73,19 @@ class AppTheme {
   static Color get paper => _lightModeEnabled ? lightPaper : darkPaper;
   static Color get cream => _lightModeEnabled ? lightCream : darkCream;
   static Color get card => _lightModeEnabled ? lightCard : darkCard;
-  static Color get border => _lightModeEnabled ? lightBorder : darkBorder;
+  static Color get border => Color.lerp(
+        _lightModeEnabled ? lightBorder : darkBorder,
+        accent,
+        0.18,
+      )!;
   static Color get ink => _lightModeEnabled ? lightInk : darkInk;
   static Color get muted => _lightModeEnabled ? lightMuted : darkMuted;
   static Color get nightSurface =>
       _lightModeEnabled ? lightNightSurface : darkNightSurface;
 
-  static const Color nightBackground = Color(0xFF100D13);
-  static const Color nightText = Color(0xFFF4EEE5);
-  static const Color nightMuted = Color(0xFFB9AAB5);
+  static const Color nightBackground = Color(0xFF151517);
+  static const Color nightText = Color(0xFFF0EFEB);
+  static const Color nightMuted = Color(0xFFAAA9A5);
 
   static const Color tealAccent = Color(0xFF73A99A);
   static const Color forest = Color(0xFF2E5142);
@@ -78,12 +109,12 @@ class AppTheme {
     final base = ThemeData(
       brightness: Brightness.dark,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: crimson,
+        seedColor: accent,
         brightness: Brightness.dark,
       ).copyWith(
-        primary: gold,
-        onPrimary: wine,
-        secondary: crimsonBright,
+        primary: accent,
+        onPrimary: darkPaper,
+        secondary: accentSoft,
         onSecondary: Colors.white,
         surface: darkCard,
         onSurface: darkInk,
@@ -107,8 +138,8 @@ class AppTheme {
       canvasColor: darkPaper,
       cardColor: darkCard,
       dividerColor: darkBorder,
-      splashColor: gold.withValues(alpha: 0.12),
-      highlightColor: gold.withValues(alpha: 0.055),
+      splashColor: accent.withValues(alpha: 0.14),
+      highlightColor: accent.withValues(alpha: 0.07),
       cardTheme: CardThemeData(
         color: darkCard,
         elevation: 5,
@@ -156,12 +187,12 @@ class AppTheme {
           height: 1.45,
         ),
       ),
-      iconTheme: const IconThemeData(color: goldSoft),
-      primaryIconTheme: const IconThemeData(color: goldSoft),
+      iconTheme: IconThemeData(color: accentSoft),
+      primaryIconTheme: IconThemeData(color: accentSoft),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: crimson,
-          foregroundColor: goldLight,
+          backgroundColor: accent,
+          foregroundColor: darkPaper,
           minimumSize: const Size(0, 50),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: const TextStyle(
@@ -178,7 +209,7 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: goldSoft,
+          foregroundColor: accentSoft,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           side: const BorderSide(color: goldPatina, width: 1),
@@ -193,7 +224,7 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: goldSoft,
+          foregroundColor: accentSoft,
           textStyle: const TextStyle(fontWeight: FontWeight.w700),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -208,7 +239,7 @@ class AppTheme {
           vertical: 15,
         ),
         hintStyle: const TextStyle(color: darkMuted, fontSize: 14),
-        labelStyle: const TextStyle(color: goldSoft),
+        labelStyle: TextStyle(color: accentSoft),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(17),
           borderSide: const BorderSide(color: darkBorder),
@@ -219,17 +250,17 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(17),
-          borderSide: const BorderSide(color: gold, width: 1.5),
+          borderSide: BorderSide(color: accent, width: 1.5),
         ),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: gold,
-        foregroundColor: wine,
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: accent,
+        foregroundColor: darkPaper,
         elevation: 8,
       ),
       chipTheme: base.chipTheme.copyWith(
         backgroundColor: darkStone,
-        selectedColor: crimson,
+        selectedColor: accent,
         side: const BorderSide(color: darkBorder),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
@@ -294,12 +325,12 @@ class AppTheme {
     final base = ThemeData(
       brightness: Brightness.light,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: crimson,
+        seedColor: accent,
         brightness: Brightness.light,
       ).copyWith(
-        primary: crimson,
+        primary: accent,
         onPrimary: Colors.white,
-        secondary: goldDeep,
+        secondary: accentSoft,
         onSecondary: Colors.white,
         surface: lightCard,
         onSurface: lightInk,
@@ -323,8 +354,8 @@ class AppTheme {
       canvasColor: lightPaper,
       cardColor: lightCard,
       dividerColor: lightBorder,
-      splashColor: crimson.withValues(alpha: 0.08),
-      highlightColor: gold.withValues(alpha: 0.06),
+      splashColor: accent.withValues(alpha: 0.10),
+      highlightColor: accent.withValues(alpha: 0.07),
       cardTheme: CardThemeData(
         color: lightCard,
         elevation: 3,
@@ -356,11 +387,11 @@ class AppTheme {
         bodyMedium: const TextStyle(fontSize: 15.5, color: lightInk, height: 1.55),
         bodySmall: const TextStyle(fontSize: 13, color: lightMuted, height: 1.45),
       ),
-      iconTheme: const IconThemeData(color: goldDeep),
-      primaryIconTheme: const IconThemeData(color: crimson),
+      iconTheme: IconThemeData(color: accent),
+      primaryIconTheme: IconThemeData(color: accent),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: crimson,
+          backgroundColor: accent,
           foregroundColor: Colors.white,
           minimumSize: const Size(0, 50),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -375,17 +406,17 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: crimson,
+          foregroundColor: accent,
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          side: const BorderSide(color: goldDeep, width: 1),
+          side: BorderSide(color: accent, width: 1),
           textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: crimson,
+          foregroundColor: accent,
           textStyle: const TextStyle(fontWeight: FontWeight.w700),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
@@ -395,7 +426,7 @@ class AppTheme {
         fillColor: lightCard,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
         hintStyle: const TextStyle(color: lightMuted, fontSize: 14),
-        labelStyle: const TextStyle(color: crimson),
+        labelStyle: TextStyle(color: accent),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(17),
           borderSide: const BorderSide(color: lightBorder),
@@ -406,17 +437,17 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(17),
-          borderSide: const BorderSide(color: goldDeep, width: 1.5),
+          borderSide: BorderSide(color: accent, width: 1.5),
         ),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: gold,
-        foregroundColor: wine,
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: accent,
+        foregroundColor: darkPaper,
         elevation: 8,
       ),
       chipTheme: base.chipTheme.copyWith(
         backgroundColor: lightCream,
-        selectedColor: crimson,
+        selectedColor: accent,
         side: const BorderSide(color: lightBorder),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         labelStyle: const TextStyle(color: lightInk, fontSize: 12, fontWeight: FontWeight.w600),
