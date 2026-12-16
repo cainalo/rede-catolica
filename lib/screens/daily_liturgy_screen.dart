@@ -33,6 +33,12 @@ class _DailyLiturgyScreenState extends State<DailyLiturgyScreen> {
   ];
 
   @override
+  void dispose() {
+    _service.close();
+    super.dispose();
+  }
+
+  @override
   void initState() {
     super.initState();
     _date = DateTime(
@@ -81,9 +87,8 @@ class _DailyLiturgyScreenState extends State<DailyLiturgyScreen> {
 
   Widget _readingCard(
     String heading,
-    List<DailyLiturgyItem> items, {
-    bool psalm = false,
-  }) {
+    List<DailyLiturgyItem> items,
+  ) {
     if (items.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -421,7 +426,7 @@ class _DailyLiturgyScreenState extends State<DailyLiturgyScreen> {
           ),
         ),
         _readingCard('Primeira leitura', readings['primeiraLeitura'] ?? const []),
-        _readingCard('Salmo responsorial', readings['salmo'] ?? const [], psalm: true),
+        _readingCard('Salmo responsorial', readings['salmo'] ?? const []),
         _readingCard('Segunda leitura', readings['segundaLeitura'] ?? const []),
         _readingCard('Evangelho', readings['evangelho'] ?? const []),
         _itemsCard('Outras leituras e formulários', allReadingExtras),
