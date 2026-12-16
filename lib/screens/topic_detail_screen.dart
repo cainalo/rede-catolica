@@ -39,10 +39,7 @@ class TopicDetailScreen extends StatelessWidget {
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          ImmersiveBackdrop(
-            image: 'assets/images/capa-palavra.webp',
-            darkness: 0.86,
-          ),
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               20,
