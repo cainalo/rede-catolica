@@ -57,9 +57,14 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
         const CathedralBackdrop(),
-        ListView(
-          padding: const EdgeInsets.only(bottom: 40),
-          children: [
+        MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          removeLeft: true,
+          removeRight: true,
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: 40),
+            children: [
             SizedBox(
               height: MediaQuery.sizeOf(context).height * 0.57,
               width: double.infinity,
@@ -186,7 +191,8 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                 label: Text('Consultar fontes e referências'),
               ),
             ),
-          ],
+            ],
+          ),
         ),
         FloatingHeader(
           leading: FloatingHeaderButton(icon: Icons.arrow_back, tooltip: 'Voltar',
