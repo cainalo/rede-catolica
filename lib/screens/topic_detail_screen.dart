@@ -18,14 +18,44 @@ class TopicDetailScreen extends StatelessWidget {
 
   void _openBible(BuildContext context, TopicBibleReference reference) {
     final book = bibleCanon.firstWhere((item) => item.id == reference.bookId);
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => BibleReaderScreen(
-          store: store,
-          book: book,
-          chapter: reference.chapter,
-          startVerse: reference.startVerse,
-          endVerse: reference.endVerse,
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => SizedBox(
+        height: MediaQuery.of(sheetContext).size.height * 0.94,
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(25),
+          ),
+          child: Navigator(
+            onGenerateRoute: (_) => MaterialPageRoute<void>(
+              builder: (_) => BibleReaderScreen(
+                store: store,
+                book: book,
+                chapter: reference.chapter,
+                startVerse: reference.startVerse,
+                endVerse: reference.endVerse,
+                embedded: true,
+                onClose: () => Navigator.of(sheetContext).pop(),
+                onOpenFullPage: () {
+                  Navigator.of(sheetContext).pop();
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => BibleReaderScreen(
+                        store: store,
+                        book: book,
+                        chapter: reference.chapter,
+                        startVerse: reference.startVerse,
+                        endVerse: reference.endVerse,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
         ),
       ),
     );
