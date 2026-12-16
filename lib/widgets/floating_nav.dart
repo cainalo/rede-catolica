@@ -42,7 +42,7 @@ class FloatingNavBar extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppTheme.lightModeEnabled
                     ? AppTheme.card.withValues(alpha: 0.97)
-                    : AppTheme.wine.withValues(alpha: 0.94),
+                    : AppTheme.card.withValues(alpha: 0.94),
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
                   color: AppTheme.border.withValues(alpha: 0.78),
