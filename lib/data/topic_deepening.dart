@@ -351,6 +351,38 @@ const Map<String, TopicDeepening> topicDeepening = {
     ),
   ]),
 
+
+  'direito-canonico': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Direitos e deveres de todos os fiéis', paragraphs: [
+      "O Código de Direito Canônico começa por reconhecer a dignidade comum dos batizados. O cânon 208 ensina que existe verdadeira igualdade entre os fiéis quanto à dignidade e à ação pela qual todos cooperam na edificação do Corpo de Cristo. Isso não elimina a diversidade de vocações, ministérios e funções; estabelece que diferenças de serviço não justificam desprezo ou abuso. A autoridade eclesial existe para servir à comunhão e ao bem das pessoas.",
+      "Os cânones 209 a 223 tratam de deveres e direitos concretos: conservar a comunhão com a Igreja, buscar a santidade, trabalhar pela evangelização, receber os bens espirituais, prestar culto segundo o rito próprio, associar-se, promover iniciativas apostólicas e manifestar necessidades e opiniões com respeito. Também protegem a boa fama, a intimidade e o exercício legítimo dos direitos. Esses direitos devem ser vividos em comunhão e não podem ser usados para prejudicar a fé, a disciplina eclesial ou os direitos de outras pessoas."
+    ], note: TopicPopupNote(title: 'A dignidade jurídica do batizado', body: "O batizado é sujeito de direitos e deveres na Igreja. A condição de fiel não é apenas uma identificação social: implica comunhão, participação na missão e respeito à disciplina comum.", reference: 'Código de Direito Canônico, cânones 96; 204; 208–223; CIC 871–873')),
+    TopicSubLesson(title: 'Diocese, paróquia e autoridade pastoral', paragraphs: [
+      "A diocese é uma porção do povo de Deus confiada a um bispo para que ele a conduza com a colaboração do presbitério. O bispo diocesano possui autoridade própria, ordinária e imediata na Igreja particular, dentro dos limites do direito universal e das competências reservadas à autoridade suprema. A cúria diocesana o auxilia na administração; o tribunal eclesiástico trata dos processos de sua competência; os conselhos oferecem colaboração e pareceres conforme as normas.",
+      "A paróquia é uma comunidade estável de fiéis constituída na diocese e confiada a um pároco como pastor próprio, sob a autoridade do bispo. O pároco não é proprietário da comunidade: exerce um ofício com deveres definidos, como anunciar a Palavra, celebrar os sacramentos, visitar os fiéis e cuidar dos necessitados. A participação dos leigos é essencial, mas os diferentes ministérios não devem ser confundidos nem assumir funções que a lei reserva a ministros ordenados."
+    ], note: TopicPopupNote(title: 'Igreja particular e paróquia', body: "A diocese é confiada ao bispo diocesano; a paróquia é uma comunidade pastoral estável dentro dela, confiada a um pároco sob a autoridade do bispo.", reference: 'Código de Direito Canônico, cânones 369; 381; 515; 519; 528–530')),
+  ]),
+  'estrutura-missa': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Os ritos iniciais e a escuta da Palavra', paragraphs: [
+      "Os ritos iniciais criam a unidade da assembleia e introduzem a celebração. A procissão de entrada, o canto, a saudação, o ato penitencial e a coleta não são gestos decorativos. A Igreja se reúne como povo convocado por Deus, reconhece sua necessidade de misericórdia e apresenta em oração as intenções da celebração. O Glória e o Credo aparecem nos dias previstos pelos livros litúrgicos e não devem ser acrescentados ou retirados por decisão individual.",
+      "A liturgia da Palavra possui uma estrutura própria: leituras, salmo responsorial, aclamação, Evangelho, homilia, profissão de fé quando prevista e oração dos fiéis. O leitor proclama a leitura a partir do Lecionário; não deve substituí-la por textos particulares. O salmo é resposta orante à Palavra proclamada. A homilia, confiada a ministro ordenado, ajuda a compreender as Escrituras e a viver o mistério celebrado."
+    ], note: TopicPopupNote(title: 'A Palavra e a mesa eucarística', body: "A celebração da Missa está organizada em duas grandes partes — liturgia da Palavra e liturgia eucarística — tão estreitamente unidas que formam um só ato de culto.", reference: 'Sacrosanctum Concilium 56; IGMR 28–45; CIC 1346')),
+    TopicSubLesson(title: 'A Oração Eucarística e a Comunhão', paragraphs: [
+      "A Oração Eucarística é o centro da celebração. O sacerdote, agindo na pessoa de Cristo Cabeça e em nome da Igreja, dirige ao Pai a ação de graças e a súplica. A epiclese invoca o Espírito Santo sobre os dons; a narrativa da instituição e as palavras da consagração estão no coração sacramental da oração; a anamnese proclama o mistério pascal; a oblação une a Igreja à oferta de Cristo; as intercessões exprimem a comunhão com toda a Igreja, vivos e falecidos.",
+      "Depois da oração eucarística vêm o Pai-Nosso, o rito da paz, a fração do pão e a Comunhão. Os fiéis aproximam-se para receber o Corpo de Cristo com fé e disposição adequada, observando as normas litúrgicas sobre o modo de receber. O silêncio e a oração depois da Comunhão ajudam a acolher o dom recebido. A Missa segue para os ritos finais e a despedida, que envia os participantes à vida cotidiana."
+    ], note: TopicPopupNote(title: 'Ação sacramental da Igreja', body: "A Eucaristia torna presente sacramentalmente o sacrifício pascal de Cristo. A Igreja não repete a cruz: celebra o memorial que o próprio Senhor confiou aos apóstolos.", reference: 'CIC 1362–1372; IGMR 78–90; 90')),
+  ]),
+  'preceitos-igreja': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Domingo, Eucaristia e descanso', paragraphs: [
+      "O domingo é o dia do Senhor e da Ressurreição. A participação na Missa dominical expressa a identidade da comunidade cristã reunida em torno de Cristo. O cânon 1247 estabelece o dever de participar da Missa e de abster-se de trabalhos e atividades que impeçam o culto, a alegria própria do Dia do Senhor e o descanso da mente e do corpo. A obrigação pode ser cumprida na própria festa ou na tarde do dia anterior, conforme o cânon 1248.",
+      "Quando a participação na celebração eucarística se torna impossível por ausência de ministro sagrado ou por outra causa grave, o cânon 1248 §2 recomenda participar de uma celebração da Palavra, se houver, ou dedicar um tempo conveniente à oração pessoal ou familiar. Doença, cuidado de pessoas dependentes, riscos sérios e outras situações concretas exigem discernimento pastoral; não se deve presumir culpa sem conhecer as circunstâncias."
+    ], note: TopicPopupNote(title: 'A obrigação dominical', body: "A participação na Missa aos domingos e festas de preceito é obrigação grave da vida católica, mas a avaliação de uma ausência considera as circunstâncias e as causas legítimas.", reference: 'Código de Direito Canônico, cânones 1246–1248; CIC 2180–2183')),
+    TopicSubLesson(title: 'Jejum, abstinência e vida sacramental', paragraphs: [
+      "Na disciplina latina, o jejum consiste em limitar a alimentação conforme as normas da Igreja; a abstinência consiste em deixar de consumir carne. O cânon 1251 determina abstinência de carne ou de outro alimento conforme as disposições da conferência episcopal nas sextas-feiras, salvo quando coincide com solenidade, e jejum e abstinência na Quarta-feira de Cinzas e na Sexta-feira Santa. O cânon 1252 estabelece a obrigação segundo a idade, sem excluir outras formas de penitência.",
+      "A confissão anual e a Comunhão durante o tempo pascal são preceitos mínimos. O cânon 989 exige confessar os pecados graves ao menos uma vez por ano; o cânon 920 determina receber a sagrada Comunhão ao menos uma vez por ano, no tempo pascal, salvo causa justa quando cumprida em outro período. Esses mínimos não substituem a prática regular dos sacramentos, a formação da consciência nem a participação consciente na Eucaristia."
+    ], note: TopicPopupNote(title: 'Penitência e sacramentos', body: "A disciplina penitencial ajuda os fiéis a viver conversão e solidariedade. As normas concretas devem ser lidas junto às disposições da conferência episcopal e às condições pessoais previstas no direito.", reference: 'Código de Direito Canônico, cânones 989; 920; 1249–1253; CIC 2041–2043')),
+  ]),
+
 };
 
 
@@ -544,6 +576,26 @@ const Map<String, TopicDeepening> supplementalTopicDeepening = {
         reference: 'At 2,42; 2Tm 1,6; CIC 77-79'
       ),
     ),
+  ]),
+
+
+  'direito-canonico': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Leis universais e leis particulares', paragraphs: [
+      "A Igreja possui leis universais que se aplicam à Igreja latina ou a determinados sujeitos, segundo o texto da norma, e normas particulares promulgadas por autoridades competentes para territórios ou comunidades específicos. Uma conferência episcopal pode emitir decretos gerais quando o direito lhe concede competência e quando são cumpridas as condições previstas; um bispo diocesano pode estabelecer normas para sua diocese dentro de sua autoridade. Por isso, uma prática local não deve ser apresentada automaticamente como obrigação mundial.",
+      "O Código também prevê a possibilidade de dispensa de determinadas leis meramente eclesiásticas em casos particulares, concedida pela autoridade competente e dentro dos limites do direito. Dispensa não significa declarar que a lei era errada: é uma relaxação legítima de sua observância em uma situação concreta. O fiel não deve presumir que pode dispensar a si mesmo de qualquer norma por conveniência."
+    ], note: TopicPopupNote(title: 'Lei universal e direito particular', body: "A disciplina eclesial pode ser universal ou particular. A autoridade que legisla precisa agir dentro de sua competência e respeitar as normas superiores.", reference: 'Código de Direito Canônico, cânones 7–22; 85–93; 455')),
+  ]),
+  'estrutura-missa': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Ministérios, gestos e silêncio', paragraphs: [
+      "A celebração envolve ministros ordenados, leitores, salmistas, acólitos, ministros extraordinários da Comunhão quando legitimamente instituídos ou delegados, corais e assembleia. Cada serviço possui uma função própria. O sacerdote preside a Eucaristia; o diácono exerce o ministério que lhe é próprio; os leigos colaboram segundo os livros litúrgicos e as normas da Igreja. A distribuição de tarefas não deve apagar a diferença entre sacerdócio ministerial e sacerdócio comum dos fiéis.",
+      "As posturas corporais — ficar de pé, sentar-se, ajoelhar-se e fazer inclinações — exprimem unidade, escuta, adoração e reverência. O silêncio também é parte da celebração: permite acolher a Palavra, rezar e agradecer. A assembleia não precisa preencher cada intervalo com conversas ou músicas. A participação ativa inclui interioridade e atenção, não apenas atividade externa."
+    ], note: TopicPopupNote(title: 'A participação ativa', body: "A participação plena, consciente e ativa é desejada pela liturgia; ela envolve a resposta interior e os gestos exteriores adequados de todo o povo de Deus.", reference: 'Sacrosanctum Concilium 14; IGMR 42–45; 91–111')),
+  ]),
+  'preceitos-igreja': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'A contribuição material e a caridade', paragraphs: [
+      "O sustento da Igreja não se reduz à manutenção de edifícios. As contribuições dos fiéis ajudam a manter a liturgia, a formação, a evangelização, a ação missionária, a assistência aos pobres e o trabalho pastoral. O cânon 222 §1 recorda o dever de ajudar nas necessidades da Igreja; o §2 chama os fiéis a promover a justiça social e a socorrer os pobres com os próprios recursos.",
+      "A contribuição deve ser livre de manipulação e administrada de modo responsável. A oferta não compra bênçãos, não garante acesso privilegiado aos sacramentos e não pode ser exigida como condição para receber a graça. A Igreja tem o dever de administrar os bens conforme a finalidade eclesial, as normas canônicas e a transparência necessária."
+    ], note: TopicPopupNote(title: 'Responsabilidade pela missão', body: "Os fiéis colaboram com as necessidades da Igreja e com o socorro aos pobres, segundo suas possibilidades. A contribuição é serviço à missão e não pagamento por bens espirituais.", reference: 'Código de Direito Canônico, cânon 222; CIC 2043; 2443–2449')),
   ]),
 
 };
@@ -741,6 +793,26 @@ const Map<String, TopicDeepening> additionalTopicDeepening = {
         reference: 'Dei Verbum 12; CIC 111-114'
       ),
     ),
+  ]),
+
+
+  'direito-canonico': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Procedimentos, defesa e aplicação das normas', paragraphs: [
+      "O Direito Canônico prevê procedimentos para que decisões administrativas, processos judiciais e sanções sejam tratados com autoridade competente e respeito às garantias jurídicas. A pessoa envolvida deve conhecer, dentro dos limites legais, os fundamentos da decisão, ter oportunidade de apresentar sua defesa e utilizar os meios de recurso previstos. A autoridade não deve agir por mera preferência pessoal nem confundir correção pastoral com aplicação automática de pena.",
+      "As sanções canônicas possuem finalidade medicinal e de proteção da comunhão, além de outras finalidades previstas no direito. Não se aplicam por simples boato ou antipatia. A determinação da responsabilidade exige verificar os elementos jurídicos, a imputabilidade, as circunstâncias e o procedimento adequado. Casos concretos, especialmente os que envolvem sacramentos, nulidade matrimonial, delitos ou direitos de pessoas, devem ser encaminhados a profissionais e autoridades eclesiásticas competentes."
+    ], note: TopicPopupNote(title: 'Justiça eclesial', body: "A autoridade da Igreja está vinculada à lei e deve proteger a justiça, a defesa e o bem das pessoas. A disciplina não autoriza decisões arbitrárias.", reference: 'Código de Direito Canônico, cânones 221; 1400–1752')),
+  ]),
+  'estrutura-missa': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'Fidelidade ao rito e unidade da Igreja', paragraphs: [
+      "A liturgia pertence à Igreja inteira e não ao celebrante individual. O sacerdote não pode alterar livremente os textos, acrescentar fórmulas ou substituir os sinais sacramentais por escolhas pessoais. Os livros litúrgicos aprovados oferecem a forma comum pela qual a Igreja celebra em comunhão. A adaptação legítima existe, mas depende das possibilidades e limites previstos pelo próprio rito e pela autoridade competente.",
+      "A diversidade de línguas, cantos, culturas e expressões rituais pode enriquecer a celebração quando respeita sua natureza e a unidade da fé. A fidelidade não significa rigidez sem compreensão; significa receber a liturgia como dom, estudar seu sentido e celebrar sem transformá-la em espetáculo ou propriedade de um grupo."
+    ], note: TopicPopupNote(title: 'A liturgia não é propriedade privada', body: "A regulamentação da liturgia compete à autoridade da Igreja. Nenhum ministro pode modificar por iniciativa própria aquilo que os livros litúrgicos determinam.", reference: 'Sacrosanctum Concilium 22; IGMR 24; CIC 838')),
+  ]),
+  'preceitos-igreja': TopicDeepening(subLessons: [
+    TopicSubLesson(title: 'O mínimo jurídico e a plenitude da vida cristã', paragraphs: [
+      "Cumprir os preceitos é importante, mas não significa que a pessoa tenha alcançado a plenitude da vida cristã. O mandamento de amar a Deus e ao próximo ultrapassa qualquer lista de mínimos. O fiel é chamado a participar da Missa com fé, reconciliar-se, cultivar a oração, conhecer a doutrina, viver a caridade, respeitar a dignidade humana e discernir a própria vocação.",
+      "Também é incorreto usar os preceitos para julgar rapidamente a situação espiritual de outra pessoa. A doença, a pobreza, as responsabilidades familiares, a distância, a impossibilidade real e outras circunstâncias podem influenciar a aplicação de uma obrigação. A disciplina da Igreja deve ser conhecida com seriedade e aplicada com justiça e caridade, sem relativizar as normas nem transformar a prática religiosa em instrumento de superioridade."
+    ], note: TopicPopupNote(title: 'Preceitos e conversão', body: "Os preceitos estabelecem uma base mínima para proteger a vida cristã. A vocação de todo batizado, porém, é crescer na santidade e na caridade.", reference: 'CIC 2041–2043; Mt 22,36–40; Lumen Gentium 40')),
   ]),
 
 };
