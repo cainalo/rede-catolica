@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'app_icons.dart';
 
-/// Barra inferior em formato de cápsula, com fundo translúcido,
-/// borda integralmente arredondada e seleção discreta.
+/// Navegação inferior compacta: somente os cinco ícones, sem legendas
+/// permanentes ou marcadores extras de seleção.
 class FloatingNavBar extends StatelessWidget {
   const FloatingNavBar({
     super.key,
@@ -31,32 +31,23 @@ class FloatingNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 0, 14, 5),
+        padding: const EdgeInsets.fromLTRB(18, 0, 18, 4),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(42),
+          borderRadius: BorderRadius.circular(28),
           child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
             child: Container(
-              height: 50,
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+              height: 42,
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
               decoration: BoxDecoration(
                 color: AppTheme.lightModeEnabled
-                    ? AppTheme.card.withValues(alpha: 0.96)
+                    ? AppTheme.card.withValues(alpha: 0.97)
                     : AppTheme.wine.withValues(alpha: 0.94),
-                borderRadius: BorderRadius.circular(42),
+                borderRadius: BorderRadius.circular(28),
                 border: Border.all(
-                  color: AppTheme.gold.withValues(alpha: 0.58),
-                  width: 0.85,
+                  color: AppTheme.border.withValues(alpha: 0.78),
+                  width: 0.7,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.wine.withValues(
-                      alpha: AppTheme.lightModeEnabled ? 0.09 : 0.22,
-                    ),
-                    blurRadius: 28,
-                    offset: const Offset(0, 9),
-                  ),
-                ],
               ),
               child: Row(
                 children: [
@@ -95,7 +86,7 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected
-        ? (AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldSoft)
+        ? (AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldLight)
         : (AppTheme.lightModeEnabled ? AppTheme.muted : Colors.white70);
 
     return Semantics(
@@ -108,19 +99,19 @@ class _NavItem extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(22),
             child: SizedBox(
-              height: 44,
+              height: 38,
               child: Center(
                 child: AnimatedScale(
-                  scale: selected ? 1.06 : 1,
-                  duration: const Duration(milliseconds: 200),
+                  scale: selected ? 1.08 : 1,
+                  duration: const Duration(milliseconds: 180),
                   curve: Curves.easeOutCubic,
                   child: AppTabIconWidget(
                     icon: icon,
                     color: color,
-                    size: 23,
-                    selected: selected,
+                    size: 22,
+                    selected: false,
                   ),
                 ),
               ),
