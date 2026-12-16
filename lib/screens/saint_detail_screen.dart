@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
-import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 import '../widgets/saint_portrait_placeholder.dart';
 import 'saint_section_screen.dart';
 
@@ -56,7 +56,10 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        CathedralBackdrop(),
+        ImmersiveBackdrop(
+          image: saint.image ?? 'assets/images/capa-igreja.webp',
+          darkness: 0.86,
+        ),
         ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [

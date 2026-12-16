@@ -5,8 +5,8 @@ import '../data/saint_profiles.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
-import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 import 'bible_reader_screen.dart';
 
 class SaintSectionScreen extends StatelessWidget {
@@ -112,26 +112,85 @@ class SaintSectionScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        CathedralBackdrop(),
+        ImmersiveBackdrop(
+          image: saint.image ?? 'assets/images/capa-comunidade.webp',
+          darkness: 0.88,
+        ),
         ListView(
-          padding: const EdgeInsets.fromLTRB(18, FloatingHeader.topPadding + 12, 18, 40),
+          padding: const EdgeInsets.only(
+            top: FloatingHeader.topPadding,
+            bottom: 40,
+          ),
           children: [
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              if (saint.image != null)
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: Image.asset(saint.image!, width: 52, height: 64, fit: BoxFit.cover),
-                ),
-              SizedBox(width: 12),
-              Flexible(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(saint.name, style: TextStyle(
-                  color: AppTheme.goldDeep, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1.0)),
-                SizedBox(height: 4),
-                Text(_title, style: Theme.of(context).textTheme.titleLarge),
-              ])),
-            ]),
-            SizedBox(height: 18),
-            ...content,
+            SizedBox(
+              height: 236,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    saint.image ?? 'assets/images/capa-comunidade.webp',
+                    fit: BoxFit.cover,
+                    alignment: Alignment(0, -0.25),
+                    errorBuilder: (_, _, _) =>
+                        const ColoredBox(color: AppTheme.wine),
+                  ),
+                  const ColoredBox(color: Color(0x8C100D13)),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color(0x55000000),
+                          Color(0x44000000),
+                          Color(0xE6100D13),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: 24,
+                    right: 24,
+                    bottom: 24,
+                    child: Column(
+                      children: [
+                        Text(
+                          saint.name.toUpperCase(),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: AppTheme.goldSoft,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 7),
+                        Text(
+                          _title,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontFamily: 'Georgia',
+                            fontSize: 26,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 20),
+                  ...content,
+                ],
+              ),
+            ),
           ],
         ),
         FloatingHeader(
@@ -336,8 +395,17 @@ class _TimelineParagraph extends StatelessWidget {
         child: Center(child: Text(number.toString(), style: TextStyle(
           color: AppTheme.goldSoft, fontSize: 11, fontWeight: FontWeight.w800)))),
       SizedBox(width: 10),
-      Expanded(child: Text(text, textAlign: TextAlign.justify,
-        style: TextStyle(fontFamily: 'Georgia', fontSize: 15.5, height: 1.68))),
+      Expanded(
+        child: JustifiedLastLineText(
+          text,
+          style: TextStyle(
+            fontFamily: 'Georgia',
+            fontSize: 15.5,
+            height: 1.78,
+            color: Colors.white.withValues(alpha: 0.94),
+          ),
+        ),
+      ),
     ]),
   );
 }
@@ -350,13 +418,25 @@ class _EditorialText extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 17),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(title, style: Theme.of(context).textTheme.titleMedium),
+      Text(
+        title,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+          color: AppTheme.goldLight,
+        ),
+      ),
       SizedBox(height: 8),
       for (final paragraph in paragraphs)
         Padding(
           padding: const EdgeInsets.only(bottom: 11),
-          child: Text(paragraph, textAlign: TextAlign.justify,
-            style: TextStyle(fontFamily: 'Georgia', fontSize: 15, height: 1.65)),
+          child: JustifiedLastLineText(
+            paragraph,
+            style: TextStyle(
+              fontFamily: 'Georgia',
+              fontSize: 15.5,
+              height: 1.78,
+              color: Colors.white.withValues(alpha: 0.94),
+            ),
+          ),
         ),
     ]),
   );

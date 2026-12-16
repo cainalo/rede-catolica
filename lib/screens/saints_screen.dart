@@ -8,6 +8,7 @@ import '../widgets/saint_portrait_placeholder.dart';
 import '../widgets/animated_entrance.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 import '../widgets/motion.dart';
 import 'saint_detail_screen.dart';
 
@@ -71,7 +72,14 @@ class _SaintsScreenState extends State<SaintsScreen> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filtered;
-    return ListView(
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ImmersiveBackdrop(
+          image: 'assets/images/capa-comunidade.webp',
+          darkness: 0.84,
+        ),
+        ListView(
       padding: const EdgeInsets.only(
         top: FloatingHeader.topPadding,
         bottom: 120,
@@ -238,6 +246,8 @@ class _SaintsScreenState extends State<SaintsScreen> {
                 ),
               ),
             ),
+      ],
+        ),
       ],
     );
   }
