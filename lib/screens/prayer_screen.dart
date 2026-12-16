@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/app_icons.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 import 'confession_screen.dart';
 import 'prayer_reader_screen.dart';
 import 'rosary_screen.dart';
@@ -87,9 +88,14 @@ class _PrayerScreenState extends State<PrayerScreen>
     final intentions = widget.store.intentions;
     final todaySet = rosarySetFor(DateTime.now());
 
-    final content = ColoredBox(
-      color: AppTheme.paper,
-      child: ListView(
+    final content = Stack(
+      fit: StackFit.expand,
+      children: [
+        ImmersiveBackdrop(
+          image: 'assets/images/capa-oracao.webp',
+          darkness: 0.82,
+        ),
+        ListView(
         padding: const EdgeInsets.fromLTRB(
           16,
           FloatingHeader.topPadding,
@@ -264,7 +270,8 @@ class _PrayerScreenState extends State<PrayerScreen>
             ),
           ),
         ],
-      ),
+        ),
+      ],
     );
 
     if (!widget.standalone) return content;
@@ -273,7 +280,6 @@ class _PrayerScreenState extends State<PrayerScreen>
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          CathedralBackdrop(),
           content,
           FloatingHeader(
             leading: FloatingHeaderButton(

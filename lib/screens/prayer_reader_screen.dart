@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../data/prayer_content.dart';
 import '../data/store.dart';
 import '../theme/app_theme.dart';
-import '../widgets/cathedral_decor.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 
 /// Leitura de uma oração clássica: texto integral, centralizado e
 /// justificado, com a possibilidade de favoritar.
@@ -81,40 +81,31 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
     return [
       for (var i = 0; i < parts.length; i++)
         Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: i.isEven ? AppTheme.cream : AppTheme.paper,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.border),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  parts[i].title.toUpperCase(),
-                  style: TextStyle(
-                    color: AppTheme.goldDeep,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 10,
-                    letterSpacing: 1.2,
-                  ),
+          padding: const EdgeInsets.only(bottom: 25),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                parts[i].title.toUpperCase(),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: AppTheme.goldLight,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 10,
+                  letterSpacing: 1.2,
                 ),
-                SizedBox(height: 8),
-                Text(
-                  parts[i].text,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Georgia',
-                    fontSize: 16,
-                    height: 1.65,
-                    color: AppTheme.ink,
-                  ),
+              ),
+              SizedBox(height: 10),
+              JustifiedLastLineText(
+                parts[i].text.replaceAll(String.fromCharCode(10), ' '),
+                style: TextStyle(
+                  fontFamily: 'Georgia',
+                  fontSize: 16,
+                  height: 1.75,
+                  color: Colors.white.withValues(alpha: 0.95),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
     ];
@@ -139,7 +130,10 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          CathedralBackdrop(),
+          ImmersiveBackdrop(
+            image: 'assets/images/capa-oracao.webp',
+            darkness: 0.82,
+          ),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,
@@ -152,7 +146,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                 'ORAÇÃO DA IGREJA',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppTheme.goldDeep,
+                  color: AppTheme.goldLight,
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.8,
@@ -162,7 +156,9 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
               Text(
                 prayer.title,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  color: AppTheme.goldLight,
+                ),
               ),
               SizedBox(height: 8),
               Center(
@@ -183,7 +179,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.crimson,
+                    color: AppTheme.goldSoft,
                   ),
                 ),
               ],
@@ -226,50 +222,62 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,
-                    color: AppTheme.muted,
+                    color: Colors.white70,
                   ),
                 ),
                 SizedBox(height: 16),
               ],
               Center(
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: 700),
-                  child: Container(
-                    padding: const EdgeInsets.fromLTRB(22, 24, 22, 10),
-                    decoration: BoxDecoration(
-                      color: AppTheme.card,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: AppTheme.border,
-                        width: 0.9,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppTheme.wine.withValues(alpha: 0.05),
-                          blurRadius: 16,
-                          offset: Offset(0, 5),
+                  constraints: BoxConstraints(maxWidth: 720),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 520),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInCubic,
+                    transitionBuilder: (child, animation) {
+                      final curved = CurvedAnimation(
+                        parent: animation,
+                        curve: Curves.easeInOutCubic,
+                      );
+                      return ClipRect(
+                        child: FadeTransition(
+                          opacity: curved,
+                          child: SlideTransition(
+                            position: Tween<Offset>(
+                              begin: const Offset(0, 0.08),
+                              end: Offset.zero,
+                            ).animate(curved),
+                            child: child,
+                          ),
                         ),
-                      ],
-                    ),
-                    child: Column(
-                      children: prayer.id == 'angelus'
-                          ? _angelusCards()
-                          : [
-                              for (final paragraph in paragraphs)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 14),
-                                  child: Text(
-                                    paragraph,
-                                    textAlign: TextAlign.justify,
-                                    style: TextStyle(
-                                      fontFamily: 'Georgia',
-                                      fontSize: 17,
-                                      height: 1.78,
-                                      color: AppTheme.ink,
+                      );
+                    },
+                    child: Padding(
+                      key: ValueKey(_showLatin),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: prayer.id == 'angelus'
+                            ? _angelusCards()
+                            : [
+                                for (final paragraph in paragraphs)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 16),
+                                    child: JustifiedLastLineText(
+                                      paragraph,
+                                      style: TextStyle(
+                                        fontFamily: 'Georgia',
+                                        fontSize: 18,
+                                        height: 1.82,
+                                        color: Colors.white.withValues(alpha: 0.95),
+                                      ),
                                     ),
                                   ),
-                                ),
-                            ],
+                              ],
+                      ),
                     ),
                   ),
                 ),
