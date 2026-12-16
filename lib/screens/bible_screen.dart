@@ -8,7 +8,6 @@ import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_entrance.dart';
-import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/motion.dart';
 import 'bible_reader_screen.dart';
