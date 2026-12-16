@@ -698,7 +698,63 @@ const List<StudyTopic> studyTopics = [
       TopicBibleReference(label: 'Ap 21,1-7', bookId: 'rev', chapter: 21, startVerse: 1, endVerse: 7),
     ],
     churchReferences: ['Catecismo da Igreja Católica, 1023–1060', 'Lumen Gentium, 48–51'],
+  ),,
+
+  StudyTopic(
+    id: 'discernimento',
+    term: 'Discernimento',
+    summary: 'O caminho de reconhecer, à luz do Evangelho, o bem a realizar e a vontade de Deus nas decisões concretas.',
+    keywords: ['discernimento', 'discernir', 'vontade de Deus', 'consciência', 'prudência', 'decisão cristã'],
+    sections: [
+      TopicSection(title: 'Escutar antes de decidir', paragraphs: [
+        'O discernimento cristão nasce da relação com Deus e da disposição de deixar que a Palavra ilumine a vida. Não é adivinhação nem procura de sinais extraordinários em qualquer acontecimento. É um processo de oração, reflexão, conhecimento da fé e exame das circunstâncias reais, no qual a pessoa procura reconhecer o que conduz ao amor de Deus e ao bem do próximo.',
+        'A oração não dispensa a inteligência. Pelo contrário, ajuda a libertar o juízo do egoísmo, do medo e da pressa. Uma decisão importante deve considerar os deveres já assumidos, as consequências previsíveis, os conselhos prudentes e os princípios morais que não podem ser relativizados. A vontade de Deus não contradiz a verdade nem autoriza o mal como meio para um resultado aparentemente bom.',
+      ]),
+      TopicSection(title: 'Consciência e prudência', paragraphs: [
+        'A consciência é o juízo da razão pelo qual a pessoa reconhece a qualidade moral de um ato concreto. Ela precisa ser formada continuamente pela Escritura, pelo ensinamento da Igreja, pela oração e pela experiência. Pode errar por ignorância, hábitos desordenados, pressões sociais ou falta de conhecimento; por isso, agir com sinceridade também exige buscar a verdade e corrigir o próprio juízo.',
+        'A prudência ajuda a aplicar os princípios morais às situações particulares. Ela considera as pessoas envolvidas, os meios disponíveis e as consequências de cada escolha. O acompanhamento espiritual pode oferecer luz e perguntas importantes, mas não elimina a responsabilidade pessoal. O cristão é chamado a decidir com liberdade, consciência formada e confiança na graça.',
+      ]),
+      TopicSection(title: 'Os frutos de uma escolha', paragraphs: [
+        'O discernimento também observa os frutos. Uma decisão coerente com o Evangelho tende a favorecer a caridade, a verdade, a justiça, a fidelidade e a comunhão. Isso não significa que toda escolha boa será confortável ou produzirá resultados imediatos. A cruz faz parte da vida cristã, e uma decisão exigente pode ser precisamente aquela que protege a dignidade de alguém ou cumpre um dever.',
+        'É necessário distinguir paz interior de simples ausência de conflito. Às vezes, a verdade provoca resistência; em outras, uma sensação de alívio pode nascer apenas da fuga de uma responsabilidade. Por isso, o discernimento combina oração, razão, doutrina, conselho e avaliação dos frutos ao longo do tempo.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Rm 12,1-2', bookId: 'rom', chapter: 12, startVerse: 1, endVerse: 2),
+      TopicBibleReference(label: 'Fl 1,9-10', bookId: 'php', chapter: 1, startVerse: 9, endVerse: 10),
+      TopicBibleReference(label: '1Ts 5,19-22', bookId: '1th', chapter: 5, startVerse: 19, endVerse: 22),
+      TopicBibleReference(label: 'Mt 7,15-20', bookId: 'mat', chapter: 7, startVerse: 15, endVerse: 20),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 1776–1802; 1806', 'Gaudium et Spes, 16'],
   ),
+  StudyTopic(
+    id: 'tradicao-apostolica',
+    term: 'Tradição apostólica',
+    summary: 'A transmissão viva do Evangelho recebido de Cristo e confiado aos apóstolos, conservado e transmitido pela Igreja.',
+    keywords: ['tradição apostólica', 'tradição', 'depósito da fé', 'sucessão apostólica', 'magistério', 'transmissão da fé'],
+    sections: [
+      TopicSection(title: 'A fé recebida dos apóstolos', paragraphs: [
+        'A Tradição apostólica é a transmissão viva do Evangelho confiado por Cristo aos apóstolos. Não é uma coleção de costumes locais nem uma autorização para criar qualquer crença. A Igreja transmite aquilo que recebeu do Senhor por meio da pregação, da vida de comunhão, do culto, da sucessão apostólica e do testemunho dos cristãos ao longo das gerações.',
+        'A Sagrada Escritura e a Sagrada Tradição brotam da mesma fonte divina e estão intimamente unidas. A Escritura é a Palavra de Deus consignada por escrito sob a inspiração do Espírito Santo; a Tradição transmite integralmente a Palavra confiada aos apóstolos. Ambas constituem um só depósito sagrado da fé, que a Igreja procura guardar e compreender com fidelidade.',
+      ]),
+      TopicSection(title: 'O Magistério a serviço da Palavra', paragraphs: [
+        'O Magistério da Igreja, exercido pelos bispos em comunhão com o sucessor de Pedro, tem a missão de interpretar autenticamente a Palavra de Deus. Ele não está acima da Escritura e da Tradição, mas a serviço delas: deve ouvir, guardar e explicar fielmente aquilo que foi transmitido. Essa distinção impede que a autoridade eclesial seja confundida com poder para alterar a Revelação.',
+        'A sucessão apostólica exprime a continuidade do ministério recebido dos apóstolos. Os bispos são chamados a ensinar, santificar e governar em comunhão com toda a Igreja. A sucessão não é apenas uma lista histórica de nomes; está ligada à transmissão da fé, à comunhão sacramental e à responsabilidade pastoral de cada geração.',
+      ]),
+      TopicSection(title: 'Tradição viva e tradições históricas', paragraphs: [
+        'A Tradição apostólica deve ser distinguida das tradições teológicas, disciplinares, litúrgicas e devocionais surgidas em determinados contextos. Muitas dessas formas podem mudar, amadurecer ou ser reformadas sem que a Igreja abandone a fé recebida. O critério é a continuidade com o Evangelho e com a comunhão eclesial.',
+        'A compreensão da doutrina pode crescer ao longo dos séculos. Esse desenvolvimento não significa mudança contraditória da Revelação, mas explicitação mais profunda da mesma fé diante de novas perguntas e desafios. A Igreja não inventa outro Evangelho: procura expressar com clareza crescente o que recebeu de Cristo e dos apóstolos.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'At 2,42-47', bookId: 'act', chapter: 2, startVerse: 42, endVerse: 47),
+      TopicBibleReference(label: '1Cor 11,23-26', bookId: '1co', chapter: 11, startVerse: 23, endVerse: 26),
+      TopicBibleReference(label: '2Ts 2,15', bookId: '2th', chapter: 2, startVerse: 15, endVerse: 15),
+      TopicBibleReference(label: '2Tm 1,13-14', bookId: '2ti', chapter: 1, startVerse: 13, endVerse: 14),
+    ],
+    churchReferences: ['Dei Verbum, 7–10', 'Catecismo da Igreja Católica, 75–100'],
+  ),
+
 ];
 
 StudyTopic studyTopicById(String id) =>
