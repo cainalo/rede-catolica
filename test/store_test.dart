@@ -41,18 +41,24 @@ void main() {
       expect(store.bibleNotes, isEmpty);
     });
 
-    test('preferências de leitura: fonte e modo noturno', () async {
+    test('preferências de leitura acompanham o tema do aplicativo e persistem', () async {
       SharedPreferences.setMockInitialValues({});
       final store = await LocalStore.load();
 
       expect(store.fontScale, 1.0);
-      expect(store.nightMode, isTrue);
       await store.setFontScale(1.2);
       expect(store.fontScale, 1.2);
       await store.setFontScale(2.0);
       expect(store.fontScale, 1.4);
-      await store.setNightMode(true);
-      expect(store.nightMode, isTrue);
+      expect(store.bibleFontFamily, 'serif');
+      await store.setBibleFontFamily('sans');
+      expect(store.bibleFontFamily, 'sans');
+      expect(store.bibleTextAlignment, 'justify');
+      await store.setBibleTextAlignment('left');
+      expect(store.bibleTextAlignment, 'left');
+      expect(store.liturgicalAccents, isTrue);
+      await store.setLiturgicalAccents(false);
+      expect(store.liturgicalAccents, isFalse);
     });
   });
 
