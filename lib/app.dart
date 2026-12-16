@@ -374,7 +374,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         onNotification: _handleScroll,
         child: Stack(
           children: [
-            CathedralBackdrop(key: ValueKey('backdrop-${widget.lightMode}')),
+            CathedralBackdrop(key: ValueKey('backdrop-${widget.lightMode}-${widget.liturgicalAccents ? AppTheme.liturgicalColorName : 'standard'}')),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 420),
               switchInCurve: Curves.easeInOutCubic,
