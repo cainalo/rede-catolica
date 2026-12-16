@@ -145,108 +145,144 @@ class _CourseCard extends StatelessWidget {
     final completed = track.lessons.where((lesson) => done.contains(lesson.id)).length;
     final progress = track.progress(done);
     final curriculum = courseCurriculumFor(track.id);
+    final cover = track.cover ?? 'assets/images/capa-palavra.webp';
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 7),
       child: Card(
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: 132,
+                child: Stack(
+                  fit: StackFit.expand,
                   children: [
-                    Container(
-                      width: 38,
-                      height: 38,
+                    Image.asset(
+                      cover,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) =>
+                          const ColoredBox(color: AppTheme.darkCard),
+                    ),
+                    const DecoratedBox(
                       decoration: BoxDecoration(
-                        color: AppTheme.cream,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(
-                        passed ? Icons.workspace_premium_outlined : Icons.menu_book_outlined,
-                        color: AppTheme.goldDeep,
-                        size: 21,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        curriculum.level.split(' · ').first,
-                        style: TextStyle(
-                          color: AppTheme.muted,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.7,
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Color(0x16000000),
+                            Color(0x18000000),
+                            Color(0xD909080B),
+                          ],
                         ),
                       ),
                     ),
-                    if (passed)
-                      Text(
-                        'APROVADO · $bestScore/5',
-                        style: TextStyle(
-                          color: AppTheme.forest,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w800,
-                        ),
+                    Positioned(
+                      left: 14,
+                      right: 14,
+                      bottom: 12,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              curriculum.level.toUpperCase(),
+                              style: const TextStyle(
+                                color: Color(0xFFF0D49A),
+                                fontSize: 9,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.4,
+                                shadows: [Shadow(color: Colors.black, blurRadius: 8)],
+                              ),
+                            ),
+                          ),
+                          if (passed)
+                            const Icon(Icons.workspace_premium_rounded,
+                              color: Color(0xFFF0D49A), size: 23),
+                        ],
                       ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                Text(track.title, style: Theme.of(context).textTheme.titleLarge),
-                const SizedBox(height: 5),
-                Text(
-                  track.description,
-                  style: TextStyle(
-                    color: AppTheme.muted,
-                    fontSize: 12.5,
-                    height: 1.45,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Row(
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _MiniMeta(icon: Icons.play_lesson_outlined, label: '${track.lessons.length} aulas'),
-                    const SizedBox(width: 13),
-                    _MiniMeta(icon: Icons.schedule_rounded, label: '${track.totalMinutes} min'),
-                    const SizedBox(width: 13),
-                    _MiniMeta(icon: Icons.layers_outlined, label: '${curriculum.units.length} unidades'),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: progress,
-                    minHeight: 5,
-                    backgroundColor: AppTheme.stone,
-                    color: passed ? AppTheme.forest : AppTheme.crimson,
-                  ),
-                ),
-                const SizedBox(height: 7),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            track.title,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ),
+                        if (passed)
+                          Text(
+                            'APROVADO · $bestScore/5',
+                            style: const TextStyle(
+                              color: AppTheme.forest,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 5),
                     Text(
-                      '$completed/${track.lessons.length} aulas · ${(progress * 100).round()}%',
-                      style: TextStyle(color: AppTheme.muted, fontSize: 10.5),
-                    ),
-                    if (!passed)
-                      Text(
-                        progress == 1 ? 'Avaliação liberada' : 'Abrir curso',
-                        style: TextStyle(
-                          color: AppTheme.crimson,
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
-                        ),
+                      track.description,
+                      style: TextStyle(
+                        color: AppTheme.muted,
+                        fontSize: 12.5,
+                        height: 1.5,
                       ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 13,
+                      runSpacing: 5,
+                      children: [
+                        _MiniMeta(icon: Icons.play_lesson_outlined, label: '${track.lessons.length} aulas'),
+                        _MiniMeta(icon: Icons.schedule_rounded, label: '${track.totalMinutes} min'),
+                        _MiniMeta(icon: Icons.layers_outlined, label: '${curriculum.units.length} unidades'),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 5,
+                        backgroundColor: AppTheme.stone,
+                        color: passed ? AppTheme.forest : AppTheme.crimson,
+                      ),
+                    ),
+                    const SizedBox(height: 7),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          '$completed/${track.lessons.length} aulas · ${(progress * 100).round()}%',
+                          style: TextStyle(color: AppTheme.muted, fontSize: 10.5),
+                        ),
+                        Text(
+                          progress == 1 && !passed ? 'Avaliação liberada' : 'Abrir curso',
+                          style: TextStyle(
+                            color: AppTheme.crimson,
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
