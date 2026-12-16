@@ -31,7 +31,7 @@ class FloatingNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 4),
+        padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(28),
           child: BackdropFilter(
