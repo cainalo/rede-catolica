@@ -7,7 +7,6 @@ import '../data/study_topics.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
-import '../widgets/immersive_reading.dart';
 import 'bible_reader_screen.dart';
 
 /// Leitura catequética de um tema com referências bíblicas navegáveis.
