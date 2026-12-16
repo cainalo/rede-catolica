@@ -55,7 +55,9 @@ void main() {
     expect(find.text('Explore as orações'), findsOneWidget);
     expect(find.text('Rezar um terço'), findsOneWidget);
 
-    await tester.tap(find.text('Explore as orações'));
+    final prayerShortcut = find.text('Explore as orações');
+    await tester.ensureVisible(prayerShortcut);
+    await tester.tap(prayerShortcut);
     await tester.pumpAndSettle();
     expect(find.text('TERÇO'), findsOneWidget);
     expect(find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'), findsOneWidget);
@@ -454,19 +456,21 @@ void main() {
   });
 
 
-  testWidgets('galeria dos santos ultrapassa a coluna sem cortar os cards', (tester) async {
+  testWidgets('a aba Santos preserva retratos nas fichas compactas', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
     final store = await _testStore();
-    await tester.pumpWidget(MaterialApp(home: HomeShell(store: store)));
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
     await tester.pumpAndSettle();
 
-    final rail = find.byKey(const PageStorageKey<String>('saints-gallery-rail'));
-    expect(rail, findsOneWidget);
-    expect(tester.widget<ListView>(rail).clipBehavior, Clip.none);
-    expect(tester.getSize(rail).width, greaterThan(390));
+    await tester.tap(find.byTooltip('Santos'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Buscar santo por nome…'), findsOneWidget);
+    expect(find.byType(Image), findsWidgets);
+    expect(find.byType(CathedralHero), findsNothing);
   });
 
 
