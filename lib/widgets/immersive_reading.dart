@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_theme.dart';
-
 /// Fundo fotográfico imersivo para leitura, oração e formação.
 class ImmersiveBackdrop extends StatelessWidget {
   const ImmersiveBackdrop({
