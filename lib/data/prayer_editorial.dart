@@ -236,7 +236,9 @@ const Map<String, PrayerEditorialInfo> prayerEditorial = {
       TopicBibleReference(label: '1Tm 2,1-6', bookId: '1ti', chapter: 2, startVerse: 1, endVerse: 6),
       TopicBibleReference(label: 'Jo 3,16-17', bookId: 'jhn', chapter: 3, startVerse: 16, endVerse: 17),
     ],
-    topicIds: ['misericordia','salvacao','oracao','pecado'],
+    topicIds: ['misericordia','salvacao','oracao','pecado','maria'],
+    artworkUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Murillo,_Bartolom%C3%A9_Est%C3%A9ban_-_The_Madonna_of_the_Rosary_-_Google_Art_Project.jpg',
+    artworkCaption: 'Nossa Senhora do Rosário · Bartolomé Esteban Murillo',
     fallbackAsset: 'assets/images/capa-oracao.webp',
   ),
   'sub-tuum-praesidium': PrayerEditorialInfo(
