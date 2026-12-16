@@ -9,6 +9,7 @@ import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/logo.dart';
+import '../widgets/bible_reading_settings.dart';
 import '../widgets/motion.dart';
 import 'lesson_reader_screen.dart';
 import 'prayer_reader_screen.dart';
@@ -23,6 +24,8 @@ class ProfileScreen extends StatefulWidget {
     this.onCheckForUpdates,
     this.lightMode = false,
     this.onLightModeChanged,
+    this.liturgicalAccents = true,
+    this.onLiturgicalAccentsChanged,
   });
 
   final LocalStore store;
@@ -30,6 +33,8 @@ class ProfileScreen extends StatefulWidget {
   final VoidCallback? onCheckForUpdates;
   final bool lightMode;
   final ValueChanged<bool>? onLightModeChanged;
+  final bool liturgicalAccents;
+  final ValueChanged<bool>? onLiturgicalAccentsChanged;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -89,6 +94,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             PrayerReaderScreen(store: widget.store, prayerId: prayerId),
       ),
     );
+  }
+
+  Future<void> _openBibleSettings() async {
+    await showBibleReadingSettings(context, widget.store);
+    if (mounted) setState(() {});
   }
 
   void _openSaint(Saint saint) {
@@ -229,7 +239,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     Icon(
                       widget.lightMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                      color: AppTheme.goldDeep,
+                      color: AppTheme.accent,
                       size: 23,
                     ),
                     SizedBox(width: 11),
@@ -278,6 +288,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ],
             ),
+          ),
+        ),
+        SizedBox(height: 24),
+        _SectionLabel('PERSONALIZAÇÃO E LEITURA'),
+        SizedBox(height: 8),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Column(
+            children: [
+              SwitchListTile(
+                secondary: Icon(Icons.palette_outlined, color: AppTheme.accent),
+                title: const Text('Cor do tempo litúrgico'),
+                subtitle: Text(
+                  widget.liturgicalAccents
+                      ? 'Detalhes do aplicativo acompanham a cor da liturgia.'
+                      : 'A identidade visual mantém os acentos tradicionais.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                value: widget.liturgicalAccents,
+                onChanged: widget.onLiturgicalAccentsChanged,
+              ),
+              Divider(height: 1, color: AppTheme.border),
+              ListTile(
+                leading: Icon(Icons.menu_book_rounded, color: AppTheme.accent),
+                title: const Text('Preferências da Bíblia'),
+                subtitle: Text(
+                  'Tamanho da letra, tipografia e alinhamento.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: _openBibleSettings,
+              ),
+            ],
           ),
         ),
         SizedBox(height: 24),
