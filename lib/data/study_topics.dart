@@ -698,8 +698,7 @@ const List<StudyTopic> studyTopics = [
       TopicBibleReference(label: 'Ap 21,1-7', bookId: 'rev', chapter: 21, startVerse: 1, endVerse: 7),
     ],
     churchReferences: ['Catecismo da Igreja Católica, 1023–1060', 'Lumen Gentium, 48–51'],
-  ),,
-
+  ),
   StudyTopic(
     id: 'discernimento',
     term: 'Discernimento',
