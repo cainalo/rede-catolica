@@ -348,14 +348,14 @@ void main() {
     await advance();
     expect(find.textContaining('1º mistério'), findsWidgets);
     await advance();
-    expect(find.text('Pai-Nosso'), findsOneWidget);
-    await advance();
     expect(find.text('Intenções deste terço'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).last, 'Pelas famílias.');
     await advance();
     expect(store.intentions.any((item) => item.text == 'Pelas famílias.'),
         isTrue);
+    expect(find.text('Pai-Nosso'), findsOneWidget);
+    await advance();
     expect(find.text('Ave-Maria'), findsOneWidget);
     expect(next, findsOneWidget);
   });

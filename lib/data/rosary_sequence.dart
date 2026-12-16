@@ -154,15 +154,6 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
     ));
 
     if (index == 0) {
-      steps.add(classicPrayer(
-        'Pai-Nosso',
-        'pai-nosso',
-        mysteryNumber: number,
-        completedBeads: previousBeads,
-      ));
-    }
-
-    if (index == 0) {
       steps.add(const RosaryStep(
         type: RosaryStepType.intentions,
         title: 'Intenções deste terço',
@@ -172,6 +163,14 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
         completedBeads: 0,
       ));
     }
+
+    // O Pai-Nosso pertence ao mistério que acabou de ser apresentado.
+    steps.add(classicPrayer(
+      'Pai-Nosso',
+      'pai-nosso',
+      mysteryNumber: number,
+      completedBeads: previousBeads,
+    ));
 
     for (var count = 1; count <= 10; count++) {
       steps.add(classicPrayer(
@@ -186,17 +185,8 @@ List<RosaryStep> buildRosarySequence(RosarySet set) {
 
     final completedAfterDecade = (index + 1) * 10;
 
-    // Quatro Pai-Nossos separam as cinco dezenas. O quinto grupo
-    // termina diretamente no entremeio, sem uma conta extra.
-    if (index < set.mysteries.length - 1) {
-      steps.add(classicPrayer(
-        'Pai-Nosso',
-        'pai-nosso',
-        mysteryNumber: number,
-        completedBeads: completedAfterDecade,
-      ));
-    }
-
+    // A dezena termina com as orações de louvor e devoção. O próximo
+    // mistério será apresentado antes do Pai-Nosso que o inicia.
     steps.add(classicPrayer(
       'Glória ao Pai',
       'gloria',

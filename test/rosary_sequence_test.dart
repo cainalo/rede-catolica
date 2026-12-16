@@ -38,8 +38,12 @@ void main() {
         steps[lastOpeningAveMariaIndex + 4].type,
         RosaryStepType.mystery,
       );
-      expect(steps[lastOpeningAveMariaIndex + 5].prayerId, 'pai-nosso');
-      expect(steps[lastOpeningAveMariaIndex + 5].mysteryNumber, 1);
+      expect(
+        steps[lastOpeningAveMariaIndex + 5].type,
+        RosaryStepType.intentions,
+      );
+      expect(steps[lastOpeningAveMariaIndex + 6].prayerId, 'pai-nosso');
+      expect(steps[lastOpeningAveMariaIndex + 6].mysteryNumber, 1);
     });
 
     test('apresenta intenções apenas após o primeiro mistério', () {
@@ -53,9 +57,9 @@ void main() {
           steps.indexWhere((step) => step.type == RosaryStepType.mystery);
       final intentionsIndex = steps.indexOf(intentions.single);
 
-      expect(intentionsIndex, mysteryIndex + 2);
-      expect(steps[mysteryIndex + 1].prayerId, 'pai-nosso');
-      expect(steps[intentionsIndex + 1].isAveMaria, isTrue);
+      expect(intentionsIndex, mysteryIndex + 1);
+      expect(steps[intentionsIndex + 1].prayerId, 'pai-nosso');
+      expect(steps[intentionsIndex + 2].isAveMaria, isTrue);
     });
 
     test('contém exatamente cinquenta Ave-Marias nas cinco dezenas', () {
@@ -82,16 +86,26 @@ void main() {
       }
     });
 
-    test('distribui os Pai-Nossos entre as cinco dezenas e fecha com o Sinal da Cruz', () {
+    test('cada mistério é apresentado antes do seu Pai-Nosso e das dez Ave-Marias', () {
       final steps = buildRosarySequence(rosarySets.first);
-      for (var mystery = 1; mystery <= 4; mystery++) {
+
+      for (var mystery = 1; mystery <= 5; mystery++) {
+        final mysteryIndex = steps.indexWhere((step) =>
+            step.type == RosaryStepType.mystery &&
+            step.mysteryNumber == mystery);
+        if (mystery == 1) {
+          expect(steps[mysteryIndex + 1].type, RosaryStepType.intentions);
+        }
+        final paterIndex = mystery == 1 ? mysteryIndex + 2 : mysteryIndex + 1;
+        expect(steps[paterIndex].prayerId, 'pai-nosso');
+        expect(steps[paterIndex].mysteryNumber, mystery);
+
         final decade = steps.where((step) =>
             step.isAveMaria && step.mysteryNumber == mystery).toList();
-        expect(steps[steps.indexOf(decade.last) + 1].prayerId, 'pai-nosso');
+        expect(steps[paterIndex + 1], decade.first);
+        expect(steps[steps.indexOf(decade.last) + 1].prayerId, 'gloria');
       }
-      final fifthDecade = steps.where((step) =>
-          step.isAveMaria && step.mysteryNumber == 5).toList();
-      expect(steps[steps.indexOf(fifthDecade.last) + 1].prayerId, 'gloria');
+
       expect(steps.last.title, 'Sinal da Cruz');
       expect(steps[steps.length - 2].title, 'Providência Santíssima');
     });
@@ -106,15 +120,18 @@ void main() {
             .toList();
         final lastAveMariaIndex = steps.indexOf(aveMarias.last);
 
-        final expectedPrayer = mystery < 5 ? 'pai-nosso' : 'gloria';
-        expect(steps[lastAveMariaIndex + 1].prayerId, expectedPrayer);
-        final devotionOffset = mystery < 5 ? 2 : 1;
-        expect(steps[lastAveMariaIndex + devotionOffset].title, 'Glória ao Pai');
-        expect(steps[lastAveMariaIndex + devotionOffset + 1].title, 'Ó meu Jesus');
+        expect(steps[lastAveMariaIndex + 1].prayerId, 'gloria');
+        expect(steps[lastAveMariaIndex + 2].title, 'Ó meu Jesus');
         expect(
-          steps[lastAveMariaIndex + devotionOffset + 2].title,
+          steps[lastAveMariaIndex + 3].title,
           'Imaculada do Espírito Santo',
         );
+        if (mystery < 5) {
+          expect(
+            steps[lastAveMariaIndex + 4].type,
+            RosaryStepType.mystery,
+          );
+        }
       }
 
       expect(

@@ -12,6 +12,7 @@ import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
+import '../widgets/immersive_reading.dart';
 import 'bible_reader_screen.dart';
 
 /// Terço em etapas: a oração muda com uma transição perceptível, enquanto
@@ -694,7 +695,7 @@ class _RosaryPrayerCard extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 15),
-                _JustifiedLastLineText(
+                JustifiedLastLineText(
                   displayedText,
                   style: TextStyle(fontFamily: 'Georgia', fontSize: textSize, height: 1.52, color: overImage ? Colors.white : AppTheme.ink),
                 ),
@@ -703,24 +704,6 @@ class _RosaryPrayerCard extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _JustifiedLastLineText extends StatelessWidget {
-  const _JustifiedLastLineText(this.value, {required this.style});
-  final String value;
-  final TextStyle style;
-
-  @override
-  Widget build(BuildContext context) {
-    // A quebra final explícita faz o Flutter justificar também a última
-    // linha, sem removê-la do parágrafo nem renderizá-la separadamente.
-    return Text(
-      '${value.trimRight()}\n',
-      textAlign: TextAlign.justify,
-      softWrap: true,
-      style: style,
     );
   }
 }
@@ -1035,7 +1018,7 @@ class _RosaryFramePainter extends CustomPainter {
       firstMysteryPater,
       radius: 10.8,
       active: isPaterPrayer && currentDecade == 1,
-      completed: allCompleted || stepIndex > 10,
+      completed: allCompleted || stepIndex > 11,
     );
 
     _drawRosaryMedallion(
