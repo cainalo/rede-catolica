@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'data/app_update_service.dart';
+import 'data/liturgical_calendar.dart';
 import 'data/store.dart';
 import 'immersive_mode.dart';
 import 'screens/bible_screen.dart';
@@ -34,13 +35,32 @@ class RedeCatolicaApp extends StatefulWidget {
 class _RedeCatolicaAppState extends State<RedeCatolicaApp>
     with WidgetsBindingObserver {
   late bool _lightMode;
+  late bool _liturgicalAccents;
 
   @override
   void initState() {
     super.initState();
     _lightMode = widget.store.isLightTheme;
+    _liturgicalAccents = widget.store.liturgicalAccents;
     AppTheme.setLightMode(_lightMode);
+    _refreshLiturgicalAccent();
     WidgetsBinding.instance.addObserver(this);
+  }
+
+  void _refreshLiturgicalAccent() {
+    AppTheme.setLiturgicalColor(
+      liturgicalDayFor(DateTime.now()).color,
+      enabled: _liturgicalAccents,
+    );
+  }
+
+  Future<void> _setLiturgicalAccents(bool enabled) async {
+    if (!mounted || _liturgicalAccents == enabled) return;
+    setState(() {
+      _liturgicalAccents = enabled;
+      _refreshLiturgicalAccent();
+    });
+    await widget.store.setLiturgicalAccents(enabled);
   }
 
   Future<void> _setLightMode(bool enabled) async {
@@ -61,6 +81,8 @@ class _RedeCatolicaAppState extends State<RedeCatolicaApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      _refreshLiturgicalAccent();
+      if (mounted) setState(() {});
       applyImmersiveMode();
     }
   }
@@ -77,6 +99,8 @@ class _RedeCatolicaAppState extends State<RedeCatolicaApp>
         store: widget.store,
         lightMode: _lightMode,
         onLightModeChanged: _setLightMode,
+        liturgicalAccents: _liturgicalAccents,
+        onLiturgicalAccentsChanged: _setLiturgicalAccents,
       ),
     );
   }
@@ -88,11 +112,15 @@ class HomeShell extends StatefulWidget {
     required this.store,
     this.lightMode = false,
     this.onLightModeChanged,
+    this.liturgicalAccents = true,
+    this.onLiturgicalAccentsChanged,
   });
 
   final LocalStore store;
   final bool lightMode;
   final ValueChanged<bool>? onLightModeChanged;
+  final bool liturgicalAccents;
+  final ValueChanged<bool>? onLiturgicalAccentsChanged;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -155,6 +183,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           showBackButton: true,
           lightMode: widget.lightMode,
           onLightModeChanged: widget.onLightModeChanged,
+          liturgicalAccents: widget.liturgicalAccents,
+          onLiturgicalAccentsChanged: widget.onLiturgicalAccentsChanged,
           onCheckForUpdates: AppUpdateService.isSupported
               ? () => _checkForUpdates(force: true, showStatus: true)
               : null,
