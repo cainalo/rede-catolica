@@ -21,11 +21,8 @@ class ImmersiveBackdrop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLight = AppTheme.lightModeEnabled;
-    final displayedImage = isLight ? (lightImage ?? image) : image;
-    final opacity = (isLight ? lightDarkness : darkness)
-        .clamp(0.0, 1.0)
-        .toDouble();
+    final displayedImage = image;
+    final opacity = darkness.clamp(0.0, 1.0).toDouble();
     return Positioned.fill(
       child: IgnorePointer(
         child: AnimatedSwitcher(
@@ -57,25 +54,18 @@ class ImmersiveBackdrop extends StatelessWidget {
                 ),
               ),
               ColoredBox(
-                color: (isLight ? Colors.white : Colors.black)
-                    .withValues(alpha: opacity),
+                color: Colors.black.withValues(alpha: opacity),
               ),
               DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: isLight
-                        ? const [
-                            Color(0x22FFF9EE),
-                            Colors.transparent,
-                            Color(0x44FFF9EE),
-                          ]
-                        : const [
-                            Color(0x77000000),
-                            Colors.transparent,
-                            Color(0x99000000),
-                          ],
+                    colors: const [
+                      Color(0x77000000),
+                      Colors.transparent,
+                      Color(0x99000000),
+                    ],
                     stops: const [0, 0.45, 1],
                   ),
                 ),
