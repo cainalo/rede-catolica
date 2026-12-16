@@ -11,7 +11,6 @@ import 'package:rede_catolica/data/study_content.dart';
 import 'package:rede_catolica/data/prayer_content.dart';
 import 'package:rede_catolica/screens/prayer_screen.dart';
 import 'package:rede_catolica/screens/rosary_screen.dart';
-import 'package:rede_catolica/screens/lectio_divina_screen.dart';
 import 'package:rede_catolica/screens/journey_screen.dart';
 import 'package:rede_catolica/theme/app_theme.dart';
 import 'package:rede_catolica/widgets/floating_header.dart';

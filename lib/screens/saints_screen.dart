@@ -8,7 +8,6 @@ import '../widgets/saint_portrait_placeholder.dart';
 import '../widgets/animated_entrance.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
-import '../widgets/motion.dart';
 import 'saint_detail_screen.dart';
 
 /// Tela dos Santos, com busca por nome e filtro por mês

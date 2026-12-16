@@ -88,7 +88,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
               Text(
                 parts[i].title.toUpperCase(),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldLight,
                   fontWeight: FontWeight.w800,
                   fontSize: 10,
