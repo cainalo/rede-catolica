@@ -16,6 +16,7 @@ import 'package:rede_catolica/theme/app_theme.dart';
 import 'package:rede_catolica/widgets/floating_header.dart';
 import 'package:rede_catolica/widgets/floating_nav.dart';
 import 'package:rede_catolica/widgets/cathedral_decor.dart';
+import 'package:rede_catolica/widgets/immersive_reading.dart';
 import 'package:rede_catolica/widgets/logo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
