@@ -712,7 +712,10 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
   int _page = 0;
 
   int get _slideCount =>
-      1 + widget.lesson.body.length + widget.lesson.quotes.length;
+      1 +
+      widget.lesson.body.length +
+      widget.lesson.quotes.length +
+      widget.lesson.questions.length;
 
   @override
   void initState() {
@@ -794,11 +797,22 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
                     );
                   }
                   final quoteIndex = index - widget.lesson.body.length - 1;
-                  final quote = widget.lesson.quotes[quoteIndex];
-                  return _LessonSlideQuote(
-                    cover: widget.secondaryCover,
-                    quote: quote.text,
-                    reference: quote.reference,
+                  if (quoteIndex < widget.lesson.quotes.length) {
+                    final quote = widget.lesson.quotes[quoteIndex];
+                    return _LessonSlideQuote(
+                      cover: widget.secondaryCover,
+                      quote: quote.text,
+                      reference: quote.reference,
+                    );
+                  }
+                  final questionIndex = quoteIndex - widget.lesson.quotes.length;
+                  return _LessonSlideQuestion(
+                    cover: questionIndex.isEven
+                        ? widget.cover
+                        : widget.secondaryCover,
+                    number: questionIndex + 1,
+                    total: widget.lesson.questions.length,
+                    question: widget.lesson.questions[questionIndex],
                   );
                 },
               ),
@@ -1057,6 +1071,101 @@ class _LessonSlideQuote extends StatelessWidget {
                         fontSize: 10,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.15,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+
+class _LessonSlideQuestion extends StatelessWidget {
+  const _LessonSlideQuestion({
+    required this.cover,
+    required this.number,
+    required this.total,
+    required this.question,
+  });
+
+  final String cover;
+  final int number;
+  final int total;
+  final String question;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(15, 5, 15, 12),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(19),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(cover, fit: BoxFit.cover),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0x8A09080B),
+                      Color(0xF209080B),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 22,
+                left: 22,
+                child: Text(
+                  'PARA LEVAR COM VOCÊ  ·  $number/$total',
+                  style: const TextStyle(
+                    color: Color(0xFFE6C88D),
+                    fontSize: 9,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.25,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(28, 56, 28, 36),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.lightbulb_outline_rounded,
+                      color: Color(0xFFE6C88D),
+                      size: 38,
+                    ),
+                    const SizedBox(height: 22),
+                    Text(
+                      question,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'Georgia',
+                        fontSize: 22,
+                        height: 1.48,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    Container(
+                      width: 52,
+                      height: 1,
+                      color: const Color(0x99E6C88D),
+                    ),
+                    const SizedBox(height: 14),
+                    const Text(
+                      'Reserve um instante para pensar antes de avançar.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Color(0xFFD8D0C5),
+                        fontSize: 11,
+                        height: 1.5,
                       ),
                     ),
                   ],
