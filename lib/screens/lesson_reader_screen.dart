@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../data/store.dart';
+import '../data/study_topics.dart';
 import '../data/study_deep_content.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import 'topic_detail_screen.dart';
 import '../widgets/immersive_reading.dart';
 
 /// Leitura de uma lição do estudo completo.
@@ -135,6 +137,28 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     );
   }
 
+  void _openRelatedTopic(String topicId) {
+    final topic = studyTopics.firstWhere((item) => item.id == topicId);
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => TopicDetailScreen(topic: topic, store: widget.store),
+    ));
+  }
+
+  void _showLessonSlides() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF111014),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+      ),
+      builder: (_) => _LessonSlidePresentation(
+        lesson: widget.lesson,
+        trackTitle: widget.track.title,
+      ),
+    );
+  }
+
   void _openLesson(Lesson lesson) {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
@@ -153,59 +177,164 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     final lesson = widget.lesson;
     final next = _nextLesson;
     final deepDive = studyDepthForLesson(lesson.id);
+    final searchable = '${lesson.title} ${lesson.body.join(' ')}'.toLowerCase();
+    final relatedTopics = studyTopics.where((topic) {
+      final termMatch = topic.term.length > 3 &&
+          searchable.contains(topic.term.toLowerCase());
+      final keywordMatch = topic.keywords.any((keyword) =>
+          keyword.length > 4 && searchable.contains(keyword.toLowerCase()));
+      return termMatch || keywordMatch;
+    }).take(6).toList(growable: false);
+    final cover = lesson.cover ?? widget.track.cover ?? 'assets/images/capa-palavra.webp';
     return Scaffold(
       body: Stack(
         children: [
           const CathedralBackdrop(),
           ListView(
-            padding: const EdgeInsets.fromLTRB(
-              24,
-              FloatingHeader.topPadding,
-              24,
-              32,
-            ),
+            padding: const EdgeInsets.only(bottom: 32),
             children: [
-              Text(
-                widget.track.title.toUpperCase(),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldLight,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.6,
-                  fontSize: 10.5,
+              SizedBox(
+                height: 356,
+                width: double.infinity,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      cover,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) =>
+                          const ColoredBox(color: AppTheme.darkCard),
+                    ),
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Color(0x5209070C),
+                            Color(0x1709070C),
+                            Color(0xE909080B),
+                          ],
+                          stops: [0, 0.35, 1],
+                        ),
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: CustomPaint(painter: _LessonHeroOrnament()),
+                      ),
+                    ),
+                    Positioned(
+                      left: 23,
+                      right: 23,
+                      bottom: 25,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.track.title.toUpperCase(),
+                            style: const TextStyle(
+                              color: Color(0xFFF0D49A),
+                              fontSize: 9,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.6,
+                              shadows: [Shadow(color: Colors.black, blurRadius: 9)],
+                            ),
+                          ),
+                          const SizedBox(height: 9),
+                          Text(
+                            lesson.title,
+                            style: const TextStyle(
+                              fontFamily: 'Georgia',
+                              fontSize: 29,
+                              height: 1.12,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                              shadows: [Shadow(color: Colors.black, blurRadius: 15)],
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              const Icon(Icons.menu_book_rounded,
+                                  size: 14, color: Color(0xFFE8C98D)),
+                              const SizedBox(width: 6),
+                              Text(
+                                '${lesson.minutes} MIN DE ESTUDO',
+                                style: const TextStyle(
+                                  color: Color(0xFFF1E7D7),
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 1.1,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(height: 8),
-              Text(
-                lesson.title,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldLight,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 17, 20, 7),
+                child: Row(
+                  children: [
+                    const Icon(Icons.slideshow_rounded,
+                        color: AppTheme.goldDeep, size: 19),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Uma forma visual de acompanhar esta aula',
+                        style: TextStyle(
+                          color: AppTheme.muted,
+                          fontSize: 11.5,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _showLessonSlides,
+                      child: const Text('Ver em slides'),
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(height: 8),
-              Center(
-                child: Container(
-                  height: 2,
-                  width: 48,
-                  decoration: BoxDecoration(
-                    color: AppTheme.gold,
-                    borderRadius: BorderRadius.circular(1),
-                  ),
+              const SizedBox(height: 13),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 22),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 4,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: AppTheme.accent,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    const SizedBox(width: 11),
+                    Expanded(
+                      child: Text(
+                        'LEITURA DA AULA',
+                        style: TextStyle(
+                          color: AppTheme.goldDeep,
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.5,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(height: 6),
-              Text(
-                '${lesson.minutes} min de leitura',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              SizedBox(height: 24),
+              const SizedBox(height: 13),
               for (var i = 0; i < lesson.body.length; i++)
-                Center(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 720),
-                    child: Padding(
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 22),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 720),
+                      child: Padding(
                       padding: const EdgeInsets.only(bottom: 16),
                       child: JustifiedLastLineText(
                         lesson.body[i],
@@ -215,6 +344,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                           height: 1.82,
                           color: AppTheme.lightModeEnabled ? AppTheme.ink : Colors.white.withValues(alpha: 0.95),
                         ),
+                      ),
                       ),
                     ),
                   ),
@@ -446,6 +576,39 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                     ),
                   ),
               ],
+              if (relatedTopics.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 22),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'CONTINUE EXPLORANDO',
+                        style: TextStyle(
+                          color: AppTheme.goldDeep,
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.45,
+                        ),
+                      ),
+                      const SizedBox(height: 11),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final topic in relatedTopics)
+                            ActionChip(
+                              avatar: const Icon(Icons.auto_stories_rounded, size: 15),
+                              label: Text(topic.term),
+                              onPressed: () => _openRelatedTopic(topic.id),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
@@ -499,3 +662,216 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     );
   }
 }
+
+class _LessonHeroOrnament extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0x66E0C28A)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.9;
+    for (var i = 0; i < 4; i++) {
+      canvas.save();
+      canvas.translate(i.isOdd ? size.width - 13 : 13, i >= 2 ? size.height - 13 : 13);
+      canvas.scale(i.isOdd ? -1 : 1, i >= 2 ? -1 : 1);
+      final path = Path()
+        ..moveTo(0, 42)
+        ..cubicTo(0, 18, 11, 2, 37, 0)
+        ..cubicTo(54, -1, 61, 13, 48, 24)
+        ..cubicTo(41, 31, 30, 25, 34, 17);
+      canvas.drawPath(path, paint);
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LessonHeroOrnament oldDelegate) => false;
+}
+
+class _LessonSlidePresentation extends StatefulWidget {
+  const _LessonSlidePresentation({
+    required this.lesson,
+    required this.trackTitle,
+  });
+
+  final Lesson lesson;
+  final String trackTitle;
+
+  @override
+  State<_LessonSlidePresentation> createState() => _LessonSlidePresentationState();
+}
+
+class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
+  late final PageController _controller;
+  int _page = 0;
+
+  List<String> get _slides => widget.lesson.body;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = PageController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _move(int delta) {
+    final next = (_page + delta).clamp(0, _slides.length - 1);
+    _controller.animateToPage(
+      next,
+      duration: const Duration(milliseconds: 360),
+      curve: Curves.easeOutCubic,
+    );
+    setState(() => _page = next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cover = widget.lesson.cover ?? 'assets/images/capa-palavra.webp';
+    return SafeArea(
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.82,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 17, 20, 11),
+              child: Row(
+                children: [
+                  const Icon(Icons.auto_stories_rounded,
+                      color: Color(0xFFE6C88D), size: 19),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      widget.trackTitle.toUpperCase(),
+                      style: const TextStyle(
+                        color: Color(0xFFE6C88D),
+                        fontSize: 9,
+                        letterSpacing: 1.4,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close_rounded, color: Colors.white70),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: PageView.builder(
+                controller: _controller,
+                itemCount: _slides.length,
+                onPageChanged: (value) => setState(() => _page = value),
+                itemBuilder: (context, index) => Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 7, 18, 12),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(cover, fit: BoxFit.cover),
+                        const ColoredBox(color: Color(0xD909080B)),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(23, 25, 23, 27),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'PARTE ${index + 1} DE ${_slides.length}',
+                                style: const TextStyle(
+                                  color: Color(0xFFE6C88D),
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.5,
+                                ),
+                              ),
+                              const SizedBox(height: 15),
+                              Container(
+                                height: 1,
+                                width: 56,
+                                color: const Color(0xAAE6C88D),
+                              ),
+                              const SizedBox(height: 18),
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  child: Text(
+                                    _slides[index],
+                                    style: const TextStyle(
+                                      color: Color(0xFFF4EFE8),
+                                      fontFamily: 'Georgia',
+                                      fontSize: 18,
+                                      height: 1.75,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                widget.lesson.title,
+                                style: const TextStyle(
+                                  color: Color(0xA6E6C88D),
+                                  fontFamily: 'Georgia',
+                                  fontSize: 11,
+                                  fontStyle: FontStyle.italic,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 9, 20, 18),
+              child: Row(
+                children: [
+                  Text(
+                    '${_page + 1} / ${_slides.length}',
+                    style: const TextStyle(color: Colors.white70, fontSize: 11),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: (_page + 1) / _slides.length,
+                        minHeight: 4,
+                        backgroundColor: Colors.white12,
+                        color: const Color(0xFFE6C88D),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  IconButton(
+                    onPressed: _page > 0 ? () => _move(-1) : null,
+                    icon: const Icon(Icons.arrow_back_ios_new_rounded),
+                    color: Colors.white,
+                  ),
+                  FilledButton(
+                    onPressed: _page < _slides.length - 1
+                        ? () => _move(1)
+                        : () => Navigator.of(context).pop(),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF78404A),
+                      foregroundColor: Colors.white,
+                    ),
+                    child: Text(_page < _slides.length - 1 ? 'Avançar' : 'Concluir'),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
