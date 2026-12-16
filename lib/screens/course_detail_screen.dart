@@ -4,8 +4,8 @@ import '../data/course_curriculum.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
-import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 import 'course_assessment_screen.dart';
 import 'lesson_reader_screen.dart';
 
@@ -51,7 +51,10 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        CathedralBackdrop(),
+        ImmersiveBackdrop(
+          image: track.cover ?? 'assets/images/capa-igreja.webp',
+          darkness: 0.84,
+        ),
         ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [

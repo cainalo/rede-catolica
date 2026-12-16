@@ -8,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../widgets/animated_entrance.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 import 'course_detail_screen.dart';
 import 'documents_screen.dart';
 import 'topics_screen.dart';
@@ -45,7 +46,14 @@ class _StudyScreenState extends State<StudyScreen> {
     final passed = studyModules.where((track) => widget.store.courseCompleted(track.id)).length;
     final overall = totalLessons == 0 ? 0.0 : completedCount / totalLessons;
 
-    return ListView(
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ImmersiveBackdrop(
+          image: 'assets/images/capa-palavra.webp',
+          darkness: 0.84,
+        ),
+        ListView(
       padding: const EdgeInsets.only(top: FloatingHeader.topPadding, bottom: 120),
       children: [
         SizedBox(height: 10),
@@ -102,6 +110,8 @@ class _StudyScreenState extends State<StudyScreen> {
           ]),
         ),
         SizedBox(height: 20),
+      ],
+        ),
       ],
     );
   }

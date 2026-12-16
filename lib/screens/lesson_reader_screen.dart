@@ -6,6 +6,7 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 
 /// Leitura de uma lição do estudo completo.
 ///
@@ -155,7 +156,10 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          CathedralBackdrop(),
+          ImmersiveBackdrop(
+            image: widget.track.cover ?? 'assets/images/capa-palavra.webp',
+            darkness: 0.86,
+          ),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,
@@ -168,7 +172,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                 widget.track.title.toUpperCase(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppTheme.goldDeep,
+                  color: AppTheme.goldLight,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.6,
                   fontSize: 10.5,
@@ -178,7 +182,9 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
               Text(
                 lesson.title,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  color: AppTheme.goldLight,
+                ),
               ),
               SizedBox(height: 8),
               Center(
@@ -204,13 +210,13 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
                     constraints: BoxConstraints(maxWidth: 720),
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 16),
-                      child: Text(
+                      child: JustifiedLastLineText(
                         lesson.body[i],
-                        textAlign: TextAlign.justify,
                         style: TextStyle(
-                          fontSize: 16,
-                          height: 1.72,
-                          color: AppTheme.ink,
+                          fontFamily: 'Georgia',
+                          fontSize: 16.5,
+                          height: 1.82,
+                          color: Colors.white.withValues(alpha: 0.95),
                         ),
                       ),
                     ),
