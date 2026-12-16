@@ -753,6 +753,89 @@ const List<StudyTopic> studyTopics = [
     ],
     churchReferences: ['Dei Verbum, 7–10', 'Catecismo da Igreja Católica, 75–100'],
   ),
+,
+
+  StudyTopic(
+    id: 'direito-canonico',
+    term: 'Direito Canônico',
+    summary: 'O conjunto de normas pelas quais a Igreja organiza sua vida, protege os direitos dos fiéis e regula sua missão e disciplina.',
+    keywords: ['direito canônico', 'cânon', 'cânones', 'código de direito canônico', 'disciplina eclesiástica', 'lei da igreja'],
+    sections: [
+      TopicSection(title: 'O que é e para que serve', paragraphs: [
+        'O Direito Canônico é o ordenamento jurídico próprio da Igreja Católica. Ele organiza a vida eclesial, define competências, estabelece procedimentos e protege direitos e deveres dos fiéis. Não é um código civil paralelo nem uma lista de costumes: é uma disciplina jurídica a serviço da comunhão, da justiça, da missão evangelizadora e da administração dos bens espirituais e temporais da Igreja. Sua finalidade última deve permanecer vinculada ao bem das pessoas e à salvação das almas.',
+        'O Código de Direito Canônico latino atualmente vigente foi promulgado por São João Paulo II em 1983. As Igrejas católicas orientais possuem um código próprio, promulgado em 1990. O Código latino não substitui a Bíblia, o Catecismo ou os documentos conciliares; ele regula juridicamente aspectos concretos da vida da Igreja. Para interpretar uma norma, é necessário considerar seu texto, seu contexto, as demais leis aplicáveis, o direito particular e a autoridade competente.',
+      ]),
+      TopicSection(title: 'Os fiéis, a hierarquia e as comunidades', paragraphs: [
+        'O Código reconhece que todos os batizados incorporados a Cristo possuem verdadeira igualdade em dignidade e ação, embora tenham funções e responsabilidades diferentes. Os cânones 208 a 223 apresentam direitos e deveres fundamentais: conservar a comunhão, buscar a santidade, participar da missão, receber os bens espirituais da Igreja, manifestar necessidades e opiniões com respeito, proteger a própria boa fama e exercer os direitos sem prejudicar o bem comum.',
+        'A Igreja é estruturada em níveis e organismos com competências distintas. O Romano Pontífice exerce a autoridade suprema, plena, imediata e universal; os bispos governam as Igrejas particulares confiadas a eles; a diocese é organizada em paróquias, normalmente confiadas a um pároco sob a autoridade do bispo. Conselhos, cúrias, tribunais e conferências episcopais têm funções definidas. Nem toda decisão de um padre é uma norma universal, e nem toda prática de uma paróquia possui força de lei para toda a Igreja.',
+      ]),
+      TopicSection(title: 'Normas, sacramentos e justiça eclesial', paragraphs: [
+        'O Direito Canônico regula também a administração dos sacramentos, a formação e as obrigações dos ministros, a vida consagrada, as associações de fiéis, os bens eclesiásticos, os processos e as sanções penais. Existem normas universais, normas particulares de uma diocese ou conferência episcopal e regras legítimas de institutos e comunidades. A aplicação concreta pode depender do estado de vida da pessoa, da competência do ministro, de uma delegação válida ou de circunstâncias previstas na própria lei.',
+        'A disciplina canônica não deve ser usada para intimidar, humilhar ou improvisar punições. Os fiéis têm direito à proteção jurídica, à defesa e a procedimentos justos. Quando surge uma dúvida prática, convém identificar o cânon, verificar se houve alteração legislativa, consultar o direito particular e procurar a autoridade competente. Uma explicação pastoral pode ajudar, mas não substitui uma decisão jurídica quando o caso exige competência formal.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Mt 16,18-19', bookId: 'mat', chapter: 16, startVerse: 18, endVerse: 19),
+      TopicBibleReference(label: 'Mt 18,15-18', bookId: 'mat', chapter: 18, startVerse: 15, endVerse: 18),
+      TopicBibleReference(label: 'At 15,1-29', bookId: 'act', chapter: 15, startVerse: 1, endVerse: 29),
+      TopicBibleReference(label: '1Cor 14,40', bookId: '1co', chapter: 14, startVerse: 40, endVerse: 40),
+    ],
+    churchReferences: ['Código de Direito Canônico (1983), cânones 1–22; 204–223; 330–572', 'Catecismo da Igreja Católica, 871–896', 'Lumen Gentium, 18–27'],
+  ),
+  StudyTopic(
+    id: 'estrutura-missa',
+    term: 'Estrutura da Santa Missa',
+    summary: 'A celebração eucarística se desenvolve em ritos iniciais, liturgia da Palavra, liturgia eucarística e ritos finais.',
+    keywords: ['santa missa', 'missa', 'estrutura da missa', 'rito romano', 'liturgia da palavra', 'liturgia eucarística', 'consagração', 'comunhão'],
+    sections: [
+      TopicSection(title: 'Uma única celebração em partes articuladas', paragraphs: [
+        'A Missa é a ação de Cristo e da Igreja, memorial sacramental do mistério pascal. Não é uma reunião comum acrescida de uma oração: nela, a assembleia é reunida por Deus, escuta a Escritura, apresenta os dons, participa da Oração Eucarística e é enviada em missão. O rito romano organiza a celebração de modo que Palavra e Eucaristia formem um só ato de culto. Os gestos, textos, ministros e objetos litúrgicos possuem significado e seguem livros aprovados pela autoridade da Igreja.',
+        'A celebração começa com os ritos iniciais: canto de entrada, saudação, ato penitencial, invocações do Kyrie, Glória quando previsto e oração da coleta. Esses elementos reúnem a assembleia e introduzem o mistério celebrado. Não são um prólogo descartável: ajudam os fiéis a reconhecer que estão diante de Deus e que a ação litúrgica é realizada pela Igreja reunida, não por cada pessoa isoladamente.',
+      ]),
+      TopicSection(title: 'Liturgia da Palavra e liturgia eucarística', paragraphs: [
+        'Na liturgia da Palavra são proclamadas as leituras bíblicas próprias do dia, intercaladas pelo salmo responsorial. Aos domingos e solenidades há normalmente duas leituras antes do Evangelho; nos dias feriais, normalmente uma. Seguem o Aleluia ou outra aclamação, a proclamação do Evangelho, a homilia, a profissão de fé quando prevista e a oração dos fiéis. A homilia explica a Palavra e sua relação com a vida cristã; não substitui as leituras nem é uma palestra independente da liturgia.',
+        'Na liturgia eucarística, o altar é preparado e os dons de pão e vinho são apresentados. A Oração Eucarística é o centro e ápice da celebração: inclui prefácio, Santo, epiclese, narrativa da instituição e consagração, anamnese, oblação, intercessões e doxologia, conforme a oração utilizada. Seguem o Pai-Nosso, o rito da paz, a fração do pão, o Cordeiro de Deus e a Comunhão. A presença real de Cristo na Eucaristia exige fé, reverência e disposição adequada para comungar.',
+      ]),
+      TopicSection(title: 'Ritos finais e participação dos fiéis', paragraphs: [
+        'Depois da Comunhão, pode haver silêncio, canto e oração depois da Comunhão. Os ritos finais incluem avisos quando necessários, saudação e bênção, despedida e, em determinadas celebrações, outros gestos previstos. A palavra “ide” recorda que a Missa não termina num recolhimento individual: os fiéis são enviados a viver aquilo que celebraram, testemunhando o Evangelho e servindo o próximo.',
+        'A participação ativa não significa que todos devam executar uma função visível. A assembleia participa ouvindo, respondendo, cantando, guardando silêncio, assumindo as posturas próprias e oferecendo a vida com Cristo. Leitores, salmistas, ministros extraordinários e acólitos exercem serviços específicos, sem substituir o ministério próprio do sacerdote ou do diácono. O cuidado com a liturgia pede fidelidade aos livros litúrgicos, preparação e respeito ao caráter sagrado da celebração.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Lc 22,14-20', bookId: 'luk', chapter: 22, startVerse: 14, endVerse: 20),
+      TopicBibleReference(label: '1Cor 10,16-17', bookId: '1co', chapter: 10, startVerse: 16, endVerse: 17),
+      TopicBibleReference(label: '1Cor 11,23-29', bookId: '1co', chapter: 11, startVerse: 23, endVerse: 29),
+      TopicBibleReference(label: 'At 2,42', bookId: 'act', chapter: 2, startVerse: 42, endVerse: 42),
+    ],
+    churchReferences: ['Instrução Geral do Missal Romano, 24–90; 128–186', 'Catecismo da Igreja Católica, 1345–1381', 'Sacrosanctum Concilium, 47–56'],
+  ),
+  StudyTopic(
+    id: 'preceitos-igreja',
+    term: 'Preceitos da Igreja',
+    summary: 'Práticas mínimas que ajudam os católicos a sustentar a vida de oração, sacramentos, penitência e caridade.',
+    keywords: ['preceitos da igreja', 'mandamentos da igreja', 'obrigação dominical', 'dias santos de guarda', 'jejum', 'abstinência', 'confissão anual', 'comunhão pascal'],
+    sections: [
+      TopicSection(title: 'O sentido dos preceitos', paragraphs: [
+        'Os preceitos da Igreja indicam um mínimo indispensável de participação na vida eclesial. Não esgotam a vocação à santidade nem substituem a conversão do coração. São orientações concretas para que os fiéis não se afastem da oração, da Eucaristia, da penitência e da caridade. O Catecismo apresenta cinco preceitos tradicionais, que devem ser lidos juntamente com o direito universal e as determinações legítimas da Igreja local.',
+        'O primeiro preceito chama os fiéis a participar da Missa aos domingos e festas de guarda e a abster-se de trabalhos ou atividades que impeçam o culto, a alegria própria do Dia do Senhor e o descanso necessário. O direito canônico determina quais dias são festas de preceito e prevê que, quando a participação presencial se torna impossível por motivo grave, a pessoa se una à oração e observe o espírito do domingo. A obrigação não deve ser tratada como simples presença física sem fé.',
+      ]),
+      TopicSection(title: 'Confissão, Comunhão e penitência', paragraphs: [
+        'O segundo preceito recomenda confessar os pecados graves ao menos uma vez por ano. Essa frequência é um mínimo jurídico, não uma meta espiritual. Quem tem consciência de pecado mortal deve buscar o sacramento da Reconciliação antes de comungar, salvo as condições excepcionais previstas pela disciplina da Igreja. A confissão também é caminho de cura, formação da consciência e recomeço, e pode ser recebida com maior frequência conforme a necessidade espiritual.',
+        'O terceiro preceito chama a receber a Eucaristia ao menos uma vez durante o tempo pascal, salvo causa justa, procurando preparar-se para o sacramento. A Comunhão não deve ser reduzida a um costume social: requer fé, estado de graça e observância das normas sacramentais. O quarto preceito recorda os dias de jejum e abstinência estabelecidos pela Igreja, especialmente a Quarta-feira de Cinzas e a Sexta-feira Santa no calendário latino, além das sextas-feiras conforme as normas universais e particulares.',
+      ]),
+      TopicSection(title: 'Sustentar a missão da Igreja', paragraphs: [
+        'O quinto preceito convida a ajudar a Igreja em suas necessidades materiais, cada um conforme suas possibilidades. Isso permite que a comunidade mantenha o culto, a evangelização, a formação, a caridade e o cuidado com os ministros e os lugares sagrados. A contribuição não compra sacramentos nem concede privilégios; exprime responsabilidade pela missão comum e deve ser administrada com transparência e justiça.',
+        'A vida de um católico praticante, porém, não se resume aos cinco preceitos. Inclui conhecer a fé, participar da liturgia, cultivar oração diária, praticar as obras de misericórdia, buscar reconciliação, respeitar a dignidade humana e permanecer em comunhão com a Igreja. As normas concretas podem variar de acordo com a disciplina universal e as disposições da conferência episcopal; em caso de doença, idade, impossibilidade ou dúvida, é importante procurar orientação pastoral segura.',
+      ]),
+    ],
+    bibleReferences: [
+      TopicBibleReference(label: 'Ex 20,8-11', bookId: 'exo', chapter: 20, startVerse: 8, endVerse: 11),
+      TopicBibleReference(label: 'Lc 22,19-20', bookId: 'luk', chapter: 22, startVerse: 19, endVerse: 20),
+      TopicBibleReference(label: '1Cor 11,27-29', bookId: '1co', chapter: 11, startVerse: 27, endVerse: 29),
+      TopicBibleReference(label: 'Tg 2,14-17', bookId: 'jas', chapter: 2, startVerse: 14, endVerse: 17),
+    ],
+    churchReferences: ['Catecismo da Igreja Católica, 2041–2043', 'Código de Direito Canônico, cânones 989; 920; 1246–1253', 'Conferência Nacional dos Bispos do Brasil: normas sobre penitência e abstinência'],
+  ),
 
 ];
 
