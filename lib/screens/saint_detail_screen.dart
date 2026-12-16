@@ -4,7 +4,6 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
-import '../widgets/immersive_reading.dart';
 import '../widgets/saint_portrait_placeholder.dart';
 import 'saint_section_screen.dart';
 
@@ -193,7 +192,7 @@ class _SaintSectionCard extends StatelessWidget {
       onTap: onTap,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Expanded(child: Stack(fit: StackFit.expand, children: [
-          const ColoredBox(color: AppTheme.cream),
+          ColoredBox(color: AppTheme.cream),
           Center(child: Icon(section.icon, size: 37, color: AppTheme.goldSoft)),
         ])),
         Padding(
