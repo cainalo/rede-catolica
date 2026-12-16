@@ -43,14 +43,14 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
   Widget build(BuildContext context) {
     final saint = widget.saint;
     final sections = <_SaintSection>[
-      _SaintSection('biografia','Biografia','Vida, contexto e principais acontecimentos.',Icons.history_edu_rounded,'assets/images/capa-comunidade.webp'),
-      _SaintSection('espiritualidade','Espiritualidade','Virtudes, testemunho e caminho cristão.',Icons.local_florist_rounded,'assets/images/capa-oracao.webp'),
-      _SaintSection('citacoes','Citações','Palavras preservadas e ensinamentos com fonte.',Icons.format_quote_rounded,'assets/images/capa-palavra.webp'),
-      _SaintSection('obras','Obras e missão','Escritos, iniciativas e serviço à Igreja.',Icons.auto_stories_rounded,'assets/images/capa-igreja.webp'),
-      _SaintSection('devocao','Festa e devoção','Memória litúrgica e tradição devocional documentada.',Icons.light_mode_rounded,'assets/images/capa-velas.webp'),
-      _SaintSection('legado','Legado','Influência histórica e contribuição para a Igreja.',Icons.account_balance_rounded,'assets/images/capa-amanhecer.webp'),
-      _SaintSection('escritura','Na Sagrada Escritura','Referências bíblicas relacionadas à sua vida.',Icons.menu_book_rounded,'assets/images/capa-palavra.webp'),
-      _SaintSection('fontes','Fontes e referências','Bibliografia, documentos e origem das informações.',Icons.library_books_rounded,'assets/images/capa-comunidade.webp'),
+      _SaintSection('biografia', 'Biografia', Icons.history_edu_rounded),
+      _SaintSection('espiritualidade', 'Espiritualidade', Icons.local_florist_rounded),
+      _SaintSection('citacoes', 'Citações', Icons.format_quote_rounded),
+      _SaintSection('obras', 'Obras e missão', Icons.auto_stories_rounded),
+      _SaintSection('devocao', 'Festa e devoção', Icons.wb_twilight_rounded),
+      _SaintSection('legado', 'Legado', Icons.account_balance_rounded),
+      _SaintSection('escritura', 'Na Sagrada Escritura', Icons.menu_book_rounded),
+      _SaintSection('fontes', 'Fontes e referências', Icons.library_books_rounded),
     ];
 
     return Scaffold(
@@ -60,75 +60,121 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
         ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
-            SizedBox(
-              height: 360,
-              child: Stack(fit: StackFit.expand, children: [
-                const ColoredBox(color: AppTheme.darkCard),
-                Positioned(right: -25, top: 14,
-                  child: Icon(Icons.spa_rounded, size: 136,
-                    color: AppTheme.goldSoft.withValues(alpha: 0.075))),
-                Positioned(top: 72, left: 0, right: 0,
-                  child: Center(
-                    child: Container(
-                      width: 184, height: 206, padding: const EdgeInsets.all(5),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+              child: Container(
+                height: 438,
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(30),
+                    bottomRight: Radius.circular(30),
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
+                  ),
+                  border: Border.all(
+                    color: AppTheme.accent.withValues(alpha: 0.36),
+                    width: 1,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.20),
+                      blurRadius: 22,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    if (saint.image != null)
+                      Hero(
+                        tag: 'saint-${saint.id}',
+                        child: Image.asset(
+                          saint.image!,
+                          fit: BoxFit.cover,
+                          alignment: const Alignment(0, -0.24),
+                          errorBuilder: (_, _, _) =>
+                              SaintPortraitPlaceholder(name: saint.name),
+                        ),
+                      )
+                    else
+                      SaintPortraitPlaceholder(name: saint.name),
+                    const DecoratedBox(
                       decoration: BoxDecoration(
-                        color: AppTheme.goldSoft, borderRadius: BorderRadius.circular(92),
-                        border: Border.all(color: AppTheme.gold, width: 2),
-                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.25),
-                          blurRadius: 22, offset: Offset(0, 9))],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(88),
-                        child: Hero(
-                          tag: 'saint-${saint.id}',
-                          child: saint.image == null
-                              ? SaintPortraitPlaceholder(name: saint.name)
-                              : Image.asset(saint.image!, fit: BoxFit.cover,
-                                  alignment: Alignment(0, -0.28),
-                                  errorBuilder: (_, _, _) => SaintPortraitPlaceholder(name: saint.name)),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Color(0x16000000),
+                            Color(0x00000000),
+                            Color(0x8A000000),
+                            Color(0xE6000000),
+                          ],
+                          stops: [0, 0.34, 0.72, 1],
                         ),
                       ),
                     ),
-                  ),
+                    Positioned(
+                      left: 20,
+                      right: 20,
+                      bottom: 25,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            saint.category.toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: AppTheme.accentSoft,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.7,
+                              shadows: const [
+                                Shadow(color: Colors.black87, blurRadius: 8),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 7),
+                          Text(
+                            saint.name,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontFamily: 'Georgia',
+                              fontSize: 28,
+                              height: 1.1,
+                              fontWeight: FontWeight.w600,
+                              shadows: [
+                                Shadow(color: Colors.black87, blurRadius: 12),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 7),
+                          Text(
+                            '${saint.years} · ${saint.feastDay} de ${_months[saint.feastMonth - 1]}',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 11.5,
+                              shadows: [
+                                Shadow(color: Colors.black87, blurRadius: 8),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                Positioned(left: 22, right: 22, bottom: 22,
-                  child: Column(children: [
-                    Text(saint.category.toUpperCase(), textAlign: TextAlign.center,
-                      style: TextStyle(color: AppTheme.goldLight, fontSize: 9.5,
-                        fontWeight: FontWeight.w800, letterSpacing: 1.6)),
-                    SizedBox(height: 6),
-                    Text(saint.name, textAlign: TextAlign.center,
-                      style: TextStyle(color: AppTheme.darkInk, fontFamily: 'Georgia',
-                        fontSize: 27, height: 1.1, fontWeight: FontWeight.w600)),
-                    SizedBox(height: 5),
-                    Text('${saint.years} · ${saint.feastDay} de ${_months[saint.feastMonth - 1]}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: AppTheme.darkMuted, fontSize: 11.5)),
-                  ]),
-                ),
-              ]),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
-                decoration: BoxDecoration(color: AppTheme.cream,
-                  borderRadius: BorderRadius.circular(18), border: Border.all(color: AppTheme.border)),
-                child: Row(children: [
-                  Icon(Icons.auto_awesome_rounded, color: AppTheme.goldDeep, size: 23),
-                  SizedBox(width: 10),
-                  Expanded(child: Text(
-                    'Dossiê com capítulos temáticos, obras documentadas, citações e fontes históricas.',
-                    style: TextStyle(fontSize: 12, height: 1.4, color: AppTheme.ink))),
-                ]),
               ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 24, 18, 10),
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('Explorar este santo', style: Theme.of(context).textTheme.titleLarge),
-                Text('${sections.length} áreas',
-                  style: TextStyle(color: AppTheme.goldDeep, fontSize: 10.5, fontWeight: FontWeight.w800)),
+                Text('Conheça sua história', style: Theme.of(context).textTheme.titleLarge),
+                Text('${sections.length} temas',
+                  style: TextStyle(color: AppTheme.accent, fontSize: 10.5, fontWeight: FontWeight.w800)),
               ]),
             ),
             Padding(
@@ -138,8 +184,8 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                 physics: NeverScrollableScrollPhysics(),
                 itemCount: sections.length,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2, crossAxisSpacing: 10, mainAxisSpacing: 10,
-                  childAspectRatio: 1.15,
+                  crossAxisCount: 2, crossAxisSpacing: 9, mainAxisSpacing: 9,
+                  childAspectRatio: 2.55,
                 ),
                 itemBuilder: (context, index) => _SaintSectionCard(
                   section: sections[index],
@@ -174,38 +220,71 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
 }
 
 class _SaintSection {
-  _SaintSection(this.id, this.title, this.subtitle, this.icon, this.image);
-  final String id, title, subtitle, image;
+  const _SaintSection(this.id, this.title, this.icon);
+  final String id;
+  final String title;
   final IconData icon;
 }
 
 class _SaintSectionCard extends StatelessWidget {
   const _SaintSectionCard({required this.section, required this.onTap});
+
   final _SaintSection section;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) => Material(
-    color: AppTheme.card,
-    borderRadius: BorderRadius.circular(19),
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Expanded(child: Stack(fit: StackFit.expand, children: [
-          ColoredBox(color: AppTheme.cream),
-          Center(child: Icon(section.icon, size: 37, color: AppTheme.goldSoft)),
-        ])),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(10, 9, 10, 10),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(section.title, maxLines: 1, overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
-            SizedBox(height: 3),
-            Text(section.subtitle, maxLines: 2, overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: AppTheme.muted, fontSize: 9.5, height: 1.3)),
-          ]),
+        color: AppTheme.card,
+        borderRadius: BorderRadius.circular(15),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: AppTheme.accent.withValues(alpha: 0.24),
+                width: 0.8,
+              ),
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    color: AppTheme.accentPale,
+                    borderRadius: BorderRadius.circular(11),
+                  ),
+                  child: Icon(
+                    section.icon,
+                    size: 19,
+                    color: AppTheme.accent,
+                  ),
+                ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Text(
+                    section.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.2,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.ink,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 17,
+                  color: AppTheme.muted,
+                ),
+              ],
+            ),
+          ),
         ),
-      ]),
-    ),
-  );
+      );
 }
