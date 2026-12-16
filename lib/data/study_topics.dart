@@ -753,7 +753,6 @@ const List<StudyTopic> studyTopics = [
     ],
     churchReferences: ['Dei Verbum, 7–10', 'Catecismo da Igreja Católica, 75–100'],
   ),
-,
 
   StudyTopic(
     id: 'direito-canonico',
