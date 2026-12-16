@@ -27,7 +27,7 @@ void main() {
     expect(topicDeepening.length, studyTopics.length);
     expect(supplementalTopicDeepening.length, studyTopics.length);
     expect(additionalTopicDeepening.length, studyTopics.length);
-    expect(studyTopics.length, 27);
+    expect(studyTopics.length, 29);
     for (final topic in studyTopics) {
       final depth = topicDeepeningFor(topic.id);
       expect(depth, isNotNull, reason: topic.term);
@@ -78,6 +78,7 @@ void main() {
     for (final term in [
       'Justificação', 'Liturgia', 'Mandamentos', 'Maria', 'Purgatório',
       'Reino de Deus', 'Sacramentos', 'Santidade', 'Vida eterna',
+      'Discernimento', 'Tradição apostólica',
     ]) {
       expect(
         studyTopics.any((topic) => topic.term == term),
