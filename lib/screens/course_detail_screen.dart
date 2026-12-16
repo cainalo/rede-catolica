@@ -6,7 +6,6 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
-import '../widgets/immersive_reading.dart';
 import 'course_assessment_screen.dart';
 import 'lesson_reader_screen.dart';
 
