@@ -60,30 +60,14 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
         ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-              child: Container(
-                height: 438,
-                decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.only(
-                    bottomLeft: Radius.circular(30),
-                    bottomRight: Radius.circular(30),
-                    topLeft: Radius.circular(20),
-                    topRight: Radius.circular(20),
-                  ),
-                  border: Border.all(
-                    color: AppTheme.accent.withValues(alpha: 0.36),
-                    width: 1,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.20),
-                      blurRadius: 22,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
+            SizedBox(
+              height: MediaQuery.sizeOf(context).height * 0.57,
+              width: double.infinity,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(30),
+                  bottomRight: Radius.circular(30),
                 ),
-                clipBehavior: Clip.antiAlias,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -93,7 +77,7 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                         child: Image.asset(
                           saint.image!,
                           fit: BoxFit.cover,
-                          alignment: const Alignment(0, -0.24),
+                          alignment: const Alignment(0, -0.18),
                           errorBuilder: (_, _, _) =>
                               SaintPortraitPlaceholder(name: saint.name),
                         ),
@@ -106,12 +90,12 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            Color(0x16000000),
+                            Color(0x06000000),
                             Color(0x00000000),
-                            Color(0x8A000000),
-                            Color(0xE6000000),
+                            Color(0x7A000000),
+                            Color(0xEB000000),
                           ],
-                          stops: [0, 0.34, 0.72, 1],
+                          stops: [0, 0.35, 0.73, 1],
                         ),
                       ),
                     ),
