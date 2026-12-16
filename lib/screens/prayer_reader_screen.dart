@@ -372,7 +372,6 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                         ),
-                        avatarBorder: const CircleBorder(),
                       ),
                   ],
                 ),
