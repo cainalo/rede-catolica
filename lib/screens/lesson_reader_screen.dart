@@ -156,10 +156,7 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          ImmersiveBackdrop(
-            image: widget.track.cover ?? 'assets/images/capa-palavra.webp',
-            darkness: 0.86,
-          ),
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,
