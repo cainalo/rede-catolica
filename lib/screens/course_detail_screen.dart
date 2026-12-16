@@ -59,7 +59,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
               height: 258,
               child: Stack(fit: StackFit.expand, children: [
                 Image.asset(
-                  track.cover,
+                  track.cover ?? 'assets/images/capa-palavra.webp',
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) =>
                       const ColoredBox(color: AppTheme.darkCard),
