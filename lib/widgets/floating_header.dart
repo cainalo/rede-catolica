@@ -68,10 +68,8 @@ class FloatingHeader extends StatelessWidget {
                       ),
                       child: RedeCatolicaWordmark(
                         fontSize: 18,
-                        color: AppTheme.lightModeEnabled
-                            ? AppTheme.crimson
-                            : AppTheme.goldLight,
-                        accent: AppTheme.goldDeep,
+                        color: AppTheme.accentSoft,
+                        accent: AppTheme.accent,
                         showRule: false,
                       ),
                     ),
@@ -109,7 +107,7 @@ class FloatingHeaderButton extends StatelessWidget {
     return IconButton(
       icon: Icon(
         icon,
-        color: AppTheme.lightModeEnabled ? AppTheme.crimson : color,
+        color: AppTheme.accentSoft,
         size: 20,
       ),
       tooltip: tooltip,
@@ -120,7 +118,7 @@ class FloatingHeaderButton extends StatelessWidget {
         padding: EdgeInsets.zero,
         backgroundColor: AppTheme.glass.withValues(alpha: 0.92),
         side: BorderSide(
-          color: AppTheme.gold.withValues(alpha: 0.56),
+          color: AppTheme.accent.withValues(alpha: 0.56),
           width: 0.8,
         ),
         shape: const CircleBorder(),
