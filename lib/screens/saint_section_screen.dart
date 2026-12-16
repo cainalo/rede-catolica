@@ -5,6 +5,7 @@ import '../data/saint_profiles.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/immersive_reading.dart';
 import 'bible_reader_screen.dart';
@@ -112,12 +113,7 @@ class SaintSectionScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        ImmersiveBackdrop(
-          image: saint.image ?? 'assets/images/capa-comunidade.webp',
-          lightImage: saint.image ?? 'assets/images/capa-comunidade.webp',
-          lightDarkness: 0.08,
-          darkness: 0.88,
-        ),
+        const CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.only(
             top: FloatingHeader.topPadding,
@@ -129,27 +125,7 @@ class SaintSectionScreen extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset(
-                    saint.image ?? 'assets/images/capa-comunidade.webp',
-                    fit: BoxFit.cover,
-                    alignment: Alignment(0, -0.25),
-                    errorBuilder: (_, _, _) =>
-                        const ColoredBox(color: AppTheme.wine),
-                  ),
-                  const ColoredBox(color: Color(0x8C100D13)),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color(0x55000000),
-                          Color(0x44000000),
-                          Color(0xE6100D13),
-                        ],
-                      ),
-                    ),
-                  ),
+                  const ColoredBox(color: AppTheme.darkCard),
                   Positioned(
                     left: 24,
                     right: 24,
