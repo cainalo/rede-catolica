@@ -27,7 +27,6 @@ class LocalStore {
   static const _bibleHighlightsKey = 'bible_highlights_v1';
   static const _bibleNotesKey = 'bible_notes_v1';
   static const _fontScaleKey = 'font_scale_v1';
-  static const _nightModeKey = 'night_mode_v1';
   static const _bibleFontFamilyKey = 'bible_font_family_v1';
   static const _bibleTextAlignmentKey = 'bible_text_alignment_v1';
   static const _liturgicalAccentsKey = 'liturgical_accents_v1';
