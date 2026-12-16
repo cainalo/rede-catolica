@@ -358,13 +358,32 @@ class _CourseUnitCard extends StatelessWidget {
               child: ListTile(
                 dense: true,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                leading: Icon(
-                  done.contains(lesson.id)
-                      ? Icons.check_circle_rounded
-                      : Icons.play_circle_outline_rounded,
-                  color: done.contains(lesson.id)
-                      ? AppTheme.forest
-                      : AppTheme.crimson,
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(9),
+                  child: SizedBox(
+                    width: 58,
+                    height: 48,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(
+                          lesson.cover ?? track.cover ?? 'assets/images/capa-igreja.webp',
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, _, _) => ColoredBox(color: AppTheme.cream),
+                        ),
+                        ColoredBox(
+                          color: const Color(0x44090000),
+                          child: Icon(
+                            done.contains(lesson.id)
+                                ? Icons.check_circle_rounded
+                                : Icons.play_circle_outline_rounded,
+                            color: Colors.white,
+                            size: 23,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
                 title: Text(
                   lesson.title,
