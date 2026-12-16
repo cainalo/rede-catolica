@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/reading_passage_picker.dart';
 import '../data/store.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/immersive_reading.dart';
 import 'bible_reader_screen.dart';
@@ -79,10 +80,7 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          ImmersiveBackdrop(
-            image: 'assets/images/capa-palavra.webp',
-            darkness: 0.84,
-          ),
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               18,
