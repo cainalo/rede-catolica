@@ -290,7 +290,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                           ),
                           child: Text(
                             passage,
-                            textAlign: textAlignment == 'left' ? TextAlign.left : TextAlign.justify,
+                            textAlign: TextAlign.justify,
                             style: TextStyle(
                               fontFamily: 'Georgia',
                               fontSize: 15,
@@ -773,7 +773,7 @@ class _VerseTile extends StatelessWidget {
               children: [
                 Expanded(
                   child: RichText(
-                    textAlign: TextAlign.justify,
+                    textAlign: textAlignment == 'left' ? TextAlign.left : TextAlign.justify,
               text: TextSpan(
                 style: TextStyle(
                   fontFamily: fontFamily == 'serif' ? 'Georgia' : 'Roboto',
