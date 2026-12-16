@@ -60,51 +60,29 @@ class _CathedralBackdropPainter extends CustomPainter {
     // preserva o campo carvão-vinho da experiência noturna.
     final light = AppTheme.lightModeEnabled;
     canvas.drawRect(bounds, Paint()..color = AppTheme.paper);
-    final crownGradient = light
-        ? const RadialGradient(
-            center: Alignment(0.12, -0.9),
-            radius: 1.15,
-            colors: [
-              Color(0x24C9A64B),
-              Color(0x147D273D),
-              Colors.transparent,
-            ],
-            stops: [0, 0.42, 1],
-          )
-        : const RadialGradient(
-            center: Alignment(0.12, -0.9),
-            radius: 1.15,
-            colors: [
-              Color(0x5576263F),
-              Color(0x2226101D),
-              Colors.transparent,
-            ],
-            stops: [0, 0.42, 1],
-          );
+    final crownGradient = RadialGradient(
+      center: const Alignment(0.12, -0.9),
+      radius: 1.15,
+      colors: [
+        AppTheme.accent.withValues(alpha: light ? 0.14 : 0.22),
+        AppTheme.accent.withValues(alpha: light ? 0.07 : 0.10),
+        Colors.transparent,
+      ],
+      stops: const [0, 0.42, 1],
+    );
     final crownGlow = Paint()..shader = crownGradient.createShader(bounds);
     canvas.drawRect(bounds, crownGlow);
 
-    final sideGradient = light
-        ? const RadialGradient(
-            center: Alignment(1.0, -0.18),
-            radius: 0.9,
-            colors: [
-              Color(0x1BC9A64B),
-              Color(0x0D9A344B),
-              Colors.transparent,
-            ],
-            stops: [0, 0.34, 1],
-          )
-        : const RadialGradient(
-            center: Alignment(1.0, -0.18),
-            radius: 0.9,
-            colors: [
-              Color(0x1F9D7740),
-              Color(0x1276263F),
-              Colors.transparent,
-            ],
-            stops: [0, 0.34, 1],
-          );
+    final sideGradient = RadialGradient(
+      center: const Alignment(1.0, -0.18),
+      radius: 0.9,
+      colors: [
+        AppTheme.accent.withValues(alpha: light ? 0.10 : 0.13),
+        AppTheme.accent.withValues(alpha: light ? 0.04 : 0.07),
+        Colors.transparent,
+      ],
+      stops: const [0, 0.34, 1],
+    );
     final sideGlow = Paint()..shader = sideGradient.createShader(bounds);
     canvas.drawRect(bounds, sideGlow);
 
@@ -127,13 +105,13 @@ class _CathedralBackdropPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     void drawMedallion(double x, double y, double edgeStrength, bool alternate) {
-      outline.color = AppTheme.goldDeep.withValues(
+      outline.color = AppTheme.accent.withValues(
         alpha: 0.048 + edgeStrength * 0.022,
       );
-      fill.color = AppTheme.goldDeep.withValues(
+      fill.color = AppTheme.accent.withValues(
         alpha: 0.014 + edgeStrength * 0.008,
       );
-      fine.color = AppTheme.goldDeep.withValues(
+      fine.color = AppTheme.accent.withValues(
         alpha: 0.030 + edgeStrength * 0.014,
       );
 
@@ -240,7 +218,7 @@ class _CathedralBackdropPainter extends CustomPainter {
     // Filetes duplos e pequenas ogivas enquadram a estampa como papel de
     // guarda de um manuscrito, mantendo a mesma linguagem em todas as telas.
     final border = Paint()
-      ..color = AppTheme.goldDeep.withValues(alpha: 0.075)
+      ..color = AppTheme.accent.withValues(alpha: 0.075)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.8;
     canvas.drawLine(const Offset(5, 0), Offset(5, size.height), border);
@@ -249,7 +227,7 @@ class _CathedralBackdropPainter extends CustomPainter {
     canvas.drawLine(Offset(size.width - 9, 0), Offset(size.width - 9, size.height), border);
 
     final archPaint = Paint()
-      ..color = AppTheme.goldDeep.withValues(alpha: 0.065)
+      ..color = AppTheme.accent.withValues(alpha: 0.065)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.85
       ..strokeCap = StrokeCap.round;
@@ -1006,7 +984,7 @@ class _QuatrefoilPainter extends CustomPainter {
   const _QuatrefoilPainter();
   @override
   void paint(Canvas canvas, Size size) {
-    final stroke = Paint()..color = AppTheme.goldDeep.withValues(alpha: 0.84)..style = PaintingStyle.stroke..strokeWidth = 1;
+    final stroke = Paint()..color = AppTheme.accent.withValues(alpha: 0.84)..style = PaintingStyle.stroke..strokeWidth = 1;
     final fill = Paint()..color = AppTheme.gold.withValues(alpha: 0.24);
     final center = Offset(size.width / 2, size.height / 2);
     for (var i = 0; i < 4; i++) {
