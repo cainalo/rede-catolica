@@ -28,6 +28,9 @@ class LocalStore {
   static const _bibleNotesKey = 'bible_notes_v1';
   static const _fontScaleKey = 'font_scale_v1';
   static const _nightModeKey = 'night_mode_v1';
+  static const _bibleFontFamilyKey = 'bible_font_family_v1';
+  static const _bibleTextAlignmentKey = 'bible_text_alignment_v1';
+  static const _liturgicalAccentsKey = 'liturgical_accents_v1';
   static const _lightThemeKey = 'app_light_theme_v1';
   static const _journeyEventsKey = 'journey_events_v1';
   static const _courseScoresKey = 'course_scores_v1';
@@ -203,11 +206,27 @@ class LocalStore {
   Future<void> setFontScale(double value) =>
       prefs.setDouble(_fontScaleKey, value.clamp(0.9, 1.4));
 
-  /// Modo de leitura noturno (fundo escuro quente).
-  bool get nightMode => prefs.getBool(_nightModeKey) ?? true;
+  /// Tema da Bíblia: o modo claro/escuro é sempre herdado do aplicativo.
+  /// A chave antiga de modo noturno é mantida apenas para compatibilidade.
+  bool get nightMode => !isLightTheme;
 
-  Future<void> setNightMode(bool value) =>
-      prefs.setBool(_nightModeKey, value);
+  /// Família tipográfica persistida para a leitura bíblica.
+  String get bibleFontFamily => prefs.getString(_bibleFontFamilyKey) ?? 'serif';
+
+  Future<void> setBibleFontFamily(String value) =>
+      prefs.setString(_bibleFontFamilyKey, value == 'sans' ? 'sans' : 'serif');
+
+  /// Alinhamento: 'justify' ou 'left'.
+  String get bibleTextAlignment =>
+      prefs.getString(_bibleTextAlignmentKey) ?? 'justify';
+
+  Future<void> setBibleTextAlignment(String value) =>
+      prefs.setString(_bibleTextAlignmentKey, value == 'left' ? 'left' : 'justify');
+
+  bool get liturgicalAccents => prefs.getBool(_liturgicalAccentsKey) ?? true;
+
+  Future<void> setLiturgicalAccents(bool value) =>
+      prefs.setBool(_liturgicalAccentsKey, value);
 
   /// Aparência geral do aplicativo; o padrão permanece cinematográfico escuro.
   bool get isLightTheme => prefs.getBool(_lightThemeKey) ?? false;
