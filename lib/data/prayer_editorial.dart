@@ -173,8 +173,8 @@ const Map<String, PrayerEditorialInfo> prayerEditorial = {
       TopicBibleReference(label: 'Is 9,1-6', bookId: 'isa', chapter: 9, startVerse: 1, endVerse: 6),
     ],
     topicIds: ['fe','alianca','salvacao','esperanca','oracao'],
-    artworkUrl: 'https://garynealhansen.com/wp-content/uploads/2020/01/Bloch-SermonOnTheMount.jpg',
-    artworkCaption: 'Cristo, luz das nações · arte clássica',
+    artworkUrl: 'https://uploads8.wikiart.org/00387/images/hendrik-heerschop/h0046-l16824766.jpg!Large.jpg',
+    artworkCaption: 'Zacarias escreve o nome de João Batista · Hendrik Heerschop',
     fallbackAsset: 'assets/images/capa-amanhecer.webp',
   ),
   'nunc-dimittis': PrayerEditorialInfo(
@@ -185,8 +185,8 @@ const Map<String, PrayerEditorialInfo> prayerEditorial = {
       TopicBibleReference(label: 'Is 42,5-7', bookId: 'isa', chapter: 42, startVerse: 5, endVerse: 7),
     ],
     topicIds: ['salvacao','esperanca','oracao','encarnacao'],
-    artworkUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/36/The_Coronation_of_the_Virgin_MET_DT11343.jpg',
-    artworkCaption: 'A promessa cumprida · pintura sacra',
+    artworkUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/8d/Rembrandt_Simeon_and_Anna_in_the_Temple%40Kunsthalle_Hamburg.jpg',
+    artworkCaption: 'Simeão e Ana no Templo · Rembrandt',
     fallbackAsset: 'assets/images/capa-amanhecer.webp',
   ),
   'veni-creator': PrayerEditorialInfo(
