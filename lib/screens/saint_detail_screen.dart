@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/immersive_reading.dart';
 import '../widgets/saint_portrait_placeholder.dart';
@@ -56,21 +57,14 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        ImmersiveBackdrop(
-          image: saint.image ?? 'assets/images/capa-igreja.webp',
-          lightImage: saint.image ?? 'assets/images/capa-igreja.webp',
-          lightDarkness: 0.08,
-          darkness: 0.86,
-        ),
+        const CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
             SizedBox(
               height: 360,
               child: Stack(fit: StackFit.expand, children: [
-                Image.asset(saint.image ?? 'assets/images/capa-igreja.webp', fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => ColoredBox(color: AppTheme.wine)),
-                ColoredBox(color: Color(0xBB3D1422)),
+                const ColoredBox(color: AppTheme.darkCard),
                 Positioned(right: -25, top: 14,
                   child: Icon(Icons.spa_rounded, size: 136,
                     color: AppTheme.goldSoft.withValues(alpha: 0.075))),
@@ -101,16 +95,16 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
                 Positioned(left: 22, right: 22, bottom: 22,
                   child: Column(children: [
                     Text(saint.category.toUpperCase(), textAlign: TextAlign.center,
-                      style: TextStyle(color: AppTheme.goldSoft, fontSize: 9.5,
+                      style: TextStyle(color: AppTheme.goldLight, fontSize: 9.5,
                         fontWeight: FontWeight.w800, letterSpacing: 1.6)),
                     SizedBox(height: 6),
                     Text(saint.name, textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white, fontFamily: 'Georgia',
+                      style: TextStyle(color: AppTheme.darkInk, fontFamily: 'Georgia',
                         fontSize: 27, height: 1.1, fontWeight: FontWeight.w600)),
                     SizedBox(height: 5),
                     Text('${saint.years} · ${saint.feastDay} de ${_months[saint.feastMonth - 1]}',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white70, fontSize: 11.5)),
+                      style: TextStyle(color: AppTheme.darkMuted, fontSize: 11.5)),
                   ]),
                 ),
               ]),
@@ -199,9 +193,7 @@ class _SaintSectionCard extends StatelessWidget {
       onTap: onTap,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Expanded(child: Stack(fit: StackFit.expand, children: [
-          Image.asset(section.image, fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => ColoredBox(color: AppTheme.wine)),
-          ColoredBox(color: Color(0x783D1522)),
+          const ColoredBox(color: AppTheme.cream),
           Center(child: Icon(section.icon, size: 37, color: AppTheme.goldSoft)),
         ])),
         Padding(
