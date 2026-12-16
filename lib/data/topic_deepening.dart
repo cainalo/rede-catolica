@@ -298,6 +298,59 @@ const Map<String, TopicDeepening> topicDeepening = {
       "O juízo revela a verdade da vida diante de Cristo e manifesta a justiça e a misericórdia de Deus. A Igreja não conhece o destino definitivo de cada pessoa; anuncia a seriedade da liberdade e confia todos ao Senhor. A esperança final sustenta a responsabilidade pelo mundo e pelo próximo.",
     ], note: TopicPopupNote(title: 'Nova Jerusalém', body: "É a imagem bíblica da comunhão definitiva de Deus com a humanidade e da criação renovada, na qual não haverá morte, luto nem dor.", reference: 'Ap 21–22; CIC 1042-1050')),
   ]),
+  'discernimento': TopicDeepening(subLessons: [
+    TopicSubLesson(
+      title: 'Discernir à luz da Palavra e da oração',
+      paragraphs: [
+        "O discernimento cristão é o processo pelo qual a pessoa procura reconhecer, à luz do Evangelho, o que corresponde à vontade de Deus em uma situação concreta. Não consiste em adivinhar o futuro nem em atribuir automaticamente cada sentimento a uma inspiração divina. Exige escuta da Palavra, oração, conhecimento da fé, exame das motivações e atenção aos frutos que determinada escolha produz.",
+        "A oração ajuda a colocar os desejos diante de Deus com liberdade. Às vezes, uma decisão parece atraente porque promete conforto ou reconhecimento; em outras ocasiões, uma escolha exigente pode ser confundida com a vontade de Deus apenas por parecer heroica. A prudência cristã examina as circunstâncias, os deveres já assumidos, as consequências previsíveis e o bem das pessoas envolvidas."
+      ],
+      note: TopicPopupNote(
+        title: 'Discernimento espiritual',
+        body: "É a busca orante e racional de reconhecer o que conduz à fidelidade a Cristo. Não dispensa a consciência, a razão, a Escritura nem o acompanhamento prudente.",
+        reference: 'Rm 12,1-2; Fl 1,9-10; CIC 1783-1785'
+      ),
+    ),
+    TopicSubLesson(
+      title: 'A consciência precisa ser formada',
+      paragraphs: [
+        "A consciência é o juízo da razão pelo qual a pessoa reconhece a qualidade moral de um ato concreto. Ela não é uma voz infalível independente da verdade. Pode errar por ignorância, hábito, pressão social ou falta de formação; por isso precisa ser educada pela Palavra de Deus, pela doutrina da Igreja, pela oração e pelo conselho de pessoas prudentes.",
+        "A decisão responsável não transfere a própria liberdade a outra pessoa. Um diretor espiritual, confessor ou conselheiro pode ajudar a enxergar aspectos que passaram despercebidos, mas não substitui a consciência. Quando existe dúvida séria, é necessário buscar informação, evitar precipitação e escolher com responsabilidade aquilo que reconhecidamente promove o bem."
+      ],
+      note: TopicPopupNote(
+        title: 'Consciência moral',
+        body: "É um juízo da razão que reconhece a qualidade moral de um ato concreto. Sua dignidade exige formação contínua e busca sincera da verdade.",
+        reference: 'Gaudium et Spes 16; CIC 1776-1802'
+      ),
+    ),
+  ]),
+  'tradicao-apostolica': TopicDeepening(subLessons: [
+    TopicSubLesson(
+      title: 'A transmissão da fé recebida dos apóstolos',
+      paragraphs: [
+        "A Tradição apostólica é a transmissão viva do Evangelho confiado por Cristo aos apóstolos. Ela não é uma coleção de costumes locais nem uma autorização para acrescentar qualquer crença à fé. A Igreja transmite aquilo que recebeu do Senhor, por meio da pregação, da vida comunitária, do culto, da sucessão apostólica e do testemunho dos cristãos ao longo das gerações.",
+        "A Sagrada Escritura e a Sagrada Tradição brotam da mesma fonte divina e estão intimamente unidas. A Escritura registra por inspiração do Espírito Santo a Palavra de Deus; a Tradição transmite integralmente essa Palavra confiada aos apóstolos. Ambas constituem um só depósito sagrado da fé, que é interpretado autenticamente pelo Magistério da Igreja."
+      ],
+      note: TopicPopupNote(
+        title: 'Depósito da fé',
+        body: "É o conjunto da Palavra de Deus confiada à Igreja, contido na Escritura e na Tradição apostólica. A Igreja é servidora e guardiã desse depósito, não sua proprietária.",
+        reference: 'Dei Verbum 7-10; CIC 84-87'
+      ),
+    ),
+    TopicSubLesson(
+      title: 'Tradição, tradições e desenvolvimento doutrinal',
+      paragraphs: [
+        "É importante distinguir a Tradição apostólica, de caráter fundamental, das tradições teológicas, disciplinares, litúrgicas e devocionais que surgiram em contextos históricos. Algumas dessas formas podem mudar, amadurecer ou ser reformadas; isso não significa que a Igreja esteja revogando a fé apostólica. O critério é a fidelidade ao Evangelho recebido e a comunhão da Igreja.",
+        "O desenvolvimento da compreensão doutrinal não é uma mudança de sentido da Revelação. A Igreja pode explicitar com maior precisão aquilo que já estava contido na fé, especialmente diante de novas perguntas e controvérsias. O crescimento acontece na contemplação, no estudo, na experiência espiritual e na transmissão fiel, sem transformar uma novidade contraditória em doutrina apostólica."
+      ],
+      note: TopicPopupNote(
+        title: 'Desenvolvimento da doutrina',
+        body: "A compreensão da fé pode crescer ao longo do tempo, mas não pode contradizer a Revelação recebida. Desenvolvimento legítimo aprofunda e explicita o mesmo depósito apostólico.",
+        reference: 'Dei Verbum 8; CIC 94'
+      ),
+    ),
+  ]),
+
 };
 
 
@@ -464,6 +517,35 @@ const Map<String, TopicDeepening> supplementalTopicDeepening = {
       "A comunhão dos santos une os fiéis que ainda peregrinam, aqueles que passam pela purificação final e os que já contemplam Deus. Essa comunhão sustenta a oração pelos falecidos, a intercessão dos santos e a esperança da Igreja. O destino último não é isolamento individual, mas participação na vida de Deus e na comunhão de todos os redimidos.",
     ], note: TopicPopupNote(title: 'Comunhão dos santos', body: "A expressão designa tanto a comunhão nas coisas santas, especialmente na Eucaristia, quanto a comunhão entre os fiéis unidos em Cristo, vivos e falecidos.", reference: 'CIC 946–962; Ap 21–22')),
   ]),
+  'discernimento': TopicDeepening(subLessons: [
+    TopicSubLesson(
+      title: 'Os frutos ajudam a avaliar as escolhas',
+      paragraphs: [
+        "Jesus ensina que a árvore é conhecida pelos frutos. No discernimento, isso significa observar se uma escolha favorece a fé, a esperança, a caridade, a verdade e a paz, ou se alimenta divisão, vaidade, injustiça e fechamento. Os frutos não são avaliados apenas pela satisfação imediata: decisões boas podem exigir sacrifício, enquanto decisões ruins podem oferecer prazer passageiro.",
+        "Também é preciso considerar o tempo. Nem toda inquietação demonstra que uma decisão está errada, e nem toda tranquilidade confirma que ela é boa. A avaliação cristã combina oração, fatos, deveres objetivos, conselho prudente e fidelidade à doutrina moral."
+      ],
+      note: TopicPopupNote(
+        title: 'Frutos do discernimento',
+        body: "A avaliação dos frutos considera se a escolha conduz à caridade, à verdade, à justiça e à comunhão, sem confundir paz interior com simples conforto emocional.",
+        reference: 'Mt 7,15-20; Gl 5,22-25; CIC 1806'
+      ),
+    ),
+  ]),
+  'tradicao-apostolica': TopicDeepening(subLessons: [
+    TopicSubLesson(
+      title: 'A comunidade persevera no ensinamento apostólico',
+      paragraphs: [
+        "Os Atos dos Apóstolos descrevem a primeira comunidade perseverando no ensinamento dos apóstolos, na comunhão fraterna, na fração do pão e nas orações. A transmissão da fé acontece, portanto, dentro de uma vida eclesial concreta. Não é somente uma passagem de informações: envolve culto, testemunho, caridade, catequese e comunhão entre as Igrejas.",
+        "A sucessão apostólica preserva a continuidade do ministério recebido dos apóstolos. Os bispos, em comunhão com o sucessor de Pedro, têm a responsabilidade de guardar e ensinar a fé. Essa missão não os torna autores da Revelação, mas servidores de uma Palavra que os precede e os julga."
+      ],
+      note: TopicPopupNote(
+        title: 'Sucessão apostólica',
+        body: "É a continuidade do ministério apostólico transmitido pela imposição das mãos e pela comunhão dos bispos, a serviço da fidelidade ao Evangelho.",
+        reference: 'At 2,42; 2Tm 1,6; CIC 77-79'
+      ),
+    ),
+  ]),
+
 };
 
 
@@ -632,6 +714,35 @@ const Map<String, TopicDeepening> additionalTopicDeepening = {
       "A doutrina do juízo recorda a seriedade das escolhas e a responsabilidade diante de Deus. O cristão vive com esperança e vigilância, sem presumir conhecer antecipadamente o destino definitivo de outra pessoa. A Igreja confia os falecidos à misericórdia divina e reza por eles."
     ], note: TopicPopupNote(title: 'Visão beatífica', body: "É a contemplação de Deus face a face na comunhão definitiva dos santos. A vida eterna é participação na própria vida de Deus, realizada plenamente pela graça.", reference: '1Cor 13,12; 1Jo 3,2; CIC 1023–1029'))
   ])
+  'discernimento': TopicDeepening(subLessons: [
+    TopicSubLesson(
+      title: 'Prudência nas decisões cotidianas',
+      paragraphs: [
+        "A prudência é a virtude que dispõe a razão prática a discernir, em cada circunstância, o verdadeiro bem e a escolher os meios adequados para realizá-lo. Ela não significa medo de agir nem cálculo egoísta. É uma virtude que ajuda a aplicar os princípios morais às situações concretas, considerando pessoas, responsabilidades, limites e consequências.",
+        "Uma decisão prudente não procura apenas o resultado mais conveniente. Pergunta o que é justo, verdadeiro e coerente com a dignidade humana. Por isso, o discernimento cristão não legitima uma ação moralmente má sob a justificativa de que a intenção seria boa: os meios escolhidos também precisam respeitar o bem."
+      ],
+      note: TopicPopupNote(
+        title: 'Prudência',
+        body: "A prudência orienta o juízo prático e a escolha dos meios corretos para fazer o bem. Ela ajuda a consciência a aplicar a verdade moral às situações concretas.",
+        reference: 'CIC 1806; 1787-1789'
+      ),
+    ),
+  ]),
+  'tradicao-apostolica': TopicDeepening(subLessons: [
+    TopicSubLesson(
+      title: 'A Tradição viva e a leitura da Escritura',
+      paragraphs: [
+        "A Escritura deve ser lida no mesmo Espírito em que foi escrita. Isso requer atenção à unidade de toda a Bíblia, à Tradição viva da Igreja e à analogia da fé. A interpretação católica não separa um versículo do conjunto da Revelação nem transforma a leitura pessoal em autoridade absoluta sobre a fé comum.",
+        "A Tradição viva não é imobilidade. A Igreja continua meditando a Palavra, celebrando os sacramentos e respondendo às questões de cada época. A continuidade é preservada quando o desenvolvimento permanece fiel ao testemunho apostólico e à comunhão eclesial."
+      ],
+      note: TopicPopupNote(
+        title: 'Interpretação eclesial',
+        body: "A leitura da Escritura considera a unidade da Bíblia, a Tradição viva e a analogia da fé, evitando interpretações isoladas e contrárias ao conjunto da doutrina.",
+        reference: 'Dei Verbum 12; CIC 111-114'
+      ),
+    ),
+  ]),
+
 };
 
 TopicDeepening? topicDeepeningFor(String topicId) {
