@@ -713,7 +713,7 @@ const Map<String, TopicDeepening> additionalTopicDeepening = {
       "A vida eterna não é apenas uma duração sem fim. É a participação na comunhão com Deus, em que a pessoa conhece e ama o Senhor de modo pleno. A esperança cristã inclui a ressurreição do corpo e a renovação da criação, não apenas a sobrevivência de uma alma isolada.",
       "A doutrina do juízo recorda a seriedade das escolhas e a responsabilidade diante de Deus. O cristão vive com esperança e vigilância, sem presumir conhecer antecipadamente o destino definitivo de outra pessoa. A Igreja confia os falecidos à misericórdia divina e reza por eles."
     ], note: TopicPopupNote(title: 'Visão beatífica', body: "É a contemplação de Deus face a face na comunhão definitiva dos santos. A vida eterna é participação na própria vida de Deus, realizada plenamente pela graça.", reference: '1Cor 13,12; 1Jo 3,2; CIC 1023–1029'))
-  ])
+  ]),
   'discernimento': TopicDeepening(subLessons: [
     TopicSubLesson(
       title: 'Prudência nas decisões cotidianas',
