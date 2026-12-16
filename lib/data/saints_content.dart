@@ -841,7 +841,6 @@ const List<Saint> saints = [
       'Edith Stein, A Ciência da Cruz; Ser finito e ser eterno.',
     ],
   ),
-,
 
   Saint(
     id: 'francisco-sales',
