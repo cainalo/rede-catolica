@@ -5,8 +5,8 @@ import '../data/store.dart';
 import '../data/topic_deepening.dart';
 import '../data/study_topics.dart';
 import '../theme/app_theme.dart';
-import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 import 'bible_reader_screen.dart';
 
 /// Leitura catequética de um tema com referências bíblicas navegáveis.
@@ -38,7 +38,10 @@ class TopicDetailScreen extends StatelessWidget {
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          CathedralBackdrop(),
+          ImmersiveBackdrop(
+            image: 'assets/images/capa-palavra.webp',
+            darkness: 0.86,
+          ),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               20,
@@ -50,7 +53,9 @@ class TopicDetailScreen extends StatelessWidget {
               Text(
                 topic.term,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineMedium,
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  color: AppTheme.goldLight,
+                ),
               ),
               SizedBox(height: 10),
               Text(
@@ -60,7 +65,7 @@ class TopicDetailScreen extends StatelessWidget {
                   fontFamily: 'Georgia',
                   fontSize: 16,
                   height: 1.6,
-                  color: AppTheme.crimson,
+                  color: AppTheme.goldSoft,
                 ),
               ),
               SizedBox(height: 20),
@@ -85,8 +90,8 @@ class TopicDetailScreen extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'Georgia',
                         fontSize: 15.5,
-                        height: 1.75,
-                        color: AppTheme.ink,
+                        height: 1.80,
+                        color: Colors.white.withValues(alpha: 0.94),
                       ),
                     ),
                   ),

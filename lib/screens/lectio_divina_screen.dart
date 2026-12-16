@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../data/reading_passage_picker.dart';
 import '../data/store.dart';
 import '../theme/app_theme.dart';
-import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
+import '../widgets/immersive_reading.dart';
 import 'bible_reader_screen.dart';
 
 /// Percurso offline de Lectio Divina aplicado a uma passagem sorteada.
@@ -79,7 +79,10 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          CathedralBackdrop(),
+          ImmersiveBackdrop(
+            image: 'assets/images/capa-palavra.webp',
+            darkness: 0.84,
+          ),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               18,
@@ -216,13 +219,36 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                 ),
               ),
               SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: AppTheme.cream,
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Column(
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 500),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                transitionBuilder: (child, animation) {
+                  final curved = CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeInOutCubic,
+                  );
+                  return ClipRect(
+                    child: FadeTransition(
+                      opacity: curved,
+                      child: SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(0, 0.10),
+                          end: Offset.zero,
+                        ).animate(curved),
+                        child: child,
+                      ),
+                    ),
+                  );
+                },
+                child: Container(
+                  key: ValueKey(_stage),
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: AppTheme.cream,
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
@@ -241,12 +267,17 @@ class _LectioDivinaScreenState extends State<LectioDivinaScreen> {
                       ),
                     ),
                     SizedBox(height: 12),
-                    Text(
+                    JustifiedLastLineText(
                       stage.guidance,
-                      textAlign: TextAlign.justify,
-                      style: TextStyle(height: 1.65),
+                      style: TextStyle(
+                        fontFamily: 'Georgia',
+                        fontSize: 14.5,
+                        height: 1.78,
+                        color: AppTheme.ink,
+                      ),
                     ),
                   ],
+                  ),
                 ),
               ),
               SizedBox(height: 18),
