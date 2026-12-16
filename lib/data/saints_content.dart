@@ -739,8 +739,7 @@ const List<Saint> saints = [
       'São Basílio, Sobre o Espírito Santo.',
       'São Basílio, Regras Morais e cartas.'
     ],
-  ),,
-
+  ),
   Saint(
     id: 'catarina-sena',
     name: 'Santa Catarina de Sena',
