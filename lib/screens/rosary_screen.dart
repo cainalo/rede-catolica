@@ -402,7 +402,8 @@ class _RosaryStepBody extends StatelessWidget {
     final isFinalSign = current.kind == _RosaryStepKind.closing &&
         current.title == 'Sinal da Cruz';
     final progress = ((stepIndex + 1) / totalSteps * 100).round();
-    const lightMode = false;
+    final themeLightMode = AppTheme.lightModeEnabled;
+    final lightMode = themeLightMode && !themeLightMode;
 
     Widget prayerContent() {
       if (isMeditation && current.artwork != null) {
@@ -646,7 +647,6 @@ class _RosaryArtworkBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const lightMode = false;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -698,7 +698,8 @@ class _RosaryPrayerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const lightMode = false;
+    final themeLightMode = AppTheme.lightModeEnabled;
+    final lightMode = themeLightMode && !themeLightMode;
     final prayerAccent = lightMode
         ? AppTheme.crimson
         : overImage
@@ -800,7 +801,8 @@ class _RosaryMysteryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final meditationSize = current.portuguese.length > 390 ? 12.0 : 13.0;
-    const lightMode = false;
+    final themeLightMode = AppTheme.lightModeEnabled;
+    final lightMode = themeLightMode && !themeLightMode;
     final accent = lightMode ? AppTheme.crimson : AppTheme.goldLight;
     final readingText = lightMode ? AppTheme.darkInk : Colors.white;
 
@@ -902,7 +904,8 @@ class _RosaryIntentionsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const lightMode = false;
+    final themeLightMode = AppTheme.lightModeEnabled;
+    final lightMode = themeLightMode && !themeLightMode;
     final accent = lightMode ? AppTheme.crimson : AppTheme.goldLight;
     final textColor = overImage && !lightMode ? Colors.white : AppTheme.darkInk;
     return Container(
