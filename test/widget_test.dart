@@ -56,11 +56,12 @@ void main() {
     expect(find.text('Rezar um terço'), findsOneWidget);
 
     final prayerShortcut = find.text('Explore as orações');
-    await tester.scrollUntilVisible(
-      prayerShortcut,
-      220,
-      scrollable: find.byType(Scrollable).first,
+    await tester.drag(
+      find.byType(ListView).first,
+      const Offset(0, -640),
     );
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(prayerShortcut).dy, lessThan(844));
     await tester.tap(prayerShortcut);
     await tester.pumpAndSettle();
     expect(find.text('TERÇO'), findsOneWidget);
