@@ -226,7 +226,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
         : current.portuguese;
 
     return Scaffold(
-      backgroundColor: AppTheme.paper,
+      backgroundColor: AppTheme.darkPaper,
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -402,7 +402,7 @@ class _RosaryStepBody extends StatelessWidget {
     final isFinalSign = current.kind == _RosaryStepKind.closing &&
         current.title == 'Sinal da Cruz';
     final progress = ((stepIndex + 1) / totalSteps * 100).round();
-    final lightMode = AppTheme.lightModeEnabled;
+    const lightMode = false;
 
     Widget prayerContent() {
       if (isMeditation && current.artwork != null) {
@@ -486,7 +486,7 @@ class _RosaryStepBody extends StatelessWidget {
                         style: TextStyle(
                           color: overImage && !lightMode
                               ? Colors.white70
-                              : AppTheme.ink.withValues(alpha: 0.84),
+                              : AppTheme.darkInk.withValues(alpha: 0.84),
                           fontSize: 8,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.0,
@@ -611,7 +611,7 @@ class _RosaryNavigationButton extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: AppTheme.card.withValues(alpha: 0.94),
+        color: AppTheme.darkCard.withValues(alpha: 0.94),
         shape: CircleBorder(
           side: BorderSide(
             color: AppTheme.gold.withValues(alpha: enabled ? 0.72 : 0.28),
@@ -627,7 +627,7 @@ class _RosaryNavigationButton extends StatelessWidget {
             child: Icon(
               icon,
               size: 30,
-              color: enabled ? AppTheme.goldLight : AppTheme.muted,
+              color: enabled ? AppTheme.goldLight : AppTheme.darkMuted,
             ),
           ),
         ),
@@ -646,7 +646,7 @@ class _RosaryArtworkBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lightMode = AppTheme.lightModeEnabled;
+    const lightMode = false;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -659,26 +659,19 @@ class _RosaryArtworkBackground extends StatelessWidget {
               const ColoredBox(color: AppTheme.wine),
         ),
         ColoredBox(
-          color: lightMode ? const Color(0x2EFFF8EC) : const Color(0x38000000),
+          color: const Color(0x38000000),
         ),
         DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: lightMode
-                  ? const [
-                      Color(0x38FFF8EC),
-                      Color(0x08FFF8EC),
-                      Color(0x22FFF8EC),
-                      Color(0x66FFF8EC),
-                    ]
-                  : const [
-                      Color(0xA6000000),
-                      Color(0x55000000),
-                      Color(0x70000000),
-                      Color(0xB8000000),
-                    ],
+              colors: const [
+                  Color(0xA6000000),
+                  Color(0x55000000),
+                  Color(0x70000000),
+                  Color(0xB8000000),
+                ],
               stops: const [0, 0.25, 0.72, 1],
             ),
           ),
@@ -705,7 +698,7 @@ class _RosaryPrayerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lightMode = AppTheme.lightModeEnabled;
+    const lightMode = false;
     final prayerAccent = lightMode
         ? AppTheme.crimson
         : overImage
@@ -781,7 +774,7 @@ class _RosaryPrayerCard extends StatelessWidget {
                     fontFamily: 'Georgia',
                     fontSize: textSize,
                     height: 1.52,
-                    color: overImage && !lightMode ? Colors.white : AppTheme.ink,
+                    color: overImage && !lightMode ? Colors.white : AppTheme.darkInk,
                   ),
                 ),
               ],
@@ -807,9 +800,9 @@ class _RosaryMysteryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final meditationSize = current.portuguese.length > 390 ? 12.0 : 13.0;
-    final lightMode = AppTheme.lightModeEnabled;
+    const lightMode = false;
     final accent = lightMode ? AppTheme.crimson : AppTheme.goldLight;
-    final readingText = lightMode ? AppTheme.ink : Colors.white;
+    final readingText = lightMode ? AppTheme.darkInk : Colors.white;
 
     return LayoutBuilder(
       builder: (context, constraints) => Center(
@@ -909,14 +902,14 @@ class _RosaryIntentionsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lightMode = AppTheme.lightModeEnabled;
+    const lightMode = false;
     final accent = lightMode ? AppTheme.crimson : AppTheme.goldLight;
-    final textColor = overImage && !lightMode ? Colors.white : AppTheme.ink;
+    final textColor = overImage && !lightMode ? Colors.white : AppTheme.darkInk;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(17, 19, 17, 18),
       decoration: BoxDecoration(
-        color: AppTheme.card.withValues(alpha: overImage ? 0.76 : 0.96),
+        color: AppTheme.darkCard.withValues(alpha: overImage ? 0.76 : 0.96),
         borderRadius: BorderRadius.circular(23),
         border: Border.all(color: AppTheme.gold.withValues(alpha: 0.42)),
         boxShadow: [
@@ -958,7 +951,7 @@ class _RosaryIntentionsCard extends StatelessWidget {
             style: TextStyle(color: textColor, height: 1.35),
             decoration: InputDecoration(
               hintText: 'Escreva uma intenção (opcional)',
-              hintStyle: TextStyle(color: AppTheme.muted, fontSize: 12),
+              hintStyle: TextStyle(color: AppTheme.darkMuted, fontSize: 12),
               filled: true,
               fillColor: lightMode
                   ? AppTheme.lightCard
@@ -966,11 +959,11 @@ class _RosaryIntentionsCard extends StatelessWidget {
               contentPadding: const EdgeInsets.all(12),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(color: AppTheme.border),
+                borderSide: BorderSide(color: AppTheme.darkBorder),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(color: AppTheme.border),
+                borderSide: BorderSide(color: AppTheme.darkBorder),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -1285,7 +1278,7 @@ class _RosaryFramePainter extends CustomPainter {
         ? AppTheme.goldLight
         : completed
             ? AppTheme.gold
-            : AppTheme.muted.withValues(alpha: 0.72);
+            : AppTheme.darkMuted.withValues(alpha: 0.72);
     canvas.drawCircle(
       center,
       13.2,
@@ -1332,7 +1325,7 @@ class _RosaryFramePainter extends CustomPainter {
         ? AppTheme.goldLight
         : completed
             ? AppTheme.gold
-            : AppTheme.muted.withValues(alpha: 0.52);
+            : AppTheme.darkMuted.withValues(alpha: 0.52);
 
     if (active) {
       canvas.drawCircle(
@@ -1351,9 +1344,9 @@ class _RosaryFramePainter extends CustomPainter {
           : completed
               ? [AppTheme.goldLight, AppTheme.gold, AppTheme.goldDeep]
               : [
-                  AppTheme.card,
-                  AppTheme.muted.withValues(alpha: 0.38),
-                  AppTheme.muted.withValues(alpha: 0.72),
+                  AppTheme.darkCard,
+                  AppTheme.darkMuted.withValues(alpha: 0.38),
+                  AppTheme.darkMuted.withValues(alpha: 0.72),
                 ],
     ).createShader(Rect.fromCircle(center: center, radius: radius));
 
@@ -1378,7 +1371,7 @@ class _RosaryFramePainter extends CustomPainter {
         ? AppTheme.goldLight
         : completed
             ? AppTheme.gold
-            : AppTheme.muted.withValues(alpha: 0.70);
+            : AppTheme.darkMuted.withValues(alpha: 0.70);
 
     if (active) {
       canvas.drawCircle(
@@ -1437,7 +1430,7 @@ class _RosaryCompleted extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(23, 28, 23, 25),
           decoration: BoxDecoration(
-            color: AppTheme.card,
+            color: AppTheme.darkCard,
             borderRadius: BorderRadius.circular(28),
             border: Border.all(color: AppTheme.gold.withValues(alpha: 0.56)),
             boxShadow: [
@@ -1474,7 +1467,7 @@ class _RosaryCompleted extends StatelessWidget {
                 'Que a contemplação dos mistérios acompanhe sua vida e conduza você a Cristo.',
                 textAlign: TextAlign.justify,
                 style: TextStyle(
-                  color: AppTheme.ink,
+                  color: AppTheme.darkInk,
                   fontSize: 15,
                   height: 1.65,
                 ),
