@@ -123,7 +123,9 @@ const Map<String, PrayerEditorialInfo> prayerEditorial = {
       TopicBibleReference(label: 'Mt 18,10', bookId: 'mat', chapter: 18, startVerse: 10, endVerse: 10),
       TopicBibleReference(label: 'Hb 1,13-14', bookId: 'heb', chapter: 1, startVerse: 13, endVerse: 14),
     ],
-    topicIds: ['fe','oracao','fe','santidade'],
+    topicIds: ['providencia','oracao','fe','santidade'],
+    artworkUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Accademia_-_Archangel_Raphael_and_Tobit_by_Titian.jpg',
+    artworkCaption: 'O Arcanjo Rafael e Tobias · Ticiano',
     fallbackAsset: 'assets/images/capa-amanhecer.webp',
   ),
   'vinde-espirito': PrayerEditorialInfo(
