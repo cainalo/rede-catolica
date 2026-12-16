@@ -58,17 +58,30 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
             SizedBox(
               height: 258,
               child: Stack(fit: StackFit.expand, children: [
-                const ColoredBox(color: AppTheme.darkCard),
-                Positioned(
-                  right: -18,
-                  top: 28,
-                  child: Icon(
-                    Icons.auto_stories_rounded,
-                    size: 150,
-                    color: (AppTheme.lightModeEnabled
-                            ? AppTheme.crimson
-                            : AppTheme.goldSoft)
-                        .withValues(alpha: 0.16),
+                Image.asset(
+                  track.cover,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) =>
+                      const ColoredBox(color: AppTheme.darkCard),
+                ),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0x3309070C),
+                        Color(0x55100D10),
+                        Color(0xE809080B),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _CourseHeroOrnament(),
+                    ),
                   ),
                 ),
                 Padding(
@@ -228,6 +241,35 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
       ]),
     );
   }
+}
+
+class _CourseHeroOrnament extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0x55E0C28A)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.9;
+    final inset = 15.0;
+    for (var corner = 0; corner < 4; corner++) {
+      canvas.save();
+      canvas.translate(
+        corner.isOdd ? size.width - inset : inset,
+        corner >= 2 ? size.height - inset : inset,
+      );
+      canvas.scale(corner.isOdd ? -1 : 1, corner >= 2 ? -1 : 1);
+      final path = Path()
+        ..moveTo(0, 44)
+        ..cubicTo(0, 18, 12, 2, 38, 0)
+        ..cubicTo(55, -1, 61, 13, 48, 23)
+        ..cubicTo(40, 30, 30, 24, 34, 17);
+      canvas.drawPath(path, paint);
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CourseHeroOrnament oldDelegate) => false;
 }
 
 class _GuideLine extends StatelessWidget {
