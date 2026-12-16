@@ -450,7 +450,7 @@ void main() {
     final saint = saints.firstWhere((item) => item.id == 'clara');
     await tester.pumpWidget(MaterialApp(home: SaintDetailScreen(store: store, saint: saint)));
     await tester.pumpAndSettle();
-    expect(find.text('Explorar este santo'), findsOneWidget);
+    expect(find.text('Conheça sua história'), findsOneWidget);
     expect(find.byType(CathedralBackdrop), findsOneWidget);
     expect(find.byType(ImmersiveBackdrop), findsNothing);
     expect(find.text('Biografia'), findsOneWidget);
