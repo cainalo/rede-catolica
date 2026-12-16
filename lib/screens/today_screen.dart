@@ -9,6 +9,7 @@ import '../widgets/floating_header.dart';
 import 'prayer_reader_screen.dart';
 import 'rosary_screen.dart';
 import 'saint_detail_screen.dart';
+import 'daily_liturgy_screen.dart';
 
 /// Visão diária com o essencial: liturgia, santo do dia e uma oração sugerida.
 class TodayScreen extends StatefulWidget {
@@ -60,6 +61,14 @@ class _TodayScreenState extends State<TodayScreen> {
           store: widget.store,
           prayerId: prayerId,
         ),
+      ),
+    );
+  }
+
+  void _openDailyLiturgy(DateTime date) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => DailyLiturgyScreen(initialDate: date),
       ),
     );
   }
@@ -191,13 +200,21 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ],
             const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                onPressed: () => widget.onSelectTab?.call(1),
-                icon: const Icon(Icons.menu_book_outlined, size: 17),
-                label: const Text('Abrir Bíblia'),
-              ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 2,
+              children: [
+                TextButton.icon(
+                  onPressed: () => _openDailyLiturgy(day.date),
+                  icon: const Icon(Icons.menu_book_rounded, size: 17),
+                  label: const Text('Liturgia completa'),
+                ),
+                TextButton.icon(
+                  onPressed: () => widget.onSelectTab?.call(1),
+                  icon: const Icon(Icons.auto_stories_outlined, size: 17),
+                  label: const Text('Abrir Bíblia'),
+                ),
+              ],
             ),
           ],
         ),
