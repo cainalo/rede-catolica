@@ -10,13 +10,14 @@ import '../theme/app_theme.dart';
 import '../utils/share.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/cathedral_decor.dart';
+import '../widgets/bible_reading_settings.dart';
 import 'topic_detail_screen.dart';
 import 'bible_book_overview_screen.dart';
 
 /// Leitura de um capítulo bíblico com texto integral incluído.
 ///
-/// Ferramentas de leitura: tamanho da fonte, modo noturno, marcar
-/// versículo, destacar, anotar e compartilhar. O capítulo aberto fica
+/// Ferramentas de leitura: tipografia, alinhamento, marcações, anotações
+/// e comentários. O modo claro/escuro acompanha sempre o tema do aplicativo. O capítulo aberto fica
 /// salvo para "continuar de onde parei" na tela Hoje. A tradução é a
 /// Bíblia Portuguesa Mundial (domínio público).
 class BibleReaderScreen extends StatefulWidget {
@@ -27,6 +28,9 @@ class BibleReaderScreen extends StatefulWidget {
     required this.chapter,
     this.startVerse,
     this.endVerse,
+    this.embedded = false,
+    this.onClose,
+    this.onOpenFullPage,
   });
 
   final LocalStore store;
@@ -34,6 +38,9 @@ class BibleReaderScreen extends StatefulWidget {
   final int chapter;
   final int? startVerse;
   final int? endVerse;
+  final bool embedded;
+  final VoidCallback? onClose;
+  final VoidCallback? onOpenFullPage;
 
   @override
   State<BibleReaderScreen> createState() => _BibleReaderScreenState();
@@ -41,7 +48,8 @@ class BibleReaderScreen extends StatefulWidget {
 
 class _BibleReaderScreenState extends State<BibleReaderScreen> {
   late double _fontScale;
-  late bool _nightMode;
+  late String _fontFamily;
+  late String _textAlignment;
   late Set<String> _bookmarks;
   late Set<String> _highlights;
   late Map<String, String> _notes;
@@ -51,7 +59,8 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
   void initState() {
     super.initState();
     _fontScale = widget.store.fontScale;
-    _nightMode = widget.store.nightMode;
+    _fontFamily = widget.store.bibleFontFamily;
+    _textAlignment = widget.store.bibleTextAlignment;
     _bookmarks = widget.store.bibleBookmarks;
     _highlights = widget.store.bibleHighlights;
     _notes = widget.store.bibleNotes;
@@ -137,7 +146,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                   _bookmarks.contains(key)
                       ? Icons.bookmark
                       : Icons.bookmark_border,
-                  color: AppTheme.crimson,
+                  color: AppTheme.accent,
                 ),
                 title: Text(
                   _bookmarks.contains(key)
@@ -281,7 +290,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                           ),
                           child: Text(
                             passage,
-                            textAlign: TextAlign.justify,
+                            textAlign: textAlignment == 'left' ? TextAlign.left : TextAlign.justify,
                             style: TextStyle(
                               fontFamily: 'Georgia',
                               fontSize: 15,
@@ -383,6 +392,9 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
           store: widget.store,
           book: widget.book,
           chapter: chapter,
+          embedded: widget.embedded,
+          onClose: widget.onClose,
+          onOpenFullPage: widget.onOpenFullPage,
         ),
       ),
     );
@@ -412,14 +424,14 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     final prev = index > 0 ? included[index - 1] : null;
     final next =
         index >= 0 && index < included.length - 1 ? included[index + 1] : null;
-    final bg = _nightMode ? AppTheme.nightBackground : AppTheme.paper;
-    final textColor = _nightMode ? AppTheme.nightText : AppTheme.ink;
-    final mutedColor = _nightMode ? AppTheme.nightMuted : AppTheme.muted;
+    final darkMode = !AppTheme.lightModeEnabled;
+    final textColor = AppTheme.ink;
+    final mutedColor = AppTheme.muted;
     return Scaffold(
-      backgroundColor: bg,
+      backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
-          if (!_nightMode) CathedralBackdrop(),
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,
@@ -481,7 +493,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.chat_bubble_outline_rounded,
-                    size: 12, color: _nightMode ? AppTheme.goldSoft : AppTheme.goldDeep),
+                    size: 12, color: AppTheme.accent),
                   SizedBox(width: 5),
                   Text('Comentário disponível',
                     style: TextStyle(fontSize: 10, color: mutedColor)),
@@ -525,7 +537,9 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
                             note.startVerse <= (verse.endNumber ?? verse.number) &&
                             note.endVerse >= verse.number),
                         fontScale: _fontScale,
-                        nightMode: _nightMode,
+                        nightMode: darkMode,
+                        fontFamily: _fontFamily,
+                        textAlignment: _textAlignment,
                         bookmarked:
                             _bookmarks.contains(_verseKey(verse.number)),
                         highlighted:
@@ -567,32 +581,36 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
             ],
           ),
           FloatingHeader(
+            showWordmark: false,
             leading: FloatingHeaderButton(
-              icon: Icons.arrow_back,
-              tooltip: 'Voltar',
-              onPressed: () => Navigator.of(context).pop(),
+              icon: widget.embedded ? Icons.close_rounded : Icons.arrow_back,
+              tooltip: widget.embedded ? 'Fechar leitura' : 'Voltar',
+              onPressed: widget.onClose ?? () => Navigator.of(context).pop(),
             ),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 FloatingHeaderButton(
-                  icon: Icons.text_fields,
-                  tooltip: 'Ajustar fonte',
+                  icon: Icons.tune_rounded,
+                  tooltip: 'Personalizar leitura',
                   onPressed: () async {
-                    final nextScale = _fontScale >= 1.4 ? 0.9 : _fontScale + 0.1;
-                    await widget.store.setFontScale(nextScale);
-                    setState(() => _fontScale = nextScale);
+                    await showBibleReadingSettings(context, widget.store);
+                    if (!mounted) return;
+                    setState(() {
+                      _fontScale = widget.store.fontScale;
+                      _fontFamily = widget.store.bibleFontFamily;
+                      _textAlignment = widget.store.bibleTextAlignment;
+                    });
                   },
                 ),
-                SizedBox(width: 6),
-                FloatingHeaderButton(
-                  icon: _nightMode ? Icons.light_mode : Icons.dark_mode,
-                  tooltip: _nightMode ? 'Modo claro' : 'Modo noturno',
-                  onPressed: () async {
-                    await widget.store.setNightMode(!_nightMode);
-                    setState(() => _nightMode = !_nightMode);
-                  },
-                ),
+                if (widget.embedded && widget.onOpenFullPage != null) ...[
+                  const SizedBox(width: 6),
+                  FloatingHeaderButton(
+                    icon: Icons.open_in_new_rounded,
+                    tooltip: 'Abrir página completa da Bíblia',
+                    onPressed: widget.onOpenFullPage!,
+                  ),
+                ],
               ],
             ),
           ),
@@ -642,6 +660,7 @@ List<InlineSpan> _keywordSpans(
   String text,
   ValueChanged<StudyTopic> onKeywordTap,
   double fontScale,
+  String fontFamily,
 ) {
   final topicByKeyword = <String, StudyTopic>{};
   for (final topic in studyTopics) {
@@ -679,7 +698,7 @@ List<InlineSpan> _keywordSpans(
             child: Text(
               word,
               style: TextStyle(
-                fontFamily: 'Georgia',
+                fontFamily: fontFamily == 'serif' ? 'Georgia' : 'Roboto',
                 fontSize: 17 * fontScale,
                 height: 1.82,
                 color: AppTheme.crimson,
@@ -704,6 +723,8 @@ class _VerseTile extends StatelessWidget {
     required this.hasCommentary,
     required this.fontScale,
     required this.nightMode,
+    required this.fontFamily,
+    required this.textAlignment,
     required this.bookmarked,
     required this.highlighted,
     required this.selected,
@@ -717,6 +738,8 @@ class _VerseTile extends StatelessWidget {
   final bool hasCommentary;
   final double fontScale;
   final bool nightMode;
+  final String fontFamily;
+  final String textAlignment;
   final bool bookmarked;
   final bool highlighted;
   final bool selected;
@@ -736,9 +759,9 @@ class _VerseTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
         decoration: BoxDecoration(
           color: selected
-              ? AppTheme.gold.withValues(alpha: nightMode ? 0.38 : 0.34)
+              ? AppTheme.accent.withValues(alpha: nightMode ? 0.30 : 0.18)
               : highlighted
-                  ? AppTheme.gold.withValues(alpha: nightMode ? 0.3 : 0.25)
+                  ? AppTheme.accent.withValues(alpha: nightMode ? 0.22 : 0.14)
                   : null,
           borderRadius: BorderRadius.circular(11),
         ),
@@ -753,7 +776,7 @@ class _VerseTile extends StatelessWidget {
                     textAlign: TextAlign.justify,
               text: TextSpan(
                 style: TextStyle(
-                  fontFamily: 'Georgia',
+                  fontFamily: fontFamily == 'serif' ? 'Georgia' : 'Roboto',
                   fontSize: 17 * fontScale,
                   height: 1.82,
                   color: textColor,
@@ -778,12 +801,12 @@ class _VerseTile extends StatelessWidget {
                             Icons.chat_bubble_outline_rounded,
                             key: ValueKey('commentary-marker-${verse.number}'),
                             size: 9,
-                            color: nightMode ? AppTheme.goldSoft : AppTheme.goldDeep,
+                            color: AppTheme.accent,
                           ),
                         ),
                       ),
                     ),
-                  ..._keywordSpans(verse.text, onKeywordTap, fontScale),
+                  ..._keywordSpans(verse.text, onKeywordTap, fontScale, fontFamily),
                   if (bookmarked)
                     WidgetSpan(
                       alignment: PlaceholderAlignment.middle,
