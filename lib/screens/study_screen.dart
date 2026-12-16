@@ -145,106 +145,109 @@ class _CourseCard extends StatelessWidget {
     final completed = track.lessons.where((lesson) => done.contains(lesson.id)).length;
     final progress = track.progress(done);
     final curriculum = courseCurriculumFor(track.id);
-    final cover = track.cover ?? 'assets/images/capa-palavra.webp';
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 7),
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
       child: Card(
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: 132,
+                height: 158,
+                width: double.infinity,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
                     Image.asset(
-                      cover,
+                      track.cover ?? 'assets/images/capa-igreja.webp',
                       fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) =>
-                          const ColoredBox(color: AppTheme.darkCard),
+                      errorBuilder: (_, _, _) => const ColoredBox(color: AppTheme.darkCard),
                     ),
                     const DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [
-                            Color(0x16000000),
-                            Color(0x18000000),
-                            Color(0xD909080B),
-                          ],
+                          colors: [Color(0x18000000), Color(0xD90B080A)],
                         ),
                       ),
                     ),
                     Positioned(
-                      left: 14,
-                      right: 14,
-                      bottom: 12,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                      left: 17,
+                      right: 17,
+                      bottom: 15,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: Text(
-                              curriculum.level.toUpperCase(),
-                              style: const TextStyle(
-                                color: Color(0xFFF0D49A),
-                                fontSize: 9,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 1.4,
-                                shadows: [Shadow(color: Colors.black, blurRadius: 8)],
-                              ),
+                          Text(
+                            curriculum.level.toUpperCase(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xFFE8D4AD),
+                              fontSize: 9,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.25,
                             ),
                           ),
-                          if (passed)
-                            const Icon(Icons.workspace_premium_rounded,
-                              color: Color(0xFFF0D49A), size: 23),
+                          const SizedBox(height: 7),
+                          Text(
+                            track.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontFamily: 'Georgia',
+                              fontSize: 23,
+                              height: 1.12,
+                              fontWeight: FontWeight.w600,
+                              shadows: [Shadow(color: Colors.black87, blurRadius: 8)],
+                            ),
+                          ),
                         ],
                       ),
                     ),
+                    if (passed)
+                      Positioned(
+                        top: 12,
+                        right: 12,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: const Color(0xD91A211B),
+                            border: Border.all(color: const Color(0x77E0C28A)),
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: Text(
+                            'APROVADO · $bestScore/5',
+                            style: const TextStyle(
+                              color: Color(0xFFE4D0A5),
+                              fontSize: 8.5,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
+                padding: const EdgeInsets.fromLTRB(15, 13, 15, 15),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            track.title,
-                            style: Theme.of(context).textTheme.titleLarge,
-                          ),
-                        ),
-                        if (passed)
-                          Text(
-                            'APROVADO · $bestScore/5',
-                            style: const TextStyle(
-                              color: AppTheme.forest,
-                              fontSize: 9,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 5),
                     Text(
                       track.description,
-                      style: TextStyle(
-                        color: AppTheme.muted,
-                        fontSize: 12.5,
-                        height: 1.5,
-                      ),
+                      style: TextStyle(color: AppTheme.muted, fontSize: 12.5, height: 1.5),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 13),
                     Wrap(
-                      spacing: 13,
-                      runSpacing: 5,
+                      spacing: 14,
+                      runSpacing: 7,
                       children: [
                         _MiniMeta(icon: Icons.play_lesson_outlined, label: '${track.lessons.length} aulas'),
                         _MiniMeta(icon: Icons.schedule_rounded, label: '${track.totalMinutes} min'),
@@ -270,7 +273,7 @@ class _CourseCard extends StatelessWidget {
                           style: TextStyle(color: AppTheme.muted, fontSize: 10.5),
                         ),
                         Text(
-                          progress == 1 && !passed ? 'Avaliação liberada' : 'Abrir curso',
+                          passed ? 'Revisar curso' : progress == 1 ? 'Avaliação liberada' : 'Abrir curso',
                           style: TextStyle(
                             color: AppTheme.crimson,
                             fontSize: 10.5,
