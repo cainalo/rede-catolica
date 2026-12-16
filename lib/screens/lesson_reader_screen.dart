@@ -720,7 +720,7 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
   }
 
   void _move(int delta) {
-    final next = (_page + delta).clamp(0, _slides.length - 1);
+    final next = (_page + delta).clamp(0, _slides.length - 1).toInt();
     _controller.animateToPage(
       next,
       duration: const Duration(milliseconds: 360),
