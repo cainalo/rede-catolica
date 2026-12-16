@@ -4,6 +4,7 @@ import '../data/course_curriculum.dart';
 import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/immersive_reading.dart';
 import 'course_assessment_screen.dart';
@@ -51,29 +52,14 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
     return Scaffold(
       backgroundColor: AppTheme.paper,
       body: Stack(children: [
-        ImmersiveBackdrop(
-          image: track.cover ?? 'assets/images/capa-igreja.webp',
-          darkness: 0.84,
-        ),
+        const CathedralBackdrop(),
         ListView(
           padding: const EdgeInsets.only(bottom: 40),
           children: [
             SizedBox(
               height: 258,
               child: Stack(fit: StackFit.expand, children: [
-                Image.asset(
-                  AppTheme.lightModeEnabled
-                      ? 'assets/images/capa-amanhecer.webp'
-                      : (track.cover ?? 'assets/images/capa-igreja.webp'),
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) =>
-                      const ColoredBox(color: AppTheme.wine),
-                ),
-                ColoredBox(
-                  color: AppTheme.lightModeEnabled
-                      ? const Color(0x22FFF9EE)
-                      : const Color(0xB84F1828),
-                ),
+                const ColoredBox(color: AppTheme.darkCard),
                 Positioned(
                   right: -18,
                   top: 28,
@@ -93,15 +79,15 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(curriculum.level.toUpperCase(),
-                        style: TextStyle(color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldSoft,
+                        style: TextStyle(color: AppTheme.goldLight,
                           fontWeight: FontWeight.w800, letterSpacing: 1.5, fontSize: 10)),
                       SizedBox(height: 8),
                       Text(track.title, style: TextStyle(
-                        color: AppTheme.lightModeEnabled ? AppTheme.ink : Colors.white, fontFamily: 'Georgia',
+                        color: AppTheme.darkInk, fontFamily: 'Georgia',
                         fontWeight: FontWeight.w600, fontSize: 29, height: 1.12)),
                       SizedBox(height: 8),
                       Text('${track.lessons.length} aulas · ${track.totalMinutes} min · ${curriculum.units.length} unidades',
-                        style: TextStyle(color: AppTheme.lightModeEnabled ? AppTheme.muted : Colors.white70, fontSize: 12)),
+                        style: TextStyle(color: AppTheme.darkMuted, fontSize: 12)),
                     ],
                   ),
                 ),
