@@ -89,7 +89,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                 parts[i].title.toUpperCase(),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: AppTheme.goldLight,
+                  color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldLight,
                   fontWeight: FontWeight.w800,
                   fontSize: 10,
                   letterSpacing: 1.2,
@@ -102,7 +102,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                   fontFamily: 'Georgia',
                   fontSize: 16,
                   height: 1.75,
-                  color: Colors.white.withValues(alpha: 0.95),
+                  color: AppTheme.lightModeEnabled ? AppTheme.ink : Colors.white.withValues(alpha: 0.95),
                 ),
               ),
             ],
@@ -146,7 +146,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                 'ORAÇÃO DA IGREJA',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppTheme.goldLight,
+                  color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldLight,
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.8,
@@ -157,7 +157,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                 prayer.title,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppTheme.goldLight,
+                  color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldLight,
                 ),
               ),
               SizedBox(height: 8),
@@ -179,7 +179,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.goldSoft,
+                    color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldSoft,
                   ),
                 ),
               ],
@@ -222,7 +222,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,
-                    color: Colors.white70,
+                    color: AppTheme.lightModeEnabled ? AppTheme.muted : Colors.white70,
                   ),
                 ),
                 SizedBox(height: 16),
@@ -272,7 +272,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
                                         fontFamily: 'Georgia',
                                         fontSize: 18,
                                         height: 1.82,
-                                        color: Colors.white.withValues(alpha: 0.95),
+                                        color: AppTheme.lightModeEnabled ? AppTheme.ink : Colors.white.withValues(alpha: 0.95),
                                       ),
                                     ),
                                   ),

@@ -105,7 +105,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   int? _promptedUpdateBuild;
 
   late final List<Widget> _screens = [
-    TodayScreen(store: widget.store),
+    TodayScreen(store: widget.store, onSelectTab: _selectTab),
     BibleScreen(store: widget.store),
     StudyScreen(store: widget.store),
     PrayerScreen(store: widget.store),
@@ -374,6 +374,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
               ),
             ),
             FloatingHeader(
+              showWordmark: true,
               visible: _chromeVisible,
               leading: FloatingHeaderButton(
                 icon: Icons.search,

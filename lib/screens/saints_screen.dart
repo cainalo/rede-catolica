@@ -8,7 +8,6 @@ import '../widgets/saint_portrait_placeholder.dart';
 import '../widgets/animated_entrance.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
-import '../widgets/immersive_reading.dart';
 import '../widgets/motion.dart';
 import 'saint_detail_screen.dart';
 
@@ -72,39 +71,31 @@ class _SaintsScreenState extends State<SaintsScreen> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filtered;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        ImmersiveBackdrop(
-          image: 'assets/images/capa-comunidade.webp',
-          darkness: 0.84,
-        ),
-        ListView(
+    return ListView(
       padding: const EdgeInsets.only(
         top: FloatingHeader.topPadding,
         bottom: 120,
       ),
       children: [
-        SectionTitle(title: 'Santos'),
-        CathedralHero(
-          image: 'assets/images/capa-comunidade.webp',
-          eyebrow: 'Testemunhas da fé',
-          title: 'A vida dos santos',
-          footer: 'BIOGRAFIAS · ESPIRITUALIDADE · FONTES', height: 204,
-        ),
-        SizedBox(height: 8),
         Padding(
-          padding: const EdgeInsets.fromLTRB(32, 0, 32, 8),
-          child: Text(
-            '${saints.length} SANTOS  ·  FESTAS LITÚRGICAS  ·  BIOGRAFIAS',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 10.5,
-              height: 1.2,
-              color: AppTheme.goldDeep,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.65,
-            ),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Santos',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+              ),
+              Text(
+                '${saints.length}',
+                style: TextStyle(
+                  color: AppTheme.muted,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
           ),
         ),
         Padding(
@@ -246,8 +237,6 @@ class _SaintsScreenState extends State<SaintsScreen> {
                 ),
               ),
             ),
-      ],
-        ),
       ],
     );
   }

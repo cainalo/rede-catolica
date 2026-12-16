@@ -27,20 +27,23 @@ Future<LocalStore> _testStore() async {
 }
 
 void main() {
-  testWidgets('tela inicial aplica a linguagem ornamental de catedral', (tester) async {
+  testWidgets('página inicial apresenta liturgia, santo e oração do horário', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final store = await _testStore();
     await tester.pumpWidget(RedeCatolicaApp(store: store));
     await tester.pumpAndSettle();
+
     expect(find.byType(CathedralBackdrop), findsOneWidget);
-    expect(find.byType(CathedralHero), findsOneWidget);
-    expect(find.text('GALERIA DOS SANTOS'), findsOneWidget);
-    expect(find.byType(CathedralImageTile), findsWidgets);
+    expect(find.byType(CathedralHero), findsNothing);
+    expect(find.text('TEMPO LITÚRGICO'), findsOneWidget);
+    expect(find.text('SANTO DO DIA'), findsOneWidget);
+    expect(find.textContaining('ORAÇÃO PARA ESTE HORÁRIO'), findsOneWidget);
+    expect(find.text('Rezar um terço'), findsOneWidget);
   });
 
-  testWidgets('banner abre uma cena imersiva que permite explorar a imagem', (tester) async {
+  testWidgets('atalhos da página inicial abrem as abas corretas', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -48,43 +51,15 @@ void main() {
     await tester.pumpWidget(RedeCatolicaApp(store: store));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byType(CathedralHero).first);
-    await tester.pumpAndSettle();
+    expect(find.byType(CathedralHero), findsNothing);
+    expect(find.text('Conheça os santos'), findsOneWidget);
+    expect(find.text('Explore as orações'), findsOneWidget);
+    expect(find.text('Rezar um terço'), findsOneWidget);
 
-    expect(find.text('Arraste para explorar · aproxime para observar'),
-        findsOneWidget);
-    expect(find.byType(InteractiveViewer), findsOneWidget);
-    await tester.tap(find.byTooltip('Fechar experiência'));
+    await tester.tap(find.text('Explore as orações'));
     await tester.pumpAndSettle();
-    expect(find.byType(InteractiveViewer), findsNothing);
-  });
-
-  testWidgets('oratório abre pop-ups funcionais para Palavra, oração e terço', (tester) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    final store = await _testStore();
-    await tester.pumpWidget(RedeCatolicaApp(store: store));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Escolha por onde começar.'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('oratory-object-word')));
-    await tester.pumpAndSettle();
-    expect(find.text('Bíblia aberta'), findsOneWidget);
-    expect(find.text('Abrir leitura orante'), findsOneWidget);
-    await tester.tap(find.text('Permanecer aqui'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byKey(const ValueKey('oratory-object-prayer')));
-    await tester.pumpAndSettle();
-    expect(find.text('Vela acesa'), findsOneWidget);
-    await tester.tap(find.text('Permanecer aqui'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byKey(const ValueKey('oratory-object-rosary')));
-    await tester.pumpAndSettle();
-    expect(find.text('Rosário'), findsOneWidget);
-    expect(find.text('Rezar o terço'), findsOneWidget);
+    expect(find.text('TERÇO'), findsOneWidget);
+    expect(find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'), findsOneWidget);
   });
 
   testWidgets('mostra as 5 abas da navegação flutuante', (tester) async {
@@ -94,16 +69,12 @@ void main() {
 
     expect(find.byType(FloatingNavBar), findsOneWidget);
     final nav = find.byType(FloatingNavBar);
-    expect(find.descendant(of: nav, matching: find.text('Hoje')),
-        findsOneWidget);
-    expect(find.descendant(of: nav, matching: find.text('Bíblia')),
-        findsOneWidget);
-    expect(find.descendant(of: nav, matching: find.text('Estudo')),
-        findsOneWidget);
-    expect(find.descendant(of: nav, matching: find.text('Oração')),
-        findsOneWidget);
-    expect(find.descendant(of: nav, matching: find.text('Santos')),
-        findsOneWidget);
+    for (final label in const ['Hoje', 'Bíblia', 'Estudo', 'Oração', 'Santos']) {
+      expect(find.descendant(of: nav, matching: find.byTooltip(label)),
+          findsOneWidget);
+      expect(find.descendant(of: nav, matching: find.text(label)),
+          findsNothing);
+    }
     // Sem rede social: não há Feed nem Comunidades. O Perfil não é
     // aba: abre pelo botão do cabeçalho flutuante.
     expect(find.descendant(of: nav, matching: find.text('Perfil')),
@@ -174,20 +145,17 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(FloatingNavBar),
-        matching: find.text('Oração'),
+        matching: find.byTooltip('Oração'),
       ),
     );
-    // A tela de Oração tem uma animação de respiração contínua, que
-    // nunca "assenta"; por isso avançamos o relógio manualmente.
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
 
     expect(find.text('TERÇO'), findsOneWidget);
     expect(find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'), findsOneWidget);
     expect(find.text('INTENÇÕES DE ORAÇÃO'), findsOneWidget);
   });
 
-  testWidgets('Explorar todas as orações abre a página clara de oração', (tester) async {
+  testWidgets('atalho de orações mantém o fundo texturizado da aba', (tester) async {
     tester.view.physicalSize = const Size(800, 3000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -196,22 +164,14 @@ void main() {
     await tester.pumpWidget(RedeCatolicaApp(store: store));
     await tester.pumpAndSettle();
 
-    final button = find.text('Explorar todas as orações');
-    await tester.ensureVisible(button);
-    await tester.tap(button);
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Explore as orações'));
+    await tester.pumpAndSettle();
 
     final prayer = find.byType(PrayerScreen);
     expect(prayer, findsOneWidget);
-    expect(tester.widget<PrayerScreen>(prayer).standalone, isTrue);
-
-    final scaffold = find.descendant(
-      of: prayer,
-      matching: find.byType(Scaffold),
-    );
-    expect(scaffold, findsOneWidget);
-    expect(tester.widget<Scaffold>(scaffold).backgroundColor, AppTheme.paper);
+    expect(tester.widget<PrayerScreen>(prayer).standalone, isFalse);
+    expect(find.byType(CathedralBackdrop), findsOneWidget);
+    expect(find.byType(ImmersiveBackdrop), findsNothing);
 
     await tester.scrollUntilVisible(
       find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'),
@@ -222,27 +182,6 @@ void main() {
       ).first,
     );
     expect(find.text('ORAÇÕES DA TRADIÇÃO DA IGREJA'), findsOneWidget);
-  });
-
-  testWidgets('Evangelho ao acaso abre a Lectio Divina guiada', (tester) async {
-    tester.view.physicalSize = const Size(800, 3000);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
-
-    final store = await _testStore();
-    await tester.pumpWidget(RedeCatolicaApp(store: store));
-    await tester.pumpAndSettle();
-
-    final button = find.text('Evangelho ao acaso');
-    await tester.ensureVisible(button);
-    await tester.tap(button);
-    await tester.pumpAndSettle();
-
-    expect(find.byType(LectioDivinaScreen), findsOneWidget);
-    expect(find.text('LEITURA ORANTE DA PALAVRA'), findsOneWidget);
-    expect(find.text('ETAPA 1 DE 4'), findsOneWidget);
-    expect(find.text('O que o texto diz?'), findsOneWidget);
-    expect(find.text('Abrir este trecho na Bíblia'), findsOneWidget);
   });
 
   testWidgets('abre o terço a partir da aba de Oração', (tester) async {
@@ -257,7 +196,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(FloatingNavBar),
-        matching: find.text('Oração'),
+        matching: find.byTooltip('Oração'),
       ),
     );
     await tester.pump(const Duration(seconds: 1));
@@ -361,6 +300,28 @@ void main() {
     expect(next, findsOneWidget);
   });
 
+  testWidgets('tocar na medalha do terço abre diretamente o primeiro mistério', (tester) async {
+    tester.view.physicalSize = const Size(390, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final store = await _testStore();
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.dark, home: RosaryScreen(store: store)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Voltar'), findsOneWidget);
+    final drawing = find.byKey(const ValueKey('rosary-fixed-drawing'));
+    final rect = tester.getRect(drawing);
+    final medal = Offset(rect.center.dx, rect.bottom - 278);
+    await tester.tapAt(medal);
+    await tester.pump(const Duration(milliseconds: 420));
+    await tester.pump();
+
+    expect(find.textContaining('1º mistério'), findsWidgets);
+  });
+
   testWidgets('navega para a aba de Estudo', (tester) async {
     tester.view.physicalSize = const Size(800, 3000);
     tester.view.devicePixelRatio = 1.0;
@@ -373,12 +334,12 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(FloatingNavBar),
-        matching: find.text('Estudo'),
+        matching: find.byTooltip('Estudo'),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('ESCOLA DA FÉ'), findsOneWidget);
+    expect(find.text('Cursos e estudos'), findsOneWidget);
     expect(find.text('Biblioteca de cursos'), findsOneWidget);
     expect(find.text('O Credo e os Sacramentos'), findsOneWidget);
 
@@ -402,7 +363,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(FloatingNavBar),
-        matching: find.text('Estudo'),
+        matching: find.byTooltip('Estudo'),
       ),
     );
     await tester.pumpAndSettle();

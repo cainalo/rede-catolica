@@ -31,9 +31,14 @@ import 'saint_detail_screen.dart';
 /// propostas de leitura orante e o que continuar de onde parei. Abaixo,
 /// o calendário navegável de 2026 marca os dias de festa com a cor litúrgica.
 class TodayScreen extends StatefulWidget {
-  const TodayScreen({super.key, required this.store});
+  const TodayScreen({
+    super.key,
+    required this.store,
+    this.onSelectTab,
+  });
 
   final LocalStore store;
+  final ValueChanged<int>? onSelectTab;
 
   @override
   State<TodayScreen> createState() => _TodayScreenState();
@@ -387,93 +392,293 @@ class _TodayScreenState extends State<TodayScreen> {
     );
   }
 
-  Widget _liturgicalHero(LiturgicalDay day) {
-    final sameTitle = day.title.trim().toLowerCase() == day.season.trim().toLowerCase();
-    final image = switch (day.season) {
-      'Advento' || 'Quaresma' => 'assets/images/capa-velas.webp',
-      'Tempo Pascal' => 'assets/images/capa-amanhecer.webp',
-      'Tempo do Natal' => 'assets/images/capa-oracao.webp',
-      _ => 'assets/images/capa-igreja.webp',
-    };
-    final invitation = switch (day.season) {
-      'Advento' => 'A esperança prepara o coração para a vinda do Senhor.',
-      'Quaresma' => 'Um caminho de conversão, oração e caridade.',
-      'Tempo Pascal' => 'Cristo vive: a alegria da Ressurreição renova tudo.',
-      'Tempo do Natal' => 'O Verbo se fez carne e habitou entre nós.',
-      _ => 'Caminhamos com Cristo na vida ordinária e na missão.',
-    };
-    return CathedralHero(
-      image: image, eyebrow: 'Tempo litúrgico', title: day.season,
-      subtitle: sameTitle ? invitation : '${day.title} · $invitation',
-      footer: _longDate(day.date), detail: day.rank.isEmpty ? null : day.rank,
-      accent: _liturgicalColor(day.color), height: 278,
+  Widget _dailyLiturgyCard(LiturgicalDay day) {
+    final accent = _liturgicalColor(day.color);
+    final sameTitle = day.title.trim().toLowerCase() ==
+        day.season.trim().toLowerCase();
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _longDate(day.date).toUpperCase(),
+                    style: TextStyle(
+                      color: AppTheme.muted,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.9,
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 9,
+                  height: 9,
+                  decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+                ),
+                const SizedBox(width: 7),
+                Text(
+                  day.color.toUpperCase(),
+                  style: TextStyle(
+                    color: accent,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.7,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Text(
+              'TEMPO LITÚRGICO',
+              style: TextStyle(
+                color: AppTheme.goldDeep,
+                fontSize: 9,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.4,
+              ),
+            ),
+            const SizedBox(height: 5),
+            Text(day.season, style: Theme.of(context).textTheme.headlineSmall),
+            if (!sameTitle) ...[
+              const SizedBox(height: 4),
+              Text(day.title, style: Theme.of(context).textTheme.titleMedium),
+            ],
+            if (day.rank.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(day.rank, style: Theme.of(context).textTheme.bodySmall),
+            ],
+            if (day.readings != null) ...[
+              const SizedBox(height: 15),
+              Divider(color: AppTheme.border, height: 1),
+              const SizedBox(height: 12),
+              Text(
+                'LEITURAS DA LITURGIA DIÁRIA',
+                style: TextStyle(
+                  color: AppTheme.goldDeep,
+                  fontSize: 9,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.1,
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                day.readings!,
+                style: TextStyle(
+                  color: AppTheme.ink,
+                  fontSize: 13,
+                  height: 1.45,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+            if (day.fasting != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                day.fasting!,
+                style: TextStyle(
+                  color: AppTheme.crimson,
+                  fontSize: 12,
+                  height: 1.45,
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => widget.onSelectTab?.call(1),
+                icon: const Icon(Icons.menu_book_outlined, size: 17),
+                label: const Text('Abrir Bíblia'),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _saintOfDayCard(DateTime date) {
     final saint = _saintFor(date);
-    if (saint == null) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-        decoration: BoxDecoration(
-          color: AppTheme.card,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppTheme.border),
+    return Card(
+      margin: EdgeInsets.zero,
+      child: InkWell(
+        onTap: saint == null
+            ? () => widget.onSelectTab?.call(4)
+            : () => _openSaintOfDay(date),
+        borderRadius: BorderRadius.circular(20),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(13),
+                child: SizedBox(
+                  width: 60,
+                  height: 72,
+                  child: saint?.image != null
+                      ? Image.asset(
+                          saint!.image!,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, _, _) => const ColoredBox(
+                            color: AppTheme.cream,
+                            child: Icon(Icons.person_outline_rounded),
+                          ),
+                        )
+                      : const ColoredBox(
+                          color: AppTheme.cream,
+                          child: Icon(
+                            Icons.workspace_premium_outlined,
+                            color: AppTheme.goldDeep,
+                            size: 28,
+                          ),
+                        ),
+                ),
+              ),
+              const SizedBox(width: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'SANTO DO DIA',
+                      style: TextStyle(
+                        color: AppTheme.goldDeep,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 9,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      saint?.name ?? 'Conheça os santos da Igreja',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      saint == null
+                          ? 'Consulte o calendário e suas memórias.'
+                          : '${saint.category} · ${saint.feastDay} de ${_months[saint.feastMonth - 1]}',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+            ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _prayerOfTheMomentCard() {
+    final hour = DateTime.now().hour;
+    final String period;
+    final String title;
+    final String subtitle;
+    final String prayerId;
+    final IconData icon;
+
+    if (hour >= 5 && hour < 12) {
+      period = 'MANHÃ';
+      title = 'Comece o dia com o Pai-Nosso';
+      subtitle = 'Entregue ao Senhor o que este dia trouxer.';
+      prayerId = 'pai-nosso';
+      icon = Icons.wb_twilight_rounded;
+    } else if (hour >= 12 && hour < 18) {
+      period = 'MEIO-DIA E TARDE';
+      title = 'Faça uma pausa para o Angelus';
+      subtitle = 'Recorde a Encarnação e acolha a Palavra.';
+      prayerId = 'angelus';
+      icon = Icons.wb_sunny_outlined;
+    } else {
+      period = 'NOITE';
+      title = 'Encerre o dia com uma Ave-Maria';
+      subtitle = 'Confie a noite e suas intenções à intercessão de Maria.';
+      prayerId = 'ave-maria';
+      icon = Icons.nights_stay_outlined;
+    }
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            Container(
-              height: 48,
-              width: 48,
-              decoration: BoxDecoration(
-                color: AppTheme.wine,
-                borderRadius: BorderRadius.circular(17),
-              ),
-              child: Icon(
-                Icons.workspace_premium_rounded,
-                color: Color(0xFF855C2D),
-                size: 25,
-              ),
-            ),
-            SizedBox(width: 13),
+            Icon(icon, color: AppTheme.goldDeep, size: 27),
+            const SizedBox(width: 13),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'SANTO DO DIA',
+                    'ORAÇÃO PARA ESTE HORÁRIO · $period',
                     style: TextStyle(
-                      color: Color(0xFF855C2D),
-                      fontWeight: FontWeight.w800,
-                      fontSize: 9.5,
-                      letterSpacing: 1.2,
+                      color: AppTheme.goldDeep,
+                      fontSize: 8.5,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.7,
                     ),
                   ),
-                  SizedBox(height: 3),
-                  Text(
-                    saint.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'Georgia',
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.ink,
+                  const SizedBox(height: 4),
+                  Text(title, style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 3),
+                  Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+                  const SizedBox(height: 7),
+                  TextButton(
+                    onPressed: () => _openPrayer(prayerId),
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(0, 32),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
+                    child: const Text('Rezar agora'),
                   ),
                 ],
               ),
             ),
-            IconButton(
-              tooltip: 'Conhecer o santo',
-              onPressed: () => _openSaintOfDay(date),
-              icon: Icon(Icons.arrow_forward_rounded),
-              color: Color(0xFF855C2D),
-            ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _exploreCard() {
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Column(
+        children: [
+          ListTile(
+            leading: Icon(Icons.auto_awesome_outlined, color: AppTheme.goldDeep),
+            title: const Text('Conheça os santos'),
+            subtitle: const Text('Vidas, testemunhos e espiritualidade'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => widget.onSelectTab?.call(4),
+          ),
+          Divider(height: 1, color: AppTheme.border),
+          ListTile(
+            leading: Icon(Icons.volunteer_activism_outlined, color: AppTheme.goldDeep),
+            title: const Text('Explore as orações'),
+            subtitle: const Text('Orações tradicionais e devoções'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => widget.onSelectTab?.call(3),
+          ),
+          Divider(height: 1, color: AppTheme.border),
+          ListTile(
+            leading: Icon(Icons.radio_button_checked_rounded, color: AppTheme.goldDeep),
+            title: const Text('Rezar um terço'),
+            subtitle: const Text('Mistérios e meditações do dia'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: _openRosary,
+          ),
+        ],
       ),
     );
   }
@@ -907,271 +1112,24 @@ class _TodayScreenState extends State<TodayScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final today = liturgicalDayFor(DateTime.now());
-    final selected = liturgicalDayFor(_selected);
-    final lastLesson = widget.store.lastLesson;
-    final lastBible = widget.store.lastBible;
+    final now = DateTime.now();
+    final today = liturgicalDayFor(now);
 
     return ListView(
-      padding: const EdgeInsets.only(
-        top: FloatingHeader.topPadding,
-        bottom: 120,
+      padding: const EdgeInsets.fromLTRB(
+        16,
+        FloatingHeader.topPadding + 8,
+        16,
+        108,
       ),
       children: [
-        // O banner fotográfico concentra o tempo litúrgico e a data;
-        // a página começa diretamente na cena, sem repetir o cabeçalho.
-        AnimatedEntrance(
-          index: 0,
-          child: _liturgicalHero(today),
-        ),
-        AnimatedEntrance(
-          index: 1,
-          child: _oratoryScene(),
-        ),
-        // Santo do dia e rotina de oração.
-        _saintOfDayCard(DateTime.now()),
-        _saintPortraitRail(),
-        _readingAndPrayerCard(),
-        _journeyCard(),
-        // Jejum e abstinência.
-        if (today.fasting != null)
-          AnimatedEntrance(
-            index: 1,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.no_food,
-                        color: AppTheme.crimson,
-                        size: 28,
-                      ),
-                      SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Jejum e abstinência',
-                              style: TextStyle(fontWeight: FontWeight.w700),
-                            ),
-                            Text(
-                              today.fasting!,
-                              style: TextStyle(height: 1.5),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        // Continuar de onde parei.
-        if (lastLesson != null || lastBible != null)
-          AnimatedEntrance(
-            index: 3,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'CONTINUAR DE ONDE PAREI',
-                        style: TextStyle(
-                          color: AppTheme.goldDeep,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 2,
-                          fontSize: 11,
-                        ),
-                      ),
-                      SizedBox(height: 8),
-                      if (lastLesson != null)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: Icon(
-                            Icons.menu_book,
-                            color: AppTheme.crimson,
-                          ),
-                          title: Text(
-                            _lessonById(lastLesson)?.title ?? 'Lição',
-                            style: TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                          subtitle: Text('Última lição aberta'),
-                          trailing: Icon(Icons.chevron_right),
-                          onTap: () => _openLesson(lastLesson),
-                        ),
-                      if (lastBible != null)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: Icon(
-                            Icons.book,
-                            color: AppTheme.crimson,
-                          ),
-                          title: Text(
-                            () {
-                              final parts = lastBible.split(':');
-                              final book = _bookById(parts[0]);
-                              return book == null
-                                  ? 'Bíblia'
-                                  : '${book.name} ${parts[1]}';
-                            }(),
-                            style: TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                          subtitle: Text('Última leitura bíblica'),
-                          trailing: Icon(Icons.chevron_right),
-                          onTap: () => _openBible(lastBible),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        // Calendário do ano litúrgico apresentado no aplicativo.
-        SizedBox(height: 24),
-        SectionTitle(title: 'Calendário litúrgico'),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        constraints: const BoxConstraints.tightFor(
-                          width: 40,
-                          height: 40,
-                        ),
-                        padding: EdgeInsets.zero,
-                        icon: Icon(Icons.chevron_left),
-                        onPressed: _visibleMonth.month > 1
-                            ? () => setState(() {
-                                  _visibleMonth = DateTime(
-                                    2026,
-                                    _visibleMonth.month - 1,
-                                    1,
-                                  );
-                                })
-                            : null,
-                        tooltip: 'Mês anterior',
-                      ),
-                      Expanded(
-                        child: Text(
-                          '${_months[_visibleMonth.month - 1][0].toUpperCase()}${_months[_visibleMonth.month - 1].substring(1)} de 2026',
-                          maxLines: 1,
-                          softWrap: false,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: 'Georgia',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        constraints: const BoxConstraints.tightFor(
-                          width: 40,
-                          height: 40,
-                        ),
-                        padding: EdgeInsets.zero,
-                        icon: Icon(Icons.chevron_right),
-                        onPressed: _visibleMonth.month < 12
-                            ? () => setState(() {
-                                  _visibleMonth = DateTime(
-                                    2026,
-                                    _visibleMonth.month + 1,
-                                    1,
-                                  );
-                                })
-                            : null,
-                        tooltip: 'Próximo mês',
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 8),
-                  Row(
-                    children: [
-                      for (final day in _weekdays)
-                        Expanded(
-                          child: Center(
-                            child: Text(
-                              day,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.muted,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  SizedBox(height: 6),
-                  ..._monthRows(),
-                  SizedBox(height: 12),
-                  Divider(),
-                  SizedBox(height: 8),
-                  Text(
-                    selected.title,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'Georgia',
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  if (selected.rank.isNotEmpty)
-                    Text(
-                      selected.rank,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: AppTheme.goldDeep,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.5,
-                        fontSize: 12,
-                      ),
-                    ),
-                  SizedBox(height: 6),
-                  Text(
-                    '${selected.season} · cor ${selected.color}',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppTheme.muted),
-                  ),
-                  if (selected.readings != null) ...[
-                    SizedBox(height: 6),
-                    Text(
-                      'Leituras: ${selected.readings!}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(height: 1.5),
-                    ),
-                  ],
-                  if (selected.fasting != null) ...[
-                    SizedBox(height: 6),
-                    Text(
-                      selected.fasting!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: AppTheme.crimson,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ),
+        _dailyLiturgyCard(today),
+        const SizedBox(height: 12),
+        _saintOfDayCard(now),
+        const SizedBox(height: 12),
+        _prayerOfTheMomentCard(),
+        const SizedBox(height: 12),
+        _exploreCard(),
       ],
     );
   }

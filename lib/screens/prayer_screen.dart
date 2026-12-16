@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 import '../data/prayer_content.dart';
 import '../data/store.dart';
 import '../theme/app_theme.dart';
-import '../widgets/app_icons.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
-import '../widgets/immersive_reading.dart';
 import 'confession_screen.dart';
 import 'prayer_reader_screen.dart';
 import 'rosary_screen.dart';
@@ -29,24 +27,11 @@ class PrayerScreen extends StatefulWidget {
   State<PrayerScreen> createState() => _PrayerScreenState();
 }
 
-class _PrayerScreenState extends State<PrayerScreen>
-    with SingleTickerProviderStateMixin {
+class _PrayerScreenState extends State<PrayerScreen> {
   final _controller = TextEditingController();
-  late final AnimationController _breath;
-
-  @override
-  void initState() {
-    super.initState();
-    _breath = AnimationController(
-      vsync: this,
-      duration: Duration(seconds: 5),
-    )..repeat(reverse: true);
-  }
-
   @override
   void dispose() {
     _controller.dispose();
-    _breath.dispose();
     super.dispose();
   }
 
@@ -88,14 +73,7 @@ class _PrayerScreenState extends State<PrayerScreen>
     final intentions = widget.store.intentions;
     final todaySet = rosarySetFor(DateTime.now());
 
-    final content = Stack(
-      fit: StackFit.expand,
-      children: [
-        ImmersiveBackdrop(
-          image: 'assets/images/capa-oracao.webp',
-          darkness: 0.82,
-        ),
-        ListView(
+    final content = ListView(
         padding: const EdgeInsets.fromLTRB(
           16,
           FloatingHeader.topPadding,
@@ -104,36 +82,7 @@ class _PrayerScreenState extends State<PrayerScreen>
         ),
         children: [
         _SectionTitle(title: 'Oração'),
-        CathedralHero(
-          image: 'assets/images/capa-oracao.webp',
-          eyebrow: 'A tradição de oração',
-          title: 'Permanecer na presença de Deus',
-          subtitle: 'Orações da Igreja, terço guiado e caminhos de contemplação para o cotidiano.',
-          footer: 'ORAÇÃO · SILÊNCIO · COMUNHÃO', height: 218,
-        ),
-        SizedBox(height: 10),
-        Center(child: AnimatedBuilder(
-          animation: _breath,
-          builder: (context, child) {
-            final t = _breath.value;
-            return Transform.scale(
-              scale: 0.96 + 0.08 * t,
-              child: Container(
-                width: 58, height: 58,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppTheme.cream.withValues(alpha: 0.76),
-                  border: Border.all(color: AppTheme.gold.withValues(alpha: 0.55)),
-                  boxShadow: [BoxShadow(color: AppTheme.gold.withValues(alpha: 0.14), blurRadius: 14)],
-                ),
-                child: Center(child: AppTabIconWidget(icon: AppTabIcon.prayer, color: AppTheme.goldDeep, size: 26)),
-              ),
-            );
-          },
-        )),
-        SizedBox(height: 8),
-        CathedralRule(width: 100),
-        SizedBox(height: 24),
+        SizedBox(height: 12),
         _SectionLabel('TERÇO'),
         SizedBox(height: 8),
         Card(
@@ -270,8 +219,6 @@ class _PrayerScreenState extends State<PrayerScreen>
             ),
           ),
         ],
-        ),
-      ],
     );
 
     if (!widget.standalone) return content;
@@ -280,6 +227,7 @@ class _PrayerScreenState extends State<PrayerScreen>
       backgroundColor: AppTheme.paper,
       body: Stack(
         children: [
+          const CathedralBackdrop(),
           content,
           FloatingHeader(
             leading: FloatingHeaderButton(

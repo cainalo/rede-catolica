@@ -31,13 +31,14 @@ class FloatingNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 5),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(42),
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 7),
+              height: 50,
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
               decoration: BoxDecoration(
                 color: AppTheme.lightModeEnabled
                     ? AppTheme.card.withValues(alpha: 0.96)
@@ -95,70 +96,35 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = selected
         ? (AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldSoft)
-        : (AppTheme.lightModeEnabled
-            ? AppTheme.muted
-            : Colors.white.withValues(alpha: 0.82));
+        : (AppTheme.lightModeEnabled ? AppTheme.muted : Colors.white70);
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(32),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 320),
-          curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 8),
-          decoration: BoxDecoration(
-            color: selected
-                ? (AppTheme.lightModeEnabled
-                    ? AppTheme.gold.withValues(alpha: 0.16)
-                    : Colors.white.withValues(alpha: 0.12))
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(32),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AnimatedScale(
-                scale: selected ? 1.08 : 1,
-                duration: const Duration(milliseconds: 210),
-                curve: Curves.easeOutCubic,
-                child: AppTabIconWidget(
-                  icon: icon,
-                  color: color,
-                  size: 22,
-                  selected: selected,
-                ),
-              ),
-              const SizedBox(height: 4),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  softWrap: false,
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    height: 1,
-                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-                    letterSpacing: 0.05,
+    return Semantics(
+      label: label,
+      button: true,
+      selected: selected,
+      child: Tooltip(
+        message: label,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(24),
+            child: SizedBox(
+              height: 44,
+              child: Center(
+                child: AnimatedScale(
+                  scale: selected ? 1.06 : 1,
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOutCubic,
+                  child: AppTabIconWidget(
+                    icon: icon,
                     color: color,
+                    size: 23,
+                    selected: selected,
                   ),
                 ),
               ),
-              const SizedBox(height: 3),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 210),
-                width: selected ? 7 : 0,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: AppTheme.lightModeEnabled
-                      ? AppTheme.goldDeep
-                      : AppTheme.gold,
-                  borderRadius: BorderRadius.circular(5),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

@@ -61,13 +61,31 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
             SizedBox(
               height: 258,
               child: Stack(fit: StackFit.expand, children: [
-                Image.asset(track.cover ?? 'assets/images/capa-igreja.webp',
+                Image.asset(
+                  AppTheme.lightModeEnabled
+                      ? 'assets/images/capa-amanhecer.webp'
+                      : (track.cover ?? 'assets/images/capa-igreja.webp'),
                   fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => ColoredBox(color: AppTheme.wine)),
-                ColoredBox(color: Color(0xB84F1828)),
-                Positioned(right: -18, top: 28,
-                  child: Icon(Icons.auto_stories_rounded, size: 150,
-                    color: AppTheme.goldSoft.withValues(alpha: 0.16))),
+                  errorBuilder: (_, _, _) =>
+                      const ColoredBox(color: AppTheme.wine),
+                ),
+                ColoredBox(
+                  color: AppTheme.lightModeEnabled
+                      ? const Color(0x22FFF9EE)
+                      : const Color(0xB84F1828),
+                ),
+                Positioned(
+                  right: -18,
+                  top: 28,
+                  child: Icon(
+                    Icons.auto_stories_rounded,
+                    size: 150,
+                    color: (AppTheme.lightModeEnabled
+                            ? AppTheme.crimson
+                            : AppTheme.goldSoft)
+                        .withValues(alpha: 0.16),
+                  ),
+                ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(24, 76, 24, 24),
                   child: Column(
@@ -75,15 +93,15 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(curriculum.level.toUpperCase(),
-                        style: TextStyle(color: AppTheme.goldSoft,
+                        style: TextStyle(color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldSoft,
                           fontWeight: FontWeight.w800, letterSpacing: 1.5, fontSize: 10)),
                       SizedBox(height: 8),
                       Text(track.title, style: TextStyle(
-                        color: Colors.white, fontFamily: 'Georgia',
+                        color: AppTheme.lightModeEnabled ? AppTheme.ink : Colors.white, fontFamily: 'Georgia',
                         fontWeight: FontWeight.w600, fontSize: 29, height: 1.12)),
                       SizedBox(height: 8),
                       Text('${track.lessons.length} aulas · ${track.totalMinutes} min · ${curriculum.units.length} unidades',
-                        style: TextStyle(color: Colors.white70, fontSize: 12)),
+                        style: TextStyle(color: AppTheme.lightModeEnabled ? AppTheme.muted : Colors.white70, fontSize: 12)),
                     ],
                   ),
                 ),

@@ -12,6 +12,7 @@ import '../data/store.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
+import '../widgets/floating_header.dart';
 import '../widgets/immersive_reading.dart';
 import 'bible_reader_screen.dart';
 
@@ -151,6 +152,31 @@ class _RosaryScreenState extends State<RosaryScreen> {
     setState(() => _completed = true);
   }
 
+  Future<void> _jumpToBead(
+    List<_RosaryStep> steps,
+    Offset position,
+    Size size,
+  ) async {
+    if (_completed) return;
+    final target = _stepIndexForRosaryBead(size, position, steps);
+    if (target == null || target == _stepIndex) return;
+
+    final current = steps[_stepIndex];
+    if (current.kind == _RosaryStepKind.intentions) {
+      final intention = _intentionController.text.trim();
+      if (intention.isNotEmpty) {
+        await widget.store.addIntention(intention);
+        _intentionController.clear();
+      }
+    }
+    if (!mounted) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      _stepIndex = target;
+      _showLatin = false;
+    });
+  }
+
   void _openScripture(String reference) {
     final match = RegExp(
       r'^(Mt|Mc|Lc|Jo|At|Ap)\s+(\d+),(\d+)(?:[-–](\d+))?',
@@ -236,6 +262,9 @@ class _RosaryScreenState extends State<RosaryScreen> {
                   )
                 : _RosaryStepBody(
                     set: set,
+                    steps: steps,
+                    onBeadTap: (position, size) =>
+                        _jumpToBead(steps, position, size),
                     current: current,
                     displayedText: displayedText,
                     stepIndex: _stepIndex,
@@ -259,6 +288,18 @@ class _RosaryScreenState extends State<RosaryScreen> {
                         : null,
                   ),
           ),
+          if (!_completed)
+            Positioned(
+              top: 0,
+              left: 8,
+              child: SafeArea(
+                child: FloatingHeaderButton(
+                  icon: Icons.arrow_back_rounded,
+                  tooltip: 'Voltar',
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -313,6 +354,8 @@ class _RosaryStep {
 class _RosaryStepBody extends StatelessWidget {
   const _RosaryStepBody({
     required this.set,
+    required this.steps,
+    required this.onBeadTap,
     required this.current,
     required this.displayedText,
     required this.stepIndex,
@@ -332,6 +375,8 @@ class _RosaryStepBody extends StatelessWidget {
   });
 
   final RosarySet set;
+  final List<_RosaryStep> steps;
+  final void Function(Offset position, Size size) onBeadTap;
   final _RosaryStep current;
   final String displayedText;
   final int stepIndex;
@@ -357,6 +402,7 @@ class _RosaryStepBody extends StatelessWidget {
     final isFinalSign = current.kind == _RosaryStepKind.closing &&
         current.title == 'Sinal da Cruz';
     final progress = ((stepIndex + 1) / totalSteps * 100).round();
+    final lightMode = AppTheme.lightModeEnabled;
 
     Widget prayerContent() {
       if (isMeditation && current.artwork != null) {
@@ -381,19 +427,30 @@ class _RosaryStepBody extends StatelessWidget {
       );
     }
 
-    return Stack(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final drawingSize = constraints.biggest;
+        return Stack(
       fit: StackFit.expand,
       children: [
-        CustomPaint(
-          key: const ValueKey('rosary-fixed-drawing'),
-          painter: _RosaryFramePainter(
-            stepIndex: stepIndex,
-            currentDecade: currentDecade,
-            completedBeads: completedBeads,
-            activeBead: activeBead,
-            allCompleted: completeBeads,
-            isFinalSign: isFinalSign,
-            isPaterPrayer: current.prayerId == 'pai-nosso',
+        Positioned.fill(
+          child: GestureDetector(
+            key: const ValueKey('rosary-bead-tap-layer'),
+            behavior: HitTestBehavior.translucent,
+            onTapUp: (details) =>
+                onBeadTap(details.localPosition, drawingSize),
+            child: CustomPaint(
+              key: const ValueKey('rosary-fixed-drawing'),
+              painter: _RosaryFramePainter(
+                stepIndex: stepIndex,
+                currentDecade: currentDecade,
+                completedBeads: completedBeads,
+                activeBead: activeBead,
+                allCompleted: completeBeads,
+                isFinalSign: isFinalSign,
+                isPaterPrayer: current.prayerId == 'pai-nosso',
+              ),
+            ),
           ),
         ),
         Padding(
@@ -410,12 +467,14 @@ class _RosaryStepBody extends StatelessWidget {
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppTheme.goldLight,
+                    style: TextStyle(
+                      color: lightMode ? AppTheme.crimson : AppTheme.goldLight,
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.45,
-                      shadows: [Shadow(color: Colors.black54, blurRadius: 8)],
+                      shadows: lightMode
+                          ? const []
+                          : const [Shadow(color: Colors.black54, blurRadius: 8)],
                     ),
                   ),
                   const SizedBox(height: 5),
@@ -425,7 +484,9 @@ class _RosaryStepBody extends StatelessWidget {
                       Text(
                         'ETAPA ${stepIndex + 1} DE $totalSteps',
                         style: TextStyle(
-                          color: overImage ? Colors.white70 : AppTheme.ink.withValues(alpha: 0.78),
+                          color: overImage && !lightMode
+                              ? Colors.white70
+                              : AppTheme.ink.withValues(alpha: 0.84),
                           fontSize: 8,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.0,
@@ -434,11 +495,13 @@ class _RosaryStepBody extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         '$progress%',
-                        style: const TextStyle(
-                          color: AppTheme.goldLight,
+                        style: TextStyle(
+                          color: lightMode ? AppTheme.crimson : AppTheme.goldLight,
                           fontSize: 8,
                           fontWeight: FontWeight.w900,
-                          shadows: [Shadow(color: Colors.black54, blurRadius: 6)],
+                          shadows: lightMode
+                              ? const []
+                              : const [Shadow(color: Colors.black54, blurRadius: 6)],
                         ),
                       ),
                     ],
@@ -523,6 +586,8 @@ class _RosaryStepBody extends StatelessWidget {
           },
         ),
       ],
+        );
+      },
     );
   }
 }
@@ -581,6 +646,7 @@ class _RosaryArtworkBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lightMode = AppTheme.lightModeEnabled;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -592,19 +658,28 @@ class _RosaryArtworkBackground extends StatelessWidget {
           errorWidget: (context, url, error) =>
               const ColoredBox(color: AppTheme.wine),
         ),
-        const ColoredBox(color: Color(0x38000000)),
-        const DecoratedBox(
+        ColoredBox(
+          color: lightMode ? const Color(0x2EFFF8EC) : const Color(0x38000000),
+        ),
+        DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Color(0xA6000000),
-                Color(0x55000000),
-                Color(0x70000000),
-                Color(0xB8000000),
-              ],
-              stops: [0, 0.25, 0.72, 1],
+              colors: lightMode
+                  ? const [
+                      Color(0x38FFF8EC),
+                      Color(0x08FFF8EC),
+                      Color(0x22FFF8EC),
+                      Color(0x66FFF8EC),
+                    ]
+                  : const [
+                      Color(0xA6000000),
+                      Color(0x55000000),
+                      Color(0x70000000),
+                      Color(0xB8000000),
+                    ],
+              stops: const [0, 0.25, 0.72, 1],
             ),
           ),
         ),
@@ -630,7 +705,12 @@ class _RosaryPrayerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final prayerAccent = overImage ? AppTheme.goldLight : AppTheme.goldDeep;
+    final lightMode = AppTheme.lightModeEnabled;
+    final prayerAccent = lightMode
+        ? AppTheme.crimson
+        : overImage
+            ? AppTheme.goldLight
+            : AppTheme.goldDeep;
     final textSize = displayedText.length > 520
         ? 13.0
         : displayedText.length > 350
@@ -655,7 +735,7 @@ class _RosaryPrayerCard extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontSize: 21,
                         height: 1.18,
-                        color: AppTheme.goldLight,
+                        color: lightMode ? AppTheme.crimson : AppTheme.goldLight,
                         fontWeight: FontWeight.w700,
                       ),
                 ),
@@ -686,7 +766,7 @@ class _RosaryPrayerCard extends StatelessWidget {
                     current.intro!,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: AppTheme.goldLight,
+                      color: lightMode ? AppTheme.crimson : AppTheme.goldLight,
                       fontFamily: 'Georgia',
                       fontSize: 13,
                       height: 1.42,
@@ -697,7 +777,12 @@ class _RosaryPrayerCard extends StatelessWidget {
                 const SizedBox(height: 15),
                 JustifiedLastLineText(
                   displayedText,
-                  style: TextStyle(fontFamily: 'Georgia', fontSize: textSize, height: 1.52, color: overImage ? Colors.white : AppTheme.ink),
+                  style: TextStyle(
+                    fontFamily: 'Georgia',
+                    fontSize: textSize,
+                    height: 1.52,
+                    color: overImage && !lightMode ? Colors.white : AppTheme.ink,
+                  ),
                 ),
               ],
             ),
@@ -722,6 +807,9 @@ class _RosaryMysteryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final meditationSize = current.portuguese.length > 390 ? 12.0 : 13.0;
+    final lightMode = AppTheme.lightModeEnabled;
+    final accent = lightMode ? AppTheme.crimson : AppTheme.goldLight;
+    final readingText = lightMode ? AppTheme.ink : Colors.white;
 
     return LayoutBuilder(
       builder: (context, constraints) => Center(
@@ -737,25 +825,29 @@ class _RosaryMysteryCard extends StatelessWidget {
                   Text(
                     current.title,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppTheme.goldLight,
+                    style: TextStyle(
+                      color: accent,
                       fontFamily: 'Georgia',
                       fontWeight: FontWeight.w700,
                       fontSize: 23,
                       height: 1.16,
-                      shadows: [Shadow(color: Colors.black, blurRadius: 12)],
+                      shadows: lightMode
+                          ? const []
+                          : const [Shadow(color: Colors.black, blurRadius: 12)],
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     current.scripture ?? '',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppTheme.goldLight,
+                    style: TextStyle(
+                      color: accent,
                       fontWeight: FontWeight.w900,
                       fontSize: 11,
                       letterSpacing: 0.5,
-                      shadows: [Shadow(color: Colors.black, blurRadius: 8)],
+                      shadows: lightMode
+                          ? const []
+                          : const [Shadow(color: Colors.black, blurRadius: 8)],
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -763,23 +855,27 @@ class _RosaryMysteryCard extends StatelessWidget {
                     current.portuguese,
                     textAlign: TextAlign.justify,
                     style: TextStyle(
-                      color: Colors.white,
+                      color: readingText,
                       fontFamily: 'Georgia',
                       fontSize: meditationSize,
                       height: 1.48,
-                      shadows: const [Shadow(color: Colors.black, blurRadius: 8)],
+                      shadows: lightMode
+                          ? const []
+                          : const [Shadow(color: Colors.black, blurRadius: 8)],
                     ),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     'Obra: ${artwork.artist}',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppTheme.goldLight,
+                    style: TextStyle(
+                      color: accent,
                       fontSize: 9.5,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.3,
-                      shadows: [Shadow(color: Colors.black, blurRadius: 8)],
+                      shadows: lightMode
+                          ? const []
+                          : const [Shadow(color: Colors.black, blurRadius: 8)],
                     ),
                   ),
                   TextButton.icon(
@@ -789,7 +885,7 @@ class _RosaryMysteryCard extends StatelessWidget {
                     icon: const Icon(Icons.menu_book_rounded, size: 15),
                     label: const Text('Ler passagem bíblica'),
                     style: TextButton.styleFrom(
-                      foregroundColor: Colors.white,
+                      foregroundColor: readingText,
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       minimumSize: const Size(0, 30),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -813,6 +909,9 @@ class _RosaryIntentionsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lightMode = AppTheme.lightModeEnabled;
+    final accent = lightMode ? AppTheme.crimson : AppTheme.goldLight;
+    final textColor = overImage && !lightMode ? Colors.white : AppTheme.ink;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(17, 19, 17, 18),
@@ -835,7 +934,7 @@ class _RosaryIntentionsCard extends StatelessWidget {
             'Intenções deste terço',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: AppTheme.goldLight,
+                  color: accent,
                   fontSize: 21,
                 ),
           ),
@@ -844,7 +943,7 @@ class _RosaryIntentionsCard extends StatelessWidget {
             'Apresente a Deus, em silêncio, as pessoas e necessidades que deseja confiar a este terço.',
             textAlign: TextAlign.justify,
             style: TextStyle(
-              color: overImage ? Colors.white : AppTheme.ink,
+              color: textColor,
               fontFamily: 'Georgia',
               fontSize: 13,
               height: 1.45,
@@ -856,12 +955,14 @@ class _RosaryIntentionsCard extends StatelessWidget {
             minLines: 2,
             maxLines: 2,
             textCapitalization: TextCapitalization.sentences,
-            style: TextStyle(color: overImage ? Colors.white : AppTheme.ink, height: 1.35),
+            style: TextStyle(color: textColor, height: 1.35),
             decoration: InputDecoration(
               hintText: 'Escreva uma intenção (opcional)',
               hintStyle: TextStyle(color: AppTheme.muted, fontSize: 12),
               filled: true,
-              fillColor: AppTheme.nightSurface.withValues(alpha: 0.55),
+              fillColor: lightMode
+                  ? AppTheme.lightCard
+                  : AppTheme.nightSurface.withValues(alpha: 0.55),
               contentPadding: const EdgeInsets.all(12),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -881,6 +982,144 @@ class _RosaryIntentionsCard extends StatelessWidget {
       ),
     );
   }
+}
+
+int? _stepIndexForRosaryBead(
+  Size size,
+  Offset tap,
+  List<_RosaryStep> steps,
+) {
+  final centerX = size.width / 2;
+  const top = 101.0;
+  const tailReserve = 278.0;
+  final left = 19.0;
+  final right = size.width - 19.0;
+  final bottom = math.max(top + 190, size.height - tailReserve);
+  final radius = math.min(26.0, (right - left) * 0.12);
+
+  final path = Path()
+    ..moveTo(centerX, bottom)
+    ..lineTo(left + radius, bottom)
+    ..quadraticBezierTo(left, bottom, left, bottom - radius)
+    ..lineTo(left, top + radius)
+    ..quadraticBezierTo(left, top, left + radius, top)
+    ..lineTo(right - radius, top)
+    ..quadraticBezierTo(right, top, right, top + radius)
+    ..lineTo(right, bottom - radius)
+    ..quadraticBezierTo(right, bottom, right - radius, bottom)
+    ..lineTo(centerX, bottom);
+  final metric = path.computeMetrics().first;
+  final decadeSpan = metric.length / 5;
+
+  final targets = <({Offset center, int stepIndex, double hitRadius})>[];
+
+  void addTarget(Offset center, int? stepIndex, {double hitRadius = 16}) {
+    if (stepIndex == null || stepIndex < 0) return;
+    targets.add((
+      center: center,
+      stepIndex: stepIndex,
+      hitRadius: hitRadius,
+    ));
+  }
+
+  int? prayerIndex({
+    required String prayerId,
+    int? mysteryIndex,
+    int? aveTotal,
+    int? aveNumber,
+  }) {
+    final index = steps.indexWhere((step) =>
+        step.prayerId == prayerId &&
+        step.mysteryIndex == mysteryIndex &&
+        (aveTotal == null || step.aveMariaTotal == aveTotal) &&
+        (aveNumber == null || step.aveNumber == aveNumber));
+    return index < 0 ? null : index;
+  }
+
+  int? meditationIndex(int number) {
+    final index = steps.indexWhere((step) =>
+        step.kind == _RosaryStepKind.meditation &&
+        step.mysteryIndex == number - 1);
+    return index < 0 ? null : index;
+  }
+
+  // Cruz, Pai-Nosso inicial e as três Ave-Marias de preparação.
+  final openingSign = steps.indexWhere(
+    (step) => step.title == 'Sinal da Cruz',
+  );
+  addTarget(
+    Offset(centerX, size.height - 44),
+    openingSign < 0 ? null : openingSign,
+    hitRadius: 22,
+  );
+  addTarget(
+    Offset(centerX, size.height - 100),
+    prayerIndex(prayerId: 'pai-nosso'),
+    hitRadius: 20,
+  );
+
+  const initialAveOffsets = [139.0, 167.0, 195.0];
+  for (var index = 0; index < initialAveOffsets.length; index++) {
+    addTarget(
+      Offset(centerX, size.height - initialAveOffsets[index]),
+      prayerIndex(
+        prayerId: 'ave-maria',
+        aveTotal: 3,
+        aveNumber: index + 1,
+      ),
+      hitRadius: 15,
+    );
+  }
+
+  addTarget(
+    Offset(centerX, size.height - 234),
+    prayerIndex(prayerId: 'pai-nosso', mysteryIndex: 0),
+    hitRadius: 20,
+  );
+
+  // As cinquenta contas pequenas levam diretamente à Ave-Maria escolhida.
+  for (var decade = 0; decade < 5; decade++) {
+    final startDistance = decadeSpan * decade;
+    for (var bead = 1; bead <= 10; bead++) {
+      final distance = startDistance + decadeSpan * (bead + 0.5) / 12;
+      final point = metric.getTangentForOffset(distance)!.position;
+      addTarget(
+        point,
+        prayerIndex(
+          prayerId: 'ave-maria',
+          mysteryIndex: decade,
+          aveTotal: 10,
+          aveNumber: bead,
+        ),
+        hitRadius: 15,
+      );
+    }
+
+    // As contas grandes entre as dezenas abrem o mistério seguinte.
+    if (decade < 4) {
+      final distance = decadeSpan * (decade + 1);
+      final point = metric.getTangentForOffset(distance)!.position;
+      addTarget(point, meditationIndex(decade + 2), hitRadius: 21);
+    }
+  }
+
+  // A medalha no alto do laço abre a meditação do primeiro mistério.
+  addTarget(
+    Offset(centerX, bottom),
+    meditationIndex(1),
+    hitRadius: 22,
+  );
+
+  var nearestIndex = -1;
+  var nearestDistance = double.infinity;
+  for (final target in targets) {
+    final distance = (target.center - tap).distance;
+    if (distance <= target.hitRadius && distance < nearestDistance) {
+      nearestDistance = distance;
+      nearestIndex = target.stepIndex;
+    }
+  }
+  return nearestIndex < 0 ? null : nearestIndex;
 }
 
 class _RosaryFramePainter extends CustomPainter {

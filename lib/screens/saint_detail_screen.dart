@@ -58,6 +58,8 @@ class _SaintDetailScreenState extends State<SaintDetailScreen> {
       body: Stack(children: [
         ImmersiveBackdrop(
           image: saint.image ?? 'assets/images/capa-igreja.webp',
+          lightImage: saint.image ?? 'assets/images/capa-igreja.webp',
+          lightDarkness: 0.08,
           darkness: 0.86,
         ),
         ListView(

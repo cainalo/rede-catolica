@@ -1,21 +1,31 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
+
 /// Fundo fotográfico imersivo para leitura, oração e formação.
 class ImmersiveBackdrop extends StatelessWidget {
   const ImmersiveBackdrop({
     super.key,
     required this.image,
     this.darkness = 0.80,
+    this.lightImage = 'assets/images/capa-amanhecer.webp',
+    this.lightDarkness = 0.08,
     this.alignment = Alignment.center,
   });
 
   final String image;
   final double darkness;
+  final String? lightImage;
+  final double lightDarkness;
   final Alignment alignment;
 
   @override
   Widget build(BuildContext context) {
-    final opacity = darkness.clamp(0.0, 1.0).toDouble();
+    final isLight = AppTheme.lightModeEnabled;
+    final displayedImage = isLight ? (lightImage ?? image) : image;
+    final opacity = (isLight ? lightDarkness : darkness)
+        .clamp(0.0, 1.0)
+        .toDouble();
     return Positioned.fill(
       child: IgnorePointer(
         child: AnimatedSwitcher(
@@ -34,30 +44,39 @@ class ImmersiveBackdrop extends StatelessWidget {
             child: child,
           ),
           child: Stack(
-            key: ValueKey(image),
+            key: ValueKey(displayedImage),
             fit: StackFit.expand,
             children: [
               Positioned.fill(
                 child: Image.asset(
-                  image,
+                  displayedImage,
                   fit: BoxFit.cover,
                   alignment: alignment,
                   errorBuilder: (_, _, _) =>
                       const ColoredBox(color: Color(0xFF120D13)),
                 ),
               ),
-              ColoredBox(color: Colors.black.withValues(alpha: opacity)),
-              const DecoratedBox(
+              ColoredBox(
+                color: (isLight ? Colors.white : Colors.black)
+                    .withValues(alpha: opacity),
+              ),
+              DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0x77000000),
-                      Colors.transparent,
-                      Color(0x99000000),
-                    ],
-                    stops: [0, 0.45, 1],
+                    colors: isLight
+                        ? const [
+                            Color(0x22FFF9EE),
+                            Colors.transparent,
+                            Color(0x44FFF9EE),
+                          ]
+                        : const [
+                            Color(0x77000000),
+                            Colors.transparent,
+                            Color(0x99000000),
+                          ],
+                    stops: const [0, 0.45, 1],
                   ),
                 ),
               ),

@@ -114,6 +114,8 @@ class SaintSectionScreen extends StatelessWidget {
       body: Stack(children: [
         ImmersiveBackdrop(
           image: saint.image ?? 'assets/images/capa-comunidade.webp',
+          lightImage: saint.image ?? 'assets/images/capa-comunidade.webp',
+          lightDarkness: 0.08,
           darkness: 0.88,
         ),
         ListView(

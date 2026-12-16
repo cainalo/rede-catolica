@@ -12,7 +12,7 @@ class FloatingHeader extends StatelessWidget {
     this.leading,
     this.trailing,
     this.visible = true,
-    this.showWordmark = true,
+    this.showWordmark = false,
   });
 
   final Widget? leading;
@@ -20,8 +20,8 @@ class FloatingHeader extends StatelessWidget {
   final bool visible;
   final bool showWordmark;
 
-  static const double height = 60;
-  static const double topPadding = 112;
+  static const double height = 52;
+  static const double topPadding = 88;
 
   Widget _action(Widget child, bool show) {
     return AnimatedSlide(
@@ -57,12 +57,14 @@ class FloatingHeader extends StatelessWidget {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 220),
                       curve: Curves.easeOutCubic,
-                      padding: EdgeInsets.symmetric(horizontal: visible ? 18 : 20, vertical: visible ? 10 : 9),
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                       decoration: BoxDecoration(
-                        color: AppTheme.card.withValues(alpha: visible ? 0.82 : 0.72),
+                        color: AppTheme.card.withValues(alpha: visible ? 0.84 : 0.72),
                         borderRadius: BorderRadius.circular(40),
-                        border: Border.all(color: AppTheme.gold.withValues(alpha: 0.56), width: 1),
-                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.42), blurRadius: 26, offset: const Offset(0, 9)), BoxShadow(color: AppTheme.gold.withValues(alpha: 0.07), blurRadius: 18, spreadRadius: 1)],
+                        border: Border.all(
+                          color: AppTheme.border.withValues(alpha: 0.72),
+                          width: 0.7,
+                        ),
                       ),
                       child: RedeCatolicaWordmark(
                         fontSize: 18,
@@ -113,8 +115,8 @@ class FloatingHeaderButton extends StatelessWidget {
       tooltip: tooltip,
       onPressed: onPressed,
       style: IconButton.styleFrom(
-        minimumSize: const Size(40, 40),
-        maximumSize: const Size(40, 40),
+        minimumSize: const Size(38, 38),
+        maximumSize: const Size(38, 38),
         padding: EdgeInsets.zero,
         backgroundColor: AppTheme.glass.withValues(alpha: 0.92),
         side: BorderSide(

@@ -55,7 +55,7 @@ class TopicDetailScreen extends StatelessWidget {
                 topic.term,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  color: AppTheme.goldLight,
+                  color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldLight,
                 ),
               ),
               SizedBox(height: 10),
@@ -66,7 +66,7 @@ class TopicDetailScreen extends StatelessWidget {
                   fontFamily: 'Georgia',
                   fontSize: 16,
                   height: 1.6,
-                  color: AppTheme.goldSoft,
+                  color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldSoft,
                 ),
               ),
               SizedBox(height: 20),
@@ -92,7 +92,7 @@ class TopicDetailScreen extends StatelessWidget {
                         fontFamily: 'Georgia',
                         fontSize: 15.5,
                         height: 1.80,
-                        color: Colors.white.withValues(alpha: 0.94),
+                        color: AppTheme.lightModeEnabled ? AppTheme.ink : Colors.white.withValues(alpha: 0.94),
                       ),
                     ),
                   ),
@@ -144,7 +144,7 @@ class TopicDetailScreen extends StatelessWidget {
                           ),
                           child: Text(
                             '${index + 1}',
-                            style: TextStyle(color: AppTheme.goldSoft, fontWeight: FontWeight.w800),
+                            style: TextStyle(color: AppTheme.lightModeEnabled ? AppTheme.crimson : AppTheme.goldSoft, fontWeight: FontWeight.w800),
                           ),
                         ),
                         title: Text(
