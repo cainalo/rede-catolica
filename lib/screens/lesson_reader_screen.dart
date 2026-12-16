@@ -155,6 +155,8 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
       builder: (_) => _LessonSlidePresentation(
         lesson: widget.lesson,
         trackTitle: widget.track.title,
+        cover: widget.lesson.cover ?? widget.track.cover ?? 'assets/images/capa-palavra.webp',
+        secondaryCover: widget.track.cover ?? widget.lesson.cover ?? 'assets/images/capa-igreja.webp',
       ),
     );
   }
@@ -692,10 +694,14 @@ class _LessonSlidePresentation extends StatefulWidget {
   const _LessonSlidePresentation({
     required this.lesson,
     required this.trackTitle,
+    required this.cover,
+    required this.secondaryCover,
   });
 
   final Lesson lesson;
   final String trackTitle;
+  final String cover;
+  final String secondaryCover;
 
   @override
   State<_LessonSlidePresentation> createState() => _LessonSlidePresentationState();
@@ -705,7 +711,8 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
   late final PageController _controller;
   int _page = 0;
 
-  List<String> get _slides => widget.lesson.body;
+  int get _slideCount =>
+      1 + widget.lesson.body.length + widget.lesson.quotes.length;
 
   @override
   void initState() {
@@ -720,25 +727,23 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
   }
 
   void _move(int delta) {
-    final next = (_page + delta).clamp(0, _slides.length - 1).toInt();
+    final next = (_page + delta).clamp(0, _slideCount - 1).toInt();
     _controller.animateToPage(
       next,
       duration: const Duration(milliseconds: 360),
       curve: Curves.easeOutCubic,
     );
-    setState(() => _page = next);
   }
 
   @override
   Widget build(BuildContext context) {
-    final cover = widget.lesson.cover ?? 'assets/images/capa-palavra.webp';
     return SafeArea(
       child: SizedBox(
-        height: MediaQuery.sizeOf(context).height * 0.82,
+        height: MediaQuery.sizeOf(context).height * 0.88,
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 17, 20, 11),
+              padding: const EdgeInsets.fromLTRB(20, 13, 20, 8),
               child: Row(
                 children: [
                   const Icon(Icons.auto_stories_rounded,
@@ -747,6 +752,8 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
                   Expanded(
                     child: Text(
                       widget.trackTitle.toUpperCase(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Color(0xFFE6C88D),
                         fontSize: 9,
@@ -765,76 +772,43 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
             Expanded(
               child: PageView.builder(
                 controller: _controller,
-                itemCount: _slides.length,
+                itemCount: _slideCount,
                 onPageChanged: (value) => setState(() => _page = value),
-                itemBuilder: (context, index) => Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 7, 18, 12),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(22),
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Image.asset(cover, fit: BoxFit.cover),
-                        const ColoredBox(color: Color(0xD909080B)),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(23, 25, 23, 27),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'PARTE ${index + 1} DE ${_slides.length}',
-                                style: const TextStyle(
-                                  color: Color(0xFFE6C88D),
-                                  fontSize: 9,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 1.5,
-                                ),
-                              ),
-                              const SizedBox(height: 15),
-                              Container(
-                                height: 1,
-                                width: 56,
-                                color: const Color(0xAAE6C88D),
-                              ),
-                              const SizedBox(height: 18),
-                              Expanded(
-                                child: SingleChildScrollView(
-                                  child: Text(
-                                    _slides[index],
-                                    style: const TextStyle(
-                                      color: Color(0xFFF4EFE8),
-                                      fontFamily: 'Georgia',
-                                      fontSize: 18,
-                                      height: 1.75,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                widget.lesson.title,
-                                style: const TextStyle(
-                                  color: Color(0xA6E6C88D),
-                                  fontFamily: 'Georgia',
-                                  fontSize: 11,
-                                  fontStyle: FontStyle.italic,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return _LessonSlideCover(
+                      cover: widget.cover,
+                      title: widget.lesson.title,
+                      minutes: widget.lesson.minutes,
+                    );
+                  }
+                  if (index <= widget.lesson.body.length) {
+                    final cover = index.isEven
+                        ? widget.secondaryCover
+                        : widget.cover;
+                    return _LessonSlideBody(
+                      cover: cover,
+                      index: index,
+                      total: widget.lesson.body.length,
+                      text: widget.lesson.body[index - 1],
+                    );
+                  }
+                  final quoteIndex = index - widget.lesson.body.length - 1;
+                  final quote = widget.lesson.quotes[quoteIndex];
+                  return _LessonSlideQuote(
+                    cover: widget.secondaryCover,
+                    quote: quote.text,
+                    reference: quote.reference,
+                  );
+                },
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 9, 20, 18),
+              padding: const EdgeInsets.fromLTRB(20, 9, 20, 17),
               child: Row(
                 children: [
                   Text(
-                    '${_page + 1} / ${_slides.length}',
+                    '${_page + 1} / $_slideCount',
                     style: const TextStyle(color: Colors.white70, fontSize: 11),
                   ),
                   const SizedBox(width: 12),
@@ -842,7 +816,7 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: LinearProgressIndicator(
-                        value: (_page + 1) / _slides.length,
+                        value: (_page + 1) / _slideCount,
                         minHeight: 4,
                         backgroundColor: Colors.white12,
                         color: const Color(0xFFE6C88D),
@@ -856,14 +830,14 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
                     color: Colors.white,
                   ),
                   FilledButton(
-                    onPressed: _page < _slides.length - 1
+                    onPressed: _page < _slideCount - 1
                         ? () => _move(1)
                         : () => Navigator.of(context).pop(),
                     style: FilledButton.styleFrom(
                       backgroundColor: const Color(0xFF78404A),
                       foregroundColor: Colors.white,
                     ),
-                    child: Text(_page < _slides.length - 1 ? 'Avançar' : 'Concluir'),
+                    child: Text(_page < _slideCount - 1 ? 'Avançar' : 'Concluir'),
                   ),
                 ],
               ),
@@ -875,3 +849,221 @@ class _LessonSlidePresentationState extends State<_LessonSlidePresentation> {
   }
 }
 
+class _LessonSlideCover extends StatelessWidget {
+  const _LessonSlideCover({
+    required this.cover,
+    required this.title,
+    required this.minutes,
+  });
+
+  final String cover;
+  final String title;
+  final int minutes;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(15, 5, 15, 12),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(19),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(cover, fit: BoxFit.cover),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x26000000), Color(0xEF09080B)],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 26, 24, 30),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    const Text(
+                      'AULA VISUAL · REDE CATÓLICA',
+                      style: TextStyle(
+                        color: Color(0xFFE6C88D),
+                        fontSize: 9,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.35,
+                      ),
+                    ),
+                    const SizedBox(height: 15),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'Georgia',
+                        fontSize: 30,
+                        height: 1.14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      '$minutes MIN DE ESTUDO',
+                      style: const TextStyle(
+                        color: Color(0xFFE6C88D),
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.15,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+class _LessonSlideBody extends StatelessWidget {
+  const _LessonSlideBody({
+    required this.cover,
+    required this.index,
+    required this.total,
+    required this.text,
+  });
+
+  final String cover;
+  final int index;
+  final int total;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(15, 5, 15, 12),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(19),
+          child: ColoredBox(
+            color: const Color(0xFF211F22),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 166,
+                  width: double.infinity,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(cover, fit: BoxFit.cover),
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color(0x16000000), Color(0xA909080B)],
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: 18,
+                        bottom: 15,
+                        child: Text(
+                          'IDEIA ${index.toString().padLeft(2, '0')} · ${total.toString().padLeft(2, '0')}',
+                          style: const TextStyle(
+                            color: Color(0xFFF0D49A),
+                            fontSize: 9,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.3,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(23, 22, 23, 23),
+                    child: SingleChildScrollView(
+                      child: Text(
+                        text,
+                        style: const TextStyle(
+                          color: Color(0xFFF4EFE8),
+                          fontFamily: 'Georgia',
+                          fontSize: 18,
+                          height: 1.72,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+}
+
+class _LessonSlideQuote extends StatelessWidget {
+  const _LessonSlideQuote({
+    required this.cover,
+    required this.quote,
+    required this.reference,
+  });
+
+  final String cover;
+  final String quote;
+  final String reference;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(15, 5, 15, 12),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(19),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(cover, fit: BoxFit.cover),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x3A09080B), Color(0xEE09080B)],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(27, 28, 27, 30),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.format_quote_rounded,
+                        color: Color(0xFFE6C88D), size: 43),
+                    const SizedBox(height: 21),
+                    Text(
+                      quote,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontFamily: 'Georgia',
+                        fontSize: 21,
+                        height: 1.55,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                    const SizedBox(height: 21),
+                    Text(
+                      reference.toUpperCase(),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Color(0xFFE6C88D),
+                        fontSize: 10,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.15,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}
