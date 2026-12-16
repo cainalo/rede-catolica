@@ -26,7 +26,7 @@ class ImmersiveBackdrop extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               ...previousChildren,
-              if (currentChild != null) currentChild,
+              ?currentChild,
             ],
           ),
           transitionBuilder: (child, animation) => FadeTransition(
