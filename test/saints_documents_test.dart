@@ -8,7 +8,7 @@ import 'package:rede_catolica/data/saint_profiles.dart';
 void main() {
   group('santos', () {
     test('tem santos com ids únicos e inclui novos santos históricos', () {
-      expect(saints.length, 35);
+      expect(saints.length, 40);
       final ids = <String>{};
       for (final saint in saints) {
         expect(ids.add(saint.id), isTrue, reason: saint.id);
@@ -96,7 +96,7 @@ void main() {
         expect(profile.sections.every((section) => section.paragraphs.isNotEmpty), isTrue, reason: saint.id);
         expect(profile.sources, isNotEmpty, reason: saint.id);
       }
-      expect(saints.map(saintProfileFor).length, 35);
+      expect(saints.map(saintProfileFor).length, 40);
     });
 
     test('festas conhecidas conferem', () {
