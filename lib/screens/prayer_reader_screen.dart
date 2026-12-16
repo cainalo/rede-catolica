@@ -4,6 +4,7 @@ import '../data/prayer_content.dart';
 import '../data/store.dart';
 import '../theme/app_theme.dart';
 import '../utils/share.dart';
+import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/immersive_reading.dart';
 
@@ -130,10 +131,7 @@ class _PrayerReaderScreenState extends State<PrayerReaderScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          ImmersiveBackdrop(
-            image: 'assets/images/capa-oracao.webp',
-            darkness: 0.82,
-          ),
+          const CathedralBackdrop(),
           ListView(
             padding: const EdgeInsets.fromLTRB(
               24,
