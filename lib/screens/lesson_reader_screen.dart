@@ -161,7 +161,6 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
       favorite: _favorite,
       onFavorite: _toggleFavorite,
       onClose: () {
-        widget.onProgressChanged();
         Navigator.of(context).pop();
       },
       onNextTopic: _openNextTopic,
