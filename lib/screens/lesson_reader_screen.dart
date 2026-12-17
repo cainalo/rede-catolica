@@ -242,7 +242,7 @@ class _StudySlideDeckState extends State<_StudySlideDeck> {
     final target = (_page + delta).clamp(0, _count - 1).toInt();
     _controller.animateToPage(
       target,
-      duration: Motion.component,
+      duration: MediaQuery.of(context).disableAnimations ? Duration.zero : Motion.component,
       curve: Motion.standard,
     );
   }
@@ -324,8 +324,6 @@ class _StudySlideDeckState extends State<_StudySlideDeck> {
                     onPageChanged: (value) => setState(() => _page = value),
                     itemBuilder: (context, index) => _StudyDeckSlide(
                       data: widget.slides[index],
-                      index: index,
-                      total: _count,
                     ),
                   ),
                 ),
@@ -417,15 +415,9 @@ class _StudySlideDeckState extends State<_StudySlideDeck> {
 }
 
 class _StudyDeckSlide extends StatelessWidget {
-  const _StudyDeckSlide({
-    required this.data,
-    required this.index,
-    required this.total,
-  });
+  const _StudyDeckSlide({required this.data});
 
   final _StudySlideData data;
-  final int index;
-  final int total;
 
   Widget _image(BuildContext context) => Image.asset(
         data.image,
