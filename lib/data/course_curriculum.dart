@@ -13,20 +13,17 @@ class CourseUnit {
 class CourseCurriculum {
   const CourseCurriculum({
     required this.id,
-    required this.level,
     required this.units,
     required this.sources,
   });
 
   final String id;
-  final String level;
   final List<CourseUnit> units;
   final List<String> sources;
 }
 const Map<String, CourseCurriculum> courseCurricula = {
   'm-credo': CourseCurriculum(
     id: 'm-credo',
-    level: 'Formação fundamental · profissão de fé',
     units: [
       CourseUnit(title: 'A profissão de fé', description: 'O conteúdo do Credo, a Revelação e a resposta de fé da Igreja.', lessonIds: ['m-credo-l1']),
       CourseUnit(title: 'A vida sacramental', description: 'Os sacramentos como sinais eficazes da graça de Cristo.', lessonIds: ['m-credo-l2']),
@@ -42,7 +39,6 @@ const Map<String, CourseCurriculum> courseCurricula = {
   ),
   'm-mandamentos': CourseCurriculum(
     id: 'm-mandamentos',
-    level: 'Formação fundamental · vida moral',
     units: [
       CourseUnit(title: 'A Lei da aliança', description: 'Os Mandamentos como caminho de liberdade e fidelidade a Deus.', lessonIds: ['m-mandamentos-l1']),
       CourseUnit(title: 'O amor como plenitude', description: 'O ensinamento de Jesus e a caridade como princípio da vida moral.', lessonIds: ['m-mandamentos-l2']),
@@ -58,7 +54,6 @@ const Map<String, CourseCurriculum> courseCurricula = {
   ),
   'm-maria': CourseCurriculum(
     id: 'm-maria',
-    level: 'Formação fundamental · mariologia',
     units: [
       CourseUnit(title: 'Maria na história da salvação', description: 'A anunciação, a visitação, Caná, a cruz e a comunidade apostólica.', lessonIds: ['m-maria-l1']),
       CourseUnit(title: 'Os dogmas marianos', description: 'Maternidade divina, virgindade perpétua, Imaculada Conceição e Assunção.', lessonIds: ['m-maria-l2']),
@@ -74,7 +69,6 @@ const Map<String, CourseCurriculum> courseCurricula = {
   ),
   'm-sacramentos': CourseCurriculum(
     id: 'm-sacramentos',
-    level: 'Formação aprofundada · teologia sacramental',
     units: [
       CourseUnit(title: 'Iniciação cristã', description: 'O nascimento, o fortalecimento e o alimento da vida cristã.', lessonIds: ['m-sacramentos-batismo','m-sacramentos-confirmacao','m-sacramentos-eucaristia']),
       CourseUnit(title: 'Sacramentos de cura', description: 'A misericórdia de Cristo diante do pecado, da doença e da fragilidade.', lessonIds: ['m-sacramentos-reconciliacao','m-sacramentos-uncao']),
@@ -90,7 +84,6 @@ const Map<String, CourseCurriculum> courseCurricula = {
   ),
   'm-historia': CourseCurriculum(
     id: 'm-historia',
-    level: 'Formação aprofundada · história eclesiástica',
     units: [
       CourseUnit(title: 'A Igreja apostólica', description: 'Pentecostes, missão, ministérios e expansão inicial do Evangelho.', lessonIds: ['m-historia-apostolica']),
       CourseUnit(title: 'Testemunho e perseguição', description: 'Mártires, crises imperiais e reconciliação dos lapsi.', lessonIds: ['m-historia-perseguicoes']),
@@ -125,7 +118,7 @@ const Map<String, CourseCurriculum> courseCurricula = {
 CourseCurriculum courseCurriculumFor(String id) {
   final curriculum = courseCurricula[id];
   if (curriculum == null) {
-    throw ArgumentError.value(id, 'id', 'Curso não cadastrado.');
+    throw ArgumentError.value(id, 'id', 'Estudo não cadastrado.');
   }
   return curriculum;
 }
