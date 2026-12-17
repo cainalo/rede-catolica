@@ -15,7 +15,7 @@ import 'lesson_reader_screen.dart';
 import 'prayer_reader_screen.dart';
 import 'saint_detail_screen.dart';
 
-/// Busca global: orações, santos, lições do Estudo e documentos.
+/// Busca global: orações, santos, temas de estudo e documentos.
 ///
 /// Procura no título e no texto, sem sair do aplicativo, e abre o
 /// resultado na tela correspondente.
@@ -106,7 +106,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: TextField(
                   autofocus: true,
                   decoration: InputDecoration(
-                    hintText: 'Orações, santos, lições, documentos…',
+                    hintText: 'Orações, santos, temas, documentos…',
                     prefixIcon: Icon(
                       Icons.search,
                       color: AppTheme.goldSoft,
@@ -179,7 +179,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   for (final (track, lesson) in lessons)
                     _ResultTile(
                       title: lesson.title,
-                      subtitle: 'Lição · ${track.title}',
+                      subtitle: 'Tema · ${track.title}',
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (_) => LessonReaderScreen(
