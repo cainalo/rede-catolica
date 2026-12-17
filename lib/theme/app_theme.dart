@@ -502,6 +502,7 @@ class _ImmersivePageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
+    if (MediaQuery.of(context).disableAnimations) return child;
     final curved = CurvedAnimation(
       parent: animation,
       curve: Curves.easeInOutCubic,
