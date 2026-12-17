@@ -13,13 +13,11 @@ class LessonReaderScreen extends StatefulWidget {
     required this.store,
     required this.track,
     required this.lesson,
-    required this.onProgressChanged,
   });
 
   final LocalStore store;
   final StudyTrack track;
   final Lesson lesson;
-  final VoidCallback onProgressChanged;
 
   @override
   State<LessonReaderScreen> createState() => _LessonReaderScreenState();
@@ -50,7 +48,6 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
   void _openNextTopic() {
     final next = _nextLesson;
     if (next == null) {
-      widget.onProgressChanged();
       Navigator.of(context).pop();
       return;
     }
@@ -60,7 +57,6 @@ class _LessonReaderScreenState extends State<LessonReaderScreen> {
         store: widget.store,
         track: widget.track,
         lesson: next,
-        onProgressChanged: widget.onProgressChanged,
       ),
     ));
   }
@@ -334,7 +330,7 @@ class _StudySlideDeckState extends State<_StudySlideDeck> {
                       Row(
                         children: [
                           AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 180),
+                            duration: MediaQuery.of(context).disableAnimations ? Duration.zero : Motion.micro,
                             child: Text(
                               '${(_page + 1).toString().padLeft(2, '0')} / ${_count.toString().padLeft(2, '0')}',
                               key: ValueKey(_page),
