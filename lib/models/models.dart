@@ -19,7 +19,6 @@ class Lesson {
   const Lesson({
     required this.id,
     required this.title,
-    required this.minutes,
     this.body = const <String>[],
     this.quotes = const <Quote>[],
     this.questions = const <String>[],
@@ -28,9 +27,8 @@ class Lesson {
 
   final String id;
   final String title;
-  final int minutes;
 
-  /// Texto completo da lição, em parágrafos.
+  /// Texto principal do tema, organizado em parágrafos.
   final List<String> body;
 
   /// Citações com referência real.
@@ -68,8 +66,6 @@ class StudyTrack {
     return completed / lessons.length;
   }
 
-  int get totalMinutes =>
-      lessons.fold<int>(0, (sum, l) => sum + l.minutes);
 }
 
 class PrayerIntention {
