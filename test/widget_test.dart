@@ -408,7 +408,7 @@ void main() {
     expect(find.text('Missões de hoje'), findsOneWidget);
     expect(find.text('Palavra'), findsOneWidget);
     expect(find.text('Oração'), findsOneWidget);
-    expect(find.text('Formação'), findsOneWidget);
+    expect(find.text('Estudo livre'), findsOneWidget);
     expect(find.text('Conquistas'), findsOneWidget);
     expect(find.textContaining('Não medem santidade'), findsNothing);
   });
