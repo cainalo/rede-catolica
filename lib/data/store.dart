@@ -10,7 +10,7 @@ import '../models/models.dart';
 /// comunidades) e acrescentou os favoritos de orações. Lições concluídas
 /// e favoritas, intenções, contador do terço e nome do usuário continuam
 /// com as mesmas chaves da versão anterior. A ampliação da fase 3
-/// acrescenta: última lição e última leitura bíblica (continuar de onde
+/// acrescenta: último tema e última leitura bíblica (continuar de onde
 /// parou), favoritos de santos, marcadores/destaques/anotações da
 /// Bíblia e as preferências de leitura (tamanho da fonte e modo noturno).
 class LocalStore {
