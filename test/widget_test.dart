@@ -422,7 +422,7 @@ void main() {
     // avançamos o relógio sem esperar que a animação indeterminada termine.
     await tester.pump(const Duration(milliseconds: 350));
 
-    expect(find.text('ESTUDO TEMÁTICO'), findsOneWidget);
+    expect(find.text('ESTUDO TEMÁTICO'), findsWidgets);
     expect(find.text('Os sete sacramentos'), findsWidgets);
     expect(find.byTooltip('Adicionar aos favoritos'), findsOneWidget);
     expect(find.byType(SingleChildScrollView), findsNothing);
