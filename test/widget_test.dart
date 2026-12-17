@@ -418,7 +418,9 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    // A imagem remota mantém um placeholder animado no ambiente de teste;
+    // avançamos o relógio sem esperar que a animação indeterminada termine.
+    await tester.pump(const Duration(milliseconds: 350));
 
     expect(find.text('ESTUDO TEMÁTICO'), findsOneWidget);
     expect(find.text('Os sete sacramentos'), findsWidgets);
@@ -426,7 +428,8 @@ void main() {
     expect(find.byType(SingleChildScrollView), findsNothing);
 
     await tester.tap(find.text('Avançar'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('PONTO DE PARTIDA'), findsOneWidget);
     expect(find.byType(SingleChildScrollView), findsNothing);
