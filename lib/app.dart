@@ -16,6 +16,7 @@ import 'theme/app_theme.dart';
 import 'widgets/floating_header.dart';
 import 'widgets/floating_nav.dart';
 import 'widgets/cathedral_decor.dart';
+import 'widgets/motion.dart';
 
 /// Aplicativo Rede Católica (fase 3: app católico geral).
 ///
@@ -376,13 +377,13 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           children: [
             CathedralBackdrop(key: ValueKey('backdrop-${widget.lightMode}-${widget.liturgicalAccents ? AppTheme.liturgicalColorName : 'standard'}')),
             AnimatedSwitcher(
-              duration: const Duration(milliseconds: 420),
-              switchInCurve: Curves.easeInOutCubic,
+              duration: Motion.page,
+              switchInCurve: Motion.standard,
               switchOutCurve: Curves.easeInCubic,
               transitionBuilder: (child, animation) {
                 final curved = CurvedAnimation(
                   parent: animation,
-                  curve: Curves.easeInOutCubic,
+                  curve: Motion.standard,
                 );
                 return FadeTransition(
                   opacity: curved,
