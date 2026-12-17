@@ -81,7 +81,7 @@ const _sermonMount = StudyVisual(
 
 const _pentecost = StudyVisual(
   url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pentecost_mosaic.jpg?width=1200',
-  caption: 'Pete Unseth · Mosaico de Pentecostes · CC BY-SA 3.0',
+  caption: 'Pete Unseth · Mosaico de Pentecostes · CC BY-SA 4.0',
   sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pentecost_mosaic.jpg',
 );
 
@@ -93,7 +93,7 @@ const _councilTrent = StudyVisual(
 
 const _nicea = StudyVisual(
   url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nicea.jpg?width=1100',
-  caption: 'Afresco do Concílio de Niceia · Vaticano',
+  caption: 'Afresco do Concílio de Niceia · Salão Sistino, Vaticano · 1590',
   sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nicea.jpg',
 );
 
