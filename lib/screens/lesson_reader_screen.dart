@@ -414,7 +414,7 @@ class _StudyDeckSlide extends StatelessWidget {
 
   final _StudySlideData data;
 
-  Widget _image(BuildContext context) => Image.asset(
+  Widget _image() => Image.asset(
         data.image,
         fit: BoxFit.cover,
         errorBuilder: (_, _, _) => const ColoredBox(
@@ -433,7 +433,7 @@ class _StudyDeckSlide extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                _image(context),
+                _image(),
                 const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
