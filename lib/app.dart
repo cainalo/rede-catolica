@@ -133,6 +133,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   int _index = 0;
   bool _chromeVisible = true;
   bool _checkingForUpdates = false;
+  bool _startupGateVisible = false;
   late final PageController _pageController = PageController();
 
   late final List<Widget> _screens = [
@@ -147,6 +148,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _startupGateVisible = !kDebugMode && AppUpdateService.isSupported;
 
     // A checagem automática começa depois que a primeira tela aparece.
     // Em builds de desenvolvimento e nos testes não há consulta externa.
@@ -209,11 +211,13 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       if (!mounted) return;
 
       if (update != null) {
-        // Enquanto esta janela estiver aberta, a navegação não é liberada.
+        // Libera o indicador de verificação e abre a janela obrigatória.
+        if (_startupGateVisible) setState(() => _startupGateVisible = false);
         await _showUpdateDialog(update);
         return;
       }
 
+      if (_startupGateVisible) setState(() => _startupGateVisible = false);
       if (showStatus) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -223,6 +227,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       }
       await _showWhatsNewIfNeeded();
     } catch (_) {
+      if (mounted && _startupGateVisible) {
+        setState(() => _startupGateVisible = false);
+      }
       if (mounted && showStatus) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -577,6 +584,46 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                 onPressed: _openProfile,
               ),
             ),
+            if (_startupGateVisible)
+              Positioned.fill(
+                child: ColoredBox(
+                  color: const Color(0xFF100F12),
+                  child: SafeArea(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.auto_awesome_rounded,
+                          color: AppTheme.goldSoft,
+                          size: 35,
+                        ),
+                        const SizedBox(height: 16),
+                        const CircularProgressIndicator(
+                          color: Color(0xFFE6C88D),
+                          strokeWidth: 2,
+                        ),
+                        const SizedBox(height: 14),
+                        const Text(
+                          'Verificando atualizações',
+                          style: TextStyle(
+                            color: Color(0xFFF1ECE4),
+                            fontFamily: 'Georgia',
+                            fontSize: 18,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Preparando sua experiência.',
+                          style: TextStyle(
+                            color: Colors.white60,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
