@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/app.dart';
+import 'package:rede_catolica/screens/bible_screen.dart';
+import 'package:rede_catolica/screens/today_screen.dart';
 import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/screens/saint_detail_screen.dart';
 import 'package:rede_catolica/screens/course_detail_screen.dart';
@@ -85,6 +87,36 @@ void main() {
         findsNothing);
     expect(find.text('Feed'), findsNothing);
     expect(find.text('Comunidades'), findsNothing);
+  });
+
+  testWidgets('troca as abas acompanhando o gesto horizontal', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final store = await _testStore();
+
+    await tester.pumpWidget(RedeCatolicaApp(store: store));
+    await tester.pumpAndSettle();
+
+    final pager = find.byKey(const ValueKey('main-tab-pager'));
+    expect(pager, findsOneWidget);
+    expect(find.byType(TodayScreen), findsOneWidget);
+
+    await tester.drag(pager, const Offset(-310, 0));
+    await tester.pumpAndSettle();
+    expect(find.byType(BibleScreen), findsOneWidget);
+
+    await tester.drag(pager, const Offset(-310, 0));
+    await tester.pumpAndSettle();
+    expect(find.byType(StudyScreen), findsOneWidget);
+
+    await tester.drag(pager, const Offset(310, 0));
+    await tester.pumpAndSettle();
+    expect(find.byType(BibleScreen), findsOneWidget);
+
+    await tester.drag(pager, const Offset(310, 0));
+    await tester.pumpAndSettle();
+    expect(find.byType(TodayScreen), findsOneWidget);
   });
 
   testWidgets('cabeçalho flutuante mostra somente a wordmark', (tester) async {
@@ -356,7 +388,7 @@ void main() {
   });
 
   testWidgets('abre um tema diretamente na apresentação em slides', (tester) async {
-    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
@@ -393,7 +425,37 @@ void main() {
 
     await tester.tap(find.text('Avançar'));
     await tester.pumpAndSettle();
-    expect(find.text('IDEIA 01'), findsOneWidget);
+    expect(find.text('PONTO DE PARTIDA'), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsNothing);
+  });
+
+  testWidgets('o terço mostra as intenções salvas sem campo de texto', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final store = await _testStore();
+    await store.addIntention('Pela saúde da minha família.');
+    await store.addIntention('Pelos que estão doentes.');
+
+    await tester.pumpWidget(
+      MaterialApp(home: RosaryScreen(store: store)),
+    );
+    await tester.pumpAndSettle();
+
+    for (var step = 0; step < 10; step++) {
+      final next = find.byTooltip('Próxima oração');
+      expect(next, findsOneWidget);
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('Intenções de oração'), findsOneWidget);
+    expect(find.text('PRIMEIRA INTENÇÃO'), findsOneWidget);
+    expect(find.text('Pela saúde da minha família.'), findsOneWidget);
+    expect(find.text('SEGUNDA INTENÇÃO'), findsOneWidget);
+    expect(find.text('Pelos que estão doentes.'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Escreva uma intenção (opcional)'), findsNothing);
   });
 
   testWidgets('a jornada mostra missões, progresso e conquistas', (tester) async {
