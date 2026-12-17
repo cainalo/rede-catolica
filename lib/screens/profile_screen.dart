@@ -80,7 +80,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           store: widget.store,
           track: track,
           lesson: lesson,
-          onProgressChanged: () => setState(() {}),
         ),
       ),
     );
