@@ -20,7 +20,7 @@ class AnimatedEntrance extends StatelessWidget {
   Widget build(BuildContext context) {
     if (MediaQuery.of(context).disableAnimations) return child;
 
-    final safeIndex = index.clamp(0, 5);
+    final safeIndex = index.clamp(0, 5).toInt();
     final requestedStagger = delayStep * safeIndex;
     final stagger = requestedStagger > maxDelay ? maxDelay : requestedStagger;
     final duration = Duration(
