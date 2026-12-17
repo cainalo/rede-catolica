@@ -264,6 +264,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     final store = await _testStore();
+    await store.addIntention('Pelas famílias.');
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.dark,
