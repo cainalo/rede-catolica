@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('persistência v4 (fase 3 ampliada)', () {
-    test('última lição e última leitura bíblica', () async {
+    test('último tema aberto e última leitura bíblica', () async {
       SharedPreferences.setMockInitialValues({});
       final store = await LocalStore.load();
 
@@ -103,21 +103,6 @@ void main() {
 
 
 
-  group('avaliação dos cursos', () {
-    test('registra aprovação e conserva a melhor nota', () async {
-      SharedPreferences.setMockInitialValues({});
-      final store = await LocalStore.load();
-      expect(store.courseBestScore('m-credo'), 0);
-      expect(store.courseCompleted('m-credo'), isFalse);
-      expect(await store.recordCourseAssessment('m-credo', 3, totalQuestions: 5), isFalse);
-      expect(store.courseCompleted('m-credo'), isFalse);
-      expect(await store.recordCourseAssessment('m-credo', 4, totalQuestions: 5), isTrue);
-      expect(store.courseCompleted('m-credo'), isTrue);
-      expect(store.courseBestScore('m-credo'), 4);
-      await store.recordCourseAssessment('m-credo', 2, totalQuestions: 5);
-      expect(store.courseBestScore('m-credo'), 4);
-    });
-  });
-
+  
 
 }

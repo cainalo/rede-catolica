@@ -4,19 +4,19 @@ import 'package:rede_catolica/models/models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  test('progresso da trilha é a fração de aulas concluídas', () {
-    const track = StudyTrack(
+  test('estudo organiza temas sem estado de conclusão ou duração', () {
+    const study = StudyTrack(
       id: 't',
-      title: 'Teste',
-      description: 'd',
+      title: 'Estudo de exemplo',
+      description: 'Aprofundamento livre.',
       lessons: [
-        Lesson(id: 'a', title: 'A', minutes: 10),
-        Lesson(id: 'b', title: 'B', minutes: 10),
+        Lesson(id: 'tema-a', title: 'Primeiro tema'),
+        Lesson(id: 'tema-b', title: 'Segundo tema'),
       ],
     );
-    expect(track.progress({}), 0);
-    expect(track.progress({'a'}), 0.5);
-    expect(track.progress({'a', 'b'}), 1.0);
+
+    expect(study.title, 'Estudo de exemplo');
+    expect(study.lessons.map((theme) => theme.id), ['tema-a', 'tema-b']);
   });
 
   test('intenção de oração sobrevive a JSON', () {

@@ -19,8 +19,17 @@ class _CathedralBackdropState extends State<CathedralBackdrop>
     super.initState();
     _atmosphere = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 720),
+      duration: const Duration(milliseconds: 2400),
     )..forward();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.of(context).disableAnimations) {
+      _atmosphere.stop();
+      _atmosphere.value = 1;
+    }
   }
 
   @override

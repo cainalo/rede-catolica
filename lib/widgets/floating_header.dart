@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:ui';
 
 import '../theme/app_theme.dart';
+import 'motion.dart';
 import 'logo.dart';
 
 /// Cabeçalho flutuante: ações recolhem na rolagem, mas a wordmark
@@ -23,14 +24,15 @@ class FloatingHeader extends StatelessWidget {
   static const double height = 52;
   static const double topPadding = 88;
 
-  Widget _action(Widget child, bool show) {
+  Widget _action(BuildContext context, Widget child, bool show) {
+    final reduceMotion = MediaQuery.of(context).disableAnimations;
     return AnimatedSlide(
       offset: show ? Offset.zero : const Offset(0, -0.65),
-      duration: const Duration(milliseconds: 340),
+      duration: reduceMotion ? Duration.zero : Motion.component,
       curve: Curves.easeOutCubic,
       child: AnimatedOpacity(
         opacity: show ? 1 : 0,
-        duration: const Duration(milliseconds: 240),
+        duration: reduceMotion ? Duration.zero : Motion.micro,
         child: IgnorePointer(ignoring: !show, child: child),
       ),
     );
@@ -55,7 +57,7 @@ class FloatingHeader extends StatelessWidget {
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
                     child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
+                      duration: MediaQuery.of(context).disableAnimations ? Duration.zero : Motion.micro,
                       curve: Curves.easeOutCubic,
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                       decoration: BoxDecoration(
@@ -76,9 +78,9 @@ class FloatingHeader extends StatelessWidget {
                   ),
                 ),
               if (leading != null)
-                Positioned(left: 0, top: 10, child: _action(leading!, visible)),
+                Positioned(left: 0, top: 10, child: _action(context, leading!, visible)),
               if (trailing != null)
-                Positioned(right: 0, top: 10, child: _action(trailing!, visible)),
+                Positioned(right: 0, top: 10, child: _action(context, trailing!, visible)),
             ],
           ),
         ),

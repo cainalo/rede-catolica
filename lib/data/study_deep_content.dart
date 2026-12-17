@@ -1,7 +1,7 @@
-/// Conteúdo de aprofundamento das aulas.
+/// Conteúdo de aprofundamento dos temas de estudo.
 ///
-/// A aula funciona como um capítulo de livro: texto principal, capítulos
-/// internos, subaulas recolhíveis e notas que se abrem em modal.
+/// Cada tema se aprofunda como um capítulo de livro: texto principal,
+/// capítulos internos, subtemas e notas com referências.
 class StudyDepthPopup {
   const StudyDepthPopup({
     required this.title,

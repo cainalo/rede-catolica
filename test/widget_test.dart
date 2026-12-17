@@ -3,10 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/app.dart';
 import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/screens/saint_detail_screen.dart';
-import 'package:rede_catolica/screens/course_assessment_screen.dart';
 import 'package:rede_catolica/screens/course_detail_screen.dart';
 import 'package:rede_catolica/data/saints_content.dart';
-import 'package:rede_catolica/data/course_curriculum.dart';
 import 'package:rede_catolica/data/study_content.dart';
 import 'package:rede_catolica/data/prayer_content.dart';
 import 'package:rede_catolica/screens/prayer_screen.dart';
@@ -345,8 +343,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Cursos e estudos'), findsOneWidget);
-    expect(find.text('Biblioteca de cursos'), findsOneWidget);
+    expect(find.text('Estudos'), findsOneWidget);
+    expect(find.text('Explore por assunto'), findsOneWidget);
     expect(find.text('O Credo e os Sacramentos'), findsOneWidget);
 
     await tester.scrollUntilVisible(find.text('Os sete sacramentos').first, 300);
@@ -357,7 +355,7 @@ void main() {
     expect(find.text('Documentos'), findsOneWidget);
   });
 
-  testWidgets('abre a leitura de uma lição', (tester) async {
+  testWidgets('abre um tema diretamente na apresentação em slides', (tester) async {
     tester.view.physicalSize = const Size(800, 3000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -378,23 +376,24 @@ void main() {
     await tester.tap(find.text('Os sete sacramentos').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('Percurso didático'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Batismo: nascer da água e do Espírito'),
-      300,
+    expect(find.text('Temas para explorar'), findsOneWidget);
+    await tester.ensureVisible(
+      find.text('Batismo: nascer da água e do Espírito').first,
     );
-    await tester.tap(find.text('Batismo: nascer da água e do Espírito').first);
+    await tester.tap(
+      find.text('Batismo: nascer da água e do Espírito').first,
+    );
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.text('Palavra para guardar'), 260);
-    expect(find.text('Palavra para guardar'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Para refletir'), 260);
-    expect(find.text('Para refletir'), findsOneWidget);
-    final completionButton = find.byKey(
-      const ValueKey('lesson-completion-button'),
-    );
-    await tester.scrollUntilVisible(completionButton, 240);
-    expect(completionButton, findsOneWidget);
+    expect(find.text('ESTUDO TEMÁTICO'), findsOneWidget);
+    expect(find.text('Batismo: nascer da água e do Espírito'), findsWidgets);
+    expect(find.text('AULA VISUAL · REDE CATÓLICA'), findsNothing);
+    expect(find.text('MIN DE ESTUDO'), findsNothing);
+    expect(find.byTooltip('Adicionar aos favoritos'), findsOneWidget);
+
+    await tester.tap(find.text('Avançar'));
+    await tester.pumpAndSettle();
+    expect(find.text('IDEIA 01'), findsOneWidget);
   });
 
   testWidgets('a jornada mostra missões, progresso e conquistas', (tester) async {
@@ -408,38 +407,30 @@ void main() {
     expect(find.text('Missões de hoje'), findsOneWidget);
     expect(find.text('Palavra'), findsOneWidget);
     expect(find.text('Oração'), findsOneWidget);
-    expect(find.text('Formação'), findsOneWidget);
+    expect(find.text('Estudo livre'), findsOneWidget);
     expect(find.text('Conquistas'), findsOneWidget);
     expect(find.textContaining('Não medem santidade'), findsNothing);
   });
 
 
 
-  testWidgets('curso apresenta ementa, unidades e avaliação bloqueada até concluir as aulas', (tester) async {
+  testWidgets('estudo apresenta núcleos temáticos sem plano ou avaliação', (tester) async {
     tester.view.physicalSize = const Size(800, 2200);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
     final store = await _testStore();
     final track = studyModules.firstWhere((item) => item.id == 'm-credo');
-    await tester.pumpWidget(MaterialApp(home: CourseDetailScreen(store: store, track: track)));
+    await tester.pumpWidget(
+      MaterialApp(home: CourseDetailScreen(store: store, track: track)),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('Percurso didático'), findsOneWidget);
-    expect(find.text('A profissão de fé'), findsOneWidget);
-    expect(find.text('Avaliação final'), findsOneWidget);
-    expect(find.text('Conclua todas as aulas para liberar a avaliação do curso.'), findsOneWidget);
-  });
 
-  testWidgets('avaliação mostra questões e fontes de correção', (tester) async {
-    tester.view.physicalSize = const Size(800, 2200);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
-    final store = await _testStore();
-    await tester.pumpWidget(MaterialApp(home: CourseAssessmentScreen(
-      store: store, curriculum: courseCurriculumFor('m-credo'))));
-    await tester.pumpAndSettle();
-    expect(find.text('AVALIAÇÃO DO CURSO'), findsOneWidget);
-    expect(find.textContaining('O que a Igreja professa ao rezar o Credo?'), findsOneWidget);
-    expect(find.text('Corrigir avaliação'), findsOneWidget);
+    expect(find.text('Temas para explorar'), findsOneWidget);
+    expect(find.text('A profissão de fé'), findsOneWidget);
+    expect(find.text('Fontes e leituras'), findsOneWidget);
+    expect(find.text('Avaliação final'), findsNothing);
+    expect(find.text('Plano de estudo'), findsNothing);
+    expect(find.textContaining('min'), findsNothing);
   });
 
   testWidgets('página do santo abre secções independentes e não inventa citações', (tester) async {

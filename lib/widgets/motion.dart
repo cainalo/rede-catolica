@@ -48,7 +48,9 @@ class AnimatedProgressBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: value),
-      duration: const Duration(milliseconds: 600),
+      duration: MediaQuery.of(context).disableAnimations
+          ? Duration.zero
+          : const Duration(milliseconds: 600),
       curve: Motion.standard,
       builder: (context, animatedValue, _) {
         return ClipRRect(
@@ -122,7 +124,9 @@ class _FavoriteButtonState extends State<FavoriteButton>
         ),
         tooltip: widget.favorite ? 'Remover dos favoritos' : 'Favoritar',
         onPressed: () {
-          _controller.forward(from: 0);
+          if (!MediaQuery.of(context).disableAnimations) {
+            _controller.forward(from: 0);
+          }
           widget.onPressed();
         },
       ),

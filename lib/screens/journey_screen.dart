@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../data/reading_passage_picker.dart';
 import '../data/store.dart';
 import '../data/study_content.dart';
-import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
@@ -38,32 +37,21 @@ class _JourneyScreenState extends State<JourneyScreen> {
   }
 
   Future<void> _openStudy() async {
-    Lesson? lessonToOpen;
-    StudyTrack? trackToOpen;
-    for (final track in studyModules) {
-      for (final lesson in track.lessons) {
-        if (!store.doneLessons.contains(lesson.id)) {
-          lessonToOpen = lesson;
-          trackToOpen = track;
-          break;
-        }
-      }
-      if (lessonToOpen != null) break;
-    }
-    if (lessonToOpen == null || trackToOpen == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Você concluiu todas as lições disponíveis.')),
-      );
-      return;
-    }
+    if (studyModules.isEmpty) return;
+    final track = studyModules[Random().nextInt(studyModules.length)];
+    final theme = track.lessons[Random().nextInt(track.lessons.length)];
+
+    // A Jornada registra a descoberta do tema, não a conclusão de uma aula.
+    await store.recordJourneyActivity(
+      kind: 'study',
+      sourceId: theme.id,
+    );
+    if (!mounted) return;
     await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => LessonReaderScreen(
         store: store,
-        track: trackToOpen!,
-        lesson: lessonToOpen!,
-        onProgressChanged: () {
-          if (mounted) setState(() {});
-        },
+        track: track,
+        lesson: theme,
       ),
     ));
     if (mounted) setState(() {});
@@ -88,7 +76,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
       _Achievement('Primeiro passo', 'Conclua sua primeira atividade.', Icons.flag_rounded, store.journeyActiveDays, 1),
       _Achievement('Palavra viva', 'Caminhe com a Bíblia em cinco dias.', Icons.menu_book_rounded, store.journeyDaysForKind('word'), 5),
       _Achievement('Coração orante', 'Reserve cinco dias à oração.', Icons.volunteer_activism_rounded, store.journeyDaysForKind('prayer'), 5),
-      _Achievement('Aprendiz', 'Conclua lições em cinco dias.', Icons.school_rounded, store.journeyDaysForKind('study'), 5),
+      _Achievement('Explorador', 'Descubra estudos em cinco dias.', Icons.school_rounded, store.journeyDaysForKind('study'), 5),
       _Achievement('Trilha completa', 'Complete as três trilhas no mesmo dia.', Icons.auto_awesome_rounded, store.journeyDaysWithAllPaths, 1),
       _Achievement('Perseverança', 'Alcance sete dias consecutivos.', Icons.local_fire_department_rounded, store.journeyBestStreak, 7),
     ];
@@ -157,7 +145,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
             _MissionCard(title: 'Oração', subtitle: 'Reze uma oração ou conclua o terço guiado.',
               icon: Icons.volunteer_activism_rounded, accent: AppTheme.forest, completed: todayKinds.contains('prayer'), action: _openPrayer),
             SizedBox(height: 9),
-            _MissionCard(title: 'Formação', subtitle: 'Conclua uma lição de estudo da fé.',
+            _MissionCard(title: 'Estudo livre', subtitle: 'Descubra um tema da fé por curiosidade.',
               icon: Icons.school_rounded, accent: AppTheme.terracotta, completed: todayKinds.contains('study'), action: _openStudy),
             SizedBox(height: 22),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

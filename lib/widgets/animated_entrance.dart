@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Entrada cinematográfica de conteúdo: opacidade, profundidade e deslocamento
-/// suave revelam os elementos sem uma cascata agressiva.
+/// Entrada de conteúdo com linguagem de motion consistente:
+/// opacidade, deslocamento curto e escala contida.
 class AnimatedEntrance extends StatelessWidget {
   const AnimatedEntrance({
     super.key,
@@ -18,9 +18,15 @@ class AnimatedEntrance extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (MediaQuery.of(context).disableAnimations) return child;
+
+    final safeIndex = index.clamp(0, 5).toInt();
+    final requestedStagger = delayStep * safeIndex;
+    final stagger = requestedStagger > maxDelay ? maxDelay : requestedStagger;
     final duration = Duration(
-      milliseconds: 420 + (index < 0 ? 0 : index > 3 ? 135 : index * 45),
+      milliseconds: 360 + stagger.inMilliseconds + safeIndex * 30,
     );
+
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: 1),
       duration: duration,
@@ -30,9 +36,9 @@ class AnimatedEntrance extends StatelessWidget {
         return Opacity(
           opacity: progress,
           child: Transform.translate(
-            offset: Offset(0, (1 - progress) * 16),
+            offset: Offset(0, (1 - progress) * 14),
             child: Transform.scale(
-              scale: 0.972 + (progress * 0.028),
+              scale: 0.978 + (progress * 0.022),
               alignment: Alignment.center,
               child: child,
             ),
