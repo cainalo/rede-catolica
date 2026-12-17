@@ -37,7 +37,7 @@ class Lesson {
   /// Perguntas para reflexão pessoal ou em comunidade.
   final List<String> questions;
 
-  /// Caminho do asset de imagem de capa da lição.
+  /// Caminho do asset visual associado ao tema.
   final String? cover;
 
   bool get hasContent => body.isNotEmpty;
@@ -57,14 +57,8 @@ class StudyTrack {
   final String description;
   final List<Lesson> lessons;
 
-  /// Caminho do asset de imagem de capa do módulo.
+  /// Caminho do asset visual associado ao estudo.
   final String? cover;
-
-  double progress(Set<String> done) {
-    if (lessons.isEmpty) return 0;
-    final completed = lessons.where((l) => done.contains(l.id)).length;
-    return completed / lessons.length;
-  }
 
 }
 
