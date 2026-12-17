@@ -381,6 +381,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
               switchInCurve: Motion.standard,
               switchOutCurve: Curves.easeInCubic,
               transitionBuilder: (child, animation) {
+                if (MediaQuery.of(context).disableAnimations) return child;
                 final curved = CurvedAnimation(
                   parent: animation,
                   curve: Motion.standard,
