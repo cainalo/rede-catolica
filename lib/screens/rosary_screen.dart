@@ -33,18 +33,8 @@ class _RosaryScreenState extends State<RosaryScreen> {
   bool _showLatin = false;
   bool _completed = false;
   bool _registered = false;
-  
+
   RosarySet get _todaySet => rosarySetFor(DateTime.now());
-
-  @override
-  void initState() {
-    super.initState();
-   }
-
-  @override
-  void dispose() {
-     super.dispose();
-  }
 
   List<_RosaryStep> _stepsFor(RosarySet set) {
     var activeMysteryIndex = -1;
@@ -107,7 +97,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
       return;
     }
 
-        if (_stepIndex < steps.length - 1) {
+    if (_stepIndex < steps.length - 1) {
       HapticFeedback.selectionClick();
       setState(() {
         _stepIndex++;
