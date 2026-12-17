@@ -24,6 +24,15 @@ class _CathedralBackdropState extends State<CathedralBackdrop>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.of(context).disableAnimations) {
+      _atmosphere.stop();
+      _atmosphere.value = 1;
+    }
+  }
+
+  @override
   void dispose() {
     _atmosphere.dispose();
     super.dispose();
