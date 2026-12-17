@@ -10,7 +10,6 @@ import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
 import '../widgets/logo.dart';
 import '../widgets/bible_reading_settings.dart';
-import '../widgets/motion.dart';
 import 'lesson_reader_screen.dart';
 import 'prayer_reader_screen.dart';
 import 'saint_detail_screen.dart';
