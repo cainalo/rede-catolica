@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:ui';
 
 import '../theme/app_theme.dart';
+import 'motion.dart';
 import 'logo.dart';
 
 /// Cabeçalho flutuante: ações recolhem na rolagem, mas a wordmark
@@ -26,11 +27,11 @@ class FloatingHeader extends StatelessWidget {
   Widget _action(Widget child, bool show) {
     return AnimatedSlide(
       offset: show ? Offset.zero : const Offset(0, -0.65),
-      duration: const Duration(milliseconds: 340),
+      duration: Motion.component,
       curve: Curves.easeOutCubic,
       child: AnimatedOpacity(
         opacity: show ? 1 : 0,
-        duration: const Duration(milliseconds: 240),
+        duration: Motion.micro,
         child: IgnorePointer(ignoring: !show, child: child),
       ),
     );
@@ -55,7 +56,7 @@ class FloatingHeader extends StatelessWidget {
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
                     child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
+                      duration: Motion.micro,
                       curve: Curves.easeOutCubic,
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                       decoration: BoxDecoration(
