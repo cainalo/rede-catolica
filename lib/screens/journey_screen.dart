@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../data/reading_passage_picker.dart';
 import '../data/store.dart';
 import '../data/study_content.dart';
-import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
 import '../widgets/floating_header.dart';
@@ -47,6 +46,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
       kind: 'study',
       sourceId: theme.id,
     );
+    if (!mounted) return;
     await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => LessonReaderScreen(
         store: store,
