@@ -15,7 +15,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-credo-l1',
         title: 'O Credo: a fé da Igreja em poucas palavras',
-        minutes: 13,
         cover: 'assets/images/capa-igreja.webp',
         body: [
           'O Credo é o resumo da fé cristã: em poucas frases, ele diz quem é Deus, quem é Jesus Cristo e o que a Igreja crê sobre a salvação. Rezá-lo é professar a fé junto com toda a Igreja, de todos os tempos e lugares.',
@@ -44,7 +43,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-credo-l2',
         title: 'Os sete sacramentos',
-        minutes: 15,
         cover: 'assets/images/capa-velas.webp',
         body: [
           'A Igreja celebra sete sacramentos: Batismo, Crisma e Eucaristia, que iniciam na vida cristã; Penitência e Unção dos Enfermos, que curam; Ordem e Matrimônio, que colocam a vida a serviço da comunhão e da missão.',
@@ -73,7 +71,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-credo-l3',
         title: 'Penitência e Unção dos Enfermos',
-        minutes: 14,
         cover: 'assets/images/capa-velas.webp',
         body: [
           'A Penitência — a confissão — é o sacramento da cura e do recomeço. Nela, o cristão confessa os seus pecados ao sacerdote, recebe o perdão de Deus e recomeça. Jesus deu esse poder à Igreja na noite da Ressurreição, dizendo aos apóstolos: "A quem perdoardes os pecados, eles lhes serão perdoados".',
@@ -102,7 +99,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-credo-l4',
         title: 'Ordem e Matrimônio',
-        minutes: 13,
         cover: 'assets/images/capa-igreja.webp',
         body: [
           'A Ordem e o Matrimônio são os sacramentos do serviço: neles, Deus consagra pessoas para uma missão na Igreja e no mundo. O padre é ordenado para servir a comunidade como pastor; os esposos se casam para formar uma família e santificar-se no amor conjugal.',
@@ -140,7 +136,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-mandamentos-l1',
         title: 'Os Dez Mandamentos',
-        minutes: 14,
         cover: 'assets/images/capa-palavra.webp',
         body: [
           'Os Dez Mandamentos foram dados por Deus a Moisés no monte Sinai, como o caminho da aliança: "Eu sou o Senhor, teu Deus, que te tirei da terra do Egito". Eles não são imposições arbitrárias, mas as condições da liberdade — o mapa para viver como filho de Deus.',
@@ -169,7 +164,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-mandamentos-l2',
         title: 'O mandamento novo: amar como Cristo amou',
-        minutes: 13,
         cover: 'assets/images/capa-palavra.webp',
         body: [
           'Quando perguntaram a Jesus qual é o maior mandamento, ele respondeu com dois: amar a Deus de todo o coração, de toda a alma e de todo o entendimento, e amar o próximo como a si mesmo. "Destes dois mandamentos dependem toda a Lei e os Profetas."',
@@ -202,7 +196,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-mandamentos-l3',
         title: 'A consciência e o exame de consciência',
-        minutes: 12,
         cover: 'assets/images/capa-oracao.webp',
         body: [
           'A consciência é a voz interior que diz o que é bom e o que é mau: é, como diz a tradição, o "santuário" onde Deus fala ao coração. Formar bem a consciência — pela Palavra, pelo Catecismo e pelo acompanhamento espiritual — é uma das tarefas mais importantes da vida cristã.',
@@ -231,7 +224,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-mandamentos-l4',
         title: 'Pecado, perdão e recomeço',
-        minutes: 13,
         cover: 'assets/images/capa-amanhecer.webp',
         body: [
           'O pecado é, antes de tudo, uma ruptura: com Deus, com os outros e consigo mesmo. Ele começa no coração — no desejo desordenado, na mentira, no orgulho — e se torna ato. Ninguém está livre dele: "quem diz que não tem pecado, engana-se a si mesmo".',
@@ -268,7 +260,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-maria-l1',
         title: 'Maria na Escritura',
-        minutes: 12,
         body: [
           'Maria aparece no Evangelho como a serva que diz sim: na Anunciação, o anjo Gabriel lhe anuncia que será a Mãe do Salvador, e ela responde: "Eis aqui a escrava do Senhor; faça-se em mim segundo a vossa palavra" (Lc 1,38).',
           'Em Caná, é Maria quem percebe a falta de vinho e diz aos serventes: "Fazei tudo o que ele vos disser" (Jo 2,5) — palavras que resumem toda a devoção mariana: Maria sempre aponta para Jesus. Ao pé da cruz, Jesus a entrega a João como mãe: "Eis a tua mãe" (Jo 19,27), e João representa todos os discípulos.',
@@ -294,7 +285,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-maria-l2',
         title: 'Os dogmas marianos',
-        minutes: 12,
         body: [
           'A Igreja proclamou quatro dogmas sobre Maria, ao longo dos séculos, para proteger a fé em Jesus. O primeiro, no Concílio de Éfeso (431), declarou Maria como Theotokos, Mãe de Deus: porque o filho que ela gerou é verdadeiramente Deus, Maria é verdadeiramente Mãe de Deus.',
           'A virgindade perpétua de Maria — antes, durante e depois do parto — foi professada desde os primeiros séculos e confirmada pelo Concílio de Latrão (649). Ela é sinal de que Jesus nasceu por obra do Espírito Santo, não por vontade humana.',
@@ -317,7 +307,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-maria-l3',
         title: 'O Rosário e as devoções marianas',
-        minutes: 10,
         body: [
           'O Rosário é a oração mariana mais difundida no mundo. São João Paulo II o chamou de "oração contemplativa por excelência": enquanto os lábios repetem a Ave Maria, o coração contempla os mistérios da vida de Cristo — gozosos, luminosos, dolorosos e gloriosos.',
           'A tradição liga o Rosário a São Domingos de Gusmão, no século XIII, e a sua difusão à vitória de Lepanto, em 1571, atribuída à intercessão de Nossa Senhora do Rosário. Em 2002, João Paulo II acrescentou os mistérios luminosos, completando o ciclo da vida de Jesus.',
@@ -339,7 +328,6 @@ const List<StudyTrack> studyModules = [
       Lesson(
         id: 'm-maria-l4',
         title: 'Nossa Senhora Aparecida',
-        minutes: 10,
         body: [
           'Em 1717, três pescadores — Domingos Garcia, João Alves e Filipe Pedroso — lançaram as redes no rio Paraíba do Sul e, em vez de peixes, pescaram uma imagem de Nossa Senhora da Conceição, primeiro o corpo, depois a cabeça. Depois disso, a pesca foi abundante.',
           'A imagem, escura pela água do rio, ficou conhecida como Nossa Senhora Aparecida — "aparecida" nas águas. A devoção cresceu de boca em boca, e o santuário de Aparecida tornou-se o maior do Brasil e um dos maiores do mundo.',
