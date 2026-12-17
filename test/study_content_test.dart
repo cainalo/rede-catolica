@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('estudo completo', () {
-    test('tem cinco módulos de formação católica com 4 a 8 lições', () {
+    test('tem cinco estudos com temas de aprofundamento', () {
       expect(studyModules.length, 5);
       expect(
         studyModules.map((m) => m.id).toSet(),
@@ -53,7 +53,7 @@ void main() {
       expect(ids.length, greaterThan(20));
     });
 
-    test('toda lição tem texto, citações com referência e perguntas', () {
+    test('todo tema tem texto, citações com referência e perguntas', () {
       for (final module in studyModules) {
         for (final lesson in module.lessons) {
           expect(lesson.body.length, greaterThanOrEqualTo(3),
@@ -72,7 +72,7 @@ void main() {
     });
 
 
-    test('todas as aulas têm capítulos, subaulas e notas de aprofundamento', () {
+    test('todos os temas têm capítulos, subtemas e notas de aprofundamento', () {
       var lessonCount = 0;
       for (final module in studyModules) {
         for (final lesson in module.lessons) {
@@ -125,7 +125,7 @@ void main() {
               .where((word) => word.isNotEmpty)
               .length;
           expect(wordCount, greaterThanOrEqualTo(700),
-              reason: 'aula curta demais: ${lesson.id} ($wordCount palavras)');
+              reason: 'tema incompleto: ${lesson.id} ($wordCount palavras)');
         }
       }
       expect(lessonCount, 35);
