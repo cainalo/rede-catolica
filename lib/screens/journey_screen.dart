@@ -52,9 +52,6 @@ class _JourneyScreenState extends State<JourneyScreen> {
         store: store,
         track: track,
         lesson: theme,
-        onProgressChanged: () {
-          if (mounted) setState(() {});
-        },
       ),
     ));
     if (mounted) setState(() {});
