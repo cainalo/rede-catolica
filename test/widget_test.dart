@@ -5,7 +5,6 @@ import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/screens/saint_detail_screen.dart';
 import 'package:rede_catolica/screens/course_detail_screen.dart';
 import 'package:rede_catolica/data/saints_content.dart';
-import 'package:rede_catolica/data/course_curriculum.dart';
 import 'package:rede_catolica/data/study_content.dart';
 import 'package:rede_catolica/data/prayer_content.dart';
 import 'package:rede_catolica/screens/prayer_screen.dart';
