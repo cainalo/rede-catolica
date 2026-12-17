@@ -79,7 +79,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
       _Achievement('Primeiro passo', 'Conclua sua primeira atividade.', Icons.flag_rounded, store.journeyActiveDays, 1),
       _Achievement('Palavra viva', 'Caminhe com a Bíblia em cinco dias.', Icons.menu_book_rounded, store.journeyDaysForKind('word'), 5),
       _Achievement('Coração orante', 'Reserve cinco dias à oração.', Icons.volunteer_activism_rounded, store.journeyDaysForKind('prayer'), 5),
-      _Achievement('Aprendiz', 'Explore estudos em cinco dias.', Icons.school_rounded, store.journeyDaysForKind('study'), 5),
+      _Achievement('Explorador', 'Descubra estudos em cinco dias.', Icons.school_rounded, store.journeyDaysForKind('study'), 5),
       _Achievement('Trilha completa', 'Complete as três trilhas no mesmo dia.', Icons.auto_awesome_rounded, store.journeyDaysWithAllPaths, 1),
       _Achievement('Perseverança', 'Alcance sete dias consecutivos.', Icons.local_fire_department_rounded, store.journeyBestStreak, 7),
     ];
@@ -148,7 +148,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
             _MissionCard(title: 'Oração', subtitle: 'Reze uma oração ou conclua o terço guiado.',
               icon: Icons.volunteer_activism_rounded, accent: AppTheme.forest, completed: todayKinds.contains('prayer'), action: _openPrayer),
             SizedBox(height: 9),
-            _MissionCard(title: 'Formação', subtitle: 'Descubra um tema da fé por curiosidade.',
+            _MissionCard(title: 'Estudo livre', subtitle: 'Descubra um tema da fé por curiosidade.',
               icon: Icons.school_rounded, accent: AppTheme.terracotta, completed: todayKinds.contains('study'), action: _openStudy),
             SizedBox(height: 22),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
