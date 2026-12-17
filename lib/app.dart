@@ -377,7 +377,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           children: [
             CathedralBackdrop(key: ValueKey('backdrop-${widget.lightMode}-${widget.liturgicalAccents ? AppTheme.liturgicalColorName : 'standard'}')),
             AnimatedSwitcher(
-              duration: Motion.page,
+              duration: MediaQuery.of(context).disableAnimations ? Duration.zero : Motion.page,
               switchInCurve: Motion.standard,
               switchOutCurve: Curves.easeInCubic,
               transitionBuilder: (child, animation) {
