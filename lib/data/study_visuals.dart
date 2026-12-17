@@ -67,7 +67,7 @@ const _mosesIcon = StudyVisual(
   sourceUrl: 'https://commons.wikimedia.org/wiki/File:Moisei_St.Catherin_Sinai.jpg',
 );
 
-const _mosesDoré = StudyVisual(
+const _mosesDore = StudyVisual(
   url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Moses_radiant.jpg?width=1000',
   caption: 'Gustave Doré · Moisés apresenta a Lei · domínio público',
   sourceUrl: 'https://commons.wikimedia.org/wiki/File:Moses_radiant.jpg',
@@ -99,7 +99,7 @@ const _nicea = StudyVisual(
 
 const Map<String, List<StudyVisual>> _visualsByStudy = {
   'm-credo': [_creation, _lastSupper, _peterBasilica, _baptism, _paulConversion],
-  'm-mandamentos': [_mosesIcon, _mosesDoré, _sermonMount, _creation, _paulConversion],
+  'm-mandamentos': [_mosesIcon, _mosesDore, _sermonMount, _creation, _paulConversion],
   'm-maria': [_annunciation, _coronation, _assumption, _pentecost, _peterBasilica],
   'm-sacramentos': [_baptism, _lastSupper, _annunciation, _peterBasilica, _creation],
   'm-historia': [_pentecost, _peterBasilica, _nicea, _councilTrent, _paulConversion],
