@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rede_catolica/app.dart';
 import 'package:rede_catolica/screens/bible_screen.dart';
 import 'package:rede_catolica/screens/today_screen.dart';
+import 'package:rede_catolica/screens/study_screen.dart';
 import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/screens/saint_detail_screen.dart';
 import 'package:rede_catolica/screens/course_detail_screen.dart';
