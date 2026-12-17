@@ -1,10 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/data/study_content.dart';
 import 'package:rede_catolica/data/study_deep_content.dart';
 import 'package:rede_catolica/data/course_curriculum.dart';
-import 'package:rede_catolica/models/models.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('estudo completo', () {
