@@ -248,7 +248,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   }
 
   Future<void> _showWhatsNewIfNeeded() async {
-    if (!mounted || !await WhatsNewService.shouldShowTour()) return;
+    if (!mounted) return;
+    final shouldShow = await WhatsNewService.shouldShowTour();
+    if (!mounted || !shouldShow) return;
 
     await showDialog<void>(
       context: context,
