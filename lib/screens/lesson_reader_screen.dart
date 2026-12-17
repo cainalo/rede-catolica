@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../data/store.dart';
 import '../data/study_deep_content.dart';
 import '../models/models.dart';
-import '../theme/app_theme.dart';
 import '../widgets/cathedral_decor.dart';
+import '../widgets/motion.dart';
 
 /// Cada tema é apresentado diretamente em formato de slides.
 class LessonReaderScreen extends StatefulWidget {
@@ -242,8 +242,8 @@ class _StudySlideDeckState extends State<_StudySlideDeck> {
     final target = (_page + delta).clamp(0, _count - 1).toInt();
     _controller.animateToPage(
       target,
-      duration: const Duration(milliseconds: 430),
-      curve: Curves.easeInOutCubic,
+      duration: Motion.component,
+      curve: Motion.standard,
     );
   }
 
