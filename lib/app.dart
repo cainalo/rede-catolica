@@ -563,6 +563,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           children: [
             CathedralBackdrop(key: ValueKey('backdrop-${widget.lightMode}-${widget.liturgicalAccents ? AppTheme.liturgicalColorName : 'standard'}')),
             PageView(
+              key: const ValueKey('main-tab-pager'),
               controller: _pageController,
               physics: const BouncingScrollPhysics(
                 parent: PageScrollPhysics(),
@@ -628,18 +629,20 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         ),
       ),
       bottomNavigationBar: AnimatedSlide(
-        offset: _chromeVisible ? Offset.zero : const Offset(0, 1.2),
+        offset: _chromeVisible && !_startupGateVisible
+            ? Offset.zero
+            : const Offset(0, 1.2),
         duration: MediaQuery.of(context).disableAnimations
             ? Duration.zero
             : Motion.component,
         curve: Curves.easeInOutCubic,
         child: AnimatedOpacity(
-          opacity: _chromeVisible ? 1 : 0,
+          opacity: _chromeVisible && !_startupGateVisible ? 1 : 0,
           duration: MediaQuery.of(context).disableAnimations
               ? Duration.zero
               : Motion.micro,
           child: IgnorePointer(
-            ignoring: !_chromeVisible,
+            ignoring: !_chromeVisible || _startupGateVisible,
             child: FloatingNavBar(
               currentIndex: _index,
               onTap: _selectTab,
