@@ -15,7 +15,7 @@ import 'lesson_reader_screen.dart';
 import 'prayer_reader_screen.dart';
 import 'saint_detail_screen.dart';
 
-/// Tela de Perfil: nome, progresso de estudo, estatísticas e favoritos.
+/// Tela de Perfil: nome, preferências, estatísticas e temas favoritos.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
     super.key,
@@ -111,11 +111,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final doneCount = widget.store.doneLessons.length;
-    final totalLessons =
-        studyModules.fold<int>(0, (sum, t) => sum + t.lessons.length);
     final favoritesCount = widget.store.favoriteLessons.length;
-    final progress = totalLessons == 0 ? 0.0 : doneCount / totalLessons;
     final favoriteLessons = widget.store.favoriteLessons
         .map(_findLesson)
         .whereType<Lesson>()
@@ -184,25 +180,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       style: TextStyle(color: AppTheme.muted, fontSize: 13),
                     ),
                     SizedBox(height: 16),
-                    AnimatedProgressBar(value: progress),
-                    SizedBox(height: 6),
                     Text(
-                      'Estudo: ${(progress * 100).round()}% concluído',
-                      style: Theme.of(context).textTheme.bodySmall,
+                      'Um espaço pessoal de oração, leitura e descoberta.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppTheme.muted,
+                        fontSize: 12.5,
+                        height: 1.45,
+                      ),
                     ),
                     SizedBox(height: 16),
                     Row(
                       children: [
                         Expanded(
                           child: _Stat(
-                            value: '$doneCount/$totalLessons',
-                            label: 'Lições',
+                            value: '$favoritesCount',
+                            label: 'Estudos salvos',
                           ),
                         ),
                         Expanded(
                           child: _Stat(
-                            value: '$favoritesCount',
-                            label: 'Favoritas',
+                            value: '${widget.store.favoriteSaints.length}',
+                            label: 'Santos salvos',
                           ),
                         ),
                         Expanded(
@@ -411,7 +410,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
         if (favoriteLessons.isNotEmpty) ...[
           SizedBox(height: 24),
-          _SectionLabel('LIÇÕES FAVORITAS'),
+          _SectionLabel('ESTUDOS FAVORITOS'),
           SizedBox(height: 8),
           Card(
             margin: EdgeInsets.zero,
