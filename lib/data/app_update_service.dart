@@ -38,40 +38,54 @@ class AppUpdateService {
     final preferences = await SharedPreferences.getInstance();
     final now = DateTime.now();
     final lastCheck = preferences.getInt(_lastCheckKey);
+    final cachedPayload = preferences.getString(_cachedUpdateKey);
+    AppUpdate? cachedUpdate;
+
+    if (cachedPayload != null) {
+      try {
+        cachedUpdate = _parsePayload(
+          jsonDecode(cachedPayload) as Map<String, dynamic>,
+        );
+        final installedBuild =
+            await _channel.invokeMethod<int>('getInstalledBuildNumber') ?? 0;
+        if (cachedUpdate.buildNumber <= installedBuild) {
+          cachedUpdate = null;
+          await preferences.remove(_cachedUpdateKey);
+          await preferences.remove(_lastCheckKey);
+        }
+      } catch (_) {
+        cachedUpdate = null;
+        await preferences.remove(_cachedUpdateKey);
+      }
+    }
+
     if (!force && lastCheck != null) {
       final elapsed = now.difference(
         DateTime.fromMillisecondsSinceEpoch(lastCheck),
       );
-      if (elapsed < _checkInterval) {
-        final cached = preferences.getString(_cachedUpdateKey);
-        if (cached == null) return null;
-        final decoded = jsonDecode(cached) as Map<String, dynamic>;
-        final cachedUpdate = _parsePayload(decoded);
-        final installedBuild =
-            await _channel.invokeMethod<int>('getInstalledBuildNumber') ?? 0;
-        if (cachedUpdate.buildNumber > installedBuild) {
-          return cachedUpdate;
-        }
-        // A mesma atualização já foi instalada. Descarta o cache e consulta
-        // o lançamento atual para evitar oferecer novamente o mesmo APK.
+      if (elapsed < _checkInterval) return cachedUpdate;
+    }
+
+    try {
+      final payload = await _channel.invokeMapMethod<String, dynamic>(
+        'checkForUpdate',
+      );
+      await preferences.setInt(_lastCheckKey, now.millisecondsSinceEpoch);
+
+      if (payload == null) {
         await preferences.remove(_cachedUpdateKey);
-        await preferences.remove(_lastCheckKey);
+        return null;
       }
+
+      final update = _parsePayload(payload);
+      await preferences.setString(_cachedUpdateKey, jsonEncode(payload));
+      return update;
+    } catch (_) {
+      // Se a rede falhar, uma atualização já conhecida e ainda não instalada
+      // continua obrigatória; não a escondemos por causa de uma falha de conexão.
+      if (cachedUpdate != null) return cachedUpdate;
+      rethrow;
     }
-
-    final payload = await _channel.invokeMapMethod<String, dynamic>(
-      'checkForUpdate',
-    );
-    await preferences.setInt(_lastCheckKey, now.millisecondsSinceEpoch);
-
-    if (payload == null) {
-      await preferences.remove(_cachedUpdateKey);
-      return null;
-    }
-
-    final update = _parsePayload(payload);
-    await preferences.setString(_cachedUpdateKey, jsonEncode(payload));
-    return update;
   }
 
   static AppUpdate _parsePayload(Map<String, dynamic> payload) {
