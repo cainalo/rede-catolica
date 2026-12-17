@@ -529,14 +529,13 @@ class _StudyDeckSlide extends StatelessWidget {
 
   static const _gold = Color(0xFFE6C88D);
   static const _paper = Color(0xFFF4EFE8);
-  static const _muted = Color(0xFFC9BFAF);
 
   Widget _networkImage({BoxFit fit = BoxFit.cover}) {
     return CachedNetworkImage(
       imageUrl: data.visual.url,
       fit: fit,
       fadeInDuration: const Duration(milliseconds: 240),
-      placeholder: (_, __) => const ColoredBox(
+      placeholder: (_, _) => const ColoredBox(
         color: Color(0xFF211A20),
         child: Center(
           child: SizedBox(
@@ -549,7 +548,7 @@ class _StudyDeckSlide extends StatelessWidget {
           ),
         ),
       ),
-      errorWidget: (_, __, ___) => Image.asset(
+      errorWidget: (_, _, _) => Image.asset(
         data.fallbackImage,
         fit: fit,
       ),
