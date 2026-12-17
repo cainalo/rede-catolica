@@ -34,7 +34,6 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
         store: widget.store,
         track: widget.track,
         lesson: lesson,
-        onProgressChanged: () {},
       ),
     ));
   }
