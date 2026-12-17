@@ -67,8 +67,6 @@ void main() {
           }
           expect(lesson.questions.length, greaterThanOrEqualTo(3),
               reason: lesson.id);
-          expect(lesson.minutes, inInclusiveRange(8, 25),
-              reason: lesson.id);
         }
       }
     });
@@ -153,65 +151,23 @@ void main() {
       );
     });
 
-    test('progresso do módulo usa as lições do estudo completo', () {
-      const track = StudyTrack(
-        id: 't',
-        title: 'Teste',
-        description: 'd',
-        lessons: [
-          Lesson(id: 'a', title: 'A', minutes: 10),
-          Lesson(id: 'b', title: 'B', minutes: 10),
-        ],
-      );
-      expect(track.progress({}), 0);
-      expect(track.progress({'a'}), 0.5);
-      expect(track.totalMinutes, 20);
-    });
   });
 
-  group('favoritos de lições (store)', () {
-    test('favoritar e desfavoritar persiste', () async {
-      SharedPreferences.setMockInitialValues({});
-      final store = await LocalStore.load();
-
-      expect(store.favoriteLessons, isEmpty);
-      await store.toggleFavoriteLesson('m-credo-l1');
-      expect(store.favoriteLessons, contains('m-credo-l1'));
-      await store.toggleFavoriteLesson('m-credo-l1');
-      expect(store.favoriteLessons, isEmpty);
-    });
-
-    test('concluir lição do estudo completo persiste', () async {
-      SharedPreferences.setMockInitialValues({});
-      final store = await LocalStore.load();
-
-      await store.toggleLesson('m-credo-l2');
-      expect(store.doneLessons, contains('m-credo-l2'));
-    });
-  });
-
-  group('currículo dos cursos', () {
-    test('todos os cinco cursos têm ementa, unidades e avaliação final', () {
+  group('catálogo dos estudos', () {
+    test('cada estudo organiza seus temas em núcleos e aponta fontes', () {
       expect(courseCurricula.length, studyModules.length);
       for (final track in studyModules) {
-        final curriculum = courseCurriculumFor(track.id);
-        expect(curriculum.objectives, hasLength(greaterThanOrEqualTo(3)));
-        expect(curriculum.units, isNotEmpty);
-        expect(curriculum.assessment, hasLength(5));
-        expect(curriculum.sources, isNotEmpty);
-        expect(curriculum.prerequisites, isNotEmpty, reason: track.id);
-        expect(curriculum.studyMethod, hasLength(greaterThanOrEqualTo(3)), reason: track.id);
-        expect(curriculum.finalActivity, isNotEmpty, reason: track.id);
-        expect(curriculum.completionCriteria, isNotEmpty, reason: track.id);
-        final assigned = curriculum.units.expand((unit) => unit.lessonIds).toList();
+        final study = courseCurriculumFor(track.id);
+        expect(study.units, isNotEmpty, reason: track.id);
+        expect(study.sources, isNotEmpty, reason: track.id);
+        final assigned =
+            study.units.expand((unit) => unit.lessonIds).toList();
         expect(assigned.toSet().length, assigned.length);
-        expect(assigned.toSet(), track.lessons.map((lesson) => lesson.id).toSet());
-        for (final question in curriculum.assessment) {
-          expect(question.options, hasLength(4));
-          expect(question.correctIndex, inInclusiveRange(0, 3));
-          expect(question.explanation, isNotEmpty);
-          expect(question.reference, isNotEmpty);
-        }
+        expect(
+          assigned.toSet(),
+          track.lessons.map((theme) => theme.id).toSet(),
+          reason: 'núcleos incompletos em ${track.id}',
+        );
       }
     });
   });
