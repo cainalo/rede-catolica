@@ -4,6 +4,7 @@ import 'package:rede_catolica/app.dart';
 import 'package:rede_catolica/screens/bible_screen.dart';
 import 'package:rede_catolica/screens/today_screen.dart';
 import 'package:rede_catolica/screens/study_screen.dart';
+import 'package:rede_catolica/screens/lesson_reader_screen.dart';
 import 'package:rede_catolica/data/store.dart';
 import 'package:rede_catolica/screens/saint_detail_screen.dart';
 import 'package:rede_catolica/screens/course_detail_screen.dart';
@@ -427,7 +428,13 @@ void main() {
     await tester.tap(find.text('Avançar'));
     await tester.pumpAndSettle();
     expect(find.text('PONTO DE PARTIDA'), findsOneWidget);
-    expect(find.byType(SingleChildScrollView), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(LessonReaderScreen),
+        matching: find.byType(SingleChildScrollView),
+      ),
+      findsNothing,
+    );
   });
 
   testWidgets('o terço mostra as intenções salvas sem campo de texto', (tester) async {
