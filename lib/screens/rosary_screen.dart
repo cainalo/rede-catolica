@@ -33,20 +33,17 @@ class _RosaryScreenState extends State<RosaryScreen> {
   bool _showLatin = false;
   bool _completed = false;
   bool _registered = false;
-  late final TextEditingController _intentionController;
-
+  
   RosarySet get _todaySet => rosarySetFor(DateTime.now());
 
   @override
   void initState() {
     super.initState();
-    _intentionController = TextEditingController();
-  }
+   }
 
   @override
   void dispose() {
-    _intentionController.dispose();
-    super.dispose();
+     super.dispose();
   }
 
   List<_RosaryStep> _stepsFor(RosarySet set) {
@@ -110,16 +107,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
       return;
     }
 
-    final current = steps[_stepIndex];
-    if (current.kind == _RosaryStepKind.intentions) {
-      final intention = _intentionController.text.trim();
-      if (intention.isNotEmpty) {
-        await widget.store.addIntention(intention);
-        _intentionController.clear();
-      }
-    }
-
-    if (_stepIndex < steps.length - 1) {
+        if (_stepIndex < steps.length - 1) {
       HapticFeedback.selectionClick();
       setState(() {
         _stepIndex++;
@@ -161,14 +149,6 @@ class _RosaryScreenState extends State<RosaryScreen> {
     final target = _stepIndexForRosaryBead(size, position, steps);
     if (target == null || target == _stepIndex) return;
 
-    final current = steps[_stepIndex];
-    if (current.kind == _RosaryStepKind.intentions) {
-      final intention = _intentionController.text.trim();
-      if (intention.isNotEmpty) {
-        await widget.store.addIntention(intention);
-        _intentionController.clear();
-      }
-    }
     if (!mounted) return;
     HapticFeedback.selectionClick();
     setState(() {
@@ -275,7 +255,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
                     showLatin: _showLatin,
                     canGoPrevious: _stepIndex > 0,
                     isLast: _stepIndex == total - 1,
-                    intentionController: _intentionController,
+                    intentions: widget.store.intentions,
                     onLatinChanged: (value) =>
                         setState(() => _showLatin = value),
                     onOpenScripture: _openScripture,
@@ -366,7 +346,7 @@ class _RosaryStepBody extends StatelessWidget {
     required this.showLatin,
     required this.canGoPrevious,
     required this.isLast,
-    required this.intentionController,
+    required this.intentions,
     required this.onLatinChanged,
     required this.onOpenScripture,
     required this.onPrevious,
@@ -387,7 +367,7 @@ class _RosaryStepBody extends StatelessWidget {
   final bool showLatin;
   final bool canGoPrevious;
   final bool isLast;
-  final TextEditingController intentionController;
+  final List<PrayerIntention> intentions;
   final ValueChanged<bool> onLatinChanged;
   final ValueChanged<String> onOpenScripture;
   final VoidCallback onPrevious;
@@ -414,8 +394,8 @@ class _RosaryStepBody extends StatelessWidget {
         );
       }
       if (isIntentions) {
-        return _RosaryIntentionsCard(
-          controller: intentionController,
+        return _RosaryIntentionsList(
+          intentions: intentions,
           overImage: overImage,
         );
       }
@@ -896,86 +876,134 @@ class _RosaryMysteryCard extends StatelessWidget {
   }
 }
 
-class _RosaryIntentionsCard extends StatelessWidget {
-  const _RosaryIntentionsCard({required this.controller, required this.overImage});
+class _RosaryIntentionsList extends StatelessWidget {
+  const _RosaryIntentionsList({
+    required this.intentions,
+    required this.overImage,
+  });
 
-  final TextEditingController controller;
+  final List<PrayerIntention> intentions;
   final bool overImage;
+
+  String _ordinal(int index) {
+    const names = [
+      'PRIMEIRA INTENÇÃO',
+      'SEGUNDA INTENÇÃO',
+      'TERCEIRA INTENÇÃO',
+      'QUARTA INTENÇÃO',
+      'QUINTA INTENÇÃO',
+      'SEXTA INTENÇÃO',
+      'SÉTIMA INTENÇÃO',
+      'OITAVA INTENÇÃO',
+      'NONA INTENÇÃO',
+      'DÉCIMA INTENÇÃO',
+    ];
+    return index < names.length ? names[index] : '${index + 1}ª INTENÇÃO';
+  }
 
   @override
   Widget build(BuildContext context) {
-    final themeLightMode = AppTheme.lightModeEnabled;
-    final lightMode = themeLightMode && !themeLightMode;
-    final accent = lightMode ? AppTheme.crimson : AppTheme.goldLight;
-    final textColor = overImage && !lightMode ? Colors.white : AppTheme.darkInk;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(17, 19, 17, 18),
-      decoration: BoxDecoration(
-        color: AppTheme.darkCard.withValues(alpha: overImage ? 0.76 : 0.96),
-        borderRadius: BorderRadius.circular(23),
-        border: Border.all(color: AppTheme.gold.withValues(alpha: 0.42)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.18),
-            blurRadius: 20,
-            offset: const Offset(0, 7),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            'Intenções deste terço',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: accent,
-                  fontSize: 21,
+    final color = overImage ? Colors.white : AppTheme.darkInk;
+    final muted = overImage ? Colors.white70 : AppTheme.darkMuted;
+    final accent = overImage ? AppTheme.goldLight : AppTheme.goldDeep;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final content = Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Intenções de oração',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: accent,
+                    fontSize: 22,
+                  ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Apresente ao Senhor cada pessoa e necessidade que você confiou a este terço.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: muted,
+                fontFamily: 'Georgia',
+                fontSize: 12.5,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 13),
+            if (intentions.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                child: Text(
+                  'Nenhuma intenção foi cadastrada. Você pode adicioná-las na seção Orações.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: muted,
+                    fontFamily: 'Georgia',
+                    fontSize: 14,
+                    height: 1.5,
+                    fontStyle: FontStyle.italic,
+                  ),
                 ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Apresente a Deus, em silêncio, as pessoas e necessidades que deseja confiar a este terço.',
-            textAlign: TextAlign.justify,
-            style: TextStyle(
-              color: textColor,
-              fontFamily: 'Georgia',
-              fontSize: 13,
-              height: 1.45,
+              )
+            else
+              for (var index = 0; index < intentions.length; index++) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _ordinal(index),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: accent,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.25,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        intentions[index].text,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: color,
+                          fontFamily: 'Georgia',
+                          fontSize: 16,
+                          height: 1.45,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (index < intentions.length - 1)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Container(
+                      width: 34,
+                      height: 1,
+                      color: accent.withValues(alpha: 0.6),
+                    ),
+                  ),
+              ],
+          ],
+        );
+
+        return SizedBox(
+          width: constraints.maxWidth,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.center,
+            child: SizedBox(
+              width: constraints.maxWidth,
+              child: content,
             ),
           ),
-          const SizedBox(height: 14),
-          TextField(
-            controller: controller,
-            minLines: 2,
-            maxLines: 2,
-            textCapitalization: TextCapitalization.sentences,
-            style: TextStyle(color: textColor, height: 1.35),
-            decoration: InputDecoration(
-              hintText: 'Escreva uma intenção (opcional)',
-              hintStyle: TextStyle(color: AppTheme.darkMuted, fontSize: 12),
-              filled: true,
-              fillColor: lightMode
-                  ? AppTheme.lightCard
-                  : AppTheme.nightSurface.withValues(alpha: 0.55),
-              contentPadding: const EdgeInsets.all(12),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(color: AppTheme.darkBorder),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(color: AppTheme.darkBorder),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(color: AppTheme.gold, width: 1.3),
-              ),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
