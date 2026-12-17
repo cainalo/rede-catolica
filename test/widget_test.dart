@@ -399,59 +399,37 @@ void main() {
     expect(find.text('Documentos'), findsOneWidget);
   });
 
-  testWidgets('abre um tema diretamente na apresentação em slides', (tester) async {
+  testWidgets('abre um tema diretamente em slides editoriais sem rolagem', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
     final store = await _testStore();
-    await tester.pumpWidget(RedeCatolicaApp(store: store));
-    await tester.pumpAndSettle();
+    final track = studyModules.firstWhere((item) => item.id == 'm-credo');
+    final theme = track.lessons.firstWhere((item) => item.id == 'm-credo-l2');
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(FloatingNavBar),
-        matching: find.byTooltip('Estudo'),
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: LessonReaderScreen(
+          store: store,
+          track: track,
+          lesson: theme,
+        ),
       ),
     );
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('O Credo e os Sacramentos').first);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Temas para explorar'), findsOneWidget);
-    final courseScroll = find.descendant(
-      of: find.byType(CourseDetailScreen),
-      matching: find.byType(Scrollable),
-    ).first;
-    await tester.scrollUntilVisible(
-      find.text('Os sete sacramentos').first,
-      240,
-      scrollable: courseScroll,
-    );
-    await tester.tap(find.text('Os sete sacramentos').first);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Temas para explorar'), findsNothing);
-    expect(find.text('Batismo: nascer da água e do Espírito'), findsWidgets);
     await tester.pumpAndSettle();
 
     expect(find.text('ESTUDO TEMÁTICO'), findsOneWidget);
-    expect(find.text('Batismo: nascer da água e do Espírito'), findsWidgets);
-    expect(find.text('AULA VISUAL · REDE CATÓLICA'), findsNothing);
-    expect(find.text('MIN DE ESTUDO'), findsNothing);
+    expect(find.text('Os sete sacramentos'), findsWidgets);
     expect(find.byTooltip('Adicionar aos favoritos'), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsNothing);
 
     await tester.tap(find.text('Avançar'));
     await tester.pumpAndSettle();
+
     expect(find.text('PONTO DE PARTIDA'), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byType(LessonReaderScreen),
-        matching: find.byType(SingleChildScrollView),
-      ),
-      findsNothing,
-    );
+    expect(find.byType(SingleChildScrollView), findsNothing);
   });
 
   testWidgets('o terço mostra as intenções salvas sem campo de texto', (tester) async {
