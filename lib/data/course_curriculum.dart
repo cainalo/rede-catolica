@@ -114,7 +114,7 @@ const Map<String, CourseCurriculum> courseCurricula = {
       'Concílio Vaticano II, Lumen Gentium.',
       'Concílio Vaticano II, Dei Verbum.',
       'Concílio Vaticano II, Gaudium et Spes.',
-      'Documentos dos concílios ecumênicos e fontes patrísticas indicadas em cada aula.',
+      'Documentos dos concílios ecumênicos e fontes patrísticas indicadas em cada tema.',
       'Eusébio de Cesareia, História Eclesiástica; Inácio de Antioquia, Cartas; Irineu de Lião, Contra as Heresias.',
       'Leão XIII, Rerum Novarum; Pio XI, Quadragesimo Anno; João XXIII, Pacem in Terris.',
       'Concílio Vaticano II, Ad Gentes, Dignitatis Humanae, Nostra Aetate, Unitatis Redintegratio e Gaudium et Spes.',
