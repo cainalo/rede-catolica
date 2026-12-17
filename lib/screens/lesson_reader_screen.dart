@@ -691,7 +691,12 @@ class _StudyDeckSlide extends StatelessWidget {
                       fontFamily: 'Georgia',
                       fontSize: fontSize,
                       height: 1.48,
-                      fontWeight: FontWeight.w400,
+                      fontWeight: data.kind == _StudySlideKind.quote
+                          ? FontWeight.w500
+                          : FontWeight.w400,
+                      fontStyle: data.kind == _StudySlideKind.quote
+                          ? FontStyle.italic
+                          : FontStyle.normal,
                     ),
                   ),
                 ),
