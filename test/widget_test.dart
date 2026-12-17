@@ -326,12 +326,11 @@ void main() {
     await advance();
     expect(find.textContaining('1º mistério'), findsWidgets);
     await advance();
-    expect(find.text('Intenções deste terço'), findsOneWidget);
+    expect(find.text('Intenções de oração'), findsOneWidget);
+    expect(find.text('Pelas famílias.'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
 
-    await tester.enterText(find.byType(TextField).last, 'Pelas famílias.');
     await advance();
-    expect(store.intentions.any((item) => item.text == 'Pelas famílias.'),
-        isTrue);
     expect(find.text('Pai-Nosso'), findsOneWidget);
     await advance();
     expect(find.text('Ave-Maria'), findsOneWidget);
@@ -381,11 +380,21 @@ void main() {
     expect(find.text('Explore por assunto'), findsOneWidget);
     expect(find.text('O Credo e os Sacramentos'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('Os sete sacramentos').first, 300);
-    expect(find.text('Os sete sacramentos'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('História da Igreja'), 300);
-    expect(find.text('História da Igreja'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Documentos'), 300);
+    final studyScroll = find.descendant(
+      of: find.byType(StudyScreen),
+      matching: find.byType(Scrollable),
+    ).first;
+    await tester.scrollUntilVisible(
+      find.text('Temas da fé'),
+      300,
+      scrollable: studyScroll,
+    );
+    expect(find.text('Temas da fé'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Documentos'),
+      300,
+      scrollable: studyScroll,
+    );
     expect(find.text('Documentos'), findsOneWidget);
   });
 
@@ -406,17 +415,24 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Os sete sacramentos').first);
-    await tester.tap(find.text('Os sete sacramentos').first);
+    await tester.tap(find.text('O Credo e os Sacramentos').first);
     await tester.pumpAndSettle();
 
     expect(find.text('Temas para explorar'), findsOneWidget);
-    await tester.ensureVisible(
-      find.text('Batismo: nascer da água e do Espírito').first,
+    final courseScroll = find.descendant(
+      of: find.byType(CourseDetailScreen),
+      matching: find.byType(Scrollable),
+    ).first;
+    await tester.scrollUntilVisible(
+      find.text('Os sete sacramentos').first,
+      240,
+      scrollable: courseScroll,
     );
-    await tester.tap(
-      find.text('Batismo: nascer da água e do Espírito').first,
-    );
+    await tester.tap(find.text('Os sete sacramentos').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Temas para explorar'), findsNothing);
+    expect(find.text('Batismo: nascer da água e do Espírito'), findsWidgets);
     await tester.pumpAndSettle();
 
     expect(find.text('ESTUDO TEMÁTICO'), findsOneWidget);
